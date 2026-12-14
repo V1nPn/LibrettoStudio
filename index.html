@@ -555,7 +555,7 @@
       chamberTypeFilter: ['cycle', 'romance', 'aria'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
       chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
       chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
-      operaPieceFilter: ['aria', 'recitative'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
+      operaPieceFilter: ['aria', 'recitative', 'ensemble'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
       showHidden: false,
       pendingHighlightLineId: null,
       activeWordFlatIndex: null,
@@ -801,6 +801,9 @@
         .normalize('NFKD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
+        .replace(/œ/g, 'oe')
+        .replace(/æ/g, 'ae')
+        .replace(/ß/g, 'ss')
         .replace(/[^a-z0-9\u0400-\u04ff]+/g, ' ')
         .trim();
     }
@@ -811,10 +814,10 @@
       if (!text) return 'other';
       const isRecit = /\b(recitativ(?:o|e)?|recitatif|recit)\b/.test(text);
       const isAria = /\b(aria|arietta|air|cavatina|cavatine|canzone|canzonetta|romanza|romance|cabaletta|couplets|ballade?|ballata|serenade|serenata|strophes?|strofe|chanson|ronde)\b/.test(text);
-      if (isRecit && isAria) return 'mixed';
-      if (isRecit) return 'recitative';
-      if (isAria) return 'aria';
-      return 'other';
+      const isEnsemble = /\b(duett(?:o|i|ino)?|duets?|duo|terzett(?:o|i|ino)?|trios?|quartett(?:o|i|ino)?|quartets?|quatuor|quintett(?:o|i|ino)?|quintets?|sestett(?:o|i|ino)?|sextets?|settett(?:o|i|ino)?|septets?|ottett(?:o|i|ino)?|octets?|ensembles?|cor[oi]|chorus|choeurs?|choirs?|concertato|finale?)\b/.test(text);
+      const kinds = [isRecit && 'recitative', isAria && 'aria', isEnsemble && 'ensemble'].filter(Boolean);
+      if (kinds.length > 1) return 'mixed';
+      return kinds[0] || 'other';
     }
 
     function getLinePieceBlockKey(line) {
@@ -828,13 +831,18 @@
       if (kind === 'mixed') return false;
       if (state.operaPieceFilter === 'aria') return kind !== 'aria';
       if (state.operaPieceFilter === 'recitative') return kind !== 'recitative';
+      if (state.operaPieceFilter === 'ensemble') return kind !== 'ensemble';
       return false;
     }
 
     function getHiddenBlockLabel(lines, opera) {
       const sample = (lines || [])[0] || {};
       const kind = getLinePieceKind(sample);
-      const kindLabel = kind === 'recitative' ? 'речитатив' : (kind === 'aria' ? 'арія' : (pickLabel(sample, 'form', 'formOriginal') || 'номер').toLowerCase());
+      const kindLabel = kind === 'recitative'
+        ? 'речитатив'
+        : (kind === 'aria'
+          ? 'арія'
+          : (kind === 'ensemble' ? 'ансамбль' : (pickLabel(sample, 'form', 'formOriginal') || 'номер').toLowerCase()));
       const roleIds = [];
       const seen = new Set();
       (lines || []).forEach(line => (line.roles || []).forEach(roleId => {
@@ -850,7 +858,8 @@
       const options = [
         { id: 'all', label: 'Усі' },
         { id: 'aria', label: 'Тільки арії' },
-        { id: 'recitative', label: 'Тільки речитативи' }
+        { id: 'recitative', label: 'Тільки речитативи' },
+        { id: 'ensemble', label: 'Тільки ансамблі' }
       ];
       return `
         <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" aria-label="Фільтр музичних номерів">
@@ -3260,7 +3269,7 @@
       document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           const next = btn.dataset.operaPieceFilter;
-          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
+          if (!['all','aria','recitative','ensemble'].includes(next) || state.operaPieceFilter === next) return;
           state.operaPieceFilter = next;
           expandedHiddenBlocks.clear();
           state.activeWordFlatIndex = null;
@@ -3843,20 +3852,11 @@
       document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           const next = btn.dataset.operaPieceFilter;
-          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
+          if (!['all','aria','recitative','ensemble'].includes(next) || state.operaPieceFilter === next) return;
           state.operaPieceFilter = next;
           expandedHiddenBlocks.clear();
           state.activeWordFlatIndex = null;
           persistUI();
-          render();
-        });
-      });
-      document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.toggleHiddenBlock || '';
-          if (!key) return;
-          if (expandedHiddenBlocks.has(key)) expandedHiddenBlocks.delete(key); else expandedHiddenBlocks.add(key);
-          state.activeWordFlatIndex = null;
           render();
         });
       });
@@ -3868,17 +3868,6 @@
           } else {
             state.selectedRoleId = state.selectedRoleId === clickedRole ? 'all' : clickedRole;
           }
-          state.activeWordFlatIndex = null;
-          persistUI();
-          render();
-        });
-      });
-      document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const next = btn.dataset.operaPieceFilter;
-          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
-          state.operaPieceFilter = next;
-          expandedHiddenBlocks.clear();
           state.activeWordFlatIndex = null;
           persistUI();
           render();
