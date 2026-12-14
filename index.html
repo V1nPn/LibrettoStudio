@@ -2205,8 +2205,9 @@
       const nextEl = document.querySelector(`.word-chip[data-flat-idx="${flatIdx}"]`);
       if (nextEl) {
         nextEl.classList.add('is-selected');
-        // Не скролимо основну стрічку, коли мобільна картка вже відкрита (інакше фон "стрибає").
-        if (!mobileSheetOpen) {
+        // На mobile не скролимо основну стрічку: scrollIntoView + fixed-body lock дає "напіввідкриту" картку.
+        // На desktop скролимо тільки коли інспектор ще не відкритий.
+        if (isDesktopViewport() && !mobileSheetOpen) {
           nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
@@ -4104,12 +4105,13 @@
       // Keep panel fully visible. If it was already open, don't replay open animation.
       panel.classList.remove('dragging');
       if (!wasOpen) {
+        panel.style.transition = 'none';
         panel.style.transform = 'translateY(100%)';
-        // Два rAF стабілізують перший показ на мобільних (уникає "напіввідкритого" стану).
+        // Форсуємо layout перед анімацією, щоб перше відкриття не застрягало "напіввідкритим".
+        void panel.offsetHeight;
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            panel.style.transform = 'translateY(0px)';
-          });
+          panel.style.transition = '';
+          panel.style.transform = 'translateY(0px)';
         });
       } else {
         panel.style.transform = 'translateY(0px)';
