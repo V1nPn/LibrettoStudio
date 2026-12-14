@@ -1,0 +1,533 @@
+{
+  "operaId": "gounod-faust",
+  "generatedAt": "2026-12-11T01:47:04",
+  "source": "http://www.impresario.ch/libretto/libgoufau_f.htm",
+  "stats": {
+    "perAct": [
+      {
+        "actIndex": 1,
+        "actTitle": "Дія I",
+        "scenes": [
+          {
+            "id": "gounod-faust-act1-sc1",
+            "number": "Scène I",
+            "title": "N° 1 · Introduction · N° 2 · Scène et Chœur · N° 3 · Récitatif",
+            "lines": 57,
+            "words": 282
+          },
+          {
+            "id": "gounod-faust-act1-sc2",
+            "number": "Scène II",
+            "title": "N° 4 · Duo",
+            "lines": 70,
+            "words": 287
+          }
+        ],
+        "sceneCount": 2,
+        "lines": 127,
+        "words": 569
+      },
+      {
+        "actIndex": 2,
+        "actTitle": "Дія II",
+        "scenes": [
+          {
+            "id": "gounod-faust-act2-sc1",
+            "number": "Scène I",
+            "title": "N° 5 · Chœur. Une Kermesse",
+            "lines": 46,
+            "words": 165
+          },
+          {
+            "id": "gounod-faust-act2-sc2",
+            "number": "Scène II",
+            "title": "N° 6 · Scène et Récitatif",
+            "lines": 48,
+            "words": 254
+          },
+          {
+            "id": "gounod-faust-act2-sc3",
+            "number": "Scène III",
+            "title": "N° 6 · Scène et Récitatif · N° 7 · Ronde du veau d'or · N° 8 · Récitatif et Choral des Epées",
+            "lines": 75,
+            "words": 335
+          },
+          {
+            "id": "gounod-faust-act2-sc4",
+            "number": "Scène IV",
+            "title": "N° 8 · Récitatif et Choral des Epées",
+            "lines": 18,
+            "words": 100
+          },
+          {
+            "id": "gounod-faust-act2-sc5",
+            "number": "Scène V",
+            "title": "N° 9 · Valse et Chœur",
+            "lines": 65,
+            "words": 269
+          }
+        ],
+        "sceneCount": 5,
+        "lines": 252,
+        "words": 1123
+      },
+      {
+        "actIndex": 3,
+        "actTitle": "Дія III",
+        "scenes": [
+          {
+            "id": "gounod-faust-act3-sc1",
+            "number": "Scène I",
+            "title": "N° 10 · Entr'acte et couplets",
+            "lines": 29,
+            "words": 127
+          },
+          {
+            "id": "gounod-faust-act3-sc2",
+            "number": "Scène II",
+            "title": "N° 11 · Scène et Récitatif",
+            "lines": 13,
+            "words": 43
+          },
+          {
+            "id": "gounod-faust-act3-sc3",
+            "number": "Scène III",
+            "title": "N° 11 · Scène et Récitatif",
+            "lines": 10,
+            "words": 55
+          },
+          {
+            "id": "gounod-faust-act3-sc4",
+            "number": "Scène IV",
+            "title": "N° 12 · Cavatine",
+            "lines": 12,
+            "words": 87
+          },
+          {
+            "id": "gounod-faust-act3-sc5",
+            "number": "Scène V",
+            "title": "N° 13 · Scène",
+            "lines": 6,
+            "words": 39
+          },
+          {
+            "id": "gounod-faust-act3-sc6",
+            "number": "Scène VI",
+            "title": "N° 14 · Récitatif · N° 14 · Chanson du Roi de Thule · N° 14 · Air des bijoux",
+            "lines": 73,
+            "words": 389
+          },
+          {
+            "id": "gounod-faust-act3-sc7",
+            "number": "Scène VII",
+            "title": "N° 15 · Scène",
+            "lines": 7,
+            "words": 47
+          },
+          {
+            "id": "gounod-faust-act3-sc8",
+            "number": "Scène VIII",
+            "title": "N° 15 · Scène · N° 16 · Quatuor",
+            "lines": 110,
+            "words": 470
+          },
+          {
+            "id": "gounod-faust-act3-sc9",
+            "number": "Scène IX",
+            "title": "N° 17 · Scène",
+            "lines": 18,
+            "words": 58
+          },
+          {
+            "id": "gounod-faust-act3-sc10",
+            "number": "Scène X",
+            "title": "N° 17 · Scène",
+            "lines": 8,
+            "words": 53
+          },
+          {
+            "id": "gounod-faust-act3-sc11",
+            "number": "Scène XI",
+            "title": "N° 18 · Duo",
+            "lines": 68,
+            "words": 279
+          },
+          {
+            "id": "gounod-faust-act3-sc12",
+            "number": "Scène XII",
+            "title": "N° 18 · Duo",
+            "lines": 11,
+            "words": 36
+          },
+          {
+            "id": "gounod-faust-act3-sc13",
+            "number": "Scène XIII",
+            "title": "N° 18 · Duo",
+            "lines": 13,
+            "words": 59
+          }
+        ],
+        "sceneCount": 13,
+        "lines": 378,
+        "words": 1742
+      },
+      {
+        "actIndex": 4,
+        "actTitle": "Дія IV",
+        "scenes": [
+          {
+            "id": "gounod-faust-act4-sc1",
+            "number": "Scène I",
+            "title": "N° 19 · Marguerite au Rouet",
+            "lines": 15,
+            "words": 87
+          },
+          {
+            "id": "gounod-faust-act4-sc2",
+            "number": "Scène II",
+            "title": "N° 20 · Scène et Récitatif",
+            "lines": 27,
+            "words": 158
+          },
+          {
+            "id": "gounod-faust-act4-sc3",
+            "number": "Scène III",
+            "title": "N° 21 · Scène de l'Eglise",
+            "lines": 29,
+            "words": 120
+          },
+          {
+            "id": "gounod-faust-act4-sc4",
+            "number": "Scène IV",
+            "title": "N° 22 · Chœur des soldats",
+            "lines": 53,
+            "words": 237
+          },
+          {
+            "id": "gounod-faust-act4-sc5",
+            "number": "Scène V",
+            "title": "N° 23 · Récitatif",
+            "lines": 11,
+            "words": 52
+          },
+          {
+            "id": "gounod-faust-act4-sc6",
+            "number": "Scène VI",
+            "title": "N° 23 · Récitatif · N° 24 · Sérénade",
+            "lines": 28,
+            "words": 136
+          },
+          {
+            "id": "gounod-faust-act4-sc7",
+            "number": "Scène VII",
+            "title": "N° 25 · Trio du Duel",
+            "lines": 17,
+            "words": 98
+          },
+          {
+            "id": "gounod-faust-act4-sc8",
+            "number": "Scène VIII",
+            "title": "N° 26 · Mort de Valentin",
+            "lines": 50,
+            "words": 232
+          }
+        ],
+        "sceneCount": 8,
+        "lines": 230,
+        "words": 1120
+      },
+      {
+        "actIndex": 5,
+        "actTitle": "Дія V",
+        "scenes": [
+          {
+            "id": "gounod-faust-act5-sc1",
+            "number": "Scène I",
+            "title": "N° 27 · La nuit de Walpurgis",
+            "lines": 27,
+            "words": 97
+          },
+          {
+            "id": "gounod-faust-act5-sc2",
+            "number": "Scène II",
+            "title": "N° 28 · Scène et Chœur",
+            "lines": 15,
+            "words": 60
+          },
+          {
+            "id": "gounod-faust-act5-sc3",
+            "number": "Scène III",
+            "title": "N° 28 · Scène et Chœur",
+            "lines": 8,
+            "words": 50
+          },
+          {
+            "id": "gounod-faust-act5-sc4",
+            "number": "Scène IV",
+            "title": "N° 30 · Scène de la prison",
+            "lines": 6,
+            "words": 35
+          },
+          {
+            "id": "gounod-faust-act5-sc5",
+            "number": "Scène V",
+            "title": "N° 30 · Scène de la prison",
+            "lines": 45,
+            "words": 230
+          },
+          {
+            "id": "gounod-faust-act5-sc6",
+            "number": "Scène VI",
+            "title": "N° 31 · Trio-Finale · N° 32 · Apothéose",
+            "lines": 50,
+            "words": 239
+          }
+        ],
+        "sceneCount": 6,
+        "lines": 151,
+        "words": 711
+      }
+    ],
+    "totalActs": 5,
+    "totalScenes": 34,
+    "totalLines": 1138,
+    "totalWords": 5265,
+    "duplicateIds": [],
+    "emptyScenes": []
+  },
+  "checks": [
+    {
+      "name": "actCount",
+      "ok": true,
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "name": "sceneCounts",
+      "ok": true,
+      "expected": [
+        2,
+        5,
+        13,
+        8,
+        6
+      ],
+      "actual": [
+        2,
+        5,
+        13,
+        8,
+        6
+      ]
+    },
+    {
+      "name": "pieceCount",
+      "ok": true,
+      "expected": 33,
+      "actual": 33
+    },
+    {
+      "name": "noDuplicateLineIds",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "missingPieceNumbers",
+      "ok": true,
+      "expected": [
+        "N° 29"
+      ],
+      "actual": [
+        "N° 29"
+      ]
+    },
+    {
+      "name": "duplicatePieceNumbers",
+      "ok": true,
+      "expected": [
+        "N° 14"
+      ],
+      "actual": [
+        "N° 14"
+      ]
+    },
+    {
+      "name": "noEmptySections",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "pieceNumbers": {
+    "seen": [
+      "N° 1",
+      "N° 2",
+      "N° 3",
+      "N° 4",
+      "N° 5",
+      "N° 6",
+      "N° 7",
+      "N° 8",
+      "N° 9",
+      "N° 10",
+      "N° 11",
+      "N° 12",
+      "N° 13",
+      "N° 14",
+      "N° 14",
+      "N° 14",
+      "N° 15",
+      "N° 16",
+      "N° 17",
+      "N° 18",
+      "N° 19",
+      "N° 20",
+      "N° 21",
+      "N° 22",
+      "N° 23",
+      "N° 24",
+      "N° 25",
+      "N° 26",
+      "N° 27",
+      "N° 28",
+      "N° 30",
+      "N° 31",
+      "N° 32"
+    ],
+    "duplicates": [
+      "N° 14"
+    ],
+    "missing": [
+      "N° 29"
+    ],
+    "knownMissing": [
+      "N° 29"
+    ],
+    "knownDuplicates": [
+      "N° 14"
+    ]
+  },
+  "questions": [],
+  "unknownLabels": {},
+  "notes": [
+    "Підзаголовок джерела (пропущено): Invocation [Supplément de Gounod]",
+    "Пропущено рядок без слів: '.'",
+    "Підзаголовок джерела (пропущено): I.",
+    "Підзаголовок джерела (пропущено): II.",
+    "Підзаголовок джерела (пропущено): Romance [Supplément de Gounod]"
+  ],
+  "sourceAnalysis": {
+    "typoCandidates": [
+      {
+        "pattern": "\\bOui\\b",
+        "note": "У джерелі слово «Oui» часто стоїть замість «Qui» (OCR).",
+        "count": 16,
+        "examples": [
+          "te et solitaire, Sans pouvoir briser le lien Oui m'attache encore à la terre! Je ne vois rien",
+          " nous rapelle! On voit à peine l'hirondelle, Oui vole et plonge d'un coup d'aile Dans la prof",
+          "luptés humaines! Maudites soient les chaînes Oui me font ramper ici-bas! Maudit soit tout ce "
+        ]
+      },
+      {
+        "pattern": "carressante",
+        "note": "Правильно: caressante.",
+        "count": 1,
+        "examples": [
+          " l'oiseau chante Ses folles chansons; L'aube carressante Sourit aux moissons; Le ruisseau murmure, La"
+        ]
+      },
+      {
+        "pattern": "fêmme",
+        "note": "Правильно: femme.",
+        "count": 2,
+        "examples": [
+          "ppant son âme, Tu fis avec amour épanouir la fêmme En cet ange des cieux! Salut! demeure chaste",
+          " nécessité! Sans ami, sans parents! ... sans fêmme. Ah! MARTHE Cela sied encore aux beaux jours"
+        ]
+      },
+      {
+        "pattern": "rapelle",
+        "note": "Правильно: rappelle.",
+        "count": 2,
+        "examples": [
+          "S derrière la scène Aux champs l'aurore nous rapelle! On voit à peine l'hirondelle, Oui vole et p",
+          "La terre est belle! Aux champs l'aurore nous rapelle! Beni soit Dieu! FAUST Dieu. Il se laisse re"
+        ]
+      },
+      {
+        "pattern": "Beni",
+        "note": "Правильно: Béni.",
+        "count": 1,
+        "examples": [
+          "est belle! Aux champs l'aurore nous rapelle! Beni soit Dieu! FAUST Dieu. Il se laisse retomber"
+        ]
+      },
+      {
+        "pattern": "foit",
+        "note": "Правильно: foi.",
+        "count": 1,
+        "examples": [
+          "onheur, maudites la science, La prière et la foit! Maudite sois-tu, patience! A moi, Satan! à "
+        ]
+      },
+      {
+        "pattern": "traveilleront",
+        "note": "Правильно: travailleront.",
+        "count": 1,
+        "examples": [
+          " la mauvaise voie! ... Tes blanches mains ne traveilleront plus! Tu renîras, pour vivre dans la joie, T"
+        ]
+      },
+      {
+        "pattern": "seins des ennemis",
+        "note": "Ймовірно: sein des ennemis.",
+        "count": 1,
+        "examples": [
+          "nsée J'irai chercher la gloire, la gloire au seins des ennemis, Le premier, le plus brave au fort de la mêl"
+        ]
+      },
+      {
+        "pattern": "j'usque",
+        "note": "Правильно: jusque.",
+        "count": 1,
+        "examples": [
+          "e par la porte du fond et descend en silence j'usque sur le devant de la scène Je voudrais bien s"
+        ]
+      },
+      {
+        "pattern": "dèfend",
+        "note": "Правильно: défend.",
+        "count": 1,
+        "examples": [
+          "nous sa vertu la protège; Et le ciel même la dèfend. FAUST Qu'importe? Je le veux! Viens! Condui"
+        ]
+      },
+      {
+        "pattern": "rétrouvée",
+        "note": "Правильно: retrouvée.",
+        "count": 1,
+        "examples": [
+          "lgré l'éffort même Du démon moqueur, Je t'ai rétrouvée! Te voilà sauvée Viens, viens sur mon cœur! "
+        ]
+      },
+      {
+        "pattern": "Vainquer",
+        "note": "Правильно: vainqueur.",
+        "count": 1,
+        "examples": [
+          "duit le bal! MÉPHISTOPHÉLÈS Le veau d'or est vainquer des dieux! Dans sa gloire Dérisoire Le monst"
+        ]
+      },
+      {
+        "pattern": "abjecte",
+        "note": "Ймовірно: abject.",
+        "count": 1,
+        "examples": [
+          "s dieux! Dans sa gloire Dérisoire Le monstre abjecte insulte aux cieux Il contemple, ô rage étran"
+        ]
+      }
+    ]
+  },
+  "ok": true
+}

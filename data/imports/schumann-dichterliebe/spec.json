@@ -1,0 +1,1014 @@
+{
+  "work": {
+    "id": "schumann-dichterliebe",
+    "kind": "chamber",
+    "chamberType": "cycle",
+    "titleUk": "Любов поета",
+    "titleOriginal": "Dichterliebe",
+    "catalogNumber": "Op. 48",
+    "composer": "Р. Шуман",
+    "composerOriginal": "Robert Schumann",
+    "language": "Німецька",
+    "languageOriginal": "Deutsch",
+    "speechLang": "de-DE",
+    "audioLang": "de",
+    "librettist": "Генріх Гейне",
+    "librettistOriginal": "Heinrich Heine",
+    "roles": [
+      {
+        "id": "voice",
+        "name": "Stimme",
+        "nameUk": "Голос",
+        "voice": "Баритон / Тенор",
+        "voiceOriginal": "Bariton / Tenor"
+      }
+    ]
+  },
+  "act": {
+    "actIndex": 1,
+    "actTitle": "Цикл",
+    "actTitleOriginal": "Dichterliebe"
+  },
+  "numbers": [
+    {
+      "id": "dichterliebe-01",
+      "number": "№ 1",
+      "numberUk": "№ 1",
+      "title": "Im wunderschönen Monat Mai",
+      "titleUk": "У чудовий місяць травень",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Im wunderschönen Monat Mai,",
+          "meaning": "У чудовий місяць травень,"
+        },
+        {
+          "text": "als alle Knospen sprangen,",
+          "meaning": "коли всі бруньки розкривалися,"
+        },
+        {
+          "text": "da ist in meinem Herzen",
+          "meaning": "тоді в моєму серці"
+        },
+        {
+          "text": "die Liebe aufgegangen.",
+          "meaning": "любов розквітла."
+        },
+        {
+          "text": "Im wunderschönen Monat Mai,",
+          "meaning": "У чудовий місяць травень,"
+        },
+        {
+          "text": "als alle Vögel sangen,",
+          "meaning": "коли всі птахи співали,"
+        },
+        {
+          "text": "da hab' ich ihr gestanden",
+          "meaning": "тоді я їй зізнався"
+        },
+        {
+          "text": "mein Sehnen und Verlangen.",
+          "meaning": "у своїм прагненні й жаданні."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-02",
+      "number": "№ 2",
+      "numberUk": "№ 2",
+      "title": "Aus meinen Tränen sprießen",
+      "titleUk": "З моїх сліз проростають",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Aus meinen Tränen sprießen",
+          "meaning": "З моїх сліз проростає"
+        },
+        {
+          "text": "viel blühende Blumen hervor,",
+          "meaning": "багато квітучих квітів,"
+        },
+        {
+          "text": "und meine Seufzer werden",
+          "meaning": "а мої зітхання стають"
+        },
+        {
+          "text": "ein Nachtigallenchor,",
+          "meaning": "хором солов'їв,"
+        },
+        {
+          "text": "und wenn du mich lieb hast, Kindchen,",
+          "meaning": "і якщо ти любиш мене, дитинко,"
+        },
+        {
+          "text": "schenk' ich dir die Blumen all',",
+          "meaning": "я подарую тобі всі квіти,"
+        },
+        {
+          "text": "und vor deinem Fenster soll klingen",
+          "meaning": "і під твоїм вікном лунатиме"
+        },
+        {
+          "text": "das Lied der Nachtigall.",
+          "meaning": "пісня солов'я."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-03",
+      "number": "№ 3",
+      "numberUk": "№ 3",
+      "title": "Die Rose, die Lilie, die Taube, die Sonne",
+      "titleUk": "Троянда, лілея, голубка, сонце",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Die Rose, die Lilie, die Taube, die Sonne,",
+          "meaning": "Троянду, лілею, голубку, сонце"
+        },
+        {
+          "text": "die liebt' ich einst alle in Liebeswonne.",
+          "meaning": "я колись любив усіх у любовній насолоді."
+        },
+        {
+          "text": "Ich lieb' sie nicht mehr, ich liebe alleine",
+          "meaning": "Я вже їх не люблю, люблю лише"
+        },
+        {
+          "text": "die Kleine, die Feine, die Reine, die Eine;",
+          "meaning": "маленьку, витончену, чисту, єдину;"
+        },
+        {
+          "text": "sie selber, aller Liebe Bronne,",
+          "meaning": "вона сама, джерело всієї любові,"
+        },
+        {
+          "text": "ist Rose und Lilie und Taube und Sonne.",
+          "meaning": "є троянда, і лілея, і голубка, і сонце."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-04",
+      "number": "№ 4",
+      "numberUk": "№ 4",
+      "title": "Wenn ich in deine Augen seh'",
+      "titleUk": "Коли я дивлюся в твої очі",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Wenn ich in deine Augen seh',",
+          "meaning": "Коли я дивлюся в твої очі,"
+        },
+        {
+          "text": "so schwindet all' mein Leid und Weh!",
+          "meaning": "зникає весь мій смуток і біль!"
+        },
+        {
+          "text": "Doch wenn ich küsse deinen Mund,",
+          "meaning": "Та коли я цілую твої уста,"
+        },
+        {
+          "text": "so werd' ich ganz und gar gesund.",
+          "meaning": "я стаю цілком і повністю здоровим."
+        },
+        {
+          "text": "Wenn ich mich lehn' an deine Brust,",
+          "meaning": "Коли я схиляюся на твої груди,"
+        },
+        {
+          "text": "kommt's über mich wie Himmelslust,",
+          "meaning": "мене охоплює наче небесна радість,"
+        },
+        {
+          "text": "doch wenn du sprichst: Ich liebe dich!",
+          "meaning": "та коли ти кажеш: «Я люблю тебе!»"
+        },
+        {
+          "text": "so muß ich weinen bitterlich.",
+          "meaning": "я мушу гірко плакати."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-05",
+      "number": "№ 5",
+      "numberUk": "№ 5",
+      "title": "Ich will meine Seele tauchen",
+      "titleUk": "Я хочу занурити свою душу",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Ich will meine Seele tauchen",
+          "meaning": "Я хочу занурити свою душу"
+        },
+        {
+          "text": "in den Kelch der Lilie hinein;",
+          "meaning": "у чашу лілеї;"
+        },
+        {
+          "text": "die Lilie soll klingend hauchen",
+          "meaning": "лілея має дзвінко видихнути"
+        },
+        {
+          "text": "ein Lied von der Liebsten mein.",
+          "meaning": "пісню про мою кохану."
+        },
+        {
+          "text": "Das Lied soll schauern und beben,",
+          "meaning": "Пісня має тремтіти й дрижати,"
+        },
+        {
+          "text": "wie der Kuß von ihrem Mund',",
+          "meaning": "як поцілунок з її вуст,"
+        },
+        {
+          "text": "den sie mir einst gegeben",
+          "meaning": "який вона мені колись дала"
+        },
+        {
+          "text": "in wunderbar süßer Stund'!",
+          "meaning": "у дивовижно солодку годину!"
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-06",
+      "number": "№ 6",
+      "numberUk": "№ 6",
+      "title": "Im Rhein, im heiligen Strome",
+      "titleUk": "У Рейні, у святій ріці",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Im Rhein, im heiligen Strome,",
+          "meaning": "У Рейні, у святій ріці,"
+        },
+        {
+          "text": "da spiegelt sich in den Well'n",
+          "meaning": "відбивається у хвилях"
+        },
+        {
+          "text": "mit seinem großen Dome",
+          "meaning": "зі своїм великим собором"
+        },
+        {
+          "text": "das große, heilige Köln.",
+          "meaning": "великий, святий Кельн."
+        },
+        {
+          "text": "Im Dom da steht ein Bildniß",
+          "meaning": "У соборі стоїть образ,"
+        },
+        {
+          "text": "auf goldenem Leder gemalt.",
+          "meaning": "намальований на золотій шкірі."
+        },
+        {
+          "text": "In meines Lebens Wildniß",
+          "meaning": "У пустелю мого життя"
+        },
+        {
+          "text": "hat's freundlich hineingestrahlt.",
+          "meaning": "він привітно засяяв."
+        },
+        {
+          "text": "Es schweben Blumen und Eng'lein",
+          "meaning": "Ширяють квіти й янголятка"
+        },
+        {
+          "text": "um unsre liebe Frau;",
+          "meaning": "навколо нашої любої Богоматері;"
+        },
+        {
+          "text": "die Augen, die Lippen, die Wänglein,",
+          "meaning": "очі, уста, щічки —"
+        },
+        {
+          "text": "die gleichen der Liebsten genau.",
+          "meaning": "вони точно такі, як у коханої."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-07",
+      "number": "№ 7",
+      "numberUk": "№ 7",
+      "title": "Ich grolle nicht",
+      "titleUk": "Я не нарікаю",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Ich grolle nicht, und wenn das Herz auch bricht,",
+          "meaning": "Я не нарікаю, навіть коли серце розривається,"
+        },
+        {
+          "text": "ewig verlor'nes Lieb! Ich grolle nicht.",
+          "meaning": "назавжди втрачене кохання! Я не нарікаю."
+        },
+        {
+          "text": "Wie du auch strahlst in Diamantenpracht,",
+          "meaning": "Хоч як ти сяєш у діамантовій пишноті,"
+        },
+        {
+          "text": "es fällt kein Strahl in deines Herzens Nacht,",
+          "meaning": "жоден промінь не падає в ніч твого серця,"
+        },
+        {
+          "text": "das weiß ich längst.",
+          "meaning": "це я давно знаю."
+        },
+        {
+          "text": "Ich grolle nicht, und wenn das Herz auch bricht.",
+          "meaning": "Я не нарікаю, навіть коли серце розривається."
+        },
+        {
+          "text": "Ich sah dich ja im Traume,",
+          "meaning": "Адже я бачив тебе уві сні,"
+        },
+        {
+          "text": "und sah die Nacht in deines Herzens Raume,",
+          "meaning": "і бачив ніч у твоєму серці,"
+        },
+        {
+          "text": "und sah die Schlang', die dir am Herzen frißt,",
+          "meaning": "і бачив змію, що жере твоє серце,"
+        },
+        {
+          "text": "ich sah, mein Lieb, wie sehr du elend bist.",
+          "meaning": "я бачив, моє кохання, яка ти нещасна."
+        },
+        {
+          "text": "Ich grolle nicht.",
+          "meaning": "Я не нарікаю."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-08",
+      "number": "№ 8",
+      "numberUk": "№ 8",
+      "title": "Und wüßten's die Blumen, die kleinen",
+      "titleUk": "І якби знали квіти",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Und wüßten's die Blumen, die kleinen,",
+          "meaning": "І якби знали квіти, маленькі,"
+        },
+        {
+          "text": "wie tief verwundet mein Herz,",
+          "meaning": "як глибоко поранене моє серце,"
+        },
+        {
+          "text": "sie würden mit mir weinen",
+          "meaning": "вони б плакали разом зі мною,"
+        },
+        {
+          "text": "zu heilen meinen Schmerz.",
+          "meaning": "щоб зцілити мій біль."
+        },
+        {
+          "text": "Und wüßten's die Nachtigallen,",
+          "meaning": "І якби знали солов'ї,"
+        },
+        {
+          "text": "wie ich so traurig und krank,",
+          "meaning": "який я сумний і хворий,"
+        },
+        {
+          "text": "sie ließen fröhlich erschallen",
+          "meaning": "вони б радісно залунали"
+        },
+        {
+          "text": "erquickenden Gesang.",
+          "meaning": "освіжаючим співом."
+        },
+        {
+          "text": "Und wüßten sie mein Wehe,",
+          "meaning": "І якби вони знали мою скорботу,"
+        },
+        {
+          "text": "die goldenen Sternelein,",
+          "meaning": "золоті зірочки,"
+        },
+        {
+          "text": "sie kämen aus ihrer Höhe,",
+          "meaning": "вони б зійшли зі своєї висоти"
+        },
+        {
+          "text": "und sprächen Trost mir ein.",
+          "meaning": "і втішили б мене."
+        },
+        {
+          "text": "Die alle können's nicht wissen,",
+          "meaning": "Вони всі не можуть цього знати,"
+        },
+        {
+          "text": "nur Eine kennt meinen Schmerz;",
+          "meaning": "лише одна знає мій біль;"
+        },
+        {
+          "text": "sie hat ja selbst zerrissen,",
+          "meaning": "адже вона сама розірвала,"
+        },
+        {
+          "text": "zerrissen mir das Herz.",
+          "meaning": "розірвала мені серце."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-09",
+      "number": "№ 9",
+      "numberUk": "№ 9",
+      "title": "Das ist ein Flöten und Geigen",
+      "titleUk": "Це флейти й скрипки",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Das ist ein Flöten und Geigen,",
+          "meaning": "Це флейти й скрипки,"
+        },
+        {
+          "text": "Trompeten schmettern darein.",
+          "meaning": "труби вриваються в них."
+        },
+        {
+          "text": "Da tanzt wohl den Hochzeitreigen",
+          "meaning": "Там танцює весільний танець"
+        },
+        {
+          "text": "die Herzallerliebste mein.",
+          "meaning": "моя найлюбіша."
+        },
+        {
+          "text": "Das ist ein Klingen und Dröhnen,",
+          "meaning": "Це дзвін і гуркіт,"
+        },
+        {
+          "text": "ein Pauken und ein Schalmei'n;",
+          "meaning": "литаври й сопілки;"
+        },
+        {
+          "text": "dazwischen schluchzen und stöhnen",
+          "meaning": "а між ними схлипують і стогнуть"
+        },
+        {
+          "text": "die lieblichen Engelein.",
+          "meaning": "любі янголятка."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-10",
+      "number": "№ 10",
+      "numberUk": "№ 10",
+      "title": "Hör' ich das Liedchen klingen",
+      "titleUk": "Коли я чую, як лунає пісенька",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Hör' ich das Liedchen klingen,",
+          "meaning": "Коли я чую, як лунає пісенька,"
+        },
+        {
+          "text": "das einst die Liebste sang,",
+          "meaning": "яку колись співала кохана,"
+        },
+        {
+          "text": "so will mir die Brust zerspringen",
+          "meaning": "мої груди готові розірватися"
+        },
+        {
+          "text": "von wildem Schmerzendrang.",
+          "meaning": "від дикого болю."
+        },
+        {
+          "text": "Es treibt mich ein dunkles Sehnen",
+          "meaning": "Мене жене темне прагнення"
+        },
+        {
+          "text": "hinauf zur Waldeshöh',",
+          "meaning": "вгору до лісової висоти,"
+        },
+        {
+          "text": "dort löst sich auf in Tränen",
+          "meaning": "там розчиняється в сльозах"
+        },
+        {
+          "text": "mein übergroßes Weh'.",
+          "meaning": "мій безмірний біль."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-11",
+      "number": "№ 11",
+      "numberUk": "№ 11",
+      "title": "Ein Jüngling liebt ein Mädchen",
+      "titleUk": "Юнак любить дівчину",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Ein Jüngling liebt ein Mädchen,",
+          "meaning": "Юнак любить дівчину,"
+        },
+        {
+          "text": "die hat einen Andern erwählt;",
+          "meaning": "а вона обрала іншого;"
+        },
+        {
+          "text": "der Andre liebt' eine Andre,",
+          "meaning": "той інший любив іншу"
+        },
+        {
+          "text": "und hat sich mit dieser vermählt.",
+          "meaning": "і одружився з нею."
+        },
+        {
+          "text": "Das Mädchen nimmt aus Ärger",
+          "meaning": "Дівчина з досади бере"
+        },
+        {
+          "text": "den ersten besten Mann",
+          "meaning": "першого-ліпшого чоловіка,"
+        },
+        {
+          "text": "der ihr in den Weg gelaufen;",
+          "meaning": "який трапився їй на шляху;"
+        },
+        {
+          "text": "der Jüngling ist übel dran.",
+          "meaning": "юнакові дуже зле."
+        },
+        {
+          "text": "Es ist eine alte Geschichte",
+          "meaning": "Це стара історія,"
+        },
+        {
+          "text": "doch bleibt sie immer neu;",
+          "meaning": "та вона завжди нова;"
+        },
+        {
+          "text": "und wem sie just passieret,",
+          "meaning": "і кому вона саме трапляється,"
+        },
+        {
+          "text": "dem bricht das Herz entzwei.",
+          "meaning": "тому розриває серце навпіл."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-12",
+      "number": "№ 12",
+      "numberUk": "№ 12",
+      "title": "Am leuchtenden Sommermorgen",
+      "titleUk": "Світлого літнього ранку",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Am leuchtenden Sommermorgen",
+          "meaning": "Світлого літнього ранку"
+        },
+        {
+          "text": "geh' ich im Garten herum.",
+          "meaning": "я ходжу по саду."
+        },
+        {
+          "text": "Es flüstern und sprechen die Blumen,",
+          "meaning": "Квіти шепочуть і говорять,"
+        },
+        {
+          "text": "ich aber wandle stumm.",
+          "meaning": "а я блукаю мовчки."
+        },
+        {
+          "text": "Es flüstern und sprechen die Blumen,",
+          "meaning": "Квіти шепочуть і говорять"
+        },
+        {
+          "text": "und schau'n mitleidig mich an:",
+          "meaning": "і з жалем дивляться на мене:"
+        },
+        {
+          "text": "Sei uns'rer Schwester nicht böse,",
+          "meaning": "«Не гнівайся на нашу сестру,"
+        },
+        {
+          "text": "du trauriger, blasser Mann.",
+          "meaning": "ти, сумний, блідий чоловіче»."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-13",
+      "number": "№ 13",
+      "numberUk": "№ 13",
+      "title": "Ich hab' im Traum geweinet",
+      "titleUk": "Я плакав уві сні",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Ich hab' im Traum geweinet,",
+          "meaning": "Я плакав уві сні,"
+        },
+        {
+          "text": "mir träumte du lägest im Grab.",
+          "meaning": "мені снилося, що ти лежиш у могилі."
+        },
+        {
+          "text": "Ich wachte auf, und die Träne",
+          "meaning": "Я прокинувся, і сльоза"
+        },
+        {
+          "text": "floß noch von der Wange herab.",
+          "meaning": "ще текла зі щоки."
+        },
+        {
+          "text": "Ich hab' im Traum geweinet,",
+          "meaning": "Я плакав уві сні,"
+        },
+        {
+          "text": "mir träumt' du verließest mich.",
+          "meaning": "мені снилося, що ти покинула мене."
+        },
+        {
+          "text": "Ich wachte auf, und ich weinte",
+          "meaning": "Я прокинувся, і я плакав"
+        },
+        {
+          "text": "noch lange bitterlich.",
+          "meaning": "ще довго гірко."
+        },
+        {
+          "text": "Ich hab' im Traum geweinet,",
+          "meaning": "Я плакав уві сні,"
+        },
+        {
+          "text": "mir träumte du wär'st mir noch gut.",
+          "meaning": "мені снилося, що ти ще добра до мене."
+        },
+        {
+          "text": "Ich wachte auf, und noch immer",
+          "meaning": "Я прокинувся, і досі"
+        },
+        {
+          "text": "strömt meine Tränenflut.",
+          "meaning": "ллється мій потік сліз."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-14",
+      "number": "№ 14",
+      "numberUk": "№ 14",
+      "title": "Allnächtlich im Traume",
+      "titleUk": "Щоночі уві сні",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Allnächtlich im Traume seh' ich dich,",
+          "meaning": "Щоночі уві сні я бачу тебе,"
+        },
+        {
+          "text": "und sehe dich freundlich grüßen,",
+          "meaning": "і бачу, як ти привітно вітаєшся,"
+        },
+        {
+          "text": "und lautaufweinend stürz' ich mich",
+          "meaning": "і, голосно заплакавши, я кидаюся"
+        },
+        {
+          "text": "zu deinen süßen Füßen.",
+          "meaning": "до твоїх солодких ніг."
+        },
+        {
+          "text": "Du siehest mich an wehmütiglich,",
+          "meaning": "Ти дивишся на мене з тугою,"
+        },
+        {
+          "text": "und schüttelst das blonde Köpfchen;",
+          "meaning": "і хитаєш своєю білявою голівкою;"
+        },
+        {
+          "text": "aus deinen Augen schleichen sich",
+          "meaning": "з твоїх очей викрадаються"
+        },
+        {
+          "text": "die Perlentränentröpfchen.",
+          "meaning": "перлинні сльозинки."
+        },
+        {
+          "text": "Du sagst mir heimlich ein leises Wort,",
+          "meaning": "Ти таємно кажеш мені тихе слово,"
+        },
+        {
+          "text": "und gibst mir den Strauß von Zypressen.",
+          "meaning": "і даєш мені букет кипарисів."
+        },
+        {
+          "text": "Ich wache auf, und der Strauß ist fort,",
+          "meaning": "Я прокидаюся, і букет зник,"
+        },
+        {
+          "text": "und's Wort hab' ich vergessen.",
+          "meaning": "і слово я забув."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-15",
+      "number": "№ 15",
+      "numberUk": "№ 15",
+      "title": "Aus alten Märchen winkt es",
+      "titleUk": "З давніх казок манить",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Aus alten Märchen winkt es",
+          "meaning": "З давніх казок манить"
+        },
+        {
+          "text": "hervor mit weißer Hand,",
+          "meaning": "білою рукою,"
+        },
+        {
+          "text": "da singt es und da klingt es",
+          "meaning": "там співається й лунає"
+        },
+        {
+          "text": "von einem Zauberland';",
+          "meaning": "про чарівну країну;"
+        },
+        {
+          "text": "wo bunte Blumen blühen",
+          "meaning": "де цвітуть барвисті квіти"
+        },
+        {
+          "text": "im gold'nen Abendlicht,",
+          "meaning": "в золотому вечірньому світлі,"
+        },
+        {
+          "text": "und lieblich duftend glühen",
+          "meaning": "і мило пахнуть, палаючи"
+        },
+        {
+          "text": "mit bräutlichem Gesicht;",
+          "meaning": "з обличчям нареченої;"
+        },
+        {
+          "text": "Und grüne Bäume singen",
+          "meaning": "І зелені дерева співають"
+        },
+        {
+          "text": "uralte Melodei'n,",
+          "meaning": "прадавні мелодії,"
+        },
+        {
+          "text": "die Lüfte heimlich klingen,",
+          "meaning": "повітря таємно дзвенить,"
+        },
+        {
+          "text": "und Vögel schmettern drein;",
+          "meaning": "і птахи вриваються в спів;"
+        },
+        {
+          "text": "Und Nebelbilder steigen",
+          "meaning": "І туманні образи сходять"
+        },
+        {
+          "text": "wohl aus der Erd' hervor,",
+          "meaning": "наче з землі,"
+        },
+        {
+          "text": "und tanzen luft'gen Reigen",
+          "meaning": "і танцюють легкий хоровод"
+        },
+        {
+          "text": "im wunderlichen Chor;",
+          "meaning": "у дивовижному хорі;"
+        },
+        {
+          "text": "Und blaue Funken brennen",
+          "meaning": "І сині іскри горять"
+        },
+        {
+          "text": "an jedem Blatt und Reis,",
+          "meaning": "на кожному листі й гілці,"
+        },
+        {
+          "text": "und rote Lichter rennen",
+          "meaning": "і червоні вогні біжать"
+        },
+        {
+          "text": "im irren, wirren Kreis;",
+          "meaning": "у божевільному, заплутаному колі;"
+        },
+        {
+          "text": "Und laute Quellen brechen",
+          "meaning": "І гучні джерела пробиваються"
+        },
+        {
+          "text": "aus wildem Marmorstein,",
+          "meaning": "з дикого мармуру,"
+        },
+        {
+          "text": "und seltsam in den Bächen",
+          "meaning": "і дивно в потоках"
+        },
+        {
+          "text": "strahlt fort der Widerschein.",
+          "meaning": "далі сяє відблиск."
+        },
+        {
+          "text": "Ach! könnt' ich dorthin kommen,",
+          "meaning": "Ах! Якби я міг туди прийти"
+        },
+        {
+          "text": "und dort mein Herz erfreu'n,",
+          "meaning": "і там звеселити своє серце,"
+        },
+        {
+          "text": "und aller Qual entnommen,",
+          "meaning": "і, позбавлений усіх мук,"
+        },
+        {
+          "text": "und frei und selig sein!",
+          "meaning": "бути вільним і блаженним!"
+        },
+        {
+          "text": "Ach! jenes Land der Wonne,",
+          "meaning": "Ах! Та країна насолоди,"
+        },
+        {
+          "text": "das seh' ich oft im Traum,",
+          "meaning": "її я часто бачу уві сні,"
+        },
+        {
+          "text": "doch kommt die Morgensonne,",
+          "meaning": "та коли приходить ранкове сонце,"
+        },
+        {
+          "text": "zerfließt's wie eitel Schaum.",
+          "meaning": "вона розтікається, мов марна піна."
+        }
+      ]
+    },
+    {
+      "id": "dichterliebe-16",
+      "number": "№ 16",
+      "numberUk": "№ 16",
+      "title": "Die alten, bösen Lieder",
+      "titleUk": "Старі, злі пісні",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Die alten, bösen Lieder,",
+          "meaning": "Старі, злі пісні,"
+        },
+        {
+          "text": "die Träume bös' und arg,",
+          "meaning": "сни злі й лихі,"
+        },
+        {
+          "text": "die laßt uns jetzt begraben,",
+          "meaning": "давайте тепер поховаємо їх,"
+        },
+        {
+          "text": "holt einen großen Sarg.",
+          "meaning": "принесіть велику труну."
+        },
+        {
+          "text": "Hinein leg' ich gar manches,",
+          "meaning": "Туди я покладу чимало,"
+        },
+        {
+          "text": "doch sag' ich noch nicht was.",
+          "meaning": "та ще не скажу що."
+        },
+        {
+          "text": "Der Sarg muß sein noch größer",
+          "meaning": "Труна має бути ще більшою,"
+        },
+        {
+          "text": "wie's Heidelberger Faß.",
+          "meaning": "ніж Гейдельберзька бочка."
+        },
+        {
+          "text": "Und holt eine Totenbahre,",
+          "meaning": "І принесіть похоронні ноші,"
+        },
+        {
+          "text": "von Brettern fest und dick;",
+          "meaning": "з дощок міцних і товстих;"
+        },
+        {
+          "text": "auch muß sie sein noch länger",
+          "meaning": "вони також мають бути ще довшими,"
+        },
+        {
+          "text": "als wie zu Mainz die Brück'.",
+          "meaning": "ніж Майнцький міст."
+        },
+        {
+          "text": "Und holt mir auch zwölf Riesen,",
+          "meaning": "І принесіть мені також дванадцять велетнів,"
+        },
+        {
+          "text": "die müssen noch stärker sein",
+          "meaning": "вони мають бути ще сильнішими,"
+        },
+        {
+          "text": "als wie der starke Christoph",
+          "meaning": "ніж сильний Христофор"
+        },
+        {
+          "text": "im Dom zu Köln am Rhein.",
+          "meaning": "у Кельнському соборі на Рейні."
+        },
+        {
+          "text": "Die sollen den Sarg forttragen,",
+          "meaning": "Вони мають віднести труну"
+        },
+        {
+          "text": "und senken in's Meer hinab;",
+          "meaning": "і опустити в море;"
+        },
+        {
+          "text": "denn solchem großen Sarge",
+          "meaning": "бо такій великій труні"
+        },
+        {
+          "text": "gebührt ein großes Grab.",
+          "meaning": "належить велика могила."
+        },
+        {
+          "text": "Wißt ihr warum der Sarg wohl",
+          "meaning": "Чи знаєте, чому труна, мабуть,"
+        },
+        {
+          "text": "so groß und schwer mag sein?",
+          "meaning": "така велика й важка?"
+        },
+        {
+          "text": "Ich senkt' auch meine Liebe",
+          "meaning": "Я опустив також своє кохання"
+        },
+        {
+          "text": "Und meinen Schmerz hinein.",
+          "meaning": "і свій біль туди."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+/Users/vnn/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/vnn/Library/Python/3.9/lib/python/site-packages/transformers/pytorch_utils.py:325: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  test_elements = torch.tensor(test_elements)
+Опера: gounod-faust (fr)
+Дій: 5 · рядків: 1138 · слів: 5265
+Унікальних словоформ: 1507 · обрано: 1507
+Перекладач: nllb (fr→uk)…
+  Використовую: nllb
+Переклад рядків: 398…
+  … 16/398
+  … 96/398
+  … 176/398
+  … 256/398
+  … 336/398
+Бекап: data/.backups/enrich-gounod-faust-20261211-080816
+
+Рядків з перекладом: 1138/1138
+Слів з IPA: 5265/5265
+Слів з перекладом: 5260/5265
+Слів з лемою: 5265/5265
+Звіт: data/review_report.json · data/review_report.md

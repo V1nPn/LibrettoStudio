@@ -1,0 +1,28 @@
+{
+  "operaId": "gounod-faust",
+  "notes": [
+    "Марта (Marthe) додана як окрема роль: мецо-сопрано.",
+    "Структуру імпортовано повністю; IPA, леми, частини мови та українські переклади слів заповнюються на наступному етапі.",
+    "Текст джерела збережено без виправлень; підозрілі місця — у review.md.",
+    "N° 29 у джерелі відсутній — це зафіксовано як відома прогалина.",
+    "N° 14 трапляється тричі: Récitatif, Chanson du Roi de Thule, Air des bijoux."
+  ],
+  "speakerAliases": {
+    "LA VOIX DE MÉPHISTOPHÉLÈS": "mephistopheles",
+    "CHŒUR DES LABOUREURS": "coro",
+    "CHŒUR DE DÉMONS": "coro",
+    "CHŒUR DES FEUX FOLLETS": "coro",
+    "CHANT RELIGIEUX": "coro",
+    "VOIX DE JEUNES FILLES": "coro",
+    "TOUS": "coro",
+    "LE CHŒUR": "coro",
+    "CHŒUR GÉNÉRAL": "coro"
+  },
+  "knownEmptyPieces": ["N° 1", "N° 10"],
+  "decisions": {
+    "marthe": "include_as_separate_role",
+    "sourceText": "preserve_and_report_suspected_typos",
+    "numbering": "preserve_source_anomalies",
+    "enrichment": "defer_ipa_translations"
+  }
+}

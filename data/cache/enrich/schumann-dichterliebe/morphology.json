@@ -1,0 +1,2292 @@
+{
+  "im": {
+    "lemma": "in",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "wunderschönen": {
+    "lemma": "wunderschön",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "monat": {
+    "lemma": "Monat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mai": {
+    "lemma": "Mai",
+    "pos": "іменник",
+    "note": ""
+  },
+  "als": {
+    "lemma": "als",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "alle": {
+    "lemma": "aller",
+    "pos": "артикль",
+    "note": ""
+  },
+  "knospen": {
+    "lemma": "Knospe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sprangen": {
+    "lemma": "springen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "da": {
+    "lemma": "da",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "ist": {
+    "lemma": "sein",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "in": {
+    "lemma": "in",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "meinem": {
+    "lemma": "mein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "herzen": {
+    "lemma": "Herz",
+    "pos": "іменник",
+    "note": ""
+  },
+  "die": {
+    "lemma": "der",
+    "pos": "артикль",
+    "note": ""
+  },
+  "liebe": {
+    "lemma": "Liebe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "aufgegangen": {
+    "lemma": "aufgehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vögel": {
+    "lemma": "Vogel",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sangen": {
+    "lemma": "singen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "hab": {
+    "lemma": "haben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ich": {
+    "lemma": "ich",
+    "pos": "займенник",
+    "note": ""
+  },
+  "ihr": {
+    "lemma": "ihr",
+    "pos": "займенник",
+    "note": ""
+  },
+  "gestanden": {
+    "lemma": "stehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "mein": {
+    "lemma": "mein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "sehnen": {
+    "lemma": "Sehne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "und": {
+    "lemma": "und",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "verlangen": {
+    "lemma": "Verlangen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "aus": {
+    "lemma": "aus",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "meinen": {
+    "lemma": "mein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "tränen": {
+    "lemma": "Träne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sprießen": {
+    "lemma": "sprießen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "viel": {
+    "lemma": "viel",
+    "pos": "артикль",
+    "note": ""
+  },
+  "blühende": {
+    "lemma": "blühend",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "blumen": {
+    "lemma": "Blume",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hervor": {
+    "lemma": "hervor",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "meine": {
+    "lemma": "mein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "seufzer": {
+    "lemma": "Seufzer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "werden": {
+    "lemma": "werden",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "ein": {
+    "lemma": "ein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "nachtigallenchor": {
+    "lemma": "Nachtigallenchor",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wenn": {
+    "lemma": "wenn",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "du": {
+    "lemma": "de + le",
+    "pos": "злитий прийменник",
+    "note": "Злита форма."
+  },
+  "mich": {
+    "lemma": "sich",
+    "pos": "займенник",
+    "note": ""
+  },
+  "lieb": {
+    "lemma": "Lieb",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hast": {
+    "lemma": "haben",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "kindchen": {
+    "lemma": "Kindchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schenk": {
+    "lemma": "schenken",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dir": {
+    "lemma": "dir",
+    "pos": "займенник",
+    "note": ""
+  },
+  "all": {
+    "lemma": "all",
+    "pos": "артикль",
+    "note": ""
+  },
+  "vor": {
+    "lemma": "vor",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "deinem": {
+    "lemma": "dein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "fenster": {
+    "lemma": "Fenster",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soll": {
+    "lemma": "sollen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "klingen": {
+    "lemma": "klingen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "das": {
+    "lemma": "der",
+    "pos": "артикль",
+    "note": ""
+  },
+  "lied": {
+    "lemma": "Lied",
+    "pos": "іменник",
+    "note": ""
+  },
+  "der": {
+    "lemma": "der",
+    "pos": "артикль",
+    "note": ""
+  },
+  "nachtigall": {
+    "lemma": "Nachtigall",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rose": {
+    "lemma": "Rose",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lilie": {
+    "lemma": "Lilie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "taube": {
+    "lemma": "Taube",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sonne": {
+    "lemma": "Sonne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "liebt": {
+    "lemma": "lieben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "einst": {
+    "lemma": "einst",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "liebeswonne": {
+    "lemma": "Liebeswonne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sie": {
+    "lemma": "sie",
+    "pos": "займенник",
+    "note": ""
+  },
+  "nicht": {
+    "lemma": "nicht",
+    "pos": "частка",
+    "note": ""
+  },
+  "mehr": {
+    "lemma": "mehr",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "alleine": {
+    "lemma": "alleine",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "kleine": {
+    "lemma": "Kleiner",
+    "pos": "іменник",
+    "note": ""
+  },
+  "feine": {
+    "lemma": "Feine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "reine": {
+    "lemma": "Reine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "eine": {
+    "lemma": "ein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "selber": {
+    "lemma": "selber",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "aller": {
+    "lemma": "aller",
+    "pos": "артикль",
+    "note": ""
+  },
+  "bronne": {
+    "lemma": "Bronne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "deine": {
+    "lemma": "dein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "augen": {
+    "lemma": "Auge",
+    "pos": "іменник",
+    "note": ""
+  },
+  "seh": {
+    "lemma": "sehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "so": {
+    "lemma": "so",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schwindet": {
+    "lemma": "schwinden",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "leid": {
+    "lemma": "Leid",
+    "pos": "іменник",
+    "note": ""
+  },
+  "weh": {
+    "lemma": "Weh",
+    "pos": "іменник",
+    "note": ""
+  },
+  "doch": {
+    "lemma": "doch",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "küsse": {
+    "lemma": "küssen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "deinen": {
+    "lemma": "dein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mund": {
+    "lemma": "Mund",
+    "pos": "іменник",
+    "note": ""
+  },
+  "werd": {
+    "lemma": "werden",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ganz": {
+    "lemma": "ganz",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "gar": {
+    "lemma": "gar",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "gesund": {
+    "lemma": "gesund",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "lehn": {
+    "lemma": "lehn",
+    "pos": "числівник",
+    "note": ""
+  },
+  "an": {
+    "lemma": "an",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "brust": {
+    "lemma": "Brust",
+    "pos": "іменник",
+    "note": ""
+  },
+  "kommt's": {
+    "lemma": "kommen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "über": {
+    "lemma": "über",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "wie": {
+    "lemma": "wie",
+    "pos": "сполучник",
+    "note": "Уточнено вручну."
+  },
+  "himmelslust": {
+    "lemma": "Himmelslust",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sprichst": {
+    "lemma": "sprichen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dich": {
+    "lemma": "dich",
+    "pos": "займенник",
+    "note": ""
+  },
+  "muß": {
+    "lemma": "müssen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "weinen": {
+    "lemma": "weinen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bitterlich": {
+    "lemma": "bitterlich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "will": {
+    "lemma": "wollen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "seele": {
+    "lemma": "Seele",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tauchen": {
+    "lemma": "tauchen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "den": {
+    "lemma": "der",
+    "pos": "артикль",
+    "note": ""
+  },
+  "kelch": {
+    "lemma": "Kelch",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hinein": {
+    "lemma": "hinein",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "klingend": {
+    "lemma": "klingend",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "hauchen": {
+    "lemma": "hauchen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "von": {
+    "lemma": "von",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "liebsten": {
+    "lemma": "Liebste",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schauern": {
+    "lemma": "schauern",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "beben": {
+    "lemma": "beben",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "kuß": {
+    "lemma": "Kuß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ihrem": {
+    "lemma": "ihr",
+    "pos": "артикль",
+    "note": ""
+  },
+  "mir": {
+    "lemma": "mir",
+    "pos": "займенник",
+    "note": ""
+  },
+  "gegeben": {
+    "lemma": "geben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "wunderbar": {
+    "lemma": "wunderbar",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "süßer": {
+    "lemma": "süß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "stund": {
+    "lemma": "Stund",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rhein": {
+    "lemma": "Rhein",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "heiligen": {
+    "lemma": "heilig",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "strome": {
+    "lemma": "Strom",
+    "pos": "іменник",
+    "note": ""
+  },
+  "spiegelt": {
+    "lemma": "spiegeln",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sich": {
+    "lemma": "sich",
+    "pos": "займенник",
+    "note": ""
+  },
+  "well'n": {
+    "lemma": "Welle",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "mit": {
+    "lemma": "mit",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "seinem": {
+    "lemma": "sein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "großen": {
+    "lemma": "groß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "dome": {
+    "lemma": "Dom",
+    "pos": "іменник",
+    "note": ""
+  },
+  "große": {
+    "lemma": "groß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "heilige": {
+    "lemma": "heilig",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "köln": {
+    "lemma": "Köln",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "dom": {
+    "lemma": "Dom",
+    "pos": "іменник",
+    "note": ""
+  },
+  "steht": {
+    "lemma": "stehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bildniß": {
+    "lemma": "Bildniß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "auf": {
+    "lemma": "auf",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "goldenem": {
+    "lemma": "golden",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "leder": {
+    "lemma": "Leder",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gemalt": {
+    "lemma": "malen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "meines": {
+    "lemma": "mein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "lebens": {
+    "lemma": "Leben",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wildniß": {
+    "lemma": "Wildniß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hat's": {
+    "lemma": "haben",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "freundlich": {
+    "lemma": "freundlich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "hineingestrahlt": {
+    "lemma": "hineingestrahlen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "es": {
+    "lemma": "es",
+    "pos": "займенник",
+    "note": ""
+  },
+  "schweben": {
+    "lemma": "schweben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "eng'lein": {
+    "lemma": "Engel",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "um": {
+    "lemma": "um",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "unsre": {
+    "lemma": "unser",
+    "pos": "займенник",
+    "note": "Уточнено вручну."
+  },
+  "frau": {
+    "lemma": "Frau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lippen": {
+    "lemma": "Lippe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wänglein": {
+    "lemma": "Wänglein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gleichen": {
+    "lemma": "gleich",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "genau": {
+    "lemma": "genau",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "grolle": {
+    "lemma": "grollen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "herz": {
+    "lemma": "Herz",
+    "pos": "іменник",
+    "note": ""
+  },
+  "auch": {
+    "lemma": "auch",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "bricht": {
+    "lemma": "brechen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ewig": {
+    "lemma": "ewig",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "verlor'nes": {
+    "lemma": "verlor'nes",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "strahlst": {
+    "lemma": "strahlst",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "diamantenpracht": {
+    "lemma": "Diamantenpracht",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fällt": {
+    "lemma": "fallen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "kein": {
+    "lemma": "kein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "strahl": {
+    "lemma": "Strahl",
+    "pos": "іменник",
+    "note": ""
+  },
+  "deines": {
+    "lemma": "dein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "herzens": {
+    "lemma": "Herzen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "nacht": {
+    "lemma": "Nacht",
+    "pos": "іменник",
+    "note": ""
+  },
+  "weiß": {
+    "lemma": "wissen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "längst": {
+    "lemma": "längst",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "sah": {
+    "lemma": "sehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ja": {
+    "lemma": "ja",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "traume": {
+    "lemma": "Traum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "raume": {
+    "lemma": "Raum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schlang": {
+    "lemma": "Schlang",
+    "pos": "іменник",
+    "note": ""
+  },
+  "am": {
+    "lemma": "an",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "frißt": {
+    "lemma": "fressen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sehr": {
+    "lemma": "sehr",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "elend": {
+    "lemma": "elend",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "bist": {
+    "lemma": "sein",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "wüßten's": {
+    "lemma": "wüßten's",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "kleinen": {
+    "lemma": "klein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "tief": {
+    "lemma": "tief",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "verwundet": {
+    "lemma": "verwunden",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "würden": {
+    "lemma": "werden",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "zu": {
+    "lemma": "zu",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "heilen": {
+    "lemma": "heil",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "schmerz": {
+    "lemma": "Schmerz",
+    "pos": "іменник",
+    "note": ""
+  },
+  "nachtigallen": {
+    "lemma": "Nachtigall",
+    "pos": "іменник",
+    "note": ""
+  },
+  "traurig": {
+    "lemma": "traurig",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "krank": {
+    "lemma": "krank",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "ließen": {
+    "lemma": "lassen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fröhlich": {
+    "lemma": "fröhlich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "erschallen": {
+    "lemma": "erschallen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "erquickenden": {
+    "lemma": "erquickend",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "gesang": {
+    "lemma": "Gesang",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wüßten": {
+    "lemma": "wüßten",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "wehe": {
+    "lemma": "Weh",
+    "pos": "іменник",
+    "note": ""
+  },
+  "goldenen": {
+    "lemma": "golden",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sternelein": {
+    "lemma": "Sternelein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "kämen": {
+    "lemma": "kommen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ihrer": {
+    "lemma": "ihr",
+    "pos": "артикль",
+    "note": ""
+  },
+  "höhe": {
+    "lemma": "Höhe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sprächen": {
+    "lemma": "spräch",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "trost": {
+    "lemma": "Trost",
+    "pos": "іменник",
+    "note": ""
+  },
+  "können's": {
+    "lemma": "können's",
+    "pos": "пунктуація",
+    "note": ""
+  },
+  "wissen": {
+    "lemma": "wissen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "nur": {
+    "lemma": "nur",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "kennt": {
+    "lemma": "kennen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "hat": {
+    "lemma": "haben",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "selbst": {
+    "lemma": "selbst",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "zerrissen": {
+    "lemma": "zerrissen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "flöten": {
+    "lemma": "Flöte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "geigen": {
+    "lemma": "Geige",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trompeten": {
+    "lemma": "Trompete",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schmettern": {
+    "lemma": "schmettern",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "darein": {
+    "lemma": "darein",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "tanzt": {
+    "lemma": "tanzen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "wohl": {
+    "lemma": "wohl",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "hochzeitreigen": {
+    "lemma": "Hochzeitreigen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "herzallerliebste": {
+    "lemma": "Herzallerliebste",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dröhnen": {
+    "lemma": "Dröhnen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pauken": {
+    "lemma": "Pauke",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schalmei'n": {
+    "lemma": "Schalmei'n",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dazwischen": {
+    "lemma": "dazwischen",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schluchzen": {
+    "lemma": "schluchzen",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "stöhnen": {
+    "lemma": "stöhnen",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "lieblichen": {
+    "lemma": "lieblich",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "engelein": {
+    "lemma": "Engelein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hör": {
+    "lemma": "Hör",
+    "pos": "іменник",
+    "note": ""
+  },
+  "liedchen": {
+    "lemma": "Liedchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "liebste": {
+    "lemma": "Liebste",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sang": {
+    "lemma": "singen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "zerspringen": {
+    "lemma": "zerspringen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "wildem": {
+    "lemma": "wild",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "schmerzendrang": {
+    "lemma": "Schmerzendrang",
+    "pos": "іменник",
+    "note": ""
+  },
+  "treibt": {
+    "lemma": "treiben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dunkles": {
+    "lemma": "dunkl",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "hinauf": {
+    "lemma": "hinauf",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "zur": {
+    "lemma": "zu",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "waldeshöh": {
+    "lemma": "Waldeshöh",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dort": {
+    "lemma": "dort",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "löst": {
+    "lemma": "lösen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "übergroßes": {
+    "lemma": "übergroß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "jüngling": {
+    "lemma": "Jüngling",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mädchen": {
+    "lemma": "Mädchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "einen": {
+    "lemma": "ein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "andern": {
+    "lemma": "Ander",
+    "pos": "іменник",
+    "note": ""
+  },
+  "erwählt": {
+    "lemma": "erwählt",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "andre": {
+    "lemma": "Andre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dieser": {
+    "lemma": "dieser",
+    "pos": "займенник",
+    "note": ""
+  },
+  "vermählt": {
+    "lemma": "vermählen",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "nimmt": {
+    "lemma": "nehmen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ärger": {
+    "lemma": "Ärger",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ersten": {
+    "lemma": "erster",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "besten": {
+    "lemma": "gut",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mann": {
+    "lemma": "Mann",
+    "pos": "іменник",
+    "note": ""
+  },
+  "weg": {
+    "lemma": "Weg",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gelaufen": {
+    "lemma": "laufen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "übel": {
+    "lemma": "übel",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "dran": {
+    "lemma": "dran",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "alte": {
+    "lemma": "alt",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "geschichte": {
+    "lemma": "Geschichte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bleibt": {
+    "lemma": "bleiben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "immer": {
+    "lemma": "immer",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "neu": {
+    "lemma": "neu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "wem": {
+    "lemma": "wem",
+    "pos": "займенник",
+    "note": ""
+  },
+  "just": {
+    "lemma": "just",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "passieret": {
+    "lemma": "passieren",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dem": {
+    "lemma": "der",
+    "pos": "займенник",
+    "note": ""
+  },
+  "entzwei": {
+    "lemma": "entzwei",
+    "pos": "числівник",
+    "note": ""
+  },
+  "leuchtenden": {
+    "lemma": "leuchtend",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sommermorgen": {
+    "lemma": "Sommermorgen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "geh": {
+    "lemma": "gehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "garten": {
+    "lemma": "Garten",
+    "pos": "іменник",
+    "note": ""
+  },
+  "herum": {
+    "lemma": "herum",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "flüstern": {
+    "lemma": "flüstern",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sprechen": {
+    "lemma": "sprechen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "aber": {
+    "lemma": "aber",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "wandle": {
+    "lemma": "wandle",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "stumm": {
+    "lemma": "stumm",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schau'n": {
+    "lemma": "schau'n",
+    "pos": "числівник",
+    "note": ""
+  },
+  "mitleidig": {
+    "lemma": "mitleidig",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "sei": {
+    "lemma": "sei",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "uns'rer": {
+    "lemma": "unser",
+    "pos": "займенник",
+    "note": "Уточнено вручну."
+  },
+  "schwester": {
+    "lemma": "Schwester",
+    "pos": "іменник",
+    "note": ""
+  },
+  "böse": {
+    "lemma": "böse",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "trauriger": {
+    "lemma": "traurig",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "blasser": {
+    "lemma": "blass",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "traum": {
+    "lemma": "Traum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "geweinet": {
+    "lemma": "geweinen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "träumte": {
+    "lemma": "träumen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lägest": {
+    "lemma": "lägest",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "grab": {
+    "lemma": "Grab",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wachte": {
+    "lemma": "wachten",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "träne": {
+    "lemma": "Träne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "floß": {
+    "lemma": "fließen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "noch": {
+    "lemma": "noch",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "wange": {
+    "lemma": "Wange",
+    "pos": "іменник",
+    "note": ""
+  },
+  "herab": {
+    "lemma": "herab",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "träumt": {
+    "lemma": "träumen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "verließest": {
+    "lemma": "verließesen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "weinte": {
+    "lemma": "weinen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lange": {
+    "lemma": "lange",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "wär'st": {
+    "lemma": "wär'st",
+    "pos": "пунктуація",
+    "note": ""
+  },
+  "gut": {
+    "lemma": "gut",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "strömt": {
+    "lemma": "strömen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tränenflut": {
+    "lemma": "Tränenflut",
+    "pos": "іменник",
+    "note": ""
+  },
+  "allnächtlich": {
+    "lemma": "allnächtlich",
+    "pos": "прислівник",
+    "note": "Уточнено вручну."
+  },
+  "sehe": {
+    "lemma": "sehen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "grüßen": {
+    "lemma": "grüßen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lautaufweinend": {
+    "lemma": "lautaufweinend",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "stürz": {
+    "lemma": "stürzen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "süßen": {
+    "lemma": "süß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "füßen": {
+    "lemma": "Fuß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "siehest": {
+    "lemma": "siehestn",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "wehmütiglich": {
+    "lemma": "wehmütiglich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schüttelst": {
+    "lemma": "schüttelst",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "blonde": {
+    "lemma": "blond",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "köpfchen": {
+    "lemma": "Köpfchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "schleichen": {
+    "lemma": "schleichen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "perlentränentröpfchen": {
+    "lemma": "Perlentränentröpfchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sagst": {
+    "lemma": "sagen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "heimlich": {
+    "lemma": "heimlich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "leises": {
+    "lemma": "leis",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "wort": {
+    "lemma": "Wort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gibst": {
+    "lemma": "gibst",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "strauß": {
+    "lemma": "Strauß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "zypressen": {
+    "lemma": "Zypresse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wache": {
+    "lemma": "wachen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fort": {
+    "lemma": "fort",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "und's": {
+    "lemma": "und's",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "vergessen": {
+    "lemma": "vergessen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "alten": {
+    "lemma": "alt",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "märchen": {
+    "lemma": "Märchen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "winkt": {
+    "lemma": "winken",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "weißer": {
+    "lemma": "weiß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "hand": {
+    "lemma": "Hand",
+    "pos": "іменник",
+    "note": ""
+  },
+  "singt": {
+    "lemma": "singen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "klingt": {
+    "lemma": "klingen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "einem": {
+    "lemma": "ein",
+    "pos": "артикль",
+    "note": ""
+  },
+  "zauberland": {
+    "lemma": "Zauberland",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wo": {
+    "lemma": "wo",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "bunte": {
+    "lemma": "bunt",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "blühen": {
+    "lemma": "blühen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "gold'nen": {
+    "lemma": "gold'n",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "abendlicht": {
+    "lemma": "Abendlicht",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lieblich": {
+    "lemma": "lieblich",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "duftend": {
+    "lemma": "duftend",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "glühen": {
+    "lemma": "glüh",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "bräutlichem": {
+    "lemma": "bräutlich",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "gesicht": {
+    "lemma": "Gesicht",
+    "pos": "іменник",
+    "note": ""
+  },
+  "grüne": {
+    "lemma": "grün",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "bäume": {
+    "lemma": "Baum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "singen": {
+    "lemma": "singen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "uralte": {
+    "lemma": "uralt",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "melodei'n": {
+    "lemma": "Melodei'n",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lüfte": {
+    "lemma": "Luft",
+    "pos": "іменник",
+    "note": ""
+  },
+  "drein": {
+    "lemma": "drein",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "nebelbilder": {
+    "lemma": "Nebelbilder",
+    "pos": "іменник",
+    "note": ""
+  },
+  "steigen": {
+    "lemma": "steigen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "erd": {
+    "lemma": "Erd",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tanzen": {
+    "lemma": "tanz",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "luft'gen": {
+    "lemma": "luft'g",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "reigen": {
+    "lemma": "Reigen",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wunderlichen": {
+    "lemma": "wunderlich",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "chor": {
+    "lemma": "Chor",
+    "pos": "іменник",
+    "note": ""
+  },
+  "blaue": {
+    "lemma": "blau",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "funken": {
+    "lemma": "Funk",
+    "pos": "іменник",
+    "note": ""
+  },
+  "brennen": {
+    "lemma": "brennen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "jedem": {
+    "lemma": "jeder",
+    "pos": "артикль",
+    "note": ""
+  },
+  "blatt": {
+    "lemma": "Blatt",
+    "pos": "іменник",
+    "note": ""
+  },
+  "reis": {
+    "lemma": "Reis",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rote": {
+    "lemma": "rot",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "lichter": {
+    "lemma": "Licht",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rennen": {
+    "lemma": "rennen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "irren": {
+    "lemma": "irr",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "wirren": {
+    "lemma": "wirr",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "kreis": {
+    "lemma": "Kreis",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laute": {
+    "lemma": "laut",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "quellen": {
+    "lemma": "Quelle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "brechen": {
+    "lemma": "brechen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "marmorstein": {
+    "lemma": "Marmorstein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "seltsam": {
+    "lemma": "seltsam",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "bächen": {
+    "lemma": "Bach",
+    "pos": "іменник",
+    "note": ""
+  },
+  "strahlt": {
+    "lemma": "strahlen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "widerschein": {
+    "lemma": "Widerschein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ach": {
+    "lemma": "ach",
+    "pos": "вигук",
+    "note": ""
+  },
+  "könnt": {
+    "lemma": "können",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dorthin": {
+    "lemma": "dorthin",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "kommen": {
+    "lemma": "kommen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "erfreu'n": {
+    "lemma": "erfreu'n",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "qual": {
+    "lemma": "Qual",
+    "pos": "іменник",
+    "note": ""
+  },
+  "entnommen": {
+    "lemma": "entnehmen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "frei": {
+    "lemma": "frei",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "selig": {
+    "lemma": "selig",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "sein": {
+    "lemma": "sein",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "jenes": {
+    "lemma": "jener",
+    "pos": "артикль",
+    "note": ""
+  },
+  "land": {
+    "lemma": "Land",
+    "pos": "іменник",
+    "note": ""
+  },
+  "wonne": {
+    "lemma": "Wonne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "oft": {
+    "lemma": "oft",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "kommt": {
+    "lemma": "kommen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "morgensonne": {
+    "lemma": "Morgensonne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "zerfließt's": {
+    "lemma": "zerfließt's",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "eitel": {
+    "lemma": "eitel",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schaum": {
+    "lemma": "Schaum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bösen": {
+    "lemma": "böse",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "lieder": {
+    "lemma": "Lied",
+    "pos": "іменник",
+    "note": ""
+  },
+  "träume": {
+    "lemma": "Traum",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bös": {
+    "lemma": "böse",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "arg": {
+    "lemma": "arg",
+    "pos": "прикметник",
+    "note": "Уточнено вручну."
+  },
+  "laßt": {
+    "lemma": "lassen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "uns": {
+    "lemma": "uns",
+    "pos": "займенник",
+    "note": ""
+  },
+  "jetzt": {
+    "lemma": "jetzt",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "begraben": {
+    "lemma": "begraben",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "holt": {
+    "lemma": "holen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sarg": {
+    "lemma": "Sarg",
+    "pos": "іменник",
+    "note": ""
+  },
+  "leg": {
+    "lemma": "leg",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "manches": {
+    "lemma": "mancher",
+    "pos": "займенник",
+    "note": ""
+  },
+  "sag": {
+    "lemma": "sag",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "was": {
+    "lemma": "was",
+    "pos": "займенник",
+    "note": ""
+  },
+  "größer": {
+    "lemma": "groß",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "wie's": {
+    "lemma": "wie",
+    "pos": "сполучник",
+    "note": "Уточнено вручну."
+  },
+  "heidelberger": {
+    "lemma": "Heidelberger",
+    "pos": "прикметник",
+    "note": "Уточнено вручну."
+  },
+  "faß": {
+    "lemma": "Faß",
+    "pos": "іменник",
+    "note": ""
+  },
+  "totenbahre": {
+    "lemma": "Totenbahre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "brettern": {
+    "lemma": "Brett",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fest": {
+    "lemma": "fest",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "dick": {
+    "lemma": "dick",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "länger": {
+    "lemma": "lang",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "mainz": {
+    "lemma": "Mainz",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "brück": {
+    "lemma": "Brück",
+    "pos": "іменник",
+    "note": ""
+  },
+  "zwölf": {
+    "lemma": "zwölf",
+    "pos": "числівник",
+    "note": ""
+  },
+  "riesen": {
+    "lemma": "Riese",
+    "pos": "іменник",
+    "note": ""
+  },
+  "müssen": {
+    "lemma": "müssen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "stärker": {
+    "lemma": "stark",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "starke": {
+    "lemma": "stark",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "christoph": {
+    "lemma": "Christoph",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sollen": {
+    "lemma": "sollen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "forttragen": {
+    "lemma": "forttragen",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "senken": {
+    "lemma": "senken",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "in's": {
+    "lemma": "in",
+    "pos": "прийменник",
+    "note": "Уточнено вручну."
+  },
+  "meer": {
+    "lemma": "Meer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hinab": {
+    "lemma": "hinab",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "denn": {
+    "lemma": "denn",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "solchem": {
+    "lemma": "solcher",
+    "pos": "артикль",
+    "note": ""
+  },
+  "sarge": {
+    "lemma": "Sarg",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gebührt": {
+    "lemma": "gebühren",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "großes": {
+    "lemma": "groß",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "wißt": {
+    "lemma": "Wißt",
+    "pos": "іменник",
+    "note": ""
+  },
+  "warum": {
+    "lemma": "warum",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "groß": {
+    "lemma": "groß",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "schwer": {
+    "lemma": "schwer",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "mag": {
+    "lemma": "mögen",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "senkt": {
+    "lemma": "senken",
+    "pos": "дієслово",
+    "note": ""
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "3.0.0",
+  "operas": [
+    {
+      "id": "mozart-figaro",
+      "titleUk": "Весілля Фігаро",
+      "titleOriginal": "Le nozze di Figaro (KV 492)",
+      "composer": "В. А. Моцарт",
+      "language": "Італійська",
+      "roles": [
+        { "id": "conte", "name": "Il Conte di Almaviva", "nameUk": "Граф Альмавіва", "voice": "Баритон / Бас" },
+        { "id": "contessa", "name": "La Contessa di Almaviva", "nameUk": "Графиня Альмавіва", "voice": "Сопрано" },
+        { "id": "susanna", "name": "Susanna", "nameUk": "Сюзанна", "voice": "Сопрано" },
+        { "id": "figaro", "name": "Figaro", "nameUk": "Фігаро", "voice": "Бас / Баритон" },
+        { "id": "cherubino", "name": "Cherubino", "nameUk": "Керубіно", "voice": "Мецо-сопрано / Сопрано" },
+        { "id": "marcellina", "name": "Marcellina", "nameUk": "Марцеліна", "voice": "Мецо-сопрано" },
+        { "id": "bartolo", "name": "Bartolo", "nameUk": "Бартоло", "voice": "Бас" },
+        { "id": "basilio", "name": "Basilio", "nameUk": "Базіліо", "voice": "Тенор" },
+        { "id": "curzio", "name": "Don Curzio", "nameUk": "Дон Курціо", "voice": "Тенор" },
+        { "id": "barbarina", "name": "Barbarina", "nameUk": "Барбаріна", "voice": "Сопрано" },
+        { "id": "antonio", "name": "Antonio", "nameUk": "Антоніо", "voice": "Бас" },
+        { "id": "coro", "name": "Coro", "nameUk": "Хор", "voice": "Хор" }
+      ],
+      "acts": [
+        {
+          "actIndex": 1,
+          "actTitle": "Дія I",
+          "file": "./data/mozart-figaro/act1.json",
+          "scenes": [
+            {
+              "id": "figaro-act1-sc1",
+              "number": "Scena prima · N. 1–2",
+              "title": "Cinque... dieci... venti... & Se a caso madama",
+              "tempoNote": "Allegro — Recitativo secco"
+            },
+            {
+              "id": "figaro-act1-sc2",
+              "number": "Scena seconda · N. 3",
+              "title": "Bravo, signor padrone!... Se vuol ballare",
+              "tempoNote": "Moderato — Allegretto — Presto"
+            },
+            {
+              "id": "figaro-act1-sc3",
+              "number": "Scena terza · N. 4",
+              "title": "Ed aspettaste il giorno... La vendetta",
+              "tempoNote": "Recitativo secco — Allegro con spirito"
+            },
+            {
+              "id": "figaro-act1-sc4",
+              "number": "Scena quarta · N. 5",
+              "title": "Tutto ancor non ho perso... Via, resti servita",
+              "tempoNote": "Recitativo secco — Allegro"
+            },
+            {
+              "id": "figaro-act1-sc5",
+              "number": "Scena quinta · N. 6",
+              "title": "Susannetta, sei tu?... Non so più cosa son",
+              "tempoNote": "Recitativo secco — Allegro vivace"
+            },
+            {
+              "id": "figaro-act1-sc6-7",
+              "number": "Scene sesta e settima · N. 7",
+              "title": "Susanna, tu mi sembri... Cosa sento! Tosto andate",
+              "tempoNote": "Recitativo secco — Allegro assai"
+            },
+            {
+              "id": "figaro-act1-sc8",
+              "number": "Scena ottava · N. 8–9",
+              "title": "Giovani liete... Non più andrai, farfallone amoroso",
+              "tempoNote": "Allegro — Recitativo secco — Allegro vivace"
+            }
+          ]
+        },
+        {
+          "actIndex": 2,
+          "actTitle": "Дія II",
+          "file": "./data/mozart-figaro/act2.json",
+          "scenes": []
+        },
+        {
+          "actIndex": 3,
+          "actTitle": "Дія III",
+          "file": "./data/mozart-figaro/act3.json",
+          "scenes": []
+        },
+        {
+          "actIndex": 4,
+          "actTitle": "Дія IV",
+          "file": "./data/mozart-figaro/act4.json",
+          "scenes": []
+        }
+      ]
+    }
+  ]
+}

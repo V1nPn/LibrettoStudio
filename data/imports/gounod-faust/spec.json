@@ -1,0 +1,400 @@
+{
+  "operaId": "gounod-faust",
+  "adapter": "impresario-v1",
+  "source": {
+    "url": "http://www.impresario.ch/libretto/libgoufau_f.htm",
+    "cacheFile": "source.html",
+    "encodingCandidates": [
+      "utf-8",
+      "cp1252"
+    ]
+  },
+  "metadata": {
+    "titleUk": "Фауст",
+    "titleOriginal": "Faust",
+    "catalogNumber": "",
+    "composer": "Ш. Гуно",
+    "composerOriginal": "Charles Gounod",
+    "language": "Французька",
+    "languageOriginal": "Français",
+    "speechLang": "fr-FR",
+    "audioLang": "fr",
+    "librettist": "Ж. Барбʼє та М. Карре",
+    "librettistOriginal": "Jules Barbier et Michel Carré",
+    "premiere": "19 березня 1859, Париж",
+    "premiereOriginal": "19 mars 1859, Paris (Théâtre-Lyrique)"
+  },
+  "roles": [
+    {
+      "id": "faust",
+      "name": "Faust",
+      "nameUk": "Фауст",
+      "voice": "Тенор",
+      "voiceOriginal": "ténor",
+      "aliases": [
+        "FAUST",
+        "LE DOCTEUR FAUST",
+        "DOCTEUR FAUST"
+      ]
+    },
+    {
+      "id": "mephistopheles",
+      "name": "Méphistophélès",
+      "nameUk": "Мефістофель",
+      "voice": "Бас",
+      "voiceOriginal": "basse",
+      "aliases": [
+        "MÉPHISTOPHÉLÈS",
+        "MEPHISTOPHELES",
+        "LA VOIX DE MÉPHISTOPHÉLÈS"
+      ]
+    },
+    {
+      "id": "valentin",
+      "name": "Valentin",
+      "nameUk": "Валентин",
+      "voice": "Баритон",
+      "voiceOriginal": "baryton",
+      "aliases": [
+        "VALENTIN"
+      ]
+    },
+    {
+      "id": "wagner",
+      "name": "Wagner",
+      "nameUk": "Вагнер",
+      "voice": "Баритон",
+      "voiceOriginal": "baryton",
+      "aliases": [
+        "WAGNER"
+      ]
+    },
+    {
+      "id": "marguerite",
+      "name": "Marguerite",
+      "nameUk": "Маргарита",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano",
+      "aliases": [
+        "MARGUERITE"
+      ]
+    },
+    {
+      "id": "siebel",
+      "name": "Siebel",
+      "nameUk": "Зібель",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano",
+      "aliases": [
+        "SIEBEL"
+      ]
+    },
+    {
+      "id": "marthe",
+      "name": "Marthe",
+      "nameUk": "Марта",
+      "voice": "Мецо-сопрано",
+      "voiceOriginal": "mezzo-soprano",
+      "aliases": [
+        "MARTHE",
+        "DAME MARTHE",
+        "MARTHE SCHWERTLEIN"
+      ]
+    },
+    {
+      "id": "coro",
+      "name": "Chœur",
+      "nameUk": "Хор",
+      "voice": "Хор",
+      "voiceOriginal": "chœur",
+      "aliases": [
+        "CHŒUR",
+        "CHOEUR",
+        "LE CHŒUR",
+        "LE CHOEUR",
+        "CHŒUR GÉNÉRAL",
+        "CHOEUR GENERAL",
+        "CHŒUR RELIGIEUX",
+        "LE CHŒUR RELIGIEUX",
+        "CHANT RELIGIEUX",
+        "VOIX DE JEUNES FILLES",
+        "JEUNES FILLES",
+        "PREMIÈRE GROUPE DE JEUNES FILLES",
+        "DEUXIÈME GROUPE DE JEUNES FILLES",
+        "QUELQUES JEUNES FILLES",
+        "JEUNES ÉTUDIANTS",
+        "ÉTUDIANTS",
+        "ETUDIANTS",
+        "LES ÉTUDIANTS",
+        "MATRONES",
+        "SOLDATS",
+        "BOURGEOIS",
+        "TOUS",
+        "CHŒUR DES LABOUREURS",
+        "CHOEUR DES LABOUREURS",
+        "CHŒUR DE DÉMONS",
+        "CHOEUR DE DEMONS",
+        "CHŒUR DES FEUX FOLLETS",
+        "CHOEUR DES FEUX FOLLETS"
+      ]
+    }
+  ],
+  "choirFallbackPattern": "CH(Œ|OE)UR|VOIX|TOUS|JEUNES FILLES|ÉTUDIANTS|ETUDIANTS|SOLDATS|BOURGEOIS|MATRONES|PEUPLE|FOULE",
+  "roleJoinerPattern": "\\s*(?:,|\\s+ET\\s+|\\s*&\\s*)\\s*",
+  "actTitles": [
+    "Дія I",
+    "Дія II",
+    "Дія III",
+    "Дія IV",
+    "Дія V"
+  ],
+  "actTitlesOriginal": [
+    "Acte I",
+    "Acte II",
+    "Acte III",
+    "Acte IV",
+    "Acte V"
+  ],
+  "pieceRules": [
+    {
+      "match": "introduction",
+      "titleUk": "Інтродукція",
+      "form": "Інтродукція",
+      "formOriginal": "Introduction"
+    },
+    {
+      "match": "scène et chœur",
+      "titleUk": "Сцена і хор",
+      "form": "Сцена і хор",
+      "formOriginal": "Scène et Chœur"
+    },
+    {
+      "match": "scène et récitatif",
+      "titleUk": "Сцена і речитатив",
+      "form": "Сцена і речитатив",
+      "formOriginal": "Scène et Récitatif"
+    },
+    {
+      "match": "récitatif et choral",
+      "titleUk": "Речитатив і хорал мечів",
+      "form": "Речитатив і хорал",
+      "formOriginal": "Récitatif et Choral"
+    },
+    {
+      "match": "récitatif",
+      "titleUk": "Речитатив",
+      "form": "Речитатив",
+      "formOriginal": "Récitatif"
+    },
+    {
+      "match": "duo",
+      "titleUk": "Дует",
+      "form": "Дует",
+      "formOriginal": "Duo"
+    },
+    {
+      "match": "chœur. une kermesse",
+      "titleUk": "Хор. Кермеса",
+      "form": "Хор",
+      "formOriginal": "Chœur"
+    },
+    {
+      "match": "ronde du veau d'or",
+      "titleUk": "Пісня золотого тельця",
+      "form": "Пісня",
+      "formOriginal": "Ronde"
+    },
+    {
+      "match": "valse et chœur",
+      "titleUk": "Вальс і хор",
+      "form": "Вальс і хор",
+      "formOriginal": "Valse et Chœur"
+    },
+    {
+      "match": "entr'acte et couplets",
+      "titleUk": "Антракт і куплети",
+      "form": "Антракт і куплети",
+      "formOriginal": "Entr'acte et couplets"
+    },
+    {
+      "match": "cavatine",
+      "titleUk": "Каватина",
+      "form": "Каватина",
+      "formOriginal": "Cavatine"
+    },
+    {
+      "match": "chanson du roi de thule",
+      "titleUk": "Пісня короля Туле",
+      "form": "Пісня",
+      "formOriginal": "Chanson"
+    },
+    {
+      "match": "air des bijoux",
+      "titleUk": "Арія з діамантами",
+      "form": "Арія",
+      "formOriginal": "Air"
+    },
+    {
+      "match": "quatuor",
+      "titleUk": "Квартет",
+      "form": "Квартет",
+      "formOriginal": "Quatuor"
+    },
+    {
+      "match": "marguerite au rouet",
+      "titleUk": "Маргарита за прялкою",
+      "form": "Арія",
+      "formOriginal": "Air"
+    },
+    {
+      "match": "scène de l'eglise",
+      "titleUk": "Сцена в церкві",
+      "form": "Сцена",
+      "formOriginal": "Scène"
+    },
+    {
+      "match": "chœur des soldats",
+      "titleUk": "Хор солдатів",
+      "form": "Хор",
+      "formOriginal": "Chœur"
+    },
+    {
+      "match": "sérénade",
+      "titleUk": "Серенада",
+      "form": "Серенада",
+      "formOriginal": "Sérénade"
+    },
+    {
+      "match": "trio du duel",
+      "titleUk": "Тріо дуелі",
+      "form": "Тріо",
+      "formOriginal": "Trio"
+    },
+    {
+      "match": "mort de valentin",
+      "titleUk": "Смерть Валентина",
+      "form": "Сцена",
+      "formOriginal": "Scène"
+    },
+    {
+      "match": "nuit de walpurgis",
+      "titleUk": "Вальпургієва ніч",
+      "form": "Сцена",
+      "formOriginal": "Scène"
+    },
+    {
+      "match": "scène de la prison",
+      "titleUk": "Сцена у в'язниці",
+      "form": "Сцена",
+      "formOriginal": "Scène"
+    },
+    {
+      "match": "trio-finale",
+      "titleUk": "Тріо-фінал",
+      "form": "Тріо",
+      "formOriginal": "Trio"
+    },
+    {
+      "match": "apothéose",
+      "titleUk": "Апофеоз",
+      "form": "Апофеоз",
+      "formOriginal": "Apothéose"
+    },
+    {
+      "match": "scène",
+      "titleUk": "Сцена",
+      "form": "Сцена",
+      "formOriginal": "Scène"
+    }
+  ],
+  "plainStageDirections": [
+    "Se retournant",
+    "Elle s'éloigne."
+  ],
+  "knownEmptyPieces": [
+    "N° 1",
+    "N° 10"
+  ],
+  "typoCandidates": [
+    {
+      "pattern": "\\bOui\\b",
+      "note": "У джерелі слово «Oui» часто стоїть замість «Qui» (OCR)."
+    },
+    {
+      "pattern": "carressante",
+      "note": "Правильно: caressante."
+    },
+    {
+      "pattern": "fêmme",
+      "note": "Правильно: femme."
+    },
+    {
+      "pattern": "rapelle",
+      "note": "Правильно: rappelle."
+    },
+    {
+      "pattern": "Beni",
+      "note": "Правильно: Béni."
+    },
+    {
+      "pattern": "foit",
+      "note": "Правильно: foi."
+    },
+    {
+      "pattern": "traveilleront",
+      "note": "Правильно: travailleront."
+    },
+    {
+      "pattern": "seins des ennemis",
+      "note": "Ймовірно: sein des ennemis."
+    },
+    {
+      "pattern": "j'usque",
+      "note": "Правильно: jusque."
+    },
+    {
+      "pattern": "dèfend",
+      "note": "Правильно: défend."
+    },
+    {
+      "pattern": "rétrouvée",
+      "note": "Правильно: retrouvée."
+    },
+    {
+      "pattern": "Vainquer",
+      "note": "Правильно: vainqueur."
+    },
+    {
+      "pattern": "abjecte",
+      "note": "Ймовірно: abject."
+    }
+  ],
+  "expectations": {
+    "actCount": 5,
+    "sceneCounts": [
+      2,
+      5,
+      13,
+      8,
+      6
+    ],
+    "pieceCount": 33,
+    "knownMissingPieceNumbers": [
+      "N° 29"
+    ],
+    "knownDuplicatePieceNumbers": [
+      "N° 14"
+    ]
+  },
+  "arias": [
+    {
+      "id": "faust-valentin-avant-de-quitter",
+      "role": "valentin",
+      "title": "Avant de quitter ces lieux",
+      "label": "Арія Валентина",
+      "startText": "Avant de quitter ces lieux",
+      "endText": "Protège Marguerite, Roi des cieux",
+      "labelOriginal": "Air de Valentin"
+    }
+  ]
+}

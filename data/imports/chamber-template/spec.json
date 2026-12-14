@@ -1,0 +1,51 @@
+{
+  "work": {
+    "id": "composer-work-slug",
+    "kind": "chamber",
+    "chamberType": "romance",
+    "titleUk": "Українська назва",
+    "titleOriginal": "Original title",
+    "catalogNumber": "Op. 1",
+    "composer": "І. Прізвище",
+    "composerOriginal": "Full Composer Name",
+    "language": "Німецька",
+    "languageOriginal": "Deutsch",
+    "speechLang": "de-DE",
+    "audioLang": "de",
+    "librettist": "І. Поет",
+    "librettistOriginal": "Full Poet Name",
+    "roles": [
+      {
+        "id": "voice",
+        "name": "Voce",
+        "nameUk": "Голос",
+        "voice": "Баритон / Тенор",
+        "voiceOriginal": "Bariton / Tenor"
+      }
+    ]
+  },
+  "act": {
+    "actIndex": 1,
+    "actTitle": "Романс",
+    "actTitleOriginal": "Romanze"
+  },
+  "numbers": [
+    {
+      "id": "composer-work-slug-01",
+      "number": "№ 1",
+      "numberUk": "№ 1",
+      "title": "Original title",
+      "titleUk": "Українська назва",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "lines": [
+        {
+          "text": "Original line, unchanged.",
+          "meaning": "Український переклад рядка."
+        }
+      ]
+    }
+  ]
+}

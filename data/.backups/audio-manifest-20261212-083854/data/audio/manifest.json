@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-12T08:37:18",
+  "languages": {
+    "fr": {
+      "speechLang": "fr-FR",
+      "words": {
+        "avant": {
+          "status": "ready",
+          "text": "Avant",
+          "file": "fr/avant.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "de": {
+          "status": "ready",
+          "text": "de",
+          "file": "fr/de.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "quitter": {
+          "status": "ready",
+          "text": "quitter",
+          "file": "fr/quitter.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "ces": {
+          "status": "ready",
+          "text": "ces",
+          "file": "fr/ces.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "lieux": {
+          "status": "ready",
+          "text": "lieux",
+          "file": "fr/lieux.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "sol": {
+          "status": "ready",
+          "text": "Sol",
+          "file": "fr/sol.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "natal": {
+          "status": "ready",
+          "text": "natal",
+          "file": "fr/natal.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "mes": {
+          "status": "ready",
+          "text": "mes",
+          "file": "fr/mes.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "aïeux": {
+          "status": "ready",
+          "text": "aïeux",
+          "file": "fr/aieux.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "a": {
+          "status": "ready",
+          "text": "A",
+          "file": "fr/a.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "toi": {
+          "status": "ready",
+          "text": "toi",
+          "file": "fr/toi.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "seigneur": {
+          "status": "ready",
+          "text": "seigneur",
+          "file": "fr/seigneur.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "et": {
+          "status": "ready",
+          "text": "et",
+          "file": "fr/et.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "roi": {
+          "status": "ready",
+          "text": "Roi",
+          "file": "fr/roi.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "des": {
+          "status": "ready",
+          "text": "des",
+          "file": "fr/des.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "cieux": {
+          "status": "ready",
+          "text": "cieux",
+          "file": "fr/cieux.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "ma": {
+          "status": "ready",
+          "text": "Ma",
+          "file": "fr/ma.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "sœur": {
+          "status": "ready",
+          "text": "sœur",
+          "file": "fr/soeur.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "je": {
+          "status": "ready",
+          "text": "je",
+          "file": "fr/je.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "confie": {
+          "status": "ready",
+          "text": "confie",
+          "file": "fr/confie.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "daigne": {
+          "status": "ready",
+          "text": "Daigne",
+          "file": "fr/daigne.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "tout": {
+          "status": "ready",
+          "text": "tout",
+          "file": "fr/tout.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "danger": {
+          "status": "ready",
+          "text": "danger",
+          "file": "fr/danger.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "toujours": {
+          "status": "ready",
+          "text": "Toujours",
+          "file": "fr/toujours.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "la": {
+          "status": "ready",
+          "text": "la",
+          "file": "fr/la.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "protéger": {
+          "status": "ready",
+          "text": "protéger",
+          "file": "fr/proteger.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "cette": {
+          "status": "ready",
+          "text": "Cette",
+          "file": "fr/cette.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "si": {
+          "status": "ready",
+          "text": "si",
+          "file": "fr/si.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "cherie": {
+          "status": "ready",
+          "text": "cherie",
+          "file": "fr/cherie.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "délivré": {
+          "status": "ready",
+          "text": "Délivré",
+          "file": "fr/delivre.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "d'une": {
+          "status": "ready",
+          "text": "d'une",
+          "file": "fr/d-une.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "triste": {
+          "status": "ready",
+          "text": "triste",
+          "file": "fr/triste.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "pensée": {
+          "status": "ready",
+          "text": "pensée",
+          "file": "fr/pensee.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "j'irai": {
+          "status": "ready",
+          "text": "J'irai",
+          "file": "fr/j-irai.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "chercher": {
+          "status": "ready",
+          "text": "chercher",
+          "file": "fr/chercher.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "gloire": {
+          "status": "ready",
+          "text": "gloire",
+          "file": "fr/gloire.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "au": {
+          "status": "ready",
+          "text": "au",
+          "file": "fr/au.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "seins": {
+          "status": "ready",
+          "text": "seins",
+          "file": "fr/seins.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "ennemis": {
+          "status": "ready",
+          "text": "ennemis",
+          "file": "fr/ennemis.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        },
+        "le": {
+          "status": "ready",
+          "text": "Le",
+          "file": "fr/le.mp3",
+          "source": "say:Jacques",
+          "sourceUrl": null,
+          "license": null,
+          "updatedAt": "2026-12-11T01:44:20"
+        }
+      }
+    }
+  },
+  "arias": {
+    "gounod-faust": {
+      "faust-valentin-avant-de-quitter": {
+        "status": "ready",
+        "title": "Avant de quitter ces lieux",
+        "file": "arias/gounod-faust/faust-valentin-avant-de-quitter.mp3",
+        "source": "say:Jacques",
+        "sourceUrl": null,
+        "license": null,
+        "updatedAt": "2026-12-11T01:44:20"
+      }
+    }
+  }
+}

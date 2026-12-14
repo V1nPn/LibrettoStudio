@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "3.1.0",
+  "operas": [
+    {
+      "id": "mozart-figaro",
+      "titleUk": "Весілля Фігаро",
+      "titleOriginal": "Le nozze di Figaro",
+      "composer": "В. А. Моцарт",
+      "language": "Італійська",
+      "roles": [
+        {
+          "id": "conte",
+          "name": "Il Conte di Almaviva",
+          "nameUk": "Граф Альмавіва",
+          "voice": "Баритон / Бас"
+        },
+        {
+          "id": "contessa",
+          "name": "La Contessa di Almaviva",
+          "nameUk": "Графиня Альмавіва",
+          "voice": "Сопрано"
+        },
+        {
+          "id": "susanna",
+          "name": "Susanna",
+          "nameUk": "Сюзанна",
+          "voice": "Сопрано"
+        },
+        {
+          "id": "figaro",
+          "name": "Figaro",
+          "nameUk": "Фігаро",
+          "voice": "Бас / Баритон"
+        },
+        {
+          "id": "cherubino",
+          "name": "Cherubino",
+          "nameUk": "Керубіно",
+          "voice": "Мецо-сопрано / Сопрано"
+        },
+        {
+          "id": "marcellina",
+          "name": "Marcellina",
+          "nameUk": "Марцеліна",
+          "voice": "Мецо-сопрано"
+        },
+        {
+          "id": "bartolo",
+          "name": "Bartolo",
+          "nameUk": "Бартоло",
+          "voice": "Бас"
+        },
+        {
+          "id": "basilio",
+          "name": "Basilio",
+          "nameUk": "Базіліо",
+          "voice": "Тенор"
+        },
+        {
+          "id": "curzio",
+          "name": "Don Curzio",
+          "nameUk": "Дон Курціо",
+          "voice": "Тенор"
+        },
+        {
+          "id": "barbarina",
+          "name": "Barbarina",
+          "nameUk": "Барбаріна",
+          "voice": "Сопрано"
+        },
+        {
+          "id": "antonio",
+          "name": "Antonio",
+          "nameUk": "Антоніо",
+          "voice": "Бас"
+        },
+        {
+          "id": "coro",
+          "name": "Coro",
+          "nameUk": "Хор",
+          "voice": "Хор"
+        }
+      ],
+      "acts": [
+        {
+          "actIndex": 1,
+          "actTitle": "Дія I",
+          "file": "./data/mozart-figaro/act1.json",
+          "scenes": [
+            {
+              "id": "figaro-act1-sc1",
+              "number": "Scena prima · N. 1–2",
+              "title": "Cinque... dieci... venti... & Se a caso madama",
+              "tempoNote": "Allegro — Recitativo secco"
+            },
+            {
+              "id": "figaro-act1-sc2",
+              "number": "Scena seconda · N. 3",
+              "title": "Bravo, signor padrone!... Se vuol ballare",
+              "tempoNote": "Moderato — Allegretto — Presto"
+            },
+            {
+              "id": "figaro-act1-sc3",
+              "number": "Scena terza · N. 4",
+              "title": "Ed aspettaste il giorno... La vendetta",
+              "tempoNote": "Recitativo secco — Allegro con spirito"
+            },
+            {
+              "id": "figaro-act1-sc4",
+              "number": "Scena quarta · N. 5",
+              "title": "Tutto ancor non ho perso... Via, resti servita",
+              "tempoNote": "Recitativo secco — Allegro"
+            },
+            {
+              "id": "figaro-act1-sc5",
+              "number": "Scena quinta · N. 6",
+              "title": "Susannetta, sei tu?... Non so più cosa son",
+              "tempoNote": "Recitativo secco — Allegro vivace"
+            },
+            {
+              "id": "figaro-act1-sc6-7",
+              "number": "Scene sesta e settima · N. 7",
+              "title": "Susanna, tu mi sembri... Cosa sento! Tosto andate",
+              "tempoNote": "Recitativo secco — Allegro assai"
+            },
+            {
+              "id": "figaro-act1-sc8",
+              "number": "Scena ottava · N. 8–9",
+              "title": "Giovani liete... Non più andrai, farfallone amoroso",
+              "tempoNote": "Allegro — Recitativo secco — Allegro vivace"
+            }
+          ],
+          "actTitleOriginal": "Atto I"
+        },
+        {
+          "actIndex": 2,
+          "actTitle": "Дія II",
+          "file": "./data/mozart-figaro/act2.json",
+          "scenes": [],
+          "actTitleOriginal": "Atto II"
+        },
+        {
+          "actIndex": 3,
+          "actTitle": "Дія III",
+          "file": "./data/mozart-figaro/act3.json",
+          "scenes": [],
+          "actTitleOriginal": "Atto III"
+        },
+        {
+          "actIndex": 4,
+          "actTitle": "Дія IV",
+          "file": "./data/mozart-figaro/act4.json",
+          "scenes": [],
+          "actTitleOriginal": "Atto IV"
+        }
+      ],
+      "catalogNumber": "KV 492",
+      "composerOriginal": "Wolfgang Amadeus Mozart",
+      "languageOriginal": "Italiano",
+      "speechLang": "it-IT",
+      "audioLang": "it",
+      "librettist": "Лоренцо да Понте",
+      "librettistOriginal": "Lorenzo Da Ponte",
+      "premiere": "1 травня 1786, Відень",
+      "premiereOriginal": "1 maggio 1786, Vienna (Burgtheater)"
+    },
+    {
+      "id": "gounod-faust",
+      "titleUk": "Фауст",
+      "titleOriginal": "Faust",
+      "catalogNumber": "",
+      "composer": "Ш. Гуно",
+      "composerOriginal": "Charles Gounod",
+      "language": "Французька",
+      "languageOriginal": "Français",
+      "speechLang": "fr-FR",
+      "audioLang": "fr",
+      "librettist": "Ж. Барбʼє та М. Карре",
+      "librettistOriginal": "Jules Barbier et Michel Carré",
+      "premiere": "19 березня 1859, Париж",
+      "premiereOriginal": "19 mars 1859, Paris (Théâtre-Lyrique)",
+      "roles": [
+        {
+          "id": "faust",
+          "name": "Faust",
+          "nameUk": "Фауст",
+          "voice": "Тенор",
+          "voiceOriginal": "ténor"
+        },
+        {
+          "id": "mephistopheles",
+          "name": "Méphistophélès",
+          "nameUk": "Мефістофель",
+          "voice": "Бас",
+          "voiceOriginal": "basse"
+        },
+        {
+          "id": "valentin",
+          "name": "Valentin",
+          "nameUk": "Валентин",
+          "voice": "Баритон",
+          "voiceOriginal": "baryton"
+        },
+        {
+          "id": "wagner",
+          "name": "Wagner",
+          "nameUk": "Вагнер",
+          "voice": "Баритон",
+          "voiceOriginal": "baryton"
+        },
+        {
+          "id": "marguerite",
+          "name": "Marguerite",
+          "nameUk": "Маргарита",
+          "voice": "Сопрано",
+          "voiceOriginal": "soprano"
+        },
+        {
+          "id": "siebel",
+          "name": "Siebel",
+          "nameUk": "Зібель",
+          "voice": "Сопрано",
+          "voiceOriginal": "soprano"
+        },
+        {
+          "id": "marthe",
+          "name": "Marthe",
+          "nameUk": "Марта",
+          "voice": "Мецо-сопрано",
+          "voiceOriginal": "mezzo-soprano"
+        },
+        {
+          "id": "coro",
+          "name": "Chœur",
+          "nameUk": "Хор",
+          "voice": "Хор",
+          "voiceOriginal": "chœur"
+        }
+      ],
+      "acts": [
+        {
+          "actIndex": 1,
+          "actTitle": "Дія I",
+          "actTitleOriginal": "Acte I",
+          "file": "./data/gounod-faust/act1.json",
+          "scenes": [
+            {
+              "id": "gounod-faust-act1-sc1",
+              "number": "Scène I",
+              "numberUk": "Сцена I",
+              "title": "N° 1 · Introduction · N° 2 · Scène et Chœur · N° 3 · Récitatif",
+              "titleUk": "N° 1 · Інтродукція · N° 2 · Сцена і хор · N° 3 · Речитатив",
+              "tempoNote": "",
+              "setting": "Le cabinet de Faust. Faust seul. Il fait nuit. – Faust est assis devant une table chargée de parchemins. La lampe est près de s'èteindre. Un livre est ouvert devant lui.",
+              "settingOriginal": "Le cabinet de Faust. Faust seul. Il fait nuit. – Faust est assis devant une table chargée de parchemins. La lampe est près de s'èteindre. Un livre est ouvert devant lui."
+            },
+            {
+              "id": "gounod-faust-act1-sc2",
+              "number": "Scène II",
+              "numberUk": "Сцена II",
+              "title": "N° 4 · Duo",
+              "titleUk": "N° 4 · Дует",
+              "tempoNote": "",
+              "setting": "Faust et Méphistophélès",
+              "settingOriginal": "Faust et Méphistophélès"
+            }
+          ]
+        },
+        {
+          "actIndex": 2,
+          "actTitle": "Дія II",
+          "actTitleOriginal": "Acte II",
+          "file": "./data/gounod-faust/act2.json",
+          "scenes": [
+            {
+              "id": "gounod-faust-act2-sc1",
+              "number": "Scène I",
+              "numberUk": "Сцена I",
+              "title": "N° 5 · Chœur. Une Kermesse",
+              "titleUk": "N° 5 · Хор. Кермеса",
+              "tempoNote": "",
+              "setting": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Wagner, jeunes filles, matrones, bourgeois, étudiants, soldats",
+              "settingOriginal": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Wagner, jeunes filles, matrones, bourgeois, étudiants, soldats"
+            },
+            {
+              "id": "gounod-faust-act2-sc2",
+              "number": "Scène II",
+              "numberUk": "Сцена II",
+              "title": "N° 6 · Scène et Récitatif",
+              "titleUk": "N° 6 · Сцена і речитатив",
+              "tempoNote": "",
+              "setting": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Valentin, Wagner, Siebel, Étudiants",
+              "settingOriginal": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Valentin, Wagner, Siebel, Étudiants"
+            },
+            {
+              "id": "gounod-faust-act2-sc3",
+              "number": "Scène III",
+              "numberUk": "Сцена III",
+              "title": "N° 6 · Scène et Récitatif · N° 7 · Ronde du veau d'or · N° 8 · Récitatif et Choral des Epées",
+              "titleUk": "N° 6 · Сцена і речитатив · N° 7 · Пісня золотого тельця · N° 8 · Речитатив і хорал мечів",
+              "tempoNote": "",
+              "setting": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Les mêmes, Méphistophélès",
+              "settingOriginal": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Les mêmes, Méphistophélès"
+            },
+            {
+              "id": "gounod-faust-act2-sc4",
+              "number": "Scène IV",
+              "numberUk": "Сцена IV",
+              "title": "N° 8 · Récitatif et Choral des Epées",
+              "titleUk": "N° 8 · Речитатив і хорал мечів",
+              "tempoNote": "",
+              "setting": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Méphistophélès, Faust",
+              "settingOriginal": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Méphistophélès, Faust"
+            },
+            {
+              "id": "gounod-faust-act2-sc5",
+              "number": "Scène V",
+              "numberUk": "Сцена V",
+              "title": "N° 9 · Valse et Chœur",
+              "titleUk": "N° 9 · Вальс і хор",
+              "tempoNote": "",
+              "setting": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Les mêmes, jeunes filles, matrones, étudiants, bourgeois, puis Siebel et Marguerite Étudiants et jeunes filles commencent à danser. Les bourgeois suivent.",
+              "settingOriginal": "Une des portes de la ville. A gauche, un cabaret à l'enseigne du Dieu Bacchus. Les mêmes, jeunes filles, matrones, étudiants, bourgeois, puis Siebel et Marguerite Étudiants et jeunes filles commencent à danser. Les bourgeois suivent."
+            }
+          ]
+        },
+        {
+          "actIndex": 3,
+          "actTitle": "Дія III",
+          "actTitleOriginal": "Acte III",
+          "file": "./data/gounod-faust/act3.json",
+          "scenes": [
+            {
+              "id": "gounod-faust-act3-sc1",
+              "number": "Scène I",
+              "numberUk": "Сцена I",
+              "title": "N° 10 · Entr'acte et couplets",
+              "titleUk": "N° 10 · Антракт і куплети",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Siebel entre par la petite porte du fond et s'arrête sur le seuil du pavillon, près d'un massif de roses et de lilas.",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Siebel entre par la petite porte du fond et s'arrête sur le seuil du pavillon, près d'un massif de roses et de lilas."
+            },
+            {
+              "id": "gounod-faust-act3-sc2",
+              "number": "Scène II",
+              "numberUk": "Сцена II",
+              "title": "N° 11 · Scène et Récitatif",
+              "titleUk": "N° 11 · Сцена і речитатив",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Faust, Méphistophélès, Siebel Faust et Méphistophélès entrent par la porte du fond.",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Faust, Méphistophélès, Siebel Faust et Méphistophélès entrent par la porte du fond."
+            },
+            {
+              "id": "gounod-faust-act3-sc3",
+              "number": "Scène III",
+              "numberUk": "Сцена III",
+              "title": "N° 11 · Scène et Récitatif",
+              "titleUk": "N° 11 · Сцена і речитатив",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust"
+            },
+            {
+              "id": "gounod-faust-act3-sc4",
+              "number": "Scène IV",
+              "numberUk": "Сцена IV",
+              "title": "N° 12 · Cavatine",
+              "titleUk": "N° 12 · Каватина",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Faust seul",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Faust seul"
+            },
+            {
+              "id": "gounod-faust-act3-sc5",
+              "number": "Scène V",
+              "numberUk": "Сцена V",
+              "title": "N° 13 · Scène",
+              "titleUk": "N° 13 · Сцена",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust"
+            },
+            {
+              "id": "gounod-faust-act3-sc6",
+              "number": "Scène VI",
+              "numberUk": "Сцена VI",
+              "title": "N° 14 · Récitatif · N° 14 · Chanson du Roi de Thule · N° 14 · Air des bijoux",
+              "titleUk": "N° 14 · Речитатив · N° 14 · Пісня короля Туле · N° 14 · Арія з діамантами",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marguerite, seule",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marguerite, seule"
+            },
+            {
+              "id": "gounod-faust-act3-sc7",
+              "number": "Scène VII",
+              "numberUk": "Сцена VII",
+              "title": "N° 15 · Scène",
+              "titleUk": "N° 15 · Сцена",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marthe, Marguerite",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marthe, Marguerite"
+            },
+            {
+              "id": "gounod-faust-act3-sc8",
+              "number": "Scène VIII",
+              "numberUk": "Сцена VIII",
+              "title": "N° 15 · Scène · N° 16 · Quatuor",
+              "titleUk": "N° 15 · Сцена · N° 16 · Квартет",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Les mêmes, Méphistophélès, Faust",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Les mêmes, Méphistophélès, Faust"
+            },
+            {
+              "id": "gounod-faust-act3-sc9",
+              "number": "Scène IX",
+              "numberUk": "Сцена IX",
+              "title": "N° 17 · Scène",
+              "titleUk": "N° 17 · Сцена",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Siebel, Marthe, Méphistophélès Siebel ouvre avec précaution la porte du fond et entre en scène",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Siebel, Marthe, Méphistophélès Siebel ouvre avec précaution la porte du fond et entre en scène"
+            },
+            {
+              "id": "gounod-faust-act3-sc10",
+              "number": "Scène X",
+              "numberUk": "Сцена X",
+              "title": "N° 17 · Scène",
+              "titleUk": "N° 17 · Сцена",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs.",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs."
+            },
+            {
+              "id": "gounod-faust-act3-sc11",
+              "number": "Scène XI",
+              "numberUk": "Сцена XI",
+              "title": "N° 18 · Duo",
+              "titleUk": "N° 18 · Дует",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marguerite, Faust",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Marguerite, Faust"
+            },
+            {
+              "id": "gounod-faust-act3-sc12",
+              "number": "Scène XII",
+              "numberUk": "Сцена XII",
+              "title": "N° 18 · Duo",
+              "titleUk": "N° 18 · Дует",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Méphistophélès, Faust"
+            },
+            {
+              "id": "gounod-faust-act3-sc13",
+              "number": "Scène XIII",
+              "numberUk": "Сцена XIII",
+              "title": "N° 18 · Duo",
+              "titleUk": "N° 18 · Дует",
+              "tempoNote": "",
+              "setting": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Lés mêmes, Marguerite",
+              "settingOriginal": "Le jardin de Marguerite. Au fond, un mur percé d'une petite porte. A gauche, un bosquet. A droite, un pavillon dont la fenêtre fait face au public. Arbres et massifs. Lés mêmes, Marguerite"
+            }
+          ]
+        },
+        {
+          "actIndex": 4,
+          "actTitle": "Дія IV",
+          "actTitleOriginal": "Acte IV",
+          "file": "./data/gounod-faust/act4.json",
+          "scenes": [
+            {
+              "id": "gounod-faust-act4-sc1",
+              "number": "Scène I",
+              "numberUk": "Сцена I",
+              "title": "N° 19 · Marguerite au Rouet",
+              "titleUk": "N° 19 · Маргарита за прялкою",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Marguerite, seul.",
+              "settingOriginal": "La Chambre de Marguerite Marguerite, seul."
+            },
+            {
+              "id": "gounod-faust-act4-sc2",
+              "number": "Scène II",
+              "numberUk": "Сцена II",
+              "title": "N° 20 · Scène et Récitatif",
+              "titleUk": "N° 20 · Сцена і речитатив",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Siebel, Marguerite.",
+              "settingOriginal": "La Chambre de Marguerite Siebel, Marguerite."
+            },
+            {
+              "id": "gounod-faust-act4-sc3",
+              "number": "Scène III",
+              "numberUk": "Сцена III",
+              "title": "N° 21 · Scène de l'Eglise",
+              "titleUk": "N° 21 · Сцена в церкві",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Changement de scène: l'église. Marguerite, Méphistophélès, chœur",
+              "settingOriginal": "La Chambre de Marguerite Changement de scène: l'église. Marguerite, Méphistophélès, chœur"
+            },
+            {
+              "id": "gounod-faust-act4-sc4",
+              "number": "Scène IV",
+              "numberUk": "Сцена IV",
+              "title": "N° 22 · Chœur des soldats",
+              "titleUk": "N° 22 · Хор солдатів",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Changement de scène. La rue. A droite, la maison de Marguerite; à gauche, une église. Marthe, Siebel; puis Valentin et Soldats.",
+              "settingOriginal": "La Chambre de Marguerite Changement de scène. La rue. A droite, la maison de Marguerite; à gauche, une église. Marthe, Siebel; puis Valentin et Soldats."
+            },
+            {
+              "id": "gounod-faust-act4-sc5",
+              "number": "Scène V",
+              "numberUk": "Сцена V",
+              "title": "N° 23 · Récitatif",
+              "titleUk": "N° 23 · Речитатив",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Valentin, Siebel",
+              "settingOriginal": "La Chambre de Marguerite Valentin, Siebel"
+            },
+            {
+              "id": "gounod-faust-act4-sc6",
+              "number": "Scène VI",
+              "numberUk": "Сцена VI",
+              "title": "N° 23 · Récitatif · N° 24 · Sérénade",
+              "titleUk": "N° 23 · Речитатив · N° 24 · Серенада",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Faust, Méphistophélès une guitarre sous son manteau",
+              "settingOriginal": "La Chambre de Marguerite Faust, Méphistophélès une guitarre sous son manteau"
+            },
+            {
+              "id": "gounod-faust-act4-sc7",
+              "number": "Scène VII",
+              "numberUk": "Сцена VII",
+              "title": "N° 25 · Trio du Duel",
+              "titleUk": "N° 25 · Тріо дуелі",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Les Mêmes, Valentin Valentin sort de la maison",
+              "settingOriginal": "La Chambre de Marguerite Les Mêmes, Valentin Valentin sort de la maison"
+            },
+            {
+              "id": "gounod-faust-act4-sc8",
+              "number": "Scène VIII",
+              "numberUk": "Сцена VIII",
+              "title": "N° 26 · Mort de Valentin",
+              "titleUk": "N° 26 · Смерть Валентина",
+              "tempoNote": "",
+              "setting": "La Chambre de Marguerite Marthe, Valentin, Bourgeois; puis Marguerite et Siebel.",
+              "settingOriginal": "La Chambre de Marguerite Marthe, Valentin, Bourgeois; puis Marguerite et Siebel."
+            }
+          ]
+        },
+        {
+          "actIndex": 5,
+          "actTitle": "Дія V",
+          "actTitleOriginal": "Acte V",
+          "file": "./data/gounod-faust/act5.json",
+          "scenes": [
+            {
+              "id": "gounod-faust-act5-sc1",
+              "number": "Scène I",
+              "numberUk": "Сцена I",
+              "title": "N° 27 · La nuit de Walpurgis",
+              "titleUk": "N° 27 · Вальпургієва ніч",
+              "tempoNote": "",
+              "setting": "Les montagnes du Hartz",
+              "settingOriginal": "Les montagnes du Hartz"
+            },
+            {
+              "id": "gounod-faust-act5-sc2",
+              "number": "Scène II",
+              "numberUk": "Сцена II",
+              "title": "N° 28 · Scène et Chœur",
+              "titleUk": "N° 28 · Сцена і хор",
+              "tempoNote": "",
+              "setting": "La montagne s'entr'ouvre et laisse voir un vaste palais resplendissant d'or, au milieu duquel se dresse une table richement servie et entourée des reines et des courtisanes de l'antiquité.",
+              "settingOriginal": "La montagne s'entr'ouvre et laisse voir un vaste palais resplendissant d'or, au milieu duquel se dresse une table richement servie et entourée des reines et des courtisanes de l'antiquité."
+            },
+            {
+              "id": "gounod-faust-act5-sc3",
+              "number": "Scène III",
+              "numberUk": "Сцена III",
+              "title": "N° 28 · Scène et Chœur",
+              "titleUk": "N° 28 · Сцена і хор",
+              "tempoNote": "",
+              "setting": "Changement partiel: La vallée du Brocken. Faust se relève et jette la coupe loin de lui. Le palais s'écroule avec fracas. Marguerite apparaît sur un rocher.",
+              "settingOriginal": "Changement partiel: La vallée du Brocken. Faust se relève et jette la coupe loin de lui. Le palais s'écroule avec fracas. Marguerite apparaît sur un rocher."
+            },
+            {
+              "id": "gounod-faust-act5-sc4",
+              "number": "Scène IV",
+              "numberUk": "Сцена IV",
+              "title": "N° 30 · Scène de la prison",
+              "titleUk": "N° 30 · Сцена у в'язниці",
+              "tempoNote": "",
+              "setting": "Changement de scène: La prison. Marguerite, endormie. Faust, Méphistophélès",
+              "settingOriginal": "Changement de scène: La prison. Marguerite, endormie. Faust, Méphistophélès"
+            },
+            {
+              "id": "gounod-faust-act5-sc5",
+              "number": "Scène V",
+              "numberUk": "Сцена V",
+              "title": "N° 30 · Scène de la prison",
+              "titleUk": "N° 30 · Сцена у в'язниці",
+              "tempoNote": "",
+              "setting": "Faust, Marguerite",
+              "settingOriginal": "Faust, Marguerite"
+            },
+            {
+              "id": "gounod-faust-act5-sc6",
+              "number": "Scène VI",
+              "numberUk": "Сцена VI",
+              "title": "N° 31 · Trio-Finale · N° 32 · Apothéose",
+              "titleUk": "N° 31 · Тріо-фінал · N° 32 · Апофеоз",
+              "tempoNote": "",
+              "setting": "Les mêmes, Méphistophélès",
+              "settingOriginal": "Les mêmes, Méphistophélès"
+            }
+          ]
+        }
+      ],
+      "arias": [
+        {
+          "id": "faust-valentin-avant-de-quitter",
+          "role": "valentin",
+          "title": "Avant de quitter ces lieux",
+          "label": "Арія Валентина",
+          "startText": "Avant de quitter ces lieux",
+          "endText": "Protège Marguerite, Roi des cieux"
+        }
+      ]
+    }
+  ]
+}

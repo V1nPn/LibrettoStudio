@@ -1,0 +1,27 @@
+{
+  "stats": {
+    "operaId": "schumann-dichterliebe",
+    "generatedAt": "2026-12-13T08:06:32",
+    "acts": 1,
+    "lines": 193,
+    "words": 964,
+    "wordsWithLetters": 964,
+    "uniqueWords": 458,
+    "selectedUniqueWords": 458,
+    "lineMeanings": 193,
+    "wordsIpa": 964,
+    "wordsLiteral": 964,
+    "wordsBase": 964,
+    "warnings": [],
+    "changedFiles": [
+      "data/chamber/schumann-dichterliebe/act1.json"
+    ]
+  },
+  "issues": {
+    "missingIpa": [],
+    "missingLiteral": [],
+    "suspiciousLiteral": [],
+    "genericPos": [],
+    "missingMeaning": []
+  }
+}

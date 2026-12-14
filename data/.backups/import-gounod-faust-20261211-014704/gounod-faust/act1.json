@@ -1,0 +1,7378 @@
+{
+  "operaId": "gounod-faust",
+  "actIndex": 1,
+  "actTitle": "Дія I",
+  "actTitleOriginal": "Acte I",
+  "scenes": [
+    {
+      "id": "gounod-faust-act1-sc1",
+      "number": "Scène I",
+      "numberUk": "Сцена I",
+      "title": "N° 1 · Introduction · N° 2 · Scène et Chœur · N° 3 · Récitatif",
+      "titleUk": "N° 1 · Інтродукція · N° 2 · Сцена і хор · N° 3 · Речитатив",
+      "tempoNote": "",
+      "setting": "Le cabinet de Faust. Faust seul. Il fait nuit. – Faust est assis devant une table chargée de parchemins. La lampe est près de s'èteindre. Un livre est ouvert devant lui.",
+      "settingOriginal": "Le cabinet de Faust. Faust seul. Il fait nuit. – Faust est assis devant une table chargée de parchemins. La lampe est près de s'èteindre. Un livre est ouvert devant lui.",
+      "lines": [
+        {
+          "id": "gounod-faust-1-1-01",
+          "num": 1,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": true,
+          "sourceText": "Rien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Rien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-02",
+          "num": 2,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "En vain j'interroge, en mon ardente veille,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "En",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vain",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "j'interroge,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mon",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ardente",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veille,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-03",
+          "num": 3,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "La nature et le Créateur;",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nature",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Créateur;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-04",
+          "num": 4,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Pas une voix ne glisse à mon oreille",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Pas",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "une",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voix",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ne",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "glisse",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mon",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "oreille",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-05",
+          "num": 5,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Un mot consolateur!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mot",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "consolateur!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-06",
+          "num": 6,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "J'ai langui, triste et solitaire,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "J'ai",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "langui,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "triste",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "solitaire,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-07",
+          "num": 7,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Sans pouvoir briser le lien",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Sans",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pouvoir",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "briser",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "lien",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-08",
+          "num": 8,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Oui m'attache encore à la terre!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Oui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "m'attache",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "encore",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "terre!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-09",
+          "num": 9,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Je ne vois rien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ne",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vois",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-10",
+          "num": 10,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Je ne sais rien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ne",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sais",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-11",
+          "num": 11,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Il ferme le livre et se lève. Le jour commence à poindre. Faust va ouvrir sa croisée.",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Le ciel pâlit! – Devant l'aube nouvelle",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ciel",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pâlit!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Devant",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'aube",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nouvelle",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-12",
+          "num": 12,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "La sombre nuit",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sombre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nuit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-13",
+          "num": 13,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "S'évanouit!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "S'évanouit!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-14",
+          "num": 14,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Avec désespoir",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Encore un jour! – encore un jour qui luit!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Encore",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jour!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "encore",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "luit!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-15",
+          "num": 15,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "O mort, quand viendras-tu m'abriter sous ton aile?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "O",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mort,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "quand",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "viendras-tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "m'abriter",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sous",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ton",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "aile?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-16",
+          "num": 16,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Eh bien! puisque la mort me fuit,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Eh",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "puisque",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mort",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "me",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fuit,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-17",
+          "num": 17,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Pourquoi n'allé-je pas vers elle?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Pourquoi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "n'allé-je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pas",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vers",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "elle?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-18",
+          "num": 18,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Il saisit une fiole sur la table.",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Salut! ô mon dernier, matin!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Salut!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ô",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mon",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "dernier,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "matin!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-19",
+          "num": 19,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "J'arrive sans terreur au terme du voyage;",
+          "meaning": "",
+          "words": [
+            {
+              "text": "J'arrive",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sans",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "terreur",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "au",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "terme",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "du",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voyage;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-20",
+          "num": 20,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Et je suis, avec ce breuvage,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "suis,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "avec",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ce",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "breuvage,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-21",
+          "num": 21,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Le seul maître de mon destin!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "seul",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "maître",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mon",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "destin!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-22",
+          "num": 22,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "Il verse le contenu de la fiole dans une coupe en cristal. Au moment où il va porter la coupe à ses lèvres, des voix des jeunes filles se font entendre au dehors.",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Ah! Paresseuse fille",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ah!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Paresseuse",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fille",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-23",
+          "num": 23,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Qui sommeille encor!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sommeille",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "encor!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-24",
+          "num": 24,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Déjà le jour brille",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Déjà",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "brille",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-25",
+          "num": 25,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Sous son manteau d'or;",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Sous",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "son",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "manteau",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'or;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-26",
+          "num": 26,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Déjà l'oiseau chante",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Déjà",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'oiseau",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "chante",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-27",
+          "num": 27,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Ses folles chansons;",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ses",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "folles",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "chansons;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-28",
+          "num": 28,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "L'aube carressante",
+          "meaning": "",
+          "words": [
+            {
+              "text": "L'aube",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "carressante",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-29",
+          "num": 29,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Sourit aux moissons;",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Sourit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "aux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moissons;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-30",
+          "num": 30,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Le ruisseau murmure,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ruisseau",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "murmure,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-31",
+          "num": 31,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "La fleur s'ouvre au jour,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fleur",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "s'ouvre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "au",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jour,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-32",
+          "num": 32,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Toute la nature",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Toute",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nature",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-33",
+          "num": 33,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "S'éveille à l'amour.",
+          "meaning": "",
+          "words": [
+            {
+              "text": "S'éveille",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'amour.",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-34",
+          "num": 34,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Vains échos de la joie humaine,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Vains",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "échos",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "joie",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "humaine,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-35",
+          "num": 35,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Passez, passez votre chemin! ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Passez,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "passez",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "votre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "chemin!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-36",
+          "num": 36,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "O coupe des aïeux, qui tant de fois fus pleine,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "O",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "coupe",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "des",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "aïeux,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tant",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fois",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fus",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pleine,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-37",
+          "num": 37,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Pourquoi trembles-tu dans ma main?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Pourquoi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "trembles-tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "dans",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ma",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "main?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-38",
+          "num": 38,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "Il porte de nouveau la coupe à ses lèvres. derrière la scène",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Aux champs l'aurore nous rapelle!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Aux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "champs",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'aurore",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nous",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rapelle!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-39",
+          "num": 39,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "On voit à peine l'hirondelle,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "On",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "peine",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'hirondelle,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-40",
+          "num": 40,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Oui vole et plonge d'un coup d'aile",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Oui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vole",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plonge",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "coup",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'aile",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-41",
+          "num": 41,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Dans la profondeur du ciel bleu!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Dans",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "profondeur",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "du",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ciel",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bleu!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-42",
+          "num": 42,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Le temps est beau! La terre est belle!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "temps",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "est",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "beau!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "terre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "est",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "belle!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-43",
+          "num": 43,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Aux champs l'aurore nous rapelle!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Aux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "champs",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'aurore",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nous",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rapelle!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-44",
+          "num": 44,
+          "roles": [
+            "coro"
+          ],
+          "speakerLabel": "CHŒUR DES LABOUREURS",
+          "stageDirection": "",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Beni soit Dieu!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Beni",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "soit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Dieu!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-45",
+          "num": 45,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Il se laisse retomber dans son fauteuil.",
+          "piece": "N° 2",
+          "pieceId": "N° 2#2",
+          "form": "Сцена і хор",
+          "formOriginal": "Scène et Chœur",
+          "pieceTitle": "Scène et Chœur",
+          "pieceTitleUk": "Сцена і хор",
+          "section": "N° 2 · Сцена і хор",
+          "sectionOriginal": "N° 2 · Scène et Chœur",
+          "isSectionStart": false,
+          "sourceText": "Dieu.",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Dieu.",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-46",
+          "num": 46,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": true,
+          "sourceText": "Mais ce Dieu, que peut-il pour moi?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Mais",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ce",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Dieu,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "peut-il",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-47",
+          "num": 47,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Me rendra-t-il l'amour, la jeunesse et la foi?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Me",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rendra-t-il",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'amour,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jeunesse",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "foi?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-48",
+          "num": 48,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Avec rage.",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Maudites soyez vous, ô voluptés humaines!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maudites",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "soyez",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vous,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ô",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voluptés",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "humaines!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-49",
+          "num": 49,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Maudites soient les chaînes",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maudites",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "soient",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "chaînes",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-50",
+          "num": 50,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Oui me font ramper ici-bas!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Oui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "me",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "font",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ramper",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ici-bas!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-51",
+          "num": 51,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Maudit soit tout ce qui nous leurre,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maudit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "soit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tout",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ce",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "nous",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "leurre,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-52",
+          "num": 52,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Vain espoir qui passe avec l'heure,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Vain",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "espoir",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "passe",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "avec",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'heure,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-53",
+          "num": 53,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Rêves d'amour ou de combats!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Rêves",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'amour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ou",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "combats!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-54",
+          "num": 54,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Maudit soit le bonheur, maudites la science,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maudit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "soit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bonheur,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "maudites",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "science,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-55",
+          "num": 55,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "La prière et la foit!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "prière",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "foit!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-56",
+          "num": 56,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "Maudite sois-tu, patience!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maudite",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sois-tu,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "patience!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-1-57",
+          "num": 57,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 3",
+          "pieceId": "N° 3#3",
+          "form": "Речитатив",
+          "formOriginal": "Récitatif",
+          "pieceTitle": "Récitatif",
+          "pieceTitleUk": "Речитатив",
+          "section": "N° 3 · Речитатив",
+          "sectionOriginal": "N° 3 · Récitatif",
+          "isSectionStart": false,
+          "sourceText": "A moi, Satan! à moi!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Satan!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gounod-faust-act1-sc2",
+      "number": "Scène II",
+      "numberUk": "Сцена II",
+      "title": "N° 4 · Duo",
+      "titleUk": "N° 4 · Дует",
+      "tempoNote": "",
+      "setting": "Faust et Méphistophélès",
+      "settingOriginal": "Faust et Méphistophélès",
+      "lines": [
+        {
+          "id": "gounod-faust-1-2-01",
+          "num": 58,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": true,
+          "sourceText": "Me voici! – D'où vient ta surprise?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Me",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voici!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "D'où",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vient",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ta",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "surprise?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-02",
+          "num": 59,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Ne suis-je pas mis à ta guise?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ne",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "suis-je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pas",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mis",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ta",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "guise?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-03",
+          "num": 60,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "L'épée au côté, la plume au chapeau,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "L'épée",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "au",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "côté,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plume",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "au",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "chapeau,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-04",
+          "num": 61,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "L'escarcelle pleine, un riche manteau",
+          "meaning": "",
+          "words": [
+            {
+              "text": "L'escarcelle",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pleine,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "riche",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "manteau",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-05",
+          "num": 62,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Sur l'épaule; – en somme",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Sur",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'épaule;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "somme",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-06",
+          "num": 63,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Un vrai gentilhomme!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vrai",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "gentilhomme!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-07",
+          "num": 64,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Eh bien! que me veux-tu, docteur!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Eh",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "me",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veux-tu,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "docteur!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-08",
+          "num": 65,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Parle, voyons! ... – Te fais-je peur?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Parle,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "voyons!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Te",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fais-je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "peur?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-09",
+          "num": 66,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Non!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Non!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-10",
+          "num": 67,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Doutes-tu de ma puissance?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Doutes-tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ma",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "puissance?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-11",
+          "num": 68,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Peut-être!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Peut-être!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-12",
+          "num": 69,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Mets-la donc à l'épreuve!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Mets-la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "donc",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'épreuve!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-13",
+          "num": 70,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Va-t'en!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Va-t'en!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-14",
+          "num": 71,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Fi! c'est là ta reconnaissance!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Fi!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "c'est",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "là",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ta",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "reconnaissance!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-15",
+          "num": 72,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Apprends de moi qu'avec Satan",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Apprends",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qu'avec",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Satan",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-16",
+          "num": 73,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "L'on en doit user d'autre sorte,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "L'on",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "doit",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "user",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'autre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sorte,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-17",
+          "num": 74,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Et qu'il n'était pas besoin",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qu'il",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "n'était",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pas",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "besoin",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-18",
+          "num": 75,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "De l'appeler de si loin",
+          "meaning": "",
+          "words": [
+            {
+              "text": "De",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'appeler",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "si",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "loin",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-19",
+          "num": 76,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Pour le mettre ensuite à la porte!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Pour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mettre",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ensuite",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "porte!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-20",
+          "num": 77,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Et que peux-tu pour moi?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "peux-tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-21",
+          "num": 78,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Tout ... Mais dis-moi d'abord",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Tout",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Mais",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "dis-moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "d'abord",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-22",
+          "num": 79,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Ce que tu veux; – est-ce de l'or?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ce",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veux;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "est-ce",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'or?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-23",
+          "num": 80,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Que ferai-je de la richesse?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ferai-je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "de",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "richesse?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-24",
+          "num": 81,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Bon, je vois où le bât te blesse!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Bon,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vois",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "où",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bât",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "te",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "blesse!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-25",
+          "num": 82,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Tu veux la gloire?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "gloire?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-26",
+          "num": 83,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Plus encor!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Plus",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "encor!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-27",
+          "num": 84,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "La puissance?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "puissance?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-28",
+          "num": 85,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Non! Je veux un trésor",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Non!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "un",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "trésor",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-29",
+          "num": 86,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Qui les contient tous! ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "contient",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tous!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-30",
+          "num": 87,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Je veux la jeunesse! ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "veux",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jeunesse!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-31",
+          "num": 88,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi les plaisirs,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plaisirs,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-32",
+          "num": 89,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Les jeunes maîtresses!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jeunes",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "maîtresses!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-33",
+          "num": 90,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi leurs caresses!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "leurs",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "caresses!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-34",
+          "num": 91,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi leurs désirs!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "leurs",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "désirs!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-35",
+          "num": 92,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi l'énergie",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "l'énergie",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-36",
+          "num": 93,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Des instincts puissants,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Des",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "instincts",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "puissants,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-37",
+          "num": 94,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Et la folle orgie",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "folle",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "orgie",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-38",
+          "num": 95,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Du cœur et des sens!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Du",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "cœur",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "des",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "sens!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-39",
+          "num": 96,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Ardente jeunesse,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ardente",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jeunesse,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-40",
+          "num": 97,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi les désirs,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "désirs,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-41",
+          "num": 98,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi ton ivresse,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ton",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ivresse,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-42",
+          "num": 99,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A moi les plaisirs!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "les",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plaisirs!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-43",
+          "num": 100,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Fort bien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Fort",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-44",
+          "num": 101,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Je puis contenter ton caprice.",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "puis",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "contenter",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ton",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "caprice.",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-45",
+          "num": 102,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Et que te donnerai-je en retour?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "te",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "donnerai-je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "retour?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-46",
+          "num": 103,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Presque rien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Presque",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "rien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-47",
+          "num": 104,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Ici, je suis à ton service,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Ici,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "suis",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ton",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "service,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-48",
+          "num": 105,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Mais là-bas, tu seras au mien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Mais",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "là-bas,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tu",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "seras",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "au",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-49",
+          "num": 106,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Là-bas? ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Là-bas?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-50",
+          "num": 107,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Là-bas ....",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Là-bas",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-51",
+          "num": 108,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "Lui présentant un parchemin",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Allons, signe! – Eh quoi! ta main tremble!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Allons,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "signe!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "Eh",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "quoi!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ta",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "main",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "tremble!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-52",
+          "num": 109,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Que faut-il pour te décider?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "faut-il",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "pour",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "te",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "décider?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-53",
+          "num": 110,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "La jeunesse t'appelle; ose la regarder!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "La",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "jeunesse",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "t'appelle;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "ose",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "regarder!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-54",
+          "num": 111,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "Apparition de Marguerite au Rouet",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "O merveille!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "O",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "merveille!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-55",
+          "num": 112,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Eh bien! que t'en semble?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Eh",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "que",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "t'en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "semble?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-56",
+          "num": 113,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Donne! ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Donne!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-57",
+          "num": 114,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Allons donc! ...",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Allons",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "donc!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-58",
+          "num": 115,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "Prenant la coupe restée sur la table",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Et maintenant,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "maintenant,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-59",
+          "num": 116,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Maître, c'est moi qui te convie",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Maître,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "c'est",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "moi",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "qui",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "te",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "convie",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-60",
+          "num": 117,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A vider cette coupe où fume en bouillonnant",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vider",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "cette",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "coupe",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "où",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "fume",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "en",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bouillonnant",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-61",
+          "num": 118,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Non plus la mort, non plus le poison; mais la vie!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Non",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plus",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mort,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "non",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "plus",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "le",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "poison;",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "mais",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "vie!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-62",
+          "num": 119,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "prenant la coupe",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "A toi, à toi, à toi,",
+          "meaning": "",
+          "words": [
+            {
+              "text": "A",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "toi,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "toi,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "à",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "toi,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-63",
+          "num": 120,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Fantôme adorable et charmant!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Fantôme",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "adorable",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "et",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "charmant!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-64",
+          "num": 121,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "Il vide la coupe et se trouve métamorphosé en jeune et élégant seigneur. La vision disparait.",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Viens!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Viens!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-65",
+          "num": 122,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Je la reverrai?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Je",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "la",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "reverrai?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-66",
+          "num": 123,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Sans doute.",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Sans",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "doute.",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-67",
+          "num": 124,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Quand?",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Quand?",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-68",
+          "num": 125,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "Aujourd'hui.",
+          "meaning": "",
+          "words": [
+            {
+              "text": "Aujourd'hui.",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-69",
+          "num": 126,
+          "roles": [
+            "faust"
+          ],
+          "speakerLabel": "FAUST",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "C'est bien!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "C'est",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "bien!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "gounod-faust-1-2-70",
+          "num": 127,
+          "roles": [
+            "mephistopheles"
+          ],
+          "speakerLabel": "MÉPHISTOPHÉLÈS",
+          "stageDirection": "",
+          "piece": "N° 4",
+          "pieceId": "N° 4#4",
+          "form": "Дует",
+          "formOriginal": "Duo",
+          "pieceTitle": "Duo",
+          "pieceTitleUk": "Дует",
+          "section": "N° 4 · Дует",
+          "sectionOriginal": "N° 4 · Duo",
+          "isSectionStart": false,
+          "sourceText": "En route!",
+          "meaning": "",
+          "words": [
+            {
+              "text": "En",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "route!",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

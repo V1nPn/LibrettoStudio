@@ -1,0 +1,215 @@
+{
+  "operaId": "gounod-faust",
+  "language": "fr",
+  "speechLang": "fr-FR",
+  "words": {
+    "avant": {
+      "file": "fr/words/avant.mp3",
+      "text": "Avant",
+      "voice": "say:Jacques"
+    },
+    "de": {
+      "file": "fr/words/de.mp3",
+      "text": "de",
+      "voice": "say:Jacques"
+    },
+    "quitter": {
+      "file": "fr/words/quitter.mp3",
+      "text": "quitter",
+      "voice": "say:Jacques"
+    },
+    "ces": {
+      "file": "fr/words/ces.mp3",
+      "text": "ces",
+      "voice": "say:Jacques"
+    },
+    "lieux": {
+      "file": "fr/words/lieux.mp3",
+      "text": "lieux",
+      "voice": "say:Jacques"
+    },
+    "sol": {
+      "file": "fr/words/sol.mp3",
+      "text": "Sol",
+      "voice": "say:Jacques"
+    },
+    "natal": {
+      "file": "fr/words/natal.mp3",
+      "text": "natal",
+      "voice": "say:Jacques"
+    },
+    "mes": {
+      "file": "fr/words/mes.mp3",
+      "text": "mes",
+      "voice": "say:Jacques"
+    },
+    "aïeux": {
+      "file": "fr/words/aieux.mp3",
+      "text": "aïeux",
+      "voice": "say:Jacques"
+    },
+    "a": {
+      "file": "fr/words/a.mp3",
+      "text": "A",
+      "voice": "say:Jacques"
+    },
+    "toi": {
+      "file": "fr/words/toi.mp3",
+      "text": "toi",
+      "voice": "say:Jacques"
+    },
+    "seigneur": {
+      "file": "fr/words/seigneur.mp3",
+      "text": "seigneur",
+      "voice": "say:Jacques"
+    },
+    "et": {
+      "file": "fr/words/et.mp3",
+      "text": "et",
+      "voice": "say:Jacques"
+    },
+    "roi": {
+      "file": "fr/words/roi.mp3",
+      "text": "Roi",
+      "voice": "say:Jacques"
+    },
+    "des": {
+      "file": "fr/words/des.mp3",
+      "text": "des",
+      "voice": "say:Jacques"
+    },
+    "cieux": {
+      "file": "fr/words/cieux.mp3",
+      "text": "cieux",
+      "voice": "say:Jacques"
+    },
+    "ma": {
+      "file": "fr/words/ma.mp3",
+      "text": "Ma",
+      "voice": "say:Jacques"
+    },
+    "sœur": {
+      "file": "fr/words/soeur.mp3",
+      "text": "sœur",
+      "voice": "say:Jacques"
+    },
+    "je": {
+      "file": "fr/words/je.mp3",
+      "text": "je",
+      "voice": "say:Jacques"
+    },
+    "confie": {
+      "file": "fr/words/confie.mp3",
+      "text": "confie",
+      "voice": "say:Jacques"
+    },
+    "daigne": {
+      "file": "fr/words/daigne.mp3",
+      "text": "Daigne",
+      "voice": "say:Jacques"
+    },
+    "tout": {
+      "file": "fr/words/tout.mp3",
+      "text": "tout",
+      "voice": "say:Jacques"
+    },
+    "danger": {
+      "file": "fr/words/danger.mp3",
+      "text": "danger",
+      "voice": "say:Jacques"
+    },
+    "toujours": {
+      "file": "fr/words/toujours.mp3",
+      "text": "Toujours",
+      "voice": "say:Jacques"
+    },
+    "la": {
+      "file": "fr/words/la.mp3",
+      "text": "la",
+      "voice": "say:Jacques"
+    },
+    "protéger": {
+      "file": "fr/words/proteger.mp3",
+      "text": "protéger",
+      "voice": "say:Jacques"
+    },
+    "cette": {
+      "file": "fr/words/cette.mp3",
+      "text": "Cette",
+      "voice": "say:Jacques"
+    },
+    "si": {
+      "file": "fr/words/si.mp3",
+      "text": "si",
+      "voice": "say:Jacques"
+    },
+    "cherie": {
+      "file": "fr/words/cherie.mp3",
+      "text": "cherie",
+      "voice": "say:Jacques"
+    },
+    "délivré": {
+      "file": "fr/words/delivre.mp3",
+      "text": "Délivré",
+      "voice": "say:Jacques"
+    },
+    "d'une": {
+      "file": "fr/words/d-une.mp3",
+      "text": "d'une",
+      "voice": "say:Jacques"
+    },
+    "triste": {
+      "file": "fr/words/triste.mp3",
+      "text": "triste",
+      "voice": "say:Jacques"
+    },
+    "pensée": {
+      "file": "fr/words/pensee.mp3",
+      "text": "pensée",
+      "voice": "say:Jacques"
+    },
+    "j'irai": {
+      "file": "fr/words/j-irai.mp3",
+      "text": "J'irai",
+      "voice": "say:Jacques"
+    },
+    "chercher": {
+      "file": "fr/words/chercher.mp3",
+      "text": "chercher",
+      "voice": "say:Jacques"
+    },
+    "gloire": {
+      "file": "fr/words/gloire.mp3",
+      "text": "gloire",
+      "voice": "say:Jacques"
+    },
+    "au": {
+      "file": "fr/words/au.mp3",
+      "text": "au",
+      "voice": "say:Jacques"
+    },
+    "seins": {
+      "file": "fr/words/seins.mp3",
+      "text": "seins",
+      "voice": "say:Jacques"
+    },
+    "ennemis": {
+      "file": "fr/words/ennemis.mp3",
+      "text": "ennemis",
+      "voice": "say:Jacques"
+    },
+    "le": {
+      "file": "fr/words/le.mp3",
+      "text": "Le",
+      "voice": "say:Jacques"
+    }
+  },
+  "arias": {
+    "faust-valentin-avant-de-quitter": {
+      "file": "fr/arias/faust-valentin-avant-de-quitter.mp3",
+      "title": "Avant de quitter ces lieux",
+      "voice": "say:Jacques"
+    }
+  },
+  "generatedAt": "2026-12-11T01:44:20"
+}

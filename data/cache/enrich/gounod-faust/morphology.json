@@ -1,0 +1,7537 @@
+{
+  "de": {
+    "lemma": "de",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "la": {
+    "lemma": "le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "et": {
+    "lemma": "et",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "le": {
+    "lemma": "le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "que": {
+    "lemma": "que",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "vous": {
+    "lemma": "vous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "je": {
+    "lemma": "je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "nous": {
+    "lemma": "nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "à": {
+    "lemma": "à",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "a": {
+    "lemma": "avoir",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "en": {
+    "lemma": "en",
+    "pos": "займенник",
+    "note": ""
+  },
+  "mon": {
+    "lemma": "mon",
+    "pos": "артикль",
+    "note": ""
+  },
+  "pour": {
+    "lemma": "pour",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "qui": {
+    "lemma": "qui",
+    "pos": "займенник",
+    "note": ""
+  },
+  "des": {
+    "lemma": "de + les",
+    "pos": "злитий артикль",
+    "note": "Злита форма."
+  },
+  "un": {
+    "lemma": "un",
+    "pos": "артикль",
+    "note": ""
+  },
+  "ces": {
+    "lemma": "ce",
+    "pos": "артикль",
+    "note": ""
+  },
+  "les": {
+    "lemma": "le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "ne": {
+    "lemma": "ne",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "pas": {
+    "lemma": "pas",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "ma": {
+    "lemma": "mon",
+    "pos": "артикль",
+    "note": ""
+  },
+  "marguerite": {
+    "lemma": "marguerit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "plus": {
+    "lemma": "plus",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "sur": {
+    "lemma": "sur",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "bien": {
+    "lemma": "bien",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "dans": {
+    "lemma": "dans",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "me": {
+    "lemma": "me",
+    "pos": "займенник",
+    "note": ""
+  },
+  "se": {
+    "lemma": "se",
+    "pos": "займенник",
+    "note": ""
+  },
+  "au": {
+    "lemma": "à + le",
+    "pos": "злитий прийменник",
+    "note": "Злита форма."
+  },
+  "belle": {
+    "lemma": "bel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "c'est": {
+    "lemma": "ce + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «c» перед голосним."
+  },
+  "cieux": {
+    "lemma": "ciel",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "eh": {
+    "lemma": "eh",
+    "pos": "вигук",
+    "note": ""
+  },
+  "non": {
+    "lemma": "non",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "roi": {
+    "lemma": "roi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sœur": {
+    "lemma": "sœur",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "toujours": {
+    "lemma": "toujours",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "tout": {
+    "lemma": "tout",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "ah": {
+    "lemma": "ah",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "ami": {
+    "lemma": "ami",
+    "pos": "іменник",
+    "note": ""
+  },
+  "amis": {
+    "lemma": "ami",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bal": {
+    "lemma": "bal",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "brise": {
+    "lemma": "bris",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ce": {
+    "lemma": "ce",
+    "pos": "артикль",
+    "note": ""
+  },
+  "conduit": {
+    "lemma": "conduire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "donc": {
+    "lemma": "donc",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "elle": {
+    "lemma": "lui",
+    "pos": "займенник",
+    "note": ""
+  },
+  "entraîne": {
+    "lemma": "entraîn",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "est": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "gloire": {
+    "lemma": "gloir",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mes": {
+    "lemma": "mon",
+    "pos": "артикль",
+    "note": ""
+  },
+  "moi": {
+    "lemma": "moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "nos": {
+    "lemma": "notre",
+    "pos": "артикль",
+    "note": ""
+  },
+  "o": {
+    "lemma": "o",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "ou": {
+    "lemma": "ou",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "par": {
+    "lemma": "par",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "sa": {
+    "lemma": "son",
+    "pos": "артикль",
+    "note": ""
+  },
+  "sans": {
+    "lemma": "sans",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "satan": {
+    "lemma": "satan",
+    "pos": "іменник",
+    "note": ""
+  },
+  "seigneur": {
+    "lemma": "seigneur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vin": {
+    "lemma": "vin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bière": {
+    "lemma": "bière",
+    "pos": "іменник",
+    "note": ""
+  },
+  "verre": {
+    "lemma": "verre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soit": {
+    "lemma": "être",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "plein": {
+    "lemma": "plein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "vergogne": {
+    "lemma": "vergogne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "coup": {
+    "lemma": "coup",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ivrogne": {
+    "lemma": "ivrogne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "boit": {
+    "lemma": "boit",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "jeune": {
+    "lemma": "jeune",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "adepte": {
+    "lemma": "adepte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "du": {
+    "lemma": "de + le",
+    "pos": "злитий прийменник",
+    "note": "Злита форма."
+  },
+  "tonneau": {
+    "lemma": "tonneau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'en": {
+    "lemma": "ne + en",
+    "pos": "займенник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "excepte": {
+    "lemma": "excepte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'eau": {
+    "lemma": "le / la + eau",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "ta": {
+    "lemma": "ton",
+    "pos": "займенник",
+    "note": ""
+  },
+  "tes": {
+    "lemma": "tes",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "amours": {
+    "lemma": "amour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soient": {
+    "lemma": "être",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "boire": {
+    "lemma": "boire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "filles": {
+    "lemma": "fille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "forteresses": {
+    "lemma": "forteresse",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "morbleu": {
+    "lemma": "morbleu",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "vieux": {
+    "lemma": "vieux",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "burgs": {
+    "lemma": "burg",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jeunes": {
+    "lemma": "jeune",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "maîtresses": {
+    "lemma": "maîtresse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sont": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "jeu": {
+    "lemma": "jeu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "celui": {
+    "lemma": "celui",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sait": {
+    "lemma": "savoir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "s'y": {
+    "lemma": "se + y",
+    "pos": "займенник",
+    "note": "Елізія «s» перед голосним."
+  },
+  "prendre": {
+    "lemma": "prendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "trop": {
+    "lemma": "trop",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "façon": {
+    "lemma": "façon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "oblige": {
+    "lemma": "oblige",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rendre": {
+    "lemma": "rendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "payant": {
+    "lemma": "payer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rançon": {
+    "lemma": "rançon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "aux": {
+    "lemma": "à + les",
+    "pos": "злитий прийменник",
+    "note": "Злита форма."
+  },
+  "jours": {
+    "lemma": "jour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dimanche": {
+    "lemma": "dimanche",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fête": {
+    "lemma": "fête",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'aime": {
+    "lemma": "je + aimer",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "parler": {
+    "lemma": "parler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "guerre": {
+    "lemma": "guerre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "combats": {
+    "lemma": "combat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tandis": {
+    "lemma": "tandis",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "peuples": {
+    "lemma": "peuple",
+    "pos": "іменник",
+    "note": ""
+  },
+  "là-bas": {
+    "lemma": "là + bas",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "cassent": {
+    "lemma": "casser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tête": {
+    "lemma": "tête",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vais": {
+    "lemma": "aller",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "m'asseoir": {
+    "lemma": "me + asseoir",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "coteaux": {
+    "lemma": "coteau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voisins": {
+    "lemma": "voisin",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "rivière": {
+    "lemma": "rivière",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vois": {
+    "lemma": "voir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "passer": {
+    "lemma": "passer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bateaux": {
+    "lemma": "bateau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vidant": {
+    "lemma": "vider",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "voyez": {
+    "lemma": "voyez",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "hardis": {
+    "lemma": "hardi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "compères": {
+    "lemma": "compère",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "viennent": {
+    "lemma": "venir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "soyons": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "sévères": {
+    "lemma": "sévère",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "retardons": {
+    "lemma": "retardon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mines": {
+    "lemma": "mine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gaillardes": {
+    "lemma": "gaillard",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "airs": {
+    "lemma": "air",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "vainqueurs": {
+    "lemma": "vainqueur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gardes": {
+    "lemma": "garde",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tenons": {
+    "lemma": "tenon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cœurs": {
+    "lemma": "cœur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "après": {
+    "lemma": "après",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "donzelles": {
+    "lemma": "donzelle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "courir": {
+    "lemma": "courir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "messieurs": {
+    "lemma": "monsieur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sommes": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "aussi": {
+    "lemma": "aussi",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "qu'elles": {
+    "lemma": "que + lui",
+    "pos": "займенник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "sinon": {
+    "lemma": "sinon",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "beaucoup": {
+    "lemma": "beaucoup",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "mieux": {
+    "lemma": "mieux",
+    "pos": "прислівник",
+    "note": "Уточнено вручну."
+  },
+  "sainte": {
+    "lemma": "saint",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "médaille": {
+    "lemma": "médaill",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "viens": {
+    "lemma": "venir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "jour": {
+    "lemma": "jour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bataille": {
+    "lemma": "bataille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "écarter": {
+    "lemma": "écarter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "mort": {
+    "lemma": "mort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "reste": {
+    "lemma": "reste",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "là": {
+    "lemma": "là",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "cœur": {
+    "lemma": "cœur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voici": {
+    "lemma": "voici",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "valentin": {
+    "lemma": "valentin",
+    "pos": "власна назва",
+    "note": "Уточнено вручну."
+  },
+  "cherche": {
+    "lemma": "cherche",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "doute": {
+    "lemma": "doute",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dernier": {
+    "lemma": "dernier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mettons-nous": {
+    "lemma": "mettons + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "route": {
+    "lemma": "route",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'as-tu": {
+    "lemma": "que + tu",
+    "pos": "прислівник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "quels": {
+    "lemma": "quel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "regrets": {
+    "lemma": "regret",
+    "pos": "іменник",
+    "note": ""
+  },
+  "attristent": {
+    "lemma": "attrister",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "adieux": {
+    "lemma": "adieu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "comme": {
+    "lemma": "comme",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "longtemps": {
+    "lemma": "longtemps",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "quitter": {
+    "lemma": "quitter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lieux": {
+    "lemma": "lieu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'y": {
+    "lemma": "je + y",
+    "pos": "займенник",
+    "note": "Елізія «j» перед голосним."
+  },
+  "laisse": {
+    "lemma": "laisse",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "veiller": {
+    "lemma": "veiller",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "mère": {
+    "lemma": "mère",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "n'est": {
+    "lemma": "ne + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "d'un": {
+    "lemma": "de + un",
+    "pos": "артикль",
+    "note": "Елізія «d» перед голосним."
+  },
+  "fidèle": {
+    "lemma": "fidèle",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "saura": {
+    "lemma": "saura",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "te": {
+    "lemma": "te",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "remplacer": {
+    "lemma": "remplacer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ses": {
+    "lemma": "son",
+    "pos": "артикль",
+    "note": ""
+  },
+  "côtés": {
+    "lemma": "côté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "merci": {
+    "lemma": "merci",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tu": {
+    "lemma": "tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "peux": {
+    "lemma": "pouvoir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "compter": {
+    "lemma": "compter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "compte": {
+    "lemma": "compte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "avant": {
+    "lemma": "avant",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "sol": {
+    "lemma": "sol",
+    "pos": "артикль",
+    "note": ""
+  },
+  "natal": {
+    "lemma": "natal",
+    "pos": "іменник",
+    "note": ""
+  },
+  "aïeux": {
+    "lemma": "aïeul",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "toi": {
+    "lemma": "toi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "confie": {
+    "lemma": "confier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "daigne": {
+    "lemma": "daigne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "danger": {
+    "lemma": "danger",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "protéger": {
+    "lemma": "protéger",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "cette": {
+    "lemma": "ce",
+    "pos": "артикль",
+    "note": ""
+  },
+  "si": {
+    "lemma": "si",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "cherie": {
+    "lemma": "cherie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "délivré": {
+    "lemma": "délivré",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "d'une": {
+    "lemma": "de + un",
+    "pos": "артикль",
+    "note": "Елізія «d» перед голосним."
+  },
+  "triste": {
+    "lemma": "triste",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pensée": {
+    "lemma": "penser",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "j'irai": {
+    "lemma": "je + aller",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "chercher": {
+    "lemma": "chercher",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "seins": {
+    "lemma": "sein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ennemis": {
+    "lemma": "ennemi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "premier": {
+    "lemma": "premier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "brave": {
+    "lemma": "brave",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fort": {
+    "lemma": "fort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mêlée": {
+    "lemma": "mêlée",
+    "pos": "іменник",
+    "note": ""
+  },
+  "combattre": {
+    "lemma": "combattre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pays": {
+    "lemma": "pays",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vers": {
+    "lemma": "vers",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "lui": {
+    "lemma": "luire",
+    "pos": "займенник",
+    "note": ""
+  },
+  "dieu": {
+    "lemma": "dieu",
+    "pos": "власна назва",
+    "note": "Уточнено вручну."
+  },
+  "rappelle": {
+    "lemma": "rappeler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "veillerai": {
+    "lemma": "veiller",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "jette": {
+    "lemma": "jette",
+    "pos": "іменник",
+    "note": ""
+  },
+  "yeux": {
+    "lemma": "œil",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "protège": {
+    "lemma": "protéger",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "allons": {
+    "lemma": "allon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "point": {
+    "lemma": "point",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vaines": {
+    "lemma": "vaine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "alarmes": {
+    "lemma": "alarme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bon": {
+    "lemma": "bon",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "melons": {
+    "lemma": "meler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "larmes": {
+    "lemma": "larme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "buvons": {
+    "lemma": "buvon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trinquons": {
+    "lemma": "trinquon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'un": {
+    "lemma": "que + un",
+    "pos": "артикль",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "joyeux": {
+    "lemma": "joyeux",
+    "pos": "іменник",
+    "note": ""
+  },
+  "refrain": {
+    "lemma": "refrain",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mette": {
+    "lemma": "mettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "train": {
+    "lemma": "train",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rat": {
+    "lemma": "rat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "poltron": {
+    "lemma": "poltron",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laid": {
+    "lemma": "laid",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "beau": {
+    "lemma": "beau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "logeait": {
+    "lemma": "loger",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fond": {
+    "lemma": "fond",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cave": {
+    "lemma": "cave",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sous": {
+    "lemma": "sou",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "chat": {
+    "lemma": "chat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pardon": {
+    "lemma": "pardon",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "hein": {
+    "lemma": "hein",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "parmi": {
+    "lemma": "parmi",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "grâce": {
+    "lemma": "grâce",
+    "pos": "іменник",
+    "note": ""
+  },
+  "permettez-moi": {
+    "lemma": "permettez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "place": {
+    "lemma": "place",
+    "pos": "іменник",
+    "note": ""
+  },
+  "votre": {
+    "lemma": "votre",
+    "pos": "артикль",
+    "note": ""
+  },
+  "d'abord": {
+    "lemma": "de + abord",
+    "pos": "прислівник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "achève": {
+    "lemma": "achever",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chanson": {
+    "lemma": "chanson",
+    "pos": "іменник",
+    "note": ""
+  },
+  "promets": {
+    "lemma": "promet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "plusieurs": {
+    "lemma": "plusieurs",
+    "pos": "артикль",
+    "note": ""
+  },
+  "une": {
+    "lemma": "un",
+    "pos": "артикль",
+    "note": ""
+  },
+  "seule": {
+    "lemma": "seul",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "suffit": {
+    "lemma": "suffit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pourvu": {
+    "lemma": "pourvoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "quelle": {
+    "lemma": "quel",
+    "pos": "артикль",
+    "note": ""
+  },
+  "bonne": {
+    "lemma": "bon",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ferai": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "n'ennuyer": {
+    "lemma": "ne + ennuyer",
+    "pos": "дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "personne": {
+    "lemma": "personne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "veau": {
+    "lemma": "veau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'or": {
+    "lemma": "de + or",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "debout": {
+    "lemma": "debout",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "on": {
+    "lemma": "on",
+    "pos": "займенник",
+    "note": ""
+  },
+  "encense": {
+    "lemma": "encenser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "puissance": {
+    "lemma": "puissance",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bout": {
+    "lemma": "bout",
+    "pos": "іменник",
+    "note": ""
+  },
+  "monde": {
+    "lemma": "monde",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'autre": {
+    "lemma": "le / la + autre",
+    "pos": "займенник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "fêter": {
+    "lemma": "fêter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'infâme": {
+    "lemma": "le / la + infâme",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "idole": {
+    "lemma": "idol",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "confondus": {
+    "lemma": "confondre",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "bruit": {
+    "lemma": "bruit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sombre": {
+    "lemma": "sombre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "écus": {
+    "lemma": "écu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dansent": {
+    "lemma": "dansent",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "ronde": {
+    "lemma": "ronde",
+    "pos": "іменник",
+    "note": ""
+  },
+  "folle": {
+    "lemma": "fou",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "autour": {
+    "lemma": "autour",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "son": {
+    "lemma": "son",
+    "pos": "артикль",
+    "note": ""
+  },
+  "piédestal": {
+    "lemma": "piédestal",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vainquer": {
+    "lemma": "vainquer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dieux": {
+    "lemma": "dieu",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "dérisoire": {
+    "lemma": "dérisoire",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "monstre": {
+    "lemma": "monstre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "abjecte": {
+    "lemma": "abjecte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "insulte": {
+    "lemma": "insult",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "il": {
+    "lemma": "il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "contemple": {
+    "lemma": "contemple",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ô": {
+    "lemma": "ö",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rage": {
+    "lemma": "rage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "étrange": {
+    "lemma": "étrange",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pieds": {
+    "lemma": "pied",
+    "pos": "іменник",
+    "note": ""
+  },
+  "genre": {
+    "lemma": "genre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "humain": {
+    "lemma": "humain",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ruant": {
+    "lemma": "ruer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fer": {
+    "lemma": "fer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "main": {
+    "lemma": "main",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sang": {
+    "lemma": "sang",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fange": {
+    "lemma": "fange",
+    "pos": "іменник",
+    "note": ""
+  },
+  "où": {
+    "lemma": "où",
+    "pos": "займенник",
+    "note": ""
+  },
+  "brille": {
+    "lemma": "brill",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'ardent": {
+    "lemma": "le / la + ardent",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "métal": {
+    "lemma": "métal",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "singulier": {
+    "lemma": "singulier",
+    "pos": "іменник",
+    "note": ""
+  },
+  "personnage": {
+    "lemma": "personnage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ferez-vous": {
+    "lemma": "ferez + -vou",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'honneur": {
+    "lemma": "le / la + honneur",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "trinquer": {
+    "lemma": "trinquer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "avec": {
+    "lemma": "avec",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "volontiers": {
+    "lemma": "volontiers",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "m'attriste": {
+    "lemma": "me + attrister",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "ligne": {
+    "lemma": "ligne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fâcheux": {
+    "lemma": "fâcheux",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "présage": {
+    "lemma": "présag",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ferez": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tuer": {
+    "lemma": "tuer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "montant": {
+    "lemma": "montant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'assaut": {
+    "lemma": "le / la + assaut",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "êtes": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "sorcier": {
+    "lemma": "sorcier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "juste": {
+    "lemma": "juste",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "autant": {
+    "lemma": "autant",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "qu'il": {
+    "lemma": "que + il",
+    "pos": "займенник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "faut": {
+    "lemma": "falloir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lire": {
+    "lemma": "lire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ciel": {
+    "lemma": "ciel",
+    "pos": "іменник",
+    "note": ""
+  },
+  "condamne": {
+    "lemma": "condamner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "toucher": {
+    "lemma": "toucher",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fleur": {
+    "lemma": "fleur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'elle": {
+    "lemma": "que + lui",
+    "pos": "займенник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "fane": {
+    "lemma": "fane",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bouquets": {
+    "lemma": "bouquet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dit": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "nom": {
+    "lemma": "nom",
+    "pos": "іменник",
+    "note": ""
+  },
+  "prenez": {
+    "lemma": "prenez",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "garde": {
+    "lemma": "garde",
+    "pos": "іменник",
+    "note": ""
+  },
+  "quelqu'un": {
+    "lemma": "quelqu' + un",
+    "pos": "артикль",
+    "note": ""
+  },
+  "sais": {
+    "lemma": "savoir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "santé": {
+    "lemma": "santé",
+    "pos": "іменник",
+    "note": ""
+  },
+  "peuh": {
+    "lemma": "peuh",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "ton": {
+    "lemma": "ton",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mauvais": {
+    "lemma": "mauver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "offrir": {
+    "lemma": "offrir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "holà": {
+    "lemma": "holà",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bacchus": {
+    "lemma": "bacchus",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "approchez-vous": {
+    "lemma": "approchez + -vous",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "chacun": {
+    "lemma": "chacun",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sera": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "servi": {
+    "lemma": "servir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "selon": {
+    "lemma": "selon",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "goûts": {
+    "lemma": "goût",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'heure": {
+    "lemma": "le / la + heure",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "portiez": {
+    "lemma": "porter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "assez": {
+    "lemma": "assez",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "fais": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "taire": {
+    "lemma": "taire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'instant": {
+    "lemma": "le / la + instant",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "meure": {
+    "lemma": "mourir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pourquoi": {
+    "lemma": "pourquoi",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "trembler": {
+    "lemma": "trembler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "menacez": {
+    "lemma": "menacez",
+    "pos": "іменник",
+    "note": ""
+  },
+  "surprise": {
+    "lemma": "surprise",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'enfer": {
+    "lemma": "le / la + enfer",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "vient": {
+    "lemma": "venir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "émousser": {
+    "lemma": "émousser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "armes": {
+    "lemma": "arme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pouvons": {
+    "lemma": "pouvoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "repousser": {
+    "lemma": "repousser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "charmes": {
+    "lemma": "charme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mais": {
+    "lemma": "mais",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "puisque": {
+    "lemma": "puisque",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "brises": {
+    "lemma": "brise",
+    "pos": "іменник",
+    "note": ""
+  },
+  "regarde": {
+    "lemma": "regarde",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "croix": {
+    "lemma": "croix",
+    "pos": "іменник",
+    "note": ""
+  },
+  "retrouverons": {
+    "lemma": "retrouver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "serviteur": {
+    "lemma": "serviteur",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "rien": {
+    "lemma": "rien",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "deux": {
+    "lemma": "deux",
+    "pos": "займенник",
+    "note": ""
+  },
+  "cher": {
+    "lemma": "cher",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "docteur": {
+    "lemma": "docteur",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "qu'attendez-vous": {
+    "lemma": "que + -vous",
+    "pos": "елізія",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "commencerai-je": {
+    "lemma": "commencerai + -je",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "cache": {
+    "lemma": "cache",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "enfant": {
+    "lemma": "enfant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "art": {
+    "lemma": "art",
+    "pos": "пунктуація",
+    "note": ""
+  },
+  "m'a": {
+    "lemma": "me + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "fait": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "voir": {
+    "lemma": "voir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "est-ce": {
+    "lemma": "est + -ce",
+    "pos": "займенник",
+    "note": ""
+  },
+  "vain": {
+    "lemma": "vain",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sortilège": {
+    "lemma": "sortilège",
+    "pos": "іменник",
+    "note": ""
+  },
+  "contre": {
+    "lemma": "contre",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "vertu": {
+    "lemma": "vertu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "même": {
+    "lemma": "même",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "dèfend": {
+    "lemma": "dèfend",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'importe": {
+    "lemma": "que + importe",
+    "pos": "іменник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "veux": {
+    "lemma": "vouloir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "conduit-moi": {
+    "lemma": "conduit + -moi",
+    "pos": "слово",
+    "note": ""
+  },
+  "sépare": {
+    "lemma": "séparer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tiens": {
+    "lemma": "tenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "nouvel": {
+    "lemma": "nouveau",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "emploi": {
+    "lemma": "emploi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laisser": {
+    "lemma": "laisser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "douter": {
+    "lemma": "douter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "instant": {
+    "lemma": "instant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "zèle": {
+    "lemma": "zèle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "attendons": {
+    "lemma": "attendon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ici": {
+    "lemma": "ici",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "signal": {
+    "lemma": "signal",
+    "pos": "іменник",
+    "note": ""
+  },
+  "chaste": {
+    "lemma": "chaste",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "va": {
+    "lemma": "aller",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "paraître": {
+    "lemma": "paraître",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vos": {
+    "lemma": "votre",
+    "pos": "артикль",
+    "note": ""
+  },
+  "ainsi": {
+    "lemma": "ainsi",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "légère": {
+    "lemma": "léger",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "soulève": {
+    "lemma": "soulève",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "épais": {
+    "lemma": "épai",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tourbillons": {
+    "lemma": "tourbillon",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "poussière": {
+    "lemma": "poussière",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sillons": {
+    "lemma": "sillon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "valse": {
+    "lemma": "valse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "faites": {
+    "lemma": "faites",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "retentir": {
+    "lemma": "retentir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "plaine": {
+    "lemma": "plaine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'éclat": {
+    "lemma": "le / la + éclat",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "chansons": {
+    "lemma": "chanson",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gentilles": {
+    "lemma": "gentil",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "veux-tu": {
+    "lemma": "veux + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "belles": {
+    "lemma": "bel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "d'entre": {
+    "lemma": "de + entrer",
+    "pos": "прийменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "elles": {
+    "lemma": "lui",
+    "pos": "займенник",
+    "note": ""
+  },
+  "bras": {
+    "lemma": "bra",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "trêve": {
+    "lemma": "trêve",
+    "pos": "іменник",
+    "note": ""
+  },
+  "moqueur": {
+    "lemma": "moqueur",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "rêve": {
+    "lemma": "rêve",
+    "pos": "іменник",
+    "note": ""
+  },
+  "doit": {
+    "lemma": "devoir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "faut-il": {
+    "lemma": "faut + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "qu'une": {
+    "lemma": "que + un",
+    "pos": "артикль",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "fille": {
+    "lemma": "fille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "danser": {
+    "lemma": "danser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "invite": {
+    "lemma": "invite",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "valser": {
+    "lemma": "valser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "aborde-la": {
+    "lemma": "aborde + le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "plaît-il": {
+    "lemma": "plaît + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "maudit": {
+    "lemma": "maudit",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "homme": {
+    "lemma": "homm",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "encor": {
+    "lemma": "encor",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "quoi": {
+    "lemma": "quoi",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "voilà": {
+    "lemma": "voilà",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vraiment": {
+    "lemma": "vraiment",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "permettrez-vous": {
+    "lemma": "permettrez + -vous",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "demoiselle": {
+    "lemma": "demoisell",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "qu'on": {
+    "lemma": "que + on",
+    "pos": "займенник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "offre": {
+    "lemma": "offrir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "faire": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chemin": {
+    "lemma": "chemin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "monsieur": {
+    "lemma": "monsieur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "suis": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "ni": {
+    "lemma": "ni",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "n'ai": {
+    "lemma": "ne + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "besoin": {
+    "lemma": "besoin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "donne": {
+    "lemma": "donne",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "modestie": {
+    "lemma": "modestie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "t'aime": {
+    "lemma": "te + aimer",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "partie": {
+    "lemma": "partie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "repousse": {
+    "lemma": "repousse",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "prêter": {
+    "lemma": "prêter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "secours": {
+    "lemma": "secour",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "qu'est-ce": {
+    "lemma": "que + -ce",
+    "pos": "займенник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "refuse": {
+    "lemma": "refuser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "conduite": {
+    "lemma": "conduite",
+    "pos": "іменник",
+    "note": ""
+  },
+  "valsons": {
+    "lemma": "valson",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jusqu'à": {
+    "lemma": "jusque + à",
+    "pos": "прийменник",
+    "note": "Елізія «jusqu» перед голосним."
+  },
+  "perdre": {
+    "lemma": "perdre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "haleine": {
+    "lemma": "haleine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mourir": {
+    "lemma": "mourir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "plaisir": {
+    "lemma": "plaisir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "terre": {
+    "lemma": "terre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tournoie": {
+    "lemma": "tournoyer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fuit": {
+    "lemma": "fuir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "loin": {
+    "lemma": "loin",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "d'eux": {
+    "lemma": "de + lui",
+    "pos": "займенник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "quel": {
+    "lemma": "quel",
+    "pos": "артикль",
+    "note": ""
+  },
+  "joie": {
+    "lemma": "joie",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tous": {
+    "lemma": "tout",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "j'interroge": {
+    "lemma": "je + interroger",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "ardente": {
+    "lemma": "ardente",
+    "pos": "іменник",
+    "note": ""
+  },
+  "veille": {
+    "lemma": "veille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "nature": {
+    "lemma": "nature",
+    "pos": "іменник",
+    "note": ""
+  },
+  "créateur": {
+    "lemma": "créateur",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "voix": {
+    "lemma": "voix",
+    "pos": "іменник",
+    "note": ""
+  },
+  "glisse": {
+    "lemma": "glisse",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "oreille": {
+    "lemma": "oreille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mot": {
+    "lemma": "mot",
+    "pos": "іменник",
+    "note": ""
+  },
+  "consolateur": {
+    "lemma": "consolateur",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "j'ai": {
+    "lemma": "je + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "langui": {
+    "lemma": "languir",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "solitaire": {
+    "lemma": "solitaire",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "pouvoir": {
+    "lemma": "pouvoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "briser": {
+    "lemma": "briser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lien": {
+    "lemma": "lien",
+    "pos": "іменник",
+    "note": ""
+  },
+  "oui": {
+    "lemma": "oui",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "m'attache": {
+    "lemma": "me + attache",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "encore": {
+    "lemma": "encore",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "pâlit": {
+    "lemma": "pâlit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "devant": {
+    "lemma": "devant",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "l'aube": {
+    "lemma": "le / la + aube",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "nouvelle": {
+    "lemma": "nouveau",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "nuit": {
+    "lemma": "nuit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'évanouit": {
+    "lemma": "se + évanouir",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "luit": {
+    "lemma": "luire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "quand": {
+    "lemma": "quand",
+    "pos": "сполучник",
+    "note": ""
+  },
+  "viendras-tu": {
+    "lemma": "viendras + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "m'abriter": {
+    "lemma": "me + abriter",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "aile": {
+    "lemma": "ail",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "n'allé-je": {
+    "lemma": "ne + je",
+    "pos": "займенник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "salut": {
+    "lemma": "salut",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "matin": {
+    "lemma": "matin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'arrive": {
+    "lemma": "je + arriver",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "terreur": {
+    "lemma": "terreur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "terme": {
+    "lemma": "terme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voyage": {
+    "lemma": "voyage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "breuvage": {
+    "lemma": "breuvage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "seul": {
+    "lemma": "seul",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "maître": {
+    "lemma": "maître",
+    "pos": "іменник",
+    "note": ""
+  },
+  "destin": {
+    "lemma": "destin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "paresseuse": {
+    "lemma": "paresseuse",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sommeille": {
+    "lemma": "sommeiller",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "déjà": {
+    "lemma": "déjà",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "manteau": {
+    "lemma": "manteau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'oiseau": {
+    "lemma": "le / la + oiseau",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "chante": {
+    "lemma": "chant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "folles": {
+    "lemma": "folle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "carressante": {
+    "lemma": "carressant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sourit": {
+    "lemma": "sourire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "moissons": {
+    "lemma": "moisson",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ruisseau": {
+    "lemma": "ruisseau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "murmure": {
+    "lemma": "murmur",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "s'ouvre": {
+    "lemma": "se + ouvrir",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "toute": {
+    "lemma": "tout",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "s'éveille": {
+    "lemma": "se + éveiller",
+    "pos": "елізія",
+    "note": "Елізія «s» перед голосним."
+  },
+  "l'amour": {
+    "lemma": "le / la + amour",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "vains": {
+    "lemma": "vains",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "échos": {
+    "lemma": "écho",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "humaine": {
+    "lemma": "humain",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "passez": {
+    "lemma": "passez",
+    "pos": "іменник",
+    "note": ""
+  },
+  "coupe": {
+    "lemma": "coupe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tant": {
+    "lemma": "tant",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "fois": {
+    "lemma": "fois",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fus": {
+    "lemma": "fu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pleine": {
+    "lemma": "pleine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trembles-tu": {
+    "lemma": "trembles + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "champs": {
+    "lemma": "champ",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'aurore": {
+    "lemma": "le / la + aurore",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "rapelle": {
+    "lemma": "rapelle",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "voit": {
+    "lemma": "voir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "peine": {
+    "lemma": "peine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'hirondelle": {
+    "lemma": "le / la + hirondelle",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "vole": {
+    "lemma": "vol",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "plonge": {
+    "lemma": "plonge",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'aile": {
+    "lemma": "de + aile",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "profondeur": {
+    "lemma": "profondeur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bleu": {
+    "lemma": "bleu",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "temps": {
+    "lemma": "temps",
+    "pos": "іменник",
+    "note": ""
+  },
+  "beni": {
+    "lemma": "beni",
+    "pos": "іменник",
+    "note": ""
+  },
+  "peut-il": {
+    "lemma": "peut + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "rendra-t-il": {
+    "lemma": "rendra + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "jeunesse": {
+    "lemma": "jeunesse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "foi": {
+    "lemma": "foi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "maudites": {
+    "lemma": "maudites",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "soyez": {
+    "lemma": "être",
+    "pos": "слово",
+    "note": ""
+  },
+  "voluptés": {
+    "lemma": "volupté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "humaines": {
+    "lemma": "humain",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "chaînes": {
+    "lemma": "chaîne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "font": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ramper": {
+    "lemma": "ramper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ici-bas": {
+    "lemma": "ici + bas",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "leurre": {
+    "lemma": "leurre",
+    "pos": "слово",
+    "note": ""
+  },
+  "espoir": {
+    "lemma": "espoir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "passe": {
+    "lemma": "passer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rêves": {
+    "lemma": "rêves",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "d'amour": {
+    "lemma": "de + amour",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "bonheur": {
+    "lemma": "bonheur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "science": {
+    "lemma": "science",
+    "pos": "іменник",
+    "note": ""
+  },
+  "prière": {
+    "lemma": "prière",
+    "pos": "іменник",
+    "note": ""
+  },
+  "foit": {
+    "lemma": "foit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "maudite": {
+    "lemma": "maudit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sois-tu": {
+    "lemma": "sois + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "patience": {
+    "lemma": "patience",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'où": {
+    "lemma": "de + où",
+    "pos": "займенник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "suis-je": {
+    "lemma": "suis + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "mis": {
+    "lemma": "mettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "guise": {
+    "lemma": "guise",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "l'épée": {
+    "lemma": "le / la + épée",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "côté": {
+    "lemma": "côté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "plume": {
+    "lemma": "plume",
+    "pos": "іменник",
+    "note": ""
+  },
+  "chapeau": {
+    "lemma": "chapeau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'escarcelle": {
+    "lemma": "le / la + escarcell",
+    "pos": "прикметник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "riche": {
+    "lemma": "riche",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'épaule": {
+    "lemma": "le / la + épaule",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "somme": {
+    "lemma": "somme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vrai": {
+    "lemma": "vrai",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "gentilhomme": {
+    "lemma": "gentilhomme",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "parle": {
+    "lemma": "parle",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "voyons": {
+    "lemma": "voyon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fais-je": {
+    "lemma": "fais + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "peur": {
+    "lemma": "peur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "doutes-tu": {
+    "lemma": "doutes + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "peut-être": {
+    "lemma": "peut-être",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "mets-la": {
+    "lemma": "mets + le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "l'épreuve": {
+    "lemma": "le / la + épreuve",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "va-t'en": {
+    "lemma": "va + en",
+    "pos": "займенник",
+    "note": ""
+  },
+  "fi": {
+    "lemma": "fi",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "reconnaissance": {
+    "lemma": "reconnaissance",
+    "pos": "іменник",
+    "note": ""
+  },
+  "apprends": {
+    "lemma": "apprend",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'avec": {
+    "lemma": "que + avec",
+    "pos": "прийменник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "l'on": {
+    "lemma": "le / la + on",
+    "pos": "займенник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "user": {
+    "lemma": "user",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "d'autre": {
+    "lemma": "de + autre",
+    "pos": "прикметник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "sorte": {
+    "lemma": "sorte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'était": {
+    "lemma": "ne + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "l'appeler": {
+    "lemma": "le / la + appeler",
+    "pos": "дієслово",
+    "note": "Елізія «l» перед голосним."
+  },
+  "mettre": {
+    "lemma": "mettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ensuite": {
+    "lemma": "ensuite",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "porte": {
+    "lemma": "porte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "peux-tu": {
+    "lemma": "peux + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "dis-moi": {
+    "lemma": "dis + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "l'or": {
+    "lemma": "le / la + or",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "ferai-je": {
+    "lemma": "ferai + -je",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "richesse": {
+    "lemma": "richesse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bât": {
+    "lemma": "bât",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "blesse": {
+    "lemma": "blesse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trésor": {
+    "lemma": "trésor",
+    "pos": "іменник",
+    "note": ""
+  },
+  "contient": {
+    "lemma": "contenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "plaisirs": {
+    "lemma": "plaisir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "leurs": {
+    "lemma": "leur",
+    "pos": "артикль",
+    "note": ""
+  },
+  "caresses": {
+    "lemma": "caresse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "désirs": {
+    "lemma": "désir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'énergie": {
+    "lemma": "le / la + énergie",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "instincts": {
+    "lemma": "instinct",
+    "pos": "іменник",
+    "note": ""
+  },
+  "puissants": {
+    "lemma": "puissant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "orgie": {
+    "lemma": "orgie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sens": {
+    "lemma": "sentir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ivresse": {
+    "lemma": "ivress",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "puis": {
+    "lemma": "pouvoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "contenter": {
+    "lemma": "contenter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "caprice": {
+    "lemma": "caprice",
+    "pos": "іменник",
+    "note": ""
+  },
+  "donnerai-je": {
+    "lemma": "donnerai + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "retour": {
+    "lemma": "retour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "presque": {
+    "lemma": "presque",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "service": {
+    "lemma": "service",
+    "pos": "іменник",
+    "note": ""
+  },
+  "seras": {
+    "lemma": "sera",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mien": {
+    "lemma": "mien",
+    "pos": "іменник",
+    "note": ""
+  },
+  "signe": {
+    "lemma": "signe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tremble": {
+    "lemma": "trembl",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "décider": {
+    "lemma": "décider",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "t'appelle": {
+    "lemma": "te + appeler",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "ose": {
+    "lemma": "ose",
+    "pos": "іменник",
+    "note": ""
+  },
+  "regarder": {
+    "lemma": "regarder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "merveille": {
+    "lemma": "merveill",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "t'en": {
+    "lemma": "te + en",
+    "pos": "займенник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "semble": {
+    "lemma": "semble",
+    "pos": "іменник",
+    "note": ""
+  },
+  "maintenant": {
+    "lemma": "maintenant",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "convie": {
+    "lemma": "convier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vider": {
+    "lemma": "vider",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fume": {
+    "lemma": "fumer",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "bouillonnant": {
+    "lemma": "bouillonner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "poison": {
+    "lemma": "poison",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vie": {
+    "lemma": "vie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fantôme": {
+    "lemma": "fantôme",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "adorable": {
+    "lemma": "adorable",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "charmant": {
+    "lemma": "charmant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "reverrai": {
+    "lemma": "reverrai",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "aujourd'hui": {
+    "lemma": "aujourd'hui",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "faites-lui": {
+    "lemma": "faites + luire",
+    "pos": "займенник",
+    "note": ""
+  },
+  "aveux": {
+    "lemma": "aveux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "portez": {
+    "lemma": "porter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vœux": {
+    "lemma": "vœu",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "fleurs": {
+    "lemma": "fleur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "écloses": {
+    "lemma": "éclose",
+    "pos": "іменник",
+    "note": ""
+  },
+  "près": {
+    "lemma": "près",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "d'elle": {
+    "lemma": "de + lui",
+    "pos": "займенник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "dites-lui": {
+    "lemma": "dites + luire",
+    "pos": "займенник",
+    "note": ""
+  },
+  "languit": {
+    "lemma": "languit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "révélez": {
+    "lemma": "révéler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "âme": {
+    "lemma": "âm",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "secret": {
+    "lemma": "secret",
+    "pos": "іменник",
+    "note": ""
+  },
+  "flamme": {
+    "lemma": "flamme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'exhale": {
+    "lemma": "se + exhaler",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "parfums": {
+    "lemma": "parfums",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "doux": {
+    "lemma": "dou",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fanée": {
+    "lemma": "fanée",
+    "pos": "іменник",
+    "note": ""
+  },
+  "porté": {
+    "lemma": "porter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "malheur": {
+    "lemma": "malheur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trempais": {
+    "lemma": "tremper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "doigts": {
+    "lemma": "doigt",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bénite": {
+    "lemma": "bénit",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chaque": {
+    "lemma": "chaque",
+    "pos": "артикль",
+    "note": ""
+  },
+  "soir": {
+    "lemma": "soir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "prier": {
+    "lemma": "prier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "vite": {
+    "lemma": "vite",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "fanent": {
+    "lemma": "faner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ris": {
+    "lemma": "rire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "parlez": {
+    "lemma": "parler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "puisse": {
+    "lemma": "pouvoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "connaître": {
+    "lemma": "connaître",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'émoi": {
+    "lemma": "le / la + émoi",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "naître": {
+    "lemma": "naître",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dont": {
+    "lemma": "dont",
+    "pos": "займенник",
+    "note": ""
+  },
+  "troublé": {
+    "lemma": "troubler",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "n'a": {
+    "lemma": "ne + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "parlé": {
+    "lemma": "parler",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'effarouche": {
+    "lemma": "le / la + effarouche",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "bouche": {
+    "lemma": "bouche",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sache": {
+    "lemma": "sache",
+    "pos": "іменник",
+    "note": ""
+  },
+  "moins": {
+    "lemma": "moins",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "déposer": {
+    "lemma": "déposer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "baiser": {
+    "lemma": "baiser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "suivez-moi": {
+    "lemma": "suivez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "regardes-tu": {
+    "lemma": "regardes + tu",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "siebel": {
+    "lemma": "siebel",
+    "pos": "власна назва",
+    "note": "Уточнено вручну."
+  },
+  "rival": {
+    "lemma": "rival",
+    "pos": "іменник",
+    "note": ""
+  },
+  "chut": {
+    "lemma": "chut",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voila": {
+    "lemma": "voila",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bouquet": {
+    "lemma": "bouquet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'est-il": {
+    "lemma": "ne + il",
+    "pos": "займенник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "victoire": {
+    "lemma": "victoire",
+    "pos": "іменник",
+    "note": ""
+  },
+  "raconterai": {
+    "lemma": "raconter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "demain": {
+    "lemma": "demain",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "l'histoire": {
+    "lemma": "le / la + histoire",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "veut": {
+    "lemma": "vouloir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "savoir": {
+    "lemma": "savoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dira": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "séducteur": {
+    "lemma": "séducteur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "attendez-moi": {
+    "lemma": "attendez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "tenir": {
+    "lemma": "tenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "compagnie": {
+    "lemma": "compagnie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "élève": {
+    "lemma": "élève",
+    "pos": "іменник",
+    "note": ""
+  },
+  "merveilleux": {
+    "lemma": "merveilleux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ceux": {
+    "lemma": "celui",
+    "pos": "займенник",
+    "note": ""
+  },
+  "j'óbéis": {
+    "lemma": "je + óbéis",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "daignez": {
+    "lemma": "daigner",
+    "pos": "займенник",
+    "note": ""
+  },
+  "m'attendre": {
+    "lemma": "me + attendre",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "trouble": {
+    "lemma": "trouble",
+    "pos": "іменник",
+    "note": ""
+  },
+  "inconnu": {
+    "lemma": "inconnu",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "pénètre": {
+    "lemma": "pénétrer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "s'emparer": {
+    "lemma": "se + emparer",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "être": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "demeure": {
+    "lemma": "demeure",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pure": {
+    "lemma": "pur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "devine": {
+    "lemma": "devine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "présence": {
+    "lemma": "présence",
+    "pos": "іменник",
+    "note": ""
+  },
+  "innocente": {
+    "lemma": "innocent",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "pauvreté": {
+    "lemma": "pauvreté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "réduit": {
+    "lemma": "réduit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "félicité": {
+    "lemma": "félicité",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fis": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "grandi": {
+    "lemma": "grandi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dormi": {
+    "lemma": "dormir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "enveloppant": {
+    "lemma": "envelopper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "amour": {
+    "lemma": "amour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "épanouir": {
+    "lemma": "épanouir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fêmme": {
+    "lemma": "fêmme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cet": {
+    "lemma": "ce",
+    "pos": "артикль",
+    "note": ""
+  },
+  "ange": {
+    "lemma": "ange",
+    "pos": "іменник",
+    "note": ""
+  },
+  "divine": {
+    "lemma": "divin",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "alerte": {
+    "lemma": "alerte",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "l'emporte": {
+    "lemma": "le / la + emporter",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "l'écrin": {
+    "lemma": "le / la + écrin",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "consens": {
+    "lemma": "consentir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fuyons": {
+    "lemma": "fuyon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jamais": {
+    "lemma": "jamais",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "revoir": {
+    "lemma": "revoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "scrupule": {
+    "lemma": "scrupule",
+    "pos": "іменник",
+    "note": ""
+  },
+  "prend": {
+    "lemma": "prendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "seuil": {
+    "lemma": "seuil",
+    "pos": "іменник",
+    "note": ""
+  },
+  "placé": {
+    "lemma": "placer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "venez": {
+    "lemma": "venez",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voudrais": {
+    "lemma": "vouloir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "était": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "grand": {
+    "lemma": "grand",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "comment": {
+    "lemma": "comment",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "nomme": {
+    "lemma": "nommer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "thulé": {
+    "lemma": "thulé",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "tombe": {
+    "lemma": "tombe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "eut": {
+    "lemma": "eut",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "souvenir": {
+    "lemma": "souvenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "or": {
+    "lemma": "or",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ciselé": {
+    "lemma": "ciseler",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "avait-bonne": {
+    "lemma": "avait + bon",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "semblé": {
+    "lemma": "sembler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "nul": {
+    "lemma": "nul",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "n'avait": {
+    "lemma": "ne + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "grands": {
+    "lemma": "grand",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "s'en": {
+    "lemma": "se + en",
+    "pos": "займенник",
+    "note": "Елізія «s» перед голосним."
+  },
+  "servait": {
+    "lemma": "servir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "y": {
+    "lemma": "y",
+    "pos": "займенник",
+    "note": ""
+  },
+  "buvait": {
+    "lemma": "boire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "remplissaient": {
+    "lemma": "remplir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sentit": {
+    "lemma": "sentit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "venir": {
+    "lemma": "venir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "etendu": {
+    "lemma": "etendu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "froide": {
+    "lemma": "froide",
+    "pos": "іменник",
+    "note": ""
+  },
+  "couche": {
+    "lemma": "couch",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "porter": {
+    "lemma": "porter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fit": {
+    "lemma": "faire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "suprème": {
+    "lemma": "suprèm",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "effort": {
+    "lemma": "effort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "savais": {
+    "lemma": "savoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dire": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rougi": {
+    "lemma": "rougir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dame": {
+    "lemma": "dame",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "but": {
+    "lemma": "boire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dernière": {
+    "lemma": "dernier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "trembla": {
+    "lemma": "trembla",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "doucement": {
+    "lemma": "doucemer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rendit": {
+    "lemma": "rendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'âme": {
+    "lemma": "le / la + âme",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "seigneurs": {
+    "lemma": "seigneur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ont": {
+    "lemma": "avoir",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "seuls": {
+    "lemma": "seul",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "résolus": {
+    "lemma": "résoudre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "douceur": {
+    "lemma": "douceur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'y": {
+    "lemma": "ne + y",
+    "pos": "займенник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "pensons": {
+    "lemma": "penser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'écoute": {
+    "lemma": "me + écoute",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "pauvre": {
+    "lemma": "pauvre",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "garçon": {
+    "lemma": "garçon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vois-je": {
+    "lemma": "vois + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "coffret": {
+    "lemma": "coffret",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'ose": {
+    "lemma": "ne + ose",
+    "pos": "дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "pourtant": {
+    "lemma": "pourtant",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "clef": {
+    "lemma": "clef",
+    "pos": "іменник",
+    "note": ""
+  },
+  "crois": {
+    "lemma": "croire",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "l'ouvrais": {
+    "lemma": "le / la + ouvrai",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "l'ouvrant": {
+    "lemma": "le / la + ouvrir",
+    "pos": "дієслово",
+    "note": "Елізія «l» перед голосним."
+  },
+  "mal": {
+    "lemma": "mal",
+    "pos": "іменник",
+    "note": ""
+  },
+  "suppose": {
+    "lemma": "supposer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bijoux": {
+    "lemma": "bijou",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rève": {
+    "lemma": "rève",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'éblouit": {
+    "lemma": "me + éblouir",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "n'ont": {
+    "lemma": "ne + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "vu": {
+    "lemma": "voir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pareille": {
+    "lemma": "pareil",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "j'osais": {
+    "lemma": "je + oser",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "seulement": {
+    "lemma": "seulement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "parer": {
+    "lemma": "parer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "moment": {
+    "lemma": "moment",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pendants": {
+    "lemma": "pendant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'oreille": {
+    "lemma": "de + oreille",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "justement": {
+    "lemma": "justement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "cassette": {
+    "lemma": "cassette",
+    "pos": "іменник",
+    "note": ""
+  },
+  "miroir": {
+    "lemma": "miroir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'être": {
+    "lemma": "ne + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "coquette": {
+    "lemma": "coqueter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "réponds-moi": {
+    "lemma": "réponds + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "réponds": {
+    "lemma": "répond",
+    "pos": "іменник",
+    "note": ""
+  },
+  "visage": {
+    "lemma": "visage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "salue": {
+    "lemma": "saluer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "passage": {
+    "lemma": "passage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'il": {
+    "lemma": "se + il",
+    "pos": "займенник",
+    "note": "Елізія «s» перед голосним."
+  },
+  "voyait": {
+    "lemma": "voir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "trouverait": {
+    "lemma": "trouver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "achevons": {
+    "lemma": "achevon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "métamorphose": {
+    "lemma": "métamorphose",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tarde": {
+    "lemma": "tarder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "d'essayer": {
+    "lemma": "de + essayer",
+    "pos": "дієслово",
+    "note": "Елізія «d» перед голосним."
+  },
+  "bracelet": {
+    "lemma": "bracelet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "collier": {
+    "lemma": "collier",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pare": {
+    "lemma": "parer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lève": {
+    "lemma": "lever",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pose": {
+    "lemma": "pose",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "reponds-moi": {
+    "lemma": "reponds + -moi",
+    "pos": "слово",
+    "note": ""
+  },
+  "reponds": {
+    "lemma": "reponds",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "écrin": {
+    "lemma": "écrin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hélas": {
+    "lemma": "hélas",
+    "pos": "вигук",
+    "note": ""
+  },
+  "l'aura": {
+    "lemma": "le / la + avoir",
+    "pos": "дієслово",
+    "note": "Елізія «l» перед голосним."
+  },
+  "mégarde": {
+    "lemma": "mégarde",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "apporté": {
+    "lemma": "apporter",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "chère": {
+    "lemma": "chère",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cadeau": {
+    "lemma": "cadeau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "amoureux": {
+    "lemma": "amoureux",
+    "pos": "іменник",
+    "note": ""
+  },
+  "époux": {
+    "lemma": "époux",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jadis": {
+    "lemma": "jadi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "généreux": {
+    "lemma": "généreux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "marthe": {
+    "lemma": "marthe",
+    "pos": "власна назва",
+    "note": "Уточнено вручну."
+  },
+  "schwertlein": {
+    "lemma": "schwertlein",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "plaît": {
+    "lemma": "plaît",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "m'appelle": {
+    "lemma": "me + appeler",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "d'oser": {
+    "lemma": "de + oser",
+    "pos": "дієслово",
+    "note": "Елізія «d» перед голосним."
+  },
+  "présenter": {
+    "lemma": "présenter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chez": {
+    "lemma": "chez",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "accueil": {
+    "lemma": "accueil",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'apporte": {
+    "lemma": "je + apporter",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "gaieté": {
+    "lemma": "gaieter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "mari": {
+    "lemma": "mari",
+    "pos": "іменник",
+    "note": ""
+  },
+  "madame": {
+    "lemma": "monsieur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "calamité": {
+    "lemma": "calamité",
+    "pos": "іменник",
+    "note": ""
+  },
+  "imprévue": {
+    "lemma": "imprévue",
+    "pos": "іменник",
+    "note": ""
+  },
+  "malgré": {
+    "lemma": "malgré",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "tressaille": {
+    "lemma": "tressaill",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "vue": {
+    "lemma": "vue",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fièvre": {
+    "lemma": "fièvre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dissipe": {
+    "lemma": "dissiper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'apportez-vous": {
+    "lemma": "me + -vous",
+    "pos": "прислівник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "punir": {
+    "lemma": "punir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dès": {
+    "lemma": "dès",
+    "pos": "прийменник",
+    "note": ""
+  },
+  "remplace": {
+    "lemma": "remplace",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laissez": {
+    "lemma": "laissez",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "serait": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "heureux": {
+    "lemma": "heureux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "d'échanger": {
+    "lemma": "de + échanger",
+    "pos": "дієслово",
+    "note": "Елізія «d» перед голосним."
+  },
+  "bague": {
+    "lemma": "bague",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'hyménée": {
+    "lemma": "de + hyménée",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "bah": {
+    "lemma": "bah",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cruelle": {
+    "lemma": "cruel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "destinée": {
+    "lemma": "destiner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "conjure": {
+    "lemma": "conjurer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "voisine": {
+    "lemma": "voisin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "peu": {
+    "lemma": "peu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "mûre": {
+    "lemma": "mûr",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "noble": {
+    "lemma": "noble",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "allure": {
+    "lemma": "allure",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ame": {
+    "lemma": "ame",
+    "pos": "іменник",
+    "note": ""
+  },
+  "douce": {
+    "lemma": "doux",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "voyagez": {
+    "lemma": "voyager",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "toujour": {
+    "lemma": "toujour",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "dure": {
+    "lemma": "dure",
+    "pos": "артикль",
+    "note": ""
+  },
+  "nécessité": {
+    "lemma": "nécessité",
+    "pos": "іменник",
+    "note": ""
+  },
+  "parents": {
+    "lemma": "parent",
+    "pos": "іменник",
+    "note": ""
+  },
+  "cela": {
+    "lemma": "celer",
+    "pos": "займенник",
+    "note": ""
+  },
+  "sied": {
+    "lemma": "sied",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "beaux": {
+    "lemma": "beau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tard": {
+    "lemma": "tard",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "combien": {
+    "lemma": "combien",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "vieillir": {
+    "lemma": "vieillir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "égoiste": {
+    "lemma": "égoiste",
+    "pos": "іменник",
+    "note": ""
+  },
+  "frémi": {
+    "lemma": "frémir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "souvent": {
+    "lemma": "souvent",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "j'en": {
+    "lemma": "je + en",
+    "pos": "займенник",
+    "note": "Елізія «j» перед голосним."
+  },
+  "conviens": {
+    "lemma": "convien",
+    "pos": "іменник",
+    "note": ""
+  },
+  "horrible": {
+    "lemma": "horrible",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'heurre": {
+    "lemma": "le / la + heurre",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "passée": {
+    "lemma": "passer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "digne": {
+    "lemma": "digne",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "songez-y": {
+    "lemma": "songez + y",
+    "pos": "займенник",
+    "note": ""
+  },
+  "songerai": {
+    "lemma": "songerai",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "frère": {
+    "lemma": "frère",
+    "pos": "іменник",
+    "note": "Уточнено вручну."
+  },
+  "soldat": {
+    "lemma": "soldat",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "perdu": {
+    "lemma": "perdre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fut": {
+    "lemma": "être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "autre": {
+    "lemma": "autre",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "perdis": {
+    "lemma": "perdre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "petite": {
+    "lemma": "petit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "m'était": {
+    "lemma": "me + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "c'était": {
+    "lemma": "ce + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «c» перед голосним."
+  },
+  "unique": {
+    "lemma": "unique",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "souci": {
+    "lemma": "souci",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soins": {
+    "lemma": "soin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "peines": {
+    "lemma": "peine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "âmes": {
+    "lemma": "âme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pleines": {
+    "lemma": "plein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sitôt": {
+    "lemma": "sitôt",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "s'éveillait": {
+    "lemma": "se + éveiller",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "falait": {
+    "lemma": "faler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fusse": {
+    "lemma": "être",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "n'aimait": {
+    "lemma": "ne + aimer",
+    "pos": "дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "reprendrais": {
+    "lemma": "reprendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sourire": {
+    "lemma": "sourire",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'avait": {
+    "lemma": "le / la + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «l» перед голосним."
+  },
+  "faite": {
+    "lemma": "faite",
+    "pos": "іменник",
+    "note": ""
+  },
+  "semblable": {
+    "lemma": "semblable",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "moquez-vous": {
+    "lemma": "moquez + -vou",
+    "pos": "іменник",
+    "note": ""
+  },
+  "t'admire": {
+    "lemma": "te + admire",
+    "pos": "іменник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "bas": {
+    "lemma": "bas",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "riez": {
+    "lemma": "rire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tort": {
+    "lemma": "tort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rester": {
+    "lemma": "rester",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "écouter": {
+    "lemma": "écouter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "j'écoute": {
+    "lemma": "je + écoute",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "laisse-moi": {
+    "lemma": "laisse + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "m'a-t-il": {
+    "lemma": "me + il",
+    "pos": "займенник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "redouter": {
+    "lemma": "redouter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "d'écouter": {
+    "lemma": "de + écouter",
+    "pos": "дієслово",
+    "note": "Елізія «d» перед голосним."
+  },
+  "écoute": {
+    "lemma": "écoute",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'entendez": {
+    "lemma": "ne + entendre",
+    "pos": "дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "hâter": {
+    "lemma": "hâter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'accusez": {
+    "lemma": "me + accuser",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "dois": {
+    "lemma": "devoir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "remettre": {
+    "lemma": "remettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "attester": {
+    "lemma": "attester",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "voudrait": {
+    "lemma": "vouloir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "retirez-vous": {
+    "lemma": "retirez + vous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "laissez-moi": {
+    "lemma": "laissez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "méchante": {
+    "lemma": "méchant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'entretien": {
+    "lemma": "le / la + entretien",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "devient": {
+    "lemma": "devenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tendre": {
+    "lemma": "tendre",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "esquivons-nous": {
+    "lemma": "esquivons + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "m'y": {
+    "lemma": "me + y",
+    "pos": "займенник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "parti": {
+    "lemma": "partir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "cours": {
+    "lemma": "cours",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ouf": {
+    "lemma": "ouf",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vieille": {
+    "lemma": "vieux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "impitoyable": {
+    "lemma": "impitoyable",
+    "pos": "іменник",
+    "note": ""
+  },
+  "force": {
+    "lemma": "force",
+    "pos": "іменник",
+    "note": ""
+  },
+  "gré": {
+    "lemma": "gré",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "allait": {
+    "lemma": "aller",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "épouser": {
+    "lemma": "épouser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "diable": {
+    "lemma": "diable",
+    "pos": "іменник",
+    "note": ""
+  },
+  "courage": {
+    "lemma": "courage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jardin": {
+    "lemma": "jardin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "venez-vous": {
+    "lemma": "venez + -vous",
+    "pos": "слово",
+    "note": ""
+  },
+  "heure": {
+    "lemma": "heure",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bel": {
+    "lemma": "bel",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tourner": {
+    "lemma": "tourner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "promptement": {
+    "lemma": "promptement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "talons": {
+    "lemma": "talon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "diraient": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "montrez-moi": {
+    "lemma": "montrez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "reviendrai": {
+    "lemma": "revenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "bonsoir": {
+    "lemma": "bonsoir",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "feuillage": {
+    "lemma": "feuillage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "reviennent": {
+    "lemma": "revenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "gardons-nous": {
+    "lemma": "gardons + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "troubler": {
+    "lemma": "troubler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "entretien": {
+    "lemma": "entretien",
+    "pos": "іменник",
+    "note": ""
+  },
+  "étends": {
+    "lemma": "étend",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "eux": {
+    "lemma": "lui",
+    "pos": "займенник",
+    "note": ""
+  },
+  "ombre": {
+    "lemma": "ombr",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "ferme": {
+    "lemma": "ferme",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "leur": {
+    "lemma": "son",
+    "pos": "артикль",
+    "note": ""
+  },
+  "remords": {
+    "lemma": "remords",
+    "pos": "іменник",
+    "note": ""
+  },
+  "importuns": {
+    "lemma": "importun",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "subtils": {
+    "lemma": "subtil",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "épanouissez-vous": {
+    "lemma": "épanouissez + vous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "achevez": {
+    "lemma": "achevez",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tard,…adieu": {
+    "lemma": "tard, + adieu",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "t'implore": {
+    "lemma": "te + implor",
+    "pos": "прикметник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "attends": {
+    "lemma": "attends",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "s'oublier": {
+    "lemma": "se + oublier",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "tienne": {
+    "lemma": "tienne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "contempler": {
+    "lemma": "contempler",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pâle": {
+    "lemma": "pâle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "clarté": {
+    "lemma": "clarté",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'astre": {
+    "lemma": "le / la + astre",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "nuage": {
+    "lemma": "nuage",
+    "pos": "іменник",
+    "note": ""
+  },
+  "caresse": {
+    "lemma": "caresse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "beauté": {
+    "lemma": "beauté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "silence": {
+    "lemma": "silence",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ineffable": {
+    "lemma": "ineffable",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mystère": {
+    "lemma": "mystère",
+    "pos": "іменник",
+    "note": ""
+  },
+  "enivrante": {
+    "lemma": "enivrant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "langueur": {
+    "lemma": "langueur",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "comprends": {
+    "lemma": "comprendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "grace": {
+    "lemma": "grace",
+    "pos": "іменник",
+    "note": ""
+  },
+  "simple": {
+    "lemma": "simple",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "basse": {
+    "lemma": "bas",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "m'aime": {
+    "lemma": "me + aimer",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "éclose": {
+    "lemma": "éclore",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'oracle": {
+    "lemma": "le / la + oracle",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "comprends-tu": {
+    "lemma": "comprends + tu",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sublime": {
+    "lemma": "sublime",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "aimer": {
+    "lemma": "aimer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ardeur": {
+    "lemma": "ardeur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "enivrer": {
+    "lemma": "enivrer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fin": {
+    "lemma": "fin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "éternelle": {
+    "lemma": "éternel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "radieux": {
+    "lemma": "radieux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "douces": {
+    "lemma": "douce",
+    "pos": "іменник",
+    "note": ""
+  },
+  "flammes": {
+    "lemma": "flamme",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "silencieux": {
+    "lemma": "silencieux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "verse": {
+    "lemma": "verse",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "t'aimer": {
+    "lemma": "te + aimer",
+    "pos": "іменник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "chérir": {
+    "lemma": "chérir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "t'appartiens": {
+    "lemma": "te + appartenir",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "t'adore": {
+    "lemma": "te + ador",
+    "pos": "прикметник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "partez": {
+    "lemma": "partir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chancelle": {
+    "lemma": "chanceler",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "séparer": {
+    "lemma": "séparer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "s": {
+    "lemma": "se",
+    "pos": "займенник",
+    "note": ""
+  },
+  "brisez": {
+    "lemma": "briser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "quitte": {
+    "lemma": "quitte",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "douleur": {
+    "lemma": "douleur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "devais": {
+    "lemma": "devoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "cédez": {
+    "lemma": "céder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pureté": {
+    "lemma": "pureter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "innocence": {
+    "lemma": "innocenc",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "triomphe": {
+    "lemma": "triomphe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "volonté": {
+    "lemma": "volonté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'obéis": {
+    "lemma": "je + obéir",
+    "pos": "власна назва",
+    "note": "Елізія «j» перед голосним."
+  },
+  "répète-moi": {
+    "lemma": "répète + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "aveu": {
+    "lemma": "aveu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'aimes": {
+    "lemma": "me + aimer",
+    "pos": "елізія",
+    "note": "Елізія «m» перед голосним."
+  },
+  "adieu": {
+    "lemma": "adieu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "écoutais": {
+    "lemma": "écouter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "auriez": {
+    "lemma": "avoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "renvoyât": {
+    "lemma": "renvoyer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'école": {
+    "lemma": "le / la + école",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "ecouter": {
+    "lemma": "ecouter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "conter": {
+    "lemma": "conter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "étoiles": {
+    "lemma": "étoile",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tenez": {
+    "lemma": "tenez",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "ouvre": {
+    "lemma": "ouvrir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fenêtre": {
+    "lemma": "fenêtre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vent": {
+    "lemma": "vent",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "toutes": {
+    "lemma": "tout",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "redisent": {
+    "lemma": "redisent",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "chœur": {
+    "lemma": "chœur",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vivre": {
+    "lemma": "vivre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'air": {
+    "lemma": "le / la + air",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "m'enivre": {
+    "lemma": "me + enivrer",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "feuille": {
+    "lemma": "feuille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "palpite": {
+    "lemma": "palpite",
+    "pos": "іменник",
+    "note": ""
+  },
+  "presse": {
+    "lemma": "presse",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bien-aimé": {
+    "lemma": "bien-aimé",
+    "pos": "іменник",
+    "note": ""
+  },
+  "riais": {
+    "lemma": "rire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "autrefois": {
+    "lemma": "autrefois",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "galant": {
+    "lemma": "galant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "étranger": {
+    "lemma": "étranger",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "s'enfuit": {
+    "lemma": "se + enfuir",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "court": {
+    "lemma": "court",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "cachaient": {
+    "lemma": "cacher",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "cruelles": {
+    "lemma": "cruelle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "trouvais": {
+    "lemma": "trouver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "d'outrage": {
+    "lemma": "de + outrage",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "péchés": {
+    "lemma": "péché",
+    "pos": "іменник",
+    "note": ""
+  },
+  "autres": {
+    "lemma": "autre",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "pitié": {
+    "lemma": "pitié",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "nôtres": {
+    "lemma": "nôtre",
+    "pos": "займенник",
+    "note": ""
+  },
+  "honte": {
+    "lemma": "honte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tour": {
+    "lemma": "tour",
+    "pos": "іменник",
+    "note": ""
+  },
+  "infâme": {
+    "lemma": "infâme",
+    "pos": "іменник",
+    "note": ""
+  },
+  "t'entraîna": {
+    "lemma": "te + entraîner",
+    "pos": "прислівник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "revient": {
+    "lemma": "revenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pleurs": {
+    "lemma": "pleur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "maudissez": {
+    "lemma": "maudire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vengerai": {
+    "lemma": "venger",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "lâche": {
+    "lemma": "lâche",
+    "pos": "іменник",
+    "note": ""
+  },
+  "abandon": {
+    "lemma": "abandon",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "tuerai": {
+    "lemma": "tuerai",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'ingrat": {
+    "lemma": "le / la + ingrat",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "trahit": {
+    "lemma": "trahit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "t'invite": {
+    "lemma": "te + invite",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "alors": {
+    "lemma": "alors",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "émoi": {
+    "lemma": "émoi",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "t'accable": {
+    "lemma": "te + accabl",
+    "pos": "прикметник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "pleure": {
+    "lemma": "pleurer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tige": {
+    "lemma": "tige",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "notre": {
+    "lemma": "notre",
+    "pos": "артикль",
+    "note": ""
+  },
+  "suivait": {
+    "lemma": "suivre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chagrins": {
+    "lemma": "chagrin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'afflige": {
+    "lemma": "me + afflige",
+    "pos": "іменник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "t'aimerai": {
+    "lemma": "te + aimer",
+    "pos": "вигук",
+    "note": "Елізія «t» перед голосним."
+  },
+  "taisez-vous": {
+    "lemma": "taisez + vous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "l'aimez": {
+    "lemma": "le / la + aimez",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "plaindre": {
+    "lemma": "plaindre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "ennui": {
+    "lemma": "ennui",
+    "pos": "іменник",
+    "note": ""
+  },
+  "béni": {
+    "lemma": "béni",
+    "pos": "іменник",
+    "note": ""
+  },
+  "amitié": {
+    "lemma": "amitié",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'est": {
+    "lemma": "me + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "fermé": {
+    "lemma": "fermer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "portes": {
+    "lemma": "porte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "saint": {
+    "lemma": "saint",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lieu": {
+    "lemma": "lieu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "permettre": {
+    "lemma": "permettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "humble": {
+    "lemma": "humble",
+    "pos": "іменник",
+    "note": ""
+  },
+  "servante": {
+    "lemma": "servant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "s'agenouiller": {
+    "lemma": "se + agenouiller",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "prieras": {
+    "lemma": "prier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "frappez-la": {
+    "lemma": "frappez + le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "d'épouvante": {
+    "lemma": "de + épouvante",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "esprits": {
+    "lemma": "esprit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "accourez": {
+    "lemma": "accourir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "meurs": {
+    "lemma": "mourir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "clément": {
+    "lemma": "clément",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "châtiment": {
+    "lemma": "châtiment",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'aurore": {
+    "lemma": "de + aurore",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "dirai-je": {
+    "lemma": "dirai + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "trouverai'je": {
+    "lemma": "trouverai' + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "protecteur": {
+    "lemma": "protecteur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'innocent": {
+    "lemma": "le / la + innocent",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "chant": {
+    "lemma": "chant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'étouffe": {
+    "lemma": "me + étouffe",
+    "pos": "іменник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "m'oppresse": {
+    "lemma": "me + oppresser",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "cercle": {
+    "lemma": "cercle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "nuits": {
+    "lemma": "nuit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pleins": {
+    "lemma": "plein",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "d'ivresse": {
+    "lemma": "de + ivresse",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "accueillez": {
+    "lemma": "accueillir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "malheureux": {
+    "lemma": "malheureux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "rayon": {
+    "lemma": "rayon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lumière": {
+    "lemma": "lumière",
+    "pos": "іменник",
+    "note": ""
+  },
+  "descende": {
+    "lemma": "descende",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sois": {
+    "lemma": "sois",
+    "pos": "числівник",
+    "note": ""
+  },
+  "ecoutez": {
+    "lemma": "ecoutez",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sauvez-là": {
+    "lemma": "sauvez + -là",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "j'espère": {
+    "lemma": "je + espérer",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "déposons": {
+    "lemma": "déposon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "foyers": {
+    "lemma": "foyer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "enfin": {
+    "lemma": "enfin",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "revenus": {
+    "lemma": "revenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "mères": {
+    "lemma": "mère",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sœurs": {
+    "lemma": "sœur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "attendront": {
+    "lemma": "attendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "parbleu": {
+    "lemma": "parbleu",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "effet": {
+    "lemma": "effet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'église": {
+    "lemma": "le / la + église",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "croi": {
+    "lemma": "croi",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "priant": {
+    "lemma": "prier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "préter": {
+    "lemma": "préter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "attentive": {
+    "lemma": "attentive",
+    "pos": "іменник",
+    "note": ""
+  },
+  "récit": {
+    "lemma": "récit",
+    "pos": "іменник",
+    "note": ""
+  },
+  "familles": {
+    "lemma": "famille",
+    "pos": "іменник",
+    "note": ""
+  },
+  "enfants": {
+    "lemma": "enfant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "frémissent": {
+    "lemma": "frémir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "vieillards": {
+    "lemma": "vieillard",
+    "pos": "іменник",
+    "note": ""
+  },
+  "immortelle": {
+    "lemma": "immortel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "sois-nous": {
+    "lemma": "sois + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "mourons": {
+    "lemma": "mouron",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soldats": {
+    "lemma": "soldat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dirige": {
+    "lemma": "dirige",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "enflamme": {
+    "lemma": "enflammer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "patrie": {
+    "lemma": "patrie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "affrontant": {
+    "lemma": "affronter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sort": {
+    "lemma": "sort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fils": {
+    "lemma": "fils",
+    "pos": "іменник",
+    "note": ""
+  },
+  "aguerrie": {
+    "lemma": "aguerrie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bravé": {
+    "lemma": "braver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "crie": {
+    "lemma": "crier",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "avants": {
+    "lemma": "avant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "courrez": {
+    "lemma": "courir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "aille": {
+    "lemma": "aill",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "hâtons": {
+    "lemma": "hâton",
+    "pos": "іменник",
+    "note": ""
+  },
+  "attend": {
+    "lemma": "attendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "paix": {
+    "lemma": "paix",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soupirs": {
+    "lemma": "soupir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "tardons": {
+    "lemma": "tarder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tend": {
+    "lemma": "tendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rit": {
+    "lemma": "rire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "fremit": {
+    "lemma": "fremit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "entrons": {
+    "lemma": "entron",
+    "pos": "іменник",
+    "note": ""
+  },
+  "maison": {
+    "lemma": "maison",
+    "pos": "іменник",
+    "note": ""
+  },
+  "feras": {
+    "lemma": "fera",
+    "pos": "іменник",
+    "note": ""
+  },
+  "raison": {
+    "lemma": "raison",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'entre": {
+    "lemma": "ne + entrer",
+    "pos": "прийменник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "detourne": {
+    "lemma": "detourne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "regard": {
+    "lemma": "regard",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "explique-toi": {
+    "lemma": "explique + toi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "arrête": {
+    "lemma": "arrête",
+    "pos": "іменник",
+    "note": ""
+  },
+  "clement": {
+    "lemma": "clement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "pardonne-lui": {
+    "lemma": "pardonne + luire",
+    "pos": "займенник",
+    "note": ""
+  },
+  "implore": {
+    "lemma": "implor",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "tais-toi": {
+    "lemma": "tais + toi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rapporter": {
+    "lemma": "rapporter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'avoir": {
+    "lemma": "le / la + avoir",
+    "pos": "дієслово",
+    "note": "Елізія «l» перед голосним."
+  },
+  "quittée": {
+    "lemma": "quitter",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "ailleurs": {
+    "lemma": "ailleurs",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "fêtée": {
+    "lemma": "fêter",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sabbat": {
+    "lemma": "sabbat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "avis": {
+    "lemma": "avis",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ouvrir": {
+    "lemma": "ouvrir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "avez": {
+    "lemma": "avoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'endormie": {
+    "lemma": "le / la + endormie",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "n'entendez-vous": {
+    "lemma": "ne + vous",
+    "pos": "займенник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "catherine": {
+    "lemma": "catherine",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "mie": {
+    "lemma": "mie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'en": {
+    "lemma": "le / la + en",
+    "pos": "займенник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "croit": {
+    "lemma": "croire",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "n'ouvre": {
+    "lemma": "ne + ouvrir",
+    "pos": "дієслово",
+    "note": "Елізія «n» перед голосним."
+  },
+  "doigt": {
+    "lemma": "doigt",
+    "pos": "іменник",
+    "note": ""
+  },
+  "j'adore": {
+    "lemma": "je + adorer",
+    "pos": "прислівник",
+    "note": "Елізія «j» перед голосним."
+  },
+  "refuser": {
+    "lemma": "refuser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'amant": {
+    "lemma": "le / la + amant",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "supplie": {
+    "lemma": "supplie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voulez-vous": {
+    "lemma": "voulez + -vous",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "camerade": {
+    "lemma": "camerade",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'était": {
+    "lemma": "que + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "sérénade": {
+    "lemma": "sérénade",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'écouterait": {
+    "lemma": "le / la + écouter",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "mouche": {
+    "lemma": "mouche",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pique": {
+    "lemma": "pique",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "n'aimez": {
+    "lemma": "ne + aimez",
+    "pos": "іменник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "musique": {
+    "lemma": "musique",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dois-je": {
+    "lemma": "dois + je",
+    "pos": "займенник",
+    "note": ""
+  },
+  "demander": {
+    "lemma": "demander",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tomber": {
+    "lemma": "tomber",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "coups": {
+    "lemma": "coup",
+    "pos": "іменник",
+    "note": ""
+  },
+  "voulez": {
+    "lemma": "vouloir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "repentiras": {
+    "lemma": "repentira",
+    "pos": "іменник",
+    "note": ""
+  },
+  "défends-toi": {
+    "lemma": "défends + toi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "serrez-vous": {
+    "lemma": "serrez + -vous",
+    "pos": "слово",
+    "note": ""
+  },
+  "poussez": {
+    "lemma": "pousser",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "héros": {
+    "lemma": "héros",
+    "pos": "іменник",
+    "note": ""
+  },
+  "étendu": {
+    "lemma": "étendre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sableau": {
+    "lemma": "sableau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "large": {
+    "lemma": "large",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "bat": {
+    "lemma": "battre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "rue": {
+    "lemma": "rue",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'un": {
+    "lemma": "le / la + un",
+    "pos": "займенник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "tombé": {
+    "lemma": "tomber",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "regardez": {
+    "lemma": "regarder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dirait": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "remue": {
+    "lemma": "remue",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "approchons": {
+    "lemma": "approchon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "secourir": {
+    "lemma": "secourir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "plaintes": {
+    "lemma": "plainte",
+    "pos": "іменник",
+    "note": ""
+  },
+  "faites-moi": {
+    "lemma": "faites + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "face": {
+    "lemma": "face",
+    "pos": "іменник",
+    "note": ""
+  },
+  "avoir": {
+    "lemma": "avoir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sottement": {
+    "lemma": "sottement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "cherché": {
+    "lemma": "cherché",
+    "pos": "іменник",
+    "note": ""
+  },
+  "querelle": {
+    "lemma": "querell",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "amant": {
+    "lemma": "amant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "meurt": {
+    "lemma": "mourir",
+    "pos": "дієслово",
+    "note": "Уточнено вручну."
+  },
+  "frappé": {
+    "lemma": "frapper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "écoute-moi": {
+    "lemma": "écoute + -moi",
+    "pos": "слово",
+    "note": ""
+  },
+  "arriver": {
+    "lemma": "arriver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "arrive": {
+    "lemma": "arriver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "dite": {
+    "lemma": "dire",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "frappe": {
+    "lemma": "frappe",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "obéit": {
+    "lemma": "obéir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "volontés": {
+    "lemma": "volonté",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'en": {
+    "lemma": "de + en",
+    "pos": "займенник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "haut": {
+    "lemma": "haut",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "mauvaise": {
+    "lemma": "mauvais",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "voie": {
+    "lemma": "voie",
+    "pos": "іменник",
+    "note": ""
+  },
+  "blanches": {
+    "lemma": "blanc",
+    "pos": "слово",
+    "note": ""
+  },
+  "mains": {
+    "lemma": "main",
+    "pos": "іменник",
+    "note": ""
+  },
+  "traveilleront": {
+    "lemma": "traveiller",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "renîras": {
+    "lemma": "renîra",
+    "pos": "іменник",
+    "note": ""
+  },
+  "devoirs": {
+    "lemma": "devoir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vertus": {
+    "lemma": "vertu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "oses-tu": {
+    "lemma": "oses + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "misérable": {
+    "lemma": "misérable",
+    "pos": "іменник",
+    "note": ""
+  },
+  "garder": {
+    "lemma": "garder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "chaîne": {
+    "lemma": "chaîne",
+    "pos": "іменник",
+    "note": ""
+  },
+  "suit": {
+    "lemma": "suivre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sonne": {
+    "lemma": "sonn",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "pardonne": {
+    "lemma": "pardonner",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "blasphème": {
+    "lemma": "blasphème",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "infortuné": {
+    "lemma": "infortuné",
+    "pos": "іменник",
+    "note": ""
+  },
+  "songe": {
+    "lemma": "songe",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "helas": {
+    "lemma": "helas",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "toi-même": {
+    "lemma": "toi + même",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "pardonné": {
+    "lemma": "pardonner",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "t'attend": {
+    "lemma": "te + attendre",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "grabat": {
+    "lemma": "grabat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ait": {
+    "lemma": "avoir",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "pêcheur": {
+    "lemma": "pêcheur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "bruyères": {
+    "lemma": "bruyère",
+    "pos": "іменник",
+    "note": ""
+  },
+  "roseaux": {
+    "lemma": "roseau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pierres": {
+    "lemma": "pierre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "eaux": {
+    "lemma": "eau",
+    "pos": "іменник",
+    "note": ""
+  },
+  "perçant": {
+    "lemma": "percer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "s'allume": {
+    "lemma": "se + allumer",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "feu": {
+    "lemma": "feu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'herbe": {
+    "lemma": "le / la + herbe",
+    "pos": "власна назва",
+    "note": "Елізія «l» перед голосним."
+  },
+  "verte": {
+    "lemma": "vert",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "cyprès": {
+    "lemma": "cyprès",
+    "pos": "іменник",
+    "note": ""
+  },
+  "mouvantes": {
+    "lemma": "mouvante",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rayons": {
+    "lemma": "rayon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "glacés": {
+    "lemma": "glacer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "trépassés": {
+    "lemma": "trépassé",
+    "pos": "іменник",
+    "note": ""
+  },
+  "n'as-tu": {
+    "lemma": "ne + tu",
+    "pos": "прислівник",
+    "note": "Елізія «n» перед голосним."
+  },
+  "promis": {
+    "lemma": "promettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'accompagner": {
+    "lemma": "me + accompagner",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "sommes-nous": {
+    "lemma": "sommes + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "empire": {
+    "lemma": "empire",
+    "pos": "іменник",
+    "note": ""
+  },
+  "soumis": {
+    "lemma": "soumettre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "walpurgis": {
+    "lemma": "walpurgis",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "hou": {
+    "lemma": "hou",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "glace": {
+    "lemma": "glacer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "qu'ici": {
+    "lemma": "que + ici",
+    "pos": "прислівник",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "change": {
+    "lemma": "change",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'éclaire": {
+    "lemma": "se + éclaire",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "jusqu'aux": {
+    "lemma": "jusque + à",
+    "pos": "прийменник",
+    "note": "Елізія «jusqu» перед голосним."
+  },
+  "premiers": {
+    "lemma": "premier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "feux": {
+    "lemma": "feux",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'abri": {
+    "lemma": "le / la + abri",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "regards": {
+    "lemma": "regard",
+    "pos": "іменник",
+    "note": ""
+  },
+  "profanes": {
+    "lemma": "profane",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "t'offre": {
+    "lemma": "te + offrir",
+    "pos": "дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "festin": {
+    "lemma": "festin",
+    "pos": "іменник",
+    "note": ""
+  },
+  "reines": {
+    "lemma": "reine",
+    "pos": "іменник",
+    "note": ""
+  },
+  "courtisanes": {
+    "lemma": "courtisane",
+    "pos": "іменник",
+    "note": ""
+  },
+  "coupes": {
+    "lemma": "coupe",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'emplissent": {
+    "lemma": "se + emplir",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "anciens": {
+    "lemma": "ancien",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "retentissent": {
+    "lemma": "retentir",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "accords": {
+    "lemma": "accord",
+    "pos": "іменник",
+    "note": ""
+  },
+  "l'antiquité": {
+    "lemma": "le / la + antiquité",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "cléopâtre": {
+    "lemma": "cléopâtre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laïs": {
+    "lemma": "laïs",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "front": {
+    "lemma": "front",
+    "pos": "іменник",
+    "note": ""
+  },
+  "laissez-nous": {
+    "lemma": "laissez + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "banquet": {
+    "lemma": "banquet",
+    "pos": "іменник",
+    "note": ""
+  },
+  "qu'as": {
+    "lemma": "que + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «qu» перед голосним."
+  },
+  "vois-tu": {
+    "lemma": "vois + tu",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "muette": {
+    "lemma": "muet",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "blême": {
+    "lemma": "blême",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ornement": {
+    "lemma": "ornement",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "cou": {
+    "lemma": "cou",
+    "pos": "іменник",
+    "note": ""
+  },
+  "ruban": {
+    "lemma": "ruban",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rouge": {
+    "lemma": "rouge",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "étroit": {
+    "lemma": "étroit",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "tranchant": {
+    "lemma": "tranchant",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hache": {
+    "lemma": "hache",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dresser": {
+    "lemma": "dresser",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "cheveux": {
+    "lemma": "cheveu",
+    "pos": "займенник",
+    "note": ""
+  },
+  "luire": {
+    "lemma": "luir",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "dresse": {
+    "lemma": "dresse",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'échafaud": {
+    "lemma": "le / la + échafaud",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "décide": {
+    "lemma": "décide",
+    "pos": "іменник",
+    "note": ""
+  },
+  "retard": {
+    "lemma": "retard",
+    "pos": "іменник",
+    "note": ""
+  },
+  "suivre": {
+    "lemma": "suivre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "geôlier": {
+    "lemma": "geôlier",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dort": {
+    "lemma": "dort",
+    "pos": "іменник",
+    "note": ""
+  },
+  "clefs": {
+    "lemma": "clé",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'homme": {
+    "lemma": "de + homme",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "délivre": {
+    "lemma": "délivre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "hâte-toi": {
+    "lemma": "hâte + toi",
+    "pos": "іменник",
+    "note": ""
+  },
+  "dehors": {
+    "lemma": "dehors",
+    "pos": "іменник",
+    "note": ""
+  },
+  "pénétré": {
+    "lemma": "pénétrer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "torture": {
+    "lemma": "torture",
+    "pos": "іменник",
+    "note": ""
+  },
+  "source": {
+    "lemma": "source",
+    "pos": "іменник",
+    "note": ""
+  },
+  "d'éternels": {
+    "lemma": "de + éternel",
+    "pos": "іменник",
+    "note": "Елізія «d» перед голосним."
+  },
+  "créature": {
+    "lemma": "créatur",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "jetée": {
+    "lemma": "jetée",
+    "pos": "іменник",
+    "note": ""
+  },
+  "prison": {
+    "lemma": "prison",
+    "pos": "іменник",
+    "note": ""
+  },
+  "vile": {
+    "lemma": "vile",
+    "pos": "іменник",
+    "note": ""
+  },
+  "criminelle": {
+    "lemma": "criminel",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "désespoir": {
+    "lemma": "désespoir",
+    "pos": "іменник",
+    "note": ""
+  },
+  "égara": {
+    "lemma": "égarer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tué": {
+    "lemma": "tuer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "aimé": {
+    "lemma": "aimé",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "appel": {
+    "lemma": "appel",
+    "pos": "іменник",
+    "note": ""
+  },
+  "s'est": {
+    "lemma": "se + être",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "ranimé": {
+    "lemma": "ranimer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "milieu": {
+    "lemma": "milieu",
+    "pos": "іменник",
+    "note": ""
+  },
+  "élats": {
+    "lemma": "élat",
+    "pos": "іменник",
+    "note": ""
+  },
+  "rire": {
+    "lemma": "rire",
+    "pos": "іменник",
+    "note": ""
+  },
+  "démons": {
+    "lemma": "démon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'entourez": {
+    "lemma": "me + entourer",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "reconnu": {
+    "lemma": "reconnaître",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'attire": {
+    "lemma": "me + attirer",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "libre": {
+    "lemma": "libre",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'entends": {
+    "lemma": "le / la + entend",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "fers": {
+    "lemma": "fer",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'as": {
+    "lemma": "me + avoir",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "retrouvée": {
+    "lemma": "retrouver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "sauvée": {
+    "lemma": "sauver",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "l'éffort": {
+    "lemma": "le / la + éffort",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "démon": {
+    "lemma": "démon",
+    "pos": "іменник",
+    "note": ""
+  },
+  "t'ai": {
+    "lemma": "te + avoir",
+    "pos": "допоміжне дієслово",
+    "note": "Елізія «t» перед голосним."
+  },
+  "rétrouvée": {
+    "lemma": "rétrouver",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "première": {
+    "lemma": "premier",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "osa": {
+    "lemma": "osa",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "effleurer": {
+    "lemma": "effleurer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "souvient": {
+    "lemma": "souvenir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "suis-moi": {
+    "lemma": "suis + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "s'enlace": {
+    "lemma": "se + enlacer",
+    "pos": "дієслово",
+    "note": "Елізія «s» перед голосним."
+  },
+  "m'entend": {
+    "lemma": "me + entendre",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "perdus": {
+    "lemma": "perdre",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "tardez": {
+    "lemma": "tarder",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "m'en": {
+    "lemma": "me + en",
+    "pos": "займенник",
+    "note": "Елізія «m» перед голосним."
+  },
+  "mêle": {
+    "lemma": "mêle",
+    "pos": "іменник",
+    "note": ""
+  },
+  "lombre": {
+    "lemma": "lombre",
+    "pos": "іменник",
+    "note": ""
+  },
+  "fixant": {
+    "lemma": "fixer",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "œil": {
+    "lemma": "œil",
+    "pos": "іменник",
+    "note": ""
+  },
+  "veut-il": {
+    "lemma": "veut + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "chasse": {
+    "lemma": "chasse",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "quittons": {
+    "lemma": "quitton",
+    "pos": "іменник",
+    "note": ""
+  },
+  "levé": {
+    "lemma": "lever",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pied": {
+    "lemma": "pied",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sonore": {
+    "lemma": "sonore",
+    "pos": "прислівник",
+    "note": ""
+  },
+  "j'entends": {
+    "lemma": "je + entendre",
+    "pos": "дієслово",
+    "note": "Елізія «j» перед голосним."
+  },
+  "chevaux": {
+    "lemma": "cheval",
+    "pos": "іменник",
+    "note": ""
+  },
+  "frapper": {
+    "lemma": "frapper",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "pavé": {
+    "lemma": "pavé",
+    "pos": "іменник",
+    "note": ""
+  },
+  "sauvons-la": {
+    "lemma": "sauvons + le",
+    "pos": "артикль",
+    "note": ""
+  },
+  "peut'être": {
+    "lemma": "peut' + être",
+    "pos": "допоміжне дієслово",
+    "note": ""
+  },
+  "protégez-moi": {
+    "lemma": "protégez + moi",
+    "pos": "займенник",
+    "note": ""
+  },
+  "est-il": {
+    "lemma": "est + il",
+    "pos": "займенник",
+    "note": ""
+  },
+  "anges": {
+    "lemma": "anges",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "sein": {
+    "lemma": "sein",
+    "pos": "іменник",
+    "note": ""
+  },
+  "m'abandonne": {
+    "lemma": "me + abandonner",
+    "pos": "дієслово",
+    "note": "Елізія «m» перед голосним."
+  },
+  "hâtons-nous": {
+    "lemma": "hâtons + nous",
+    "pos": "займенник",
+    "note": ""
+  },
+  "envahit": {
+    "lemma": "envahir",
+    "pos": "дієслово",
+    "note": ""
+  },
+  "l'ordonne": {
+    "lemma": "le / la + ordonne",
+    "pos": "іменник",
+    "note": "Елізія «l» перед голосним."
+  },
+  "t'abandonne": {
+    "lemma": "te + abandonn",
+    "pos": "прикметник",
+    "note": "Елізія «t» перед голосним."
+  },
+  "menaçant": {
+    "lemma": "menaçant",
+    "pos": "прикметник",
+    "note": ""
+  },
+  "horreur": {
+    "lemma": "horreur",
+    "pos": "іменник",
+    "note": ""
+  },
+  "jugée": {
+    "lemma": "jugée",
+    "pos": "власна назва",
+    "note": ""
+  },
+  "christ": {
+    "lemma": "christ",
+    "pos": "власна назва",
+    "note": "Уточнено вручну."
+  },
+  "ressuscité": {
+    "lemma": "ressuscité",
+    "pos": "іменник",
+    "note": ""
+  },
+  "renaître": {
+    "lemma": "renaître",
+    "pos": "іменник",
+    "note": ""
+  },
+  "disciples": {
+    "lemma": "disciple",
+    "pos": "іменник",
+    "note": ""
+  }
+}

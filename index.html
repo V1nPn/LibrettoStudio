@@ -1,0 +1,3980 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Libretto Studio" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>Libretto Studio — Інтерактивний підстрочник оперних лібрето</title>
+
+  <!-- Google Fonts: Lora (лібрето) та Inter (інтерфейс і переклади) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerbg: 'var(--bg-outer)',
+            paper: 'var(--bg-paper)',
+            card: 'var(--bg-card)',
+            elevated: 'var(--bg-elevated)',
+            ink: 'var(--text-ink)',
+            muted: 'var(--text-muted)',
+            borderline: 'var(--border-line)',
+            accent: 'var(--accent)',
+            accentSoft: 'var(--accent-soft)',
+            gold: 'var(--gold)',
+            goldSoft: 'var(--gold-soft)',
+            navy: 'var(--navy)',
+            navySoft: 'var(--navy-soft)'
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       ТЕМИ ОФОРМЛЕННЯ (CSS-ЗМІННІ)
+       ========================================================================= */
+    :root,
+    [data-theme="paper"] {
+      --bg-outer: #EAE5DC;
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F3EFE8;
+      --text-ink: #1A1A1A;
+      --text-muted: #666159;
+      --border-line: #E2DDD2;
+      --accent: #8B2635;
+      --accent-soft: #FDF2F4;
+      --gold: #B07D09;
+      --gold-soft: #FBF6E8;
+      --navy: #1E3A5F;
+      --navy-soft: #EEF3F8;
+      --scroll-thumb: #D4CEC2;
+    }
+
+    [data-theme="light"] {
+      --bg-outer: #E8ECEF;
+      --bg-paper: #F7F9FB;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #EDF1F5;
+      --text-ink: #111827;
+      --text-muted: #5B6472;
+      --border-line: #DCE2EA;
+      --accent: #9F1239;
+      --accent-soft: #FFF1F2;
+      --gold: #B45309;
+      --gold-soft: #FEF3C7;
+      --navy: #1D4ED8;
+      --navy-soft: #EFF6FF;
+      --scroll-thumb: #CBD5E1;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0D0F12;
+      --bg-paper: #14171C;
+      --bg-card: #1C2027;
+      --bg-elevated: #252A34;
+      --text-ink: #F1EFEA;
+      --text-muted: #9FA5B0;
+      --border-line: #2E3440;
+      --accent: #F47280;
+      --accent-soft: rgba(244, 114, 128, 0.14);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
+      --navy: #7DD3FC;
+      --navy-soft: rgba(125, 211, 252, 0.12);
+      --scroll-thumb: #3A414F;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-scroll::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      .desktop-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .desktop-scroll::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border-radius: 9999px;
+      }
+    }
+
+    /*
+     * Картка слова на десктопі — повноцінна колонка праворуч.
+     * На вузьких екранах вона не накриває текст: каталог тимчасово
+     * згортається, а список сцен і читалка залишаються на місці.
+     */
+    @media (min-width: 960px) and (max-width: 1279.98px) {
+      .desktop-workspace[data-inspector="open"] {
+        grid-template-columns: 300px minmax(0, 1fr) 320px;
+      }
+      .desktop-workspace[data-inspector="open"] > .desktop-catalog-sidebar {
+        display: none;
+      }
+    }
+    @media (min-width: 1280px) {
+      .desktop-workspace[data-inspector="open"] {
+        grid-template-columns: 260px 300px minmax(0, 1fr) 340px;
+      }
+    }
+    @media (min-width: 1536px) {
+      .desktop-workspace[data-inspector="open"] {
+        grid-template-columns: 300px 340px minmax(0, 1fr) 360px;
+      }
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-animate {
+      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .backdrop-animate {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    .word-chip {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .word-chip .word-original,
+    .word-chip .word-translation {
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text;
+    }
+    .word-chip:active {
+      transform: scale(0.97);
+    }
+    .word-chip.is-selected {
+      background-color: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+    }
+
+    /* Оригінал і переклад можна виділяти мишею окремо. */
+    .word-original,
+    .word-translation,
+    .line-translation {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    /* Кнопка вимови у стані відтворення: повторний клік зупиняє звук. */
+    [data-speech-state="playing"] {
+      background-color: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .has-note-underline {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 5px;
+    }
+
+    .line-highlight {
+      box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-soft);
+    }
+
+    /* Іконка перекладу ремарки: маленьке коло «i» після опису дії. */
+    .sd-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      margin-left: 5px;
+      padding: 0;
+      border: 1px solid var(--border-line);
+      border-radius: 9999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1;
+      vertical-align: middle;
+      cursor: default;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .sd-trigger:hover,
+    .sd-trigger:focus-visible,
+    .sd-trigger.is-open {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      outline: none;
+    }
+    .sd-tooltip {
+      position: absolute;
+      z-index: 70;
+      top: calc(100% + 9px);
+      left: 50%;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 32px));
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--text-ink);
+      color: var(--bg-paper);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(calc(-50% + var(--sd-shift, 0px)), -3px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+    }
+    .sd-tooltip::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: var(--sd-arrow-left, 50%);
+      border: 5px solid transparent;
+      border-bottom-color: var(--text-ink);
+      transform: translateX(-50%);
+    }
+    .sd-tooltip.is-above {
+      top: auto;
+      bottom: calc(100% + 9px);
+    }
+    .sd-tooltip.is-above::before {
+      bottom: auto;
+      top: 100%;
+      border-bottom-color: transparent;
+      border-top-color: var(--text-ink);
+    }
+    .sd-trigger:hover .sd-tooltip,
+    .sd-trigger:focus-visible .sd-tooltip,
+    .sd-trigger.is-open .sd-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(calc(-50% + var(--sd-shift, 0px)), 0);
+    }
+
+    .search-snippet mark {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 959px) {
+      .mobile-sheet-scroll {
+        max-height: 62vh;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center overflow-x-hidden">
+
+  <div id="app" class="w-full max-w-[560px] min-[960px]:max-w-[1800px] min-h-screen bg-paper min-[960px]:border-x min-[960px]:border-borderline min-[960px]:shadow-md flex flex-col relative transition-colors duration-200"></div>
+
+  <div id="word-sheet-root" class="hidden min-[960px]:hidden fixed inset-0 z-50 flex justify-center items-end">
+    <div id="word-sheet-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] backdrop-animate"></div>
+    <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl px-5 pt-3 pb-6 z-10 sheet-animate"></div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. РЕЗЕРВНИЙ КАТАЛОГ
+     * =========================================================================
+     */
+    const FALLBACK_CATALOG = {
+      schemaVersion: "3.2.0",
+      operas: [
+        {
+          id: "mozart-figaro",
+          titleUk: "Весілля Фігаро",
+          titleOriginal: "Le nozze di Figaro",
+          catalogNumber: "KV 492",
+          composer: "В. А. Моцарт",
+          composerOriginal: "Wolfgang Amadeus Mozart",
+          language: "Італійська",
+          languageOriginal: "Italiano",
+          speechLang: "it-IT",
+          audioLang: "it",
+          roles: [
+            { id: "conte", name: "Il Conte di Almaviva", nameUk: "Граф Альмавіва", voice: "Баритон / Бас", voiceOriginal: "baritono / basso" },
+            { id: "contessa", name: "La Contessa di Almaviva", nameUk: "Графиня Альмавіва", voice: "Сопрано", voiceOriginal: "soprano" },
+            { id: "susanna", name: "Susanna", nameUk: "Сюзанна", voice: "Сопрано", voiceOriginal: "soprano" },
+            { id: "figaro", name: "Figaro", nameUk: "Фігаро", voice: "Бас / Баритон", voiceOriginal: "basso / baritono" }
+          ],
+          acts: [
+            { actIndex: 1, actTitle: "Дія I", actTitleOriginal: "Atto I", file: "./data/mozart-figaro/act1.json", scenes: [] },
+            { actIndex: 2, actTitle: "Дія II", actTitleOriginal: "Atto II", file: "./data/mozart-figaro/act2.json", scenes: [] },
+            { actIndex: 3, actTitle: "Дія III", actTitleOriginal: "Atto III", file: "./data/mozart-figaro/act3.json", scenes: [] },
+            { actIndex: 4, actTitle: "Дія IV", actTitleOriginal: "Atto IV", file: "./data/mozart-figaro/act4.json", scenes: [] }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 2. СТАН ДОДАТКА ТА ЛІНИВЕ ЗАВАНТАЖЕННЯ ДІЙ (CACHE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'libretto_studio_progress_v3';
+    const UI_STATE_KEY = 'libretto_studio_ui_state_v4';
+    const CHAMBER_STATE_KEY = 'libretto_studio_chamber_state_v1';
+    const DESKTOP_BREAKPOINT = 960;
+
+    // Камерний вокал: окремий розділ каталогу, не змішується з операми.
+    const CHAMBER_TYPES = [
+      { id: 'cycle', label: 'Вокальний цикл', short: 'Цикл', one: 'номер', few: 'номери', many: 'номерів' },
+      { id: 'romance', label: 'Романс', short: 'Романс', one: 'номер', few: 'номери', many: 'номерів' },
+      { id: 'aria', label: 'Арія', short: 'Арія', one: 'номер', few: 'номери', many: 'номерів' }
+    ];
+
+    const THEMES = [
+      { id: 'paper', label: 'Папір', metaColor: '#FAF9F6' },
+      { id: 'light', label: 'Аркуш', metaColor: '#F7F9FB' },
+      { id: 'dark', label: 'Темна сцена', metaColor: '#14171C' }
+    ];
+
+    /**
+     * Арії, які можна прослухати повністю (озвучення одним блоком).
+     * startText/endText звіряються без діакритики та регістру.
+     */
+    const ARIA_CUES = [
+      {
+        id: 'faust-valentin-avant-de-quitter',
+        operaId: 'gounod-faust',
+        role: 'valentin',
+        title: 'Avant de quitter ces lieux',
+        label: 'Арія Валентина',
+        startText: 'Avant de quitter ces lieux',
+        endText: 'Protège Marguerite, Roi des cieux'
+      }
+    ];
+
+    let DB = FALLBACK_CATALOG;
+    let catalogLoadedFromServer = false;
+    const loadedActsCache = new Map();
+    // Один спільний маніфест для всіх опер: ключі — мова + нормалізована словоформа.
+    const audioManifestCache = { manifest: null, promise: null, failedAt: 0 };
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./data/catalog.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.operas) && json.operas.length > 0) {
+            DB = json;
+            catalogLoadedFromServer = true;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function findActMetaBySceneId(opera, sceneId) {
+      for (const act of (opera.acts || [])) {
+        if ((act.scenes || []).some(sc => sc.id === sceneId)) {
+          return act;
+        }
+      }
+      return (opera.acts && opera.acts[0]) || null;
+    }
+
+    async function ensureActLoaded(opera, sceneId) {
+      const actMeta = findActMetaBySceneId(opera, sceneId);
+      if (!actMeta || !actMeta.file) return null;
+
+      if (loadedActsCache.has(actMeta.file)) {
+        return loadedActsCache.get(actMeta.file);
+      }
+
+      try {
+        const res = await fetch(actMeta.file, { cache: 'no-cache' });
+        if (!res.ok) return null;
+        const actData = await res.json();
+        loadedActsCache.set(actMeta.file, actData);
+        return actData;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyTheme(themeId) {
+      const valid = THEMES.find(t => t.id === themeId) || THEMES[0];
+      document.documentElement.setAttribute('data-theme', valid.id);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', valid.metaColor);
+    }
+
+    function isDesktopViewport() {
+      return window.innerWidth >= DESKTOP_BREAKPOINT;
+    }
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    const savedUI = loadJSON(UI_STATE_KEY, {});
+    const state = {
+      theme: savedUI.theme || 'paper',
+      screen: savedUI.screen || 'catalog',
+      searchQuery: '',
+      languageFilter: savedUI.languageFilter || 'Усі',
+      selectedOperaId: savedUI.selectedOperaId || 'mozart-figaro',
+      selectedSceneId: savedUI.selectedSceneId || '',
+      selectedChamberId: savedUI.selectedChamberId || '',
+      selectedChamberSceneId: savedUI.selectedChamberSceneId || '',
+      selectedRoleId: savedUI.selectedRoleId || 'all',
+      dimOtherRoles: savedUI.dimOtherRoles !== undefined ? Boolean(savedUI.dimOtherRoles) : true,
+      labelMode: savedUI.labelMode === 'original' ? 'original' : 'uk',
+      readMode: savedUI.readMode === 'role' ? 'role' : 'all',
+      sceneSort: savedUI.sceneSort === 'number' ? 'number' : 'scene',
+      catalogSection: savedUI.catalogSection === 'chamber' ? 'chamber' : 'opera',
+      chamberTypeFilter: ['cycle', 'romance', 'aria'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
+      chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
+      operaPieceFilter: ['aria', 'recitative'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
+      showHidden: false,
+      pendingHighlightLineId: null,
+      activeWordFlatIndex: null,
+      currentLoadedAct: null,
+      progress: loadJSON(STORAGE_KEY, {})
+    };
+
+    // Тимчасовий стан розгорнутих прихованих блоків (не персистимо).
+    const expandedHiddenBlocks = new Set();
+
+    // Приховування номерів і добірка — це UI-стан, а не дані твору.
+    const savedChamber = loadJSON(CHAMBER_STATE_KEY, {});
+    const chamberState = {
+      hidden: savedChamber && typeof savedChamber.hidden === 'object' && savedChamber.hidden ? savedChamber.hidden : {},
+      selections: savedChamber && typeof savedChamber.selections === 'object' && savedChamber.selections ? savedChamber.selections : {}
+    };
+
+    function persistUI() {
+      saveJSON(UI_STATE_KEY, {
+        theme: state.theme,
+        screen: state.screen,
+        selectedOperaId: state.selectedOperaId,
+        selectedSceneId: state.selectedSceneId,
+        selectedChamberId: state.selectedChamberId,
+        selectedChamberSceneId: state.selectedChamberSceneId,
+        selectedRoleId: state.selectedRoleId,
+        dimOtherRoles: state.dimOtherRoles,
+        languageFilter: state.languageFilter,
+        labelMode: state.labelMode,
+        readMode: state.readMode,
+        sceneSort: state.sceneSort,
+        catalogSection: state.catalogSection,
+        chamberTypeFilter: state.chamberTypeFilter,
+        chamberView: state.chamberView,
+        operaPieceFilter: state.operaPieceFilter
+      });
+    }
+
+    function persistChamberState() {
+      saveJSON(CHAMBER_STATE_KEY, { hidden: chamberState.hidden, selections: chamberState.selections });
+    }
+
+    applyTheme(state.theme);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 3. ДОПОМІЖНІ ФУНКЦІЇ
+     * =========================================================================
+     */
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    async function copyPlainText(text) {
+      const value = String(text || '').trim();
+      if (!value) return;
+
+      const copyViaTextarea = () => {
+        const area = document.createElement('textarea');
+        area.value = value;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (error) {
+          copied = false;
+        }
+        area.remove();
+        return copied;
+      };
+
+      try {
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            copied = true;
+          } catch (error) {
+            copied = false;
+          }
+        }
+        if (!copied) copied = copyViaTextarea();
+        if (!copied) throw new Error('copy failed');
+        showToast('Скопійовано.');
+      } catch (error) {
+        showToast('Не вдалося скопіювати.');
+      }
+    }
+
+    /**
+     * Повертає лише оригінальні слова з виділеного фрагмента.
+     * Переклади, номери рядків і ремарки не потрапляють у буфер обміну.
+     */
+    function selectedLibrettoOriginalText() {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return '';
+      const range = selection.getRangeAt(0);
+      const isTranslationNode = (node) => {
+        const el = node && node.nodeType === 1 ? node : node && node.parentElement;
+        return Boolean(el && el.closest && el.closest('.word-translation, .line-translation'));
+      };
+      // Якщо виділено лише переклад (одного слова, кількох або цілого рядка),
+      // даємо скопіювати його без підміни.
+      if (isTranslationNode(range.startContainer) && isTranslationNode(range.endContainer)) return '';
+
+      const chips = Array.from(document.querySelectorAll('.word-chip'))
+        .filter(chip => range.intersectsNode(chip));
+      if (!chips.length) return '';
+
+      const lines = new Map();
+      for (const chip of chips) {
+        const original = chip.querySelector('.word-original')?.textContent || '';
+        const line = chip.closest('[data-line-id]');
+        if (!original || !line) continue;
+        if (!lines.has(line)) lines.set(line, []);
+        lines.get(line).push(original);
+      }
+      return Array.from(lines.values())
+        .map(words => words.join(' '))
+        .join('\n')
+        .trim();
+    }
+
+    /**
+     * =========================================================================
+     * 3.1. МЕТАДАНІ: ПЕРЕКЛАД / ОРИГІНАЛ
+     * =========================================================================
+     * Перемикач змінює лише метадані (назви, ролі, номери, позначки форм).
+     * Текст лібрето, ремарки, IPA та переклади слів залишаються незмінними.
+     */
+    function isOriginalMode() {
+      return state.labelMode === 'original';
+    }
+
+    function pickLabel(obj, ukKey, originalKey) {
+      if (!obj) return '';
+      const uk = obj[ukKey];
+      const original = obj[originalKey];
+      return isOriginalMode() ? (original || uk || '') : (uk || original || '');
+    }
+
+    function pickSecondaryLabel(obj, ukKey, originalKey) {
+      if (!obj) return '';
+      const primary = pickLabel(obj, ukKey, originalKey);
+      const other = isOriginalMode() ? obj[ukKey] : obj[originalKey];
+      return other && other !== primary ? other : '';
+    }
+
+    function getOperaTitle(opera) {
+      return pickLabel(opera, 'titleUk', 'titleOriginal');
+    }
+
+    function getOperaSubtitle(opera) {
+      return pickSecondaryLabel(opera, 'titleUk', 'titleOriginal');
+    }
+
+    function getOperaComposer(opera) {
+      return pickLabel(opera, 'composer', 'composerOriginal');
+    }
+
+    function getOperaLanguage(opera) {
+      return pickLabel(opera, 'language', 'languageOriginal');
+    }
+
+    function getActTitle(act) {
+      return pickLabel(act, 'actTitle', 'actTitleOriginal');
+    }
+
+    function getSceneNumber(scene) {
+      return pickLabel(scene, 'numberUk', 'number');
+    }
+
+    function getSceneTitle(scene) {
+      return pickLabel(scene, 'titleUk', 'title');
+    }
+
+    function getSceneSetting(scene) {
+      return pickLabel(scene, 'settingUk', 'settingOriginal') || scene.setting || '';
+    }
+
+    function getChamberKey(scene) {
+      return pickLabel(scene, 'keyUk', 'key') || scene.key || '';
+    }
+
+    function getChamberTypeLabel(work, short = false) {
+      const meta = getChamberTypeMeta(work && work.chamberType);
+      return short ? meta.short : meta.label;
+    }
+
+    function getRoleName(role) {
+      return pickLabel(role, 'nameUk', 'name') || role.id;
+    }
+
+    function getRoleVoice(role) {
+      return pickLabel(role, 'voice', 'voiceOriginal');
+    }
+
+    function getLineSection(line) {
+      if (line.piece) {
+        const form = pickLabel(line, 'form', 'formOriginal');
+        return [line.piece, form].filter(Boolean).join(' · ');
+      }
+      return pickLabel(line, 'section', 'sectionOriginal');
+    }
+
+    function normalizePieceText(value) {
+      return String(value || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0400-\u04ff]+/g, ' ')
+        .trim();
+    }
+
+    function getLinePieceKind(line) {
+      const fields = [line.form, line.formOriginal, line.section, line.sectionOriginal, line.pieceTitle, line.pieceTitleUk, line.piece];
+      const text = normalizePieceText(fields.filter(Boolean).join(' '));
+      if (!text) return 'other';
+      const isRecit = /\b(recitativ(?:o|e)?|recitatif|recit)\b/.test(text);
+      const isAria = /\b(aria|arietta|air|cavatina|cavatine|canzone|canzonetta|romanza|romance|cabaletta|couplets|ballade?|ballata|serenade|serenata|strophes?|strofe|chanson|ronde)\b/.test(text);
+      if (isRecit && isAria) return 'mixed';
+      if (isRecit) return 'recitative';
+      if (isAria) return 'aria';
+      return 'other';
+    }
+
+    function getLinePieceBlockKey(line) {
+      return String(line.pieceId || line.piece || line.section || line.sectionOriginal || line.id || '');
+    }
+
+    function shouldHideLineByOperaFilter(line) {
+      if (state.catalogSection !== 'opera') return false;
+      if (state.operaPieceFilter === 'all') return false;
+      const kind = getLinePieceKind(line);
+      if (kind === 'mixed') return false;
+      if (state.operaPieceFilter === 'aria') return kind !== 'aria';
+      if (state.operaPieceFilter === 'recitative') return kind !== 'recitative';
+      return false;
+    }
+
+    function getHiddenBlockLabel(lines, opera) {
+      const sample = (lines || [])[0] || {};
+      const kind = getLinePieceKind(sample);
+      const kindLabel = kind === 'recitative' ? 'речитатив' : (kind === 'aria' ? 'арія' : (pickLabel(sample, 'form', 'formOriginal') || 'номер').toLowerCase());
+      const roleIds = [];
+      const seen = new Set();
+      (lines || []).forEach(line => (line.roles || []).forEach(roleId => {
+        if (!seen.has(roleId)) { seen.add(roleId); roleIds.push(roleId); }
+      }));
+      const names = roleIds.map(id => getRoleName(getRoleMeta(opera, id))).filter(Boolean);
+      const who = names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? '…' : '') : (pickLabel(sample, 'pieceTitleUk', 'pieceTitle') || '');
+      return who ? `--- ${kindLabel} ${who} ---` : `--- ${kindLabel} ---`;
+    }
+
+    function renderOperaPieceFilterSwitcher() {
+      if (state.catalogSection !== 'opera') return '';
+      const options = [
+        { id: 'all', label: 'Усі' },
+        { id: 'aria', label: 'Тільки арії' },
+        { id: 'recitative', label: 'Тільки речитативи' }
+      ];
+      return `
+        <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" aria-label="Фільтр музичних номерів">
+          ${options.map(opt => `
+            <button type="button" data-opera-piece-filter="${opt.id}" aria-pressed="${state.operaPieceFilter === opt.id}"
+              class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                state.operaPieceFilter === opt.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+              }">${opt.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode) {
+      const items = [];
+      const lines = (scene && scene.lines) || [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        const lineRoles = line.roles || [];
+        const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+        if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine) { i++; continue; }
+        if (!isRoleMode && !isMyLine && !state.dimOtherRoles) { i++; continue; }
+
+        const hiddenByFilter = shouldHideLineByOperaFilter(line);
+        if (hiddenByFilter) {
+          const key = getLinePieceBlockKey(line);
+          const block = [];
+          while (i < lines.length) {
+            const l2 = lines[i];
+            const roles2 = l2.roles || [];
+            const isMy2 = effectiveRoleId === 'all' || roles2.includes(effectiveRoleId);
+            if (isRoleMode && effectiveRoleId !== 'all' && !isMy2) { i++; continue; }
+            if (!isRoleMode && !isMy2 && !state.dimOtherRoles) { i++; continue; }
+            if (!shouldHideLineByOperaFilter(l2)) break;
+            if (getLinePieceBlockKey(l2) !== key) break;
+            block.push(l2);
+            i++;
+          }
+          if (block.length) {
+            const expanded = expandedHiddenBlocks.has(key);
+            items.push({ type: 'hidden-block', key, label: getHiddenBlockLabel(block, opera), lines: block, expanded });
+            if (expanded) block.forEach(bl => items.push({ type: 'line', line: bl, isHiddenRevealed: true }));
+          }
+          continue;
+        }
+
+        items.push({ type: 'line', line, isHiddenRevealed: false });
+        i++;
+      }
+      return items;
+    }
+
+
+    function renderStageDirection(line, sizeClass) {
+      const text = (line.stageDirection || '').trim();
+      if (!text) return '';
+      const translation = (line.stageDirectionUk || '').trim();
+      const tooltipId = `sd-${line.id}`;
+      const infoIcon = translation
+        ? `<button type="button" class="sd-trigger" aria-label="Переклад ремарки" aria-describedby="${escapeHTML(tooltipId)}" data-sd-toggle>
+             i<span role="tooltip" id="${escapeHTML(tooltipId)}" class="sd-tooltip">${escapeHTML(translation)}</span>
+           </button>`
+        : '';
+      return `<span class="${sizeClass} italic text-muted">(${escapeHTML(text)})${infoIcon}</span>`;
+    }
+
+    /**
+     * =========================================================================
+     * 3.2. МУЗИЧНІ НОМЕРИ СЦЕН: РОЗБІР, СОРТУВАННЯ ТА ГРУПУВАННЯ
+     * =========================================================================
+     * Метадані сцени можуть містити номери у двох місцях:
+     *   • Faust: title = "N° 14 · Récitatif · N° 14 · Air des bijoux";
+     *   • Figaro: number = "Scena prima · N. 1–2", title = "Cinque...".
+     * Розбираємо обидва поля, щоб не дублювати номер у списку сцен.
+     */
+    const SCENE_PIECE_PREFIX_RE = /^(N°|N\.|No\.?|№|Nº)\s*(\d+)(?:\s*([–—−-])\s*(\d+))?/i;
+
+    function tokenizeSceneText(text) {
+      const segments = String(text || '')
+        .split(/\s+·\s+/)
+        .map(part => part.trim())
+        .filter(Boolean);
+      const leading = [];
+      const pieces = [];
+      let current = null;
+
+      for (const segment of segments) {
+        const match = segment.match(SCENE_PIECE_PREFIX_RE);
+        if (match) {
+          const start = Number(match[2]);
+          const end = match[4] ? Number(match[4]) : start;
+          const rest = segment
+            .slice(match[0].length)
+            .replace(/^[\s.:·\-–—]+/, '')
+            .trim();
+          current = {
+            label: `${match[1]} ${match[2]}${match[4] ? `–${match[4]}` : ''}`,
+            key: start === end ? String(start) : `${start}-${end}`,
+            start,
+            end,
+            forms: rest ? [rest] : []
+          };
+          pieces.push(current);
+        } else if (current) {
+          current.forms.push(segment);
+        } else {
+          leading.push(segment);
+        }
+      }
+
+      return { leading: leading.join(' · '), pieces };
+    }
+
+    function mergeScenePieces(pieces) {
+      const merged = [];
+      const byKey = new Map();
+      for (const piece of pieces) {
+        if (byKey.has(piece.key)) {
+          const target = byKey.get(piece.key);
+          for (const form of piece.forms) {
+            if (form && !target.forms.includes(form)) target.forms.push(form);
+          }
+        } else {
+          const copy = { ...piece, forms: [...piece.forms] };
+          byKey.set(piece.key, copy);
+          merged.push(copy);
+        }
+      }
+      return merged;
+    }
+
+    function getSceneStructure(scene) {
+      const numberText = getSceneNumber(scene);
+      const titleText = getSceneTitle(scene);
+      const numberParts = tokenizeSceneText(numberText);
+      const titleParts = tokenizeSceneText(titleText);
+      const pieces = mergeScenePieces([...numberParts.pieces, ...titleParts.pieces]);
+
+      return {
+        ordinal: numberParts.leading || (numberParts.pieces.length === 0 ? numberText : ''),
+        description: titleParts.leading || (titleParts.pieces.length === 0 ? titleText : ''),
+        pieces
+      };
+    }
+
+    function getSceneTitleDisplay(scene) {
+      const title = getSceneTitle(scene);
+      const seen = new Set();
+      const out = [];
+
+      for (const segment of String(title || '').split(/\s+·\s+/)) {
+        const match = segment.match(SCENE_PIECE_PREFIX_RE);
+        if (!match) {
+          out.push(segment);
+          continue;
+        }
+        const start = Number(match[2]);
+        const end = match[4] ? Number(match[4]) : start;
+        const key = start === end ? String(start) : `${start}-${end}`;
+        const rest = segment
+          .slice(match[0].length)
+          .replace(/^[\s.:·\-–—]+/, '')
+          .trim();
+        if (seen.has(key)) {
+          if (rest) out.push(rest);
+          continue;
+        }
+        seen.add(key);
+        out.push(segment);
+      }
+
+      return out.join(' · ');
+    }
+
+    function buildSceneBlocks(scenes) {
+      const entries = (scenes || []).map((scene, index) => {
+        const info = getSceneStructure(scene);
+        const numbers = new Set();
+        for (const piece of info.pieces) {
+          const from = Math.min(piece.start, piece.end);
+          const to = Math.max(piece.start, piece.end);
+          for (let value = from; value <= to && value - from < 100; value += 1) {
+            numbers.add(value);
+          }
+        }
+        const firstPiece = info.pieces[0] || null;
+        return {
+          scene,
+          index,
+          info,
+          numbers,
+          prefix: firstPiece ? (firstPiece.label.match(/^(N°|N\.|No\.?|№|Nº)/i) || ['N°'])[0] : 'N°'
+        };
+      });
+
+      // У режимі «За номером» об'єднуємо сцени зі спільним музичним номером.
+      // Так N° 6–8 зі сцен II–IV потрапляє в один спільний блок,
+      // навіть якщо перші номери сцен різні.
+      // У режимі «За сценою» кожна сцена лишається окремою карткою
+      // в тому порядку, у якому вона йде в лібрето.
+      const grouped = new Map();
+
+      if (state.sceneSort === 'number') {
+        const parent = entries.map((_, index) => index);
+        const find = index => {
+          let root = index;
+          while (parent[root] !== root) root = parent[root];
+          while (parent[index] !== index) {
+            const next = parent[index];
+            parent[index] = root;
+            index = next;
+          }
+          return root;
+        };
+        const union = (a, b) => {
+          const rootA = find(a);
+          const rootB = find(b);
+          if (rootA !== rootB) parent[rootB] = rootA;
+        };
+
+        const owner = new Map();
+        entries.forEach((entry, index) => {
+          for (const value of entry.numbers) {
+            if (owner.has(value)) union(index, owner.get(value));
+            else owner.set(value, index);
+          }
+        });
+
+        entries.forEach((entry, index) => {
+          const root = find(index);
+          if (!grouped.has(root)) grouped.set(root, []);
+          grouped.get(root).push(entry);
+        });
+      } else {
+        entries.forEach(entry => grouped.set(entry.index, [entry]));
+      }
+
+      const blocks = [...grouped.values()].map(groupEntries => {
+        groupEntries.sort((a, b) => a.index - b.index);
+        const numbers = [...new Set(groupEntries.flatMap(entry => [...entry.numbers]))].sort((a, b) => a - b);
+        const min = numbers.length ? numbers[0] : Number.POSITIVE_INFINITY;
+        const max = numbers.length ? numbers[numbers.length - 1] : Number.POSITIVE_INFINITY;
+        const contiguous = numbers.every((value, index) => index === 0 || value === numbers[index - 1] + 1);
+        const prefix = groupEntries[0].prefix || 'N°';
+        const label = numbers.length === 0
+          ? ''
+          : numbers.length === 1
+            ? `${prefix} ${numbers[0]}`
+            : contiguous
+              ? `${prefix} ${min}–${max}`
+              : `${prefix} ${numbers.join(', ')}`;
+
+        return {
+          key: numbers.join(','),
+          label,
+          entries: groupEntries,
+          sortStart: min,
+          firstIndex: groupEntries[0].index
+        };
+      });
+
+      blocks.sort((a, b) => {
+        if (state.sceneSort === 'number') {
+          return (a.sortStart - b.sortStart) || (a.firstIndex - b.firstIndex);
+        }
+        return a.firstIndex - b.firstIndex;
+      });
+
+      for (const block of blocks) {
+        block.entries.sort((a, b) => a.index - b.index);
+      }
+
+      return blocks;
+    }
+
+    function renderSceneSortSwitcher() {
+      const options = [
+        { id: 'scene', label: 'За сценою', hint: 'Порядок сцен як у лібрето, без об’єднання' },
+        { id: 'number', label: 'За номером', hint: 'Сортування й об’єднання сцен за музичними номерами' }
+      ];
+      return `
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Порядок сцен">
+          ${options.map(option => `
+            <button type="button" data-scene-sort="${option.id}" aria-pressed="${state.sceneSort === option.id}" title="${option.hint}" class="px-2 py-1 rounded-md text-[11px] font-semibold transition ${
+              state.sceneSort === option.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+            }">${option.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderReadingModeSwitcher() {
+      const options = [
+        { id: 'all', label: 'Усі репліки', hint: 'Показувати всі репліки в порядку лібрето' },
+        { id: 'role', label: 'По партіях', hint: 'Показувати лише репліки обраної партії підряд' }
+      ];
+      return `
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим читання">
+          ${options.map(option => `
+            <button type="button" data-read-mode="${option.id}" aria-pressed="${state.readMode === option.id}" title="${option.hint}" class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition ${
+              state.readMode === option.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+            }">${option.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSceneCardButton(entry, options) {
+      const { scene, info } = entry;
+      const { variant, activeSceneId, showPieceBadges, operaId } = options;
+      const isActive = scene.id === activeSceneId;
+      const isDesktop = variant === 'desktop';
+      const pieces = info.pieces || [];
+      const primary = pieces[0] || null;
+      const extraPieces = showPieceBadges ? pieces.slice(1) : [];
+      const mainParts = showPieceBadges
+        ? [...(primary ? primary.forms : [])]
+        : pieces.flatMap(piece => piece.forms);
+      if (info.description) mainParts.push(info.description);
+      const mainText = Array.from(new Set(mainParts.filter(Boolean))).join(' · ');
+
+      const cardClass = isDesktop
+        ? `w-full text-left px-3 py-2.5 rounded-xl border transition ${
+            isActive ? 'bg-card border-accent shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80'
+          }`
+        : `scene-card w-full text-left p-3.5 bg-card border rounded-xl transition ${
+            isActive ? 'border-accent shadow-xs' : 'border-borderline hover:border-accent/50'
+          }`;
+
+      const piecePillClass = isDesktop
+        ? 'inline-flex items-center px-1.5 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 text-[10px] font-bold'
+        : 'inline-flex items-center px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 text-[10px] font-bold';
+
+      const dataAttrs = isDesktop
+        ? `data-select-opera="${escapeHTML(operaId || '')}" data-select-scene="${escapeHTML(scene.id)}"`
+        : `data-scene-id="${escapeHTML(scene.id)}"`;
+
+      return `
+        <button type="button" ${dataAttrs} class="${cardClass}">
+          <div class="flex items-center justify-between gap-2">
+            ${info.ordinal
+              ? `<span class="text-xs font-semibold ${isActive ? 'text-accent' : 'text-muted'}">${escapeHTML(info.ordinal)}</span>`
+              : '<span class="text-xs text-muted">—</span>'}
+            ${showPieceBadges && primary ? `<span class="${piecePillClass}">${escapeHTML(primary.label)}</span>` : ''}
+          </div>
+          ${mainText ? `<div class="font-serif ${isDesktop ? 'text-sm' : 'text-base'} font-medium text-ink mt-1 leading-snug">${escapeHTML(mainText)}</div>` : ''}
+          ${extraPieces.length ? `
+            <div class="mt-1.5 space-y-1">
+              ${extraPieces.map(piece => `
+                <div class="flex items-start gap-1.5 flex-wrap">
+                  <span class="${piecePillClass}">${escapeHTML(piece.label)}</span>
+                  ${piece.forms.length ? `<span class="text-[11px] text-muted leading-relaxed">${escapeHTML(piece.forms.join(' · '))}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </button>
+      `;
+    }
+
+    function renderSceneBlockList(scenes, options = {}) {
+      const variant = options.variant || 'desktop';
+      const groups = buildSceneBlocks(scenes);
+
+      return groups.map(block => {
+        const isGrouped = block.entries.length > 1 && Boolean(block.key);
+        const cards = block.entries.map(entry => renderSceneCardButton(entry, {
+          variant,
+          activeSceneId: options.activeSceneId || '',
+          showPieceBadges: !isGrouped,
+          operaId: options.operaId || ''
+        })).join('');
+
+        if (!isGrouped) return cards;
+
+        return `
+          <div class="mb-1.5 rounded-xl border border-gold/30 bg-goldSoft/25 p-1.5">
+            <div class="flex items-center justify-between gap-2 px-1.5 pt-0.5 pb-1">
+              <span class="text-[10px] font-bold uppercase tracking-wide text-gold">${escapeHTML(block.label)}</span>
+              <span class="text-[10px] text-muted">${block.entries.length} ${pluralUk(block.entries.length, 'сцена', 'сцени', 'сцен')}</span>
+            </div>
+            <div class="space-y-1 border-l-2 border-gold/25 ml-1.5 pl-1.5">${cards}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pluralUk(number, one, few, many) {
+      const mod10 = number % 10;
+      const mod100 = number % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+      return many;
+    }
+
+    function normalizeSearch(value) {
+      return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[’‘ʼ`´]/g, "'")
+        .replace(/[‐‑‒–—−]/g, '-')
+        .replace(/[·•]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeSearchWithMap(value) {
+      const source = String(value || '');
+      let flat = '';
+      const map = [];
+      for (let i = 0; i < source.length; i += 1) {
+        const piece = source[i]
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[’‘ʼ`´]/g, "'")
+          .replace(/[‐‑‒–—−]/g, '-');
+        for (const ch of piece) {
+          flat += ch;
+          map.push(i);
+        }
+      }
+      return { flat, map, source };
+    }
+
+    function makeSearchSnippet(text, query, radius = 68) {
+      const { flat, map, source } = normalizeSearchWithMap(String(text || '').replace(/\s+/g, ' ').trim());
+      if (!source) return '';
+      const flatQuery = normalizeSearch(query).replace(/\s+/g, ' ');
+      const at = flatQuery ? flat.indexOf(flatQuery) : -1;
+      if (at < 0) return escapeHTML(source.slice(0, radius * 2) + (source.length > radius * 2 ? '…' : ''));
+      const start = Math.max(0, map[at] - radius);
+      const end = Math.min(source.length, (map[at + flatQuery.length - 1] || map[at]) + 1 + radius);
+      const hitEnd = (map[at + flatQuery.length - 1] || map[at]) + 1;
+      return `${start > 0 ? '…' : ''}${escapeHTML(source.slice(start, map[at]))}<mark>${escapeHTML(source.slice(map[at], hitEnd))}</mark>${escapeHTML(source.slice(hitEnd, end))}${end < source.length ? '…' : ''}`;
+    }
+
+    function isChamberWork(work) {
+      return Boolean(work && work.kind === 'chamber');
+    }
+
+    function getChamberTypeMeta(type) {
+      return CHAMBER_TYPES.find(item => item.id === type) || CHAMBER_TYPES[1];
+    }
+
+    function getWorkById(workId) {
+      return (DB.operas || []).find(work => work.id === workId) || null;
+    }
+
+    function getOperas() {
+      return (DB.operas || []).filter(work => !isChamberWork(work));
+    }
+
+    function getChamberWorks() {
+      return (DB.operas || []).filter(isChamberWork);
+    }
+
+    function getSelectedChamberWork() {
+      const works = getChamberWorks();
+      return works.find(work => work.id === state.selectedChamberId) || works[0] || null;
+    }
+
+    function getSelectedOpera() {
+      if (state.catalogSection === 'chamber') return getSelectedChamberWork();
+      return (DB.operas || []).find(work => work.id === state.selectedOperaId && !isChamberWork(work)) || getOperas()[0] || null;
+    }
+
+    function getActiveSceneId() {
+      return state.catalogSection === 'chamber' ? state.selectedChamberSceneId : state.selectedSceneId;
+    }
+
+    function setActiveSceneId(sceneId) {
+      if (state.catalogSection === 'chamber') state.selectedChamberSceneId = sceneId;
+      else state.selectedSceneId = sceneId;
+    }
+
+    function getWorkSceneIds(work) {
+      return (work && work.acts || []).flatMap(act => (act.scenes || []).map(scene => scene.id));
+    }
+
+    function getChamberNumbers(work) {
+      return (work && work.acts || []).flatMap(act => act.scenes || []);
+    }
+
+    function getChamberHiddenIds(workId) {
+      return new Set(chamberState.hidden[workId] || []);
+    }
+
+    function getChamberSelectionIds(workId) {
+      return new Set(chamberState.selections[workId] || []);
+    }
+
+    function setChamberBucket(bucket, workId, ids) {
+      const clean = Array.from(new Set((ids || []).filter(Boolean)));
+      if (clean.length) chamberState[bucket][workId] = clean;
+      else delete chamberState[bucket][workId];
+      persistChamberState();
+    }
+
+    function getChamberVisibleNumbers(work) {
+      const hidden = getChamberHiddenIds(work.id);
+      return getChamberNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
+    }
+
+    function getChamberSelectionNumbers(work) {
+      const selection = getChamberSelectionIds(work.id);
+      return getChamberVisibleNumbers(work).filter(scene => selection.has(scene.id));
+    }
+
+    function getChamberNavigation(work) {
+      return state.chamberView === 'selection'
+        ? getChamberSelectionNumbers(work)
+        : getChamberVisibleNumbers(work);
+    }
+
+    function pruneChamberState() {
+      if (!catalogLoadedFromServer) return;
+      const validByWork = new Map();
+      getChamberWorks().forEach(work => validByWork.set(work.id, new Set(getWorkSceneIds(work))));
+      let changed = false;
+
+      for (const bucket of ['hidden', 'selections']) {
+        const source = chamberState[bucket];
+        for (const workId of Object.keys(source)) {
+          const valid = validByWork.get(workId);
+          const filtered = (source[workId] || []).filter(sceneId => valid && valid.has(sceneId));
+          if (!valid || filtered.length !== (source[workId] || []).length) {
+            if (filtered.length) source[workId] = filtered;
+            else delete source[workId];
+            changed = true;
+          }
+        }
+      }
+
+      if (changed) persistChamberState();
+    }
+
+    function getSelectedScene() {
+      const opera = getSelectedOpera();
+      if (!opera) return { id: 'empty-scene', number: '—', numberUk: '—', title: 'Каталог порожній', titleUk: 'Каталог порожній', lines: [] };
+      const activeSceneId = getActiveSceneId();
+      const actMeta = findActMetaBySceneId(opera, activeSceneId);
+      const actTitle = actMeta ? actMeta.actTitle : '';
+      const actTitleOriginal = actMeta ? (actMeta.actTitleOriginal || actMeta.actTitle) : '';
+
+      if (state.currentLoadedAct && Array.isArray(state.currentLoadedAct.scenes)) {
+        const fullScene = state.currentLoadedAct.scenes.find(sc => sc.id === activeSceneId);
+        if (fullScene) return { ...fullScene, actTitle, actTitleOriginal, actMeta };
+      }
+
+      if (actMeta && Array.isArray(actMeta.scenes) && actMeta.scenes.length > 0) {
+        const metaScene = actMeta.scenes.find(sc => sc.id === activeSceneId) || actMeta.scenes[0];
+        return { ...metaScene, actTitle, actTitleOriginal, actMeta, lines: metaScene.lines || [] };
+      }
+
+      return {
+        id: 'empty-scene',
+        number: '—',
+        numberUk: '—',
+        title: 'Сцен у цій дії ще немає',
+        titleUk: 'Сцен у цій дії ще немає',
+        tempoNote: '',
+        setting: 'Додайте сцени в JSON-файл цієї дії, щоб почати роботу.',
+        settingOriginal: 'Додайте сцени в JSON-файл цієї дії, щоб почати роботу.',
+        actTitle,
+        actTitleOriginal,
+        actMeta,
+        lines: []
+      };
+    }
+
+    function getRoleMeta(opera, roleId) {
+      const found = (opera.roles || []).find(r => r.id === roleId);
+      return found || { id: roleId, name: roleId.toUpperCase(), nameUk: roleId, voice: '' };
+    }
+
+    function getPresentRoleIds(scene) {
+      const present = [];
+      const seen = new Set();
+      ((scene && scene.lines) || []).forEach(line => {
+        (line.roles || []).forEach(roleId => {
+          if (!seen.has(roleId)) {
+            seen.add(roleId);
+            present.push(roleId);
+          }
+        });
+      });
+      return present;
+    }
+
+    function getEffectiveRoleId(scene) {
+      const present = getPresentRoleIds(scene);
+      if (state.readMode === 'role') {
+        return present.includes(state.selectedRoleId) ? state.selectedRoleId : (present[0] || 'all');
+      }
+      return state.selectedRoleId !== 'all' && present.includes(state.selectedRoleId) ? state.selectedRoleId : 'all';
+    }
+
+    function getFlattenedSceneWords(scene) {
+      const list = [];
+      const opera = getSelectedOpera();
+      // Для опер застосовуємо той самий фільтр/розгортання, що й рендер.
+      let lines;
+      if (state.catalogSection === 'opera' && scene && Array.isArray(scene.lines)) {
+        const effectiveRoleId = getEffectiveRoleId(scene);
+        const isRoleMode = state.readMode === 'role';
+        lines = [];
+        buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).forEach(item => {
+          if (item.type === 'line') lines.push(item.line);
+        });
+      } else {
+        lines = (scene && scene.lines) || [];
+      }
+      lines.forEach(line => {
+        (line.words || []).forEach(word => {
+          list.push({
+            ...word,
+            lineNum: line.num,
+            lineMeaning: line.meaning,
+            lineRoles: line.roles || []
+          });
+        });
+      });
+      return list;
+    }
+
+    function getSceneStatusMeta(sceneId) {
+      const status = state.progress[sceneId];
+      if (status === 'learned') {
+        return { label: 'Вивчено', badgeClass: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30', dotClass: 'bg-emerald-500' };
+      }
+      if (status === 'in_progress') {
+        return { label: 'В роботі', badgeClass: 'bg-goldSoft text-gold border-gold/30', dotClass: 'bg-gold' };
+      }
+      return { label: 'Нова', badgeClass: 'bg-elevated text-muted border-borderline', dotClass: 'bg-muted/60' };
+    }
+
+    function collectSearchResults(query) {
+      const q = normalizeSearch(query);
+      if (!q) return [];
+      const results = [];
+      const searchWorks = state.catalogSection === 'chamber' ? getChamberWorks() : getOperas();
+
+      for (const op of searchWorks) {
+        const chamber = isChamberWork(op);
+        const typeLabel = getChamberTypeLabel(op, true);
+        const operaHaystack = normalizeSearch([
+          op.titleUk, op.titleOriginal, op.composer, op.composerOriginal,
+          op.language, op.languageOriginal, op.catalogNumber,
+          ...(op.roles || []).flatMap(r => [r.name, r.nameUk, r.voice, r.voiceOriginal])
+        ].join(' '));
+        if (operaHaystack.includes(q)) {
+          results.push({
+            kind: chamber ? 'chamber-work' : 'opera',
+            operaId: op.id,
+            sceneId: ((op.acts || [])[0]?.scenes || [])[0]?.id || '',
+            lineId: '',
+            label: chamber ? typeLabel : 'Опера',
+            title: getOperaTitle(op),
+            meta: getOperaComposer(op),
+            snippet: makeSearchSnippet(`${getOperaTitle(op)} · ${getOperaComposer(op)} · ${getOperaLanguage(op)}`, q)
+          });
+        }
+
+        for (const act of (op.acts || [])) {
+          for (const sc of (act.scenes || [])) {
+            const sceneHaystack = normalizeSearch([
+              sc.number, sc.numberUk, sc.title, sc.titleUk, sc.setting, sc.settingOriginal, act.actTitle, act.actTitleOriginal
+            ].join(' '));
+            if (sceneHaystack.includes(q)) {
+              results.push({
+                kind: 'scene',
+                operaId: op.id,
+                sceneId: sc.id,
+                lineId: '',
+                label: chamber ? typeLabel : getActTitle(act),
+                title: getSceneTitleDisplay(sc),
+                meta: getSceneNumber(sc),
+                snippet: makeSearchSnippet(`${getSceneNumber(sc)} · ${getSceneTitleDisplay(sc)}`, q)
+              });
+            }
+          }
+
+          const loaded = loadedActsCache.get(act.file);
+          if (!loaded) continue;
+          for (const sc of (loaded.scenes || [])) {
+            for (const line of (sc.lines || [])) {
+              const words = line.words || [];
+              const lineHaystack = normalizeSearch([
+                line.sourceText, line.meaning, line.stageDirection, line.stageDirectionUk,
+                line.section, line.sectionOriginal, line.form, line.formOriginal,
+                ...words.flatMap(w => [w.text, w.literal, w.base, w.ipa, w.note])
+              ].join(' '));
+              if (!lineHaystack.includes(q)) continue;
+
+              let snippetSource = line.sourceText || line.meaning || '';
+              if (!normalizeSearch(snippetSource).includes(q)) {
+                const matchingWord = words.find(w => normalizeSearch([w.text, w.literal, w.base, w.ipa, w.note].join(' ')).includes(q));
+                if (matchingWord) {
+                  snippetSource = [matchingWord.text, matchingWord.ipa, matchingWord.literal].filter(Boolean).join(' — ');
+                } else {
+                  const candidates = [line.meaning, line.section, line.stageDirection, line.stageDirectionUk].filter(Boolean);
+                  snippetSource = candidates.find(value => normalizeSearch(value).includes(q)) || candidates[0] || snippetSource;
+                }
+              }
+
+              results.push({
+                kind: 'line',
+                operaId: op.id,
+                sceneId: sc.id,
+                lineId: line.id,
+                label: chamber
+                  ? `${typeLabel} · ${getSceneNumber(sc)} · рядок ${line.num}`
+                  : `${getActTitle(act)} · ${getSceneNumber(sc)} · рядок ${line.num}`,
+                title: getSceneTitleDisplay(sc),
+                meta: getLineSection(line),
+                snippet: makeSearchSnippet(snippetSource, q)
+              });
+            }
+          }
+        }
+      }
+
+      return results.slice(0, 60);
+    }
+
+    function applyPendingHighlight() {
+      const lineId = state.pendingHighlightLineId;
+      if (!lineId) return;
+      state.pendingHighlightLineId = null;
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`line-${lineId}`);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('line-highlight');
+        setTimeout(() => el.classList.remove('line-highlight'), 2800);
+      });
+    }
+
+    async function openSearchResult(operaId, sceneId, lineId) {
+      if (!sceneId) return;
+      const work = getWorkById(operaId);
+      if (!work) return;
+      const chamber = isChamberWork(work);
+      state.catalogSection = chamber ? 'chamber' : 'opera';
+      if (chamber) {
+        state.selectedChamberId = work.id;
+        // Пошук може вести до прихованого номера чи номера поза добіркою:
+        // перемикаємось на повний список і тимчасово показуємо приховані,
+        // не змінюючи збережений стан.
+        state.chamberView = 'numbers';
+        if (getChamberHiddenIds(work.id).has(sceneId)) state.showHidden = true;
+      } else {
+        state.selectedOperaId = work.id;
+      }
+      state.selectedRoleId = 'all';
+      state.readMode = 'all';
+      state.pendingHighlightLineId = lineId || null;
+      state.screen = isDesktopViewport() ? 'scenes' : 'reader';
+      await openScene(operaId, sceneId);
+    }
+
+    /**
+     * =========================================================================
+     * 3.2. ОЗВУЧЕННЯ: СЛОВА ТА ЦІЛІ АРІЇ
+     * =========================================================================
+     */
+    function getSceneArias(scene) {
+      const opera = getSelectedOpera();
+      if (!opera) return [];
+      // У камерному вокалі озвучуємо лише явно задані арії, без оперних підказок.
+      if (isChamberWork(opera) && !(Array.isArray(opera.arias) && opera.arias.length)) return [];
+      const lines = scene.lines || [];
+      const cues = Array.isArray(opera.arias) && opera.arias.length ? opera.arias : ARIA_CUES;
+      return cues
+        .filter(cue => !cue.operaId || cue.operaId === opera.id)
+        .map(cue => {
+          const startIdx = lines.findIndex(line => normalizeSearch(line.sourceText).includes(normalizeSearch(cue.startText)));
+          if (startIdx < 0) return null;
+          let endIdx = startIdx;
+          for (let i = startIdx; i < lines.length; i += 1) {
+            const roles = lines[i].roles || [];
+            if (roles.includes(cue.role) || roles.length === 0) endIdx = i;
+            if (normalizeSearch(lines[i].sourceText).includes(normalizeSearch(cue.endText))) {
+              endIdx = i;
+              break;
+            }
+          }
+          const ariaLines = lines
+            .slice(startIdx, endIdx + 1)
+            .filter(line => (line.roles || []).includes(cue.role));
+          if (ariaLines.length === 0) return null;
+          return {
+            ...cue,
+            lineIds: ariaLines.map(line => line.id),
+            text: ariaLines.map(line => line.sourceText).join(' ')
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function getSpeechLang() {
+      const opera = getSelectedOpera();
+      return opera.speechLang || (opera.languageOriginal === 'Français' ? 'fr-FR' : 'it-IT');
+    }
+
+    function getAudioLang() {
+      const opera = getSelectedOpera();
+      return String(opera.audioLang || getSpeechLang().split('-')[0] || '').toLowerCase();
+    }
+
+    const AUDIO_MANIFEST_URL = './data/audio/manifest.json';
+    const AUDIO_APOSTROPHES = /[’‘ʼ`´]/g;
+
+    // Той самий ключ, що й у tools/generate_audio.py: діакритика зберігається,
+    // апострофи уніфікуються, регістр і зайві пробіли ігноруються.
+    function audioKey(value) {
+      return String(value || '')
+        .normalize('NFC')
+        .replace(AUDIO_APOSTROPHES, "'")
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    function getCachedAudioManifest() {
+      return audioManifestCache.manifest || null;
+    }
+
+    async function loadAudioManifest() {
+      const cache = audioManifestCache;
+      if (cache.manifest) return cache.manifest;
+      if (cache.promise) return cache.promise;
+      // Після помилки не довбаємо сервер на кожен клік, але й не кешуємо назавжди.
+      if (cache.failedAt && Date.now() - cache.failedAt < 5000) return null;
+      cache.promise = (async () => {
+        try {
+          const res = await fetch(AUDIO_MANIFEST_URL, { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const manifest = await res.json();
+          manifest.__baseUrl = new URL('./', new URL(AUDIO_MANIFEST_URL, window.location.href)).href;
+          cache.manifest = manifest;
+          cache.failedAt = 0;
+          return manifest;
+        } catch (e) {
+          cache.failedAt = Date.now();
+          return null;
+        } finally {
+          cache.promise = null;
+        }
+      })();
+      return cache.promise;
+    }
+
+    function audioEntryUrl(manifest, entry) {
+      if (!manifest || !entry || entry.status !== 'ready' || !entry.file) return null;
+      return new URL(entry.file, manifest.__baseUrl).href;
+    }
+
+    function resolveWordAudio(manifest, text) {
+      if (!manifest) return null;
+      const section = manifest.languages && manifest.languages[getAudioLang()];
+      const entry = section && section.words ? section.words[audioKey(text)] : null;
+      return audioEntryUrl(manifest, entry);
+    }
+
+    function resolveAriaAudio(manifest, ariaId) {
+      if (!manifest || !ariaId) return null;
+      const operaArias = manifest.arias && manifest.arias[getSelectedOpera().id];
+      return audioEntryUrl(manifest, operaArias ? operaArias[ariaId] : null);
+    }
+
+    let activeAudio = null;
+    let activeUtterance = null;
+    let activeSpeechButton = null;
+    let speechRequestSeq = 0;
+
+    function setSpeechButtonState(btn, mode) {
+      if (!btn) return;
+      if (!btn.dataset.speechOriginal) {
+        btn.dataset.speechOriginal = btn.innerHTML;
+        btn.dataset.speechIdleLabel = btn.getAttribute('aria-label') || '';
+      }
+      btn.dataset.speechState = mode;
+      if (mode === 'idle') {
+        btn.innerHTML = btn.dataset.speechOriginal;
+        btn.classList.remove('is-playing');
+        btn.disabled = false;
+        btn.setAttribute('aria-pressed', 'false');
+        if (btn.dataset.speechIdleLabel) btn.setAttribute('aria-label', btn.dataset.speechIdleLabel);
+        return;
+      }
+      if (mode === 'loading') {
+        btn.disabled = true;
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.innerHTML = '<span aria-hidden="true">⏳</span><span>Готую…</span>';
+        return;
+      }
+      // «playing» лишається клікабельним: повторний клік зупиняє звук.
+      btn.disabled = false;
+      btn.classList.add('is-playing');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Зупинити вимову');
+      btn.innerHTML = '<span aria-hidden="true">⏹</span><span>Зупинити</span>';
+    }
+
+    function stopPronunciation() {
+      speechRequestSeq += 1;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      activeUtterance = null;
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      const btn = activeSpeechButton;
+      activeSpeechButton = null;
+      if (btn) setSpeechButtonState(btn, 'idle');
+      document.querySelectorAll('[data-speech-state="playing"], [data-speech-state="loading"]').forEach(other => {
+        if (other !== btn) setSpeechButtonState(other, 'idle');
+      });
+    }
+
+    // Safari часто віддає порожній список голосів до події voiceschanged.
+    let cachedVoices = [];
+    function refreshSpeechVoices() {
+      if (!('speechSynthesis' in window)) return;
+      try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) { cachedVoices = []; }
+    }
+    if ('speechSynthesis' in window) {
+      refreshSpeechVoices();
+      try { window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoices); } catch (e) {}
+    }
+
+    function findSpeechVoice(lang) {
+      if (!cachedVoices.length) refreshSpeechVoices();
+      const target = String(lang || '').replace('_', '-').toLowerCase();
+      const primary = target.split('-')[0];
+      return cachedVoices.find(v => (v.lang || '').replace('_', '-').toLowerCase() === target)
+        || cachedVoices.find(v => (v.lang || '').toLowerCase().startsWith(primary))
+        || null;
+    }
+
+    function resetSpeechButton(btn) {
+      if (activeSpeechButton === btn) activeSpeechButton = null;
+      setSpeechButtonState(btn, 'idle');
+    }
+
+    function speakWithWebSpeech(text, btn, lang) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Браузер не підтримує озвучення.');
+        resetSpeechButton(btn);
+        return;
+      }
+      const voice = findSpeechVoice(lang);
+      if (!voice) {
+        const code = String(lang || '').toLowerCase();
+        const message = code.startsWith('fr')
+          ? 'У браузері немає французького голосу для озвучення.'
+          : code.startsWith('de')
+            ? 'У браузері немає німецького голосу для озвучення.'
+            : 'У браузері немає італійського голосу для озвучення.';
+        showToast(message);
+        resetSpeechButton(btn);
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.voice = voice;
+      utterance.rate = 0.85;
+      utterance.pitch = 1;
+
+      activeUtterance = utterance;
+      activeSpeechButton = btn || null;
+      setSpeechButtonState(btn, 'playing');
+
+      utterance.onend = () => {
+        if (activeUtterance === utterance) activeUtterance = null;
+        resetSpeechButton(btn);
+      };
+      utterance.onerror = (event) => {
+        if (activeUtterance === utterance) activeUtterance = null;
+        resetSpeechButton(btn);
+        const reason = event && event.error;
+        if (reason !== 'canceled' && reason !== 'interrupted') {
+          showToast('Не вдалося озвучити текст.');
+        }
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        activeUtterance = null;
+        resetSpeechButton(btn);
+        showToast('Не вдалося озвучити текст.');
+      }
+    }
+
+    async function playPronunciation(text, btn, options = {}) {
+      const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+
+      // Повторний клік по активній кнопці не запускає звук заново, а зупиняє його.
+      if (btn && btn.dataset.speechState === 'playing' && activeSpeechButton === btn) {
+        stopPronunciation();
+        return;
+      }
+      stopPronunciation();
+      const requestId = ++speechRequestSeq;
+
+      const lang = getSpeechLang();
+      let manifest = getCachedAudioManifest();
+      if (!manifest) {
+        setSpeechButtonState(btn, 'loading');
+        manifest = await loadAudioManifest();
+        if (requestId !== speechRequestSeq) return;
+      }
+
+      const audioUrl = manifest
+        ? (options.ariaId ? resolveAriaAudio(manifest, options.ariaId) : resolveWordAudio(manifest, cleanText))
+        : null;
+
+      if (!audioUrl) {
+        speakWithWebSpeech(cleanText, btn, lang);
+        return;
+      }
+
+      setSpeechButtonState(btn, 'loading');
+      const audio = new Audio(audioUrl);
+      activeAudio = audio;
+      activeSpeechButton = btn || null;
+      let failed = false;
+
+      const fail = () => {
+        if (failed) return;
+        failed = true;
+        // Якщо користувач уже запустив інший звук, не перебиваємо його мовним синтезом.
+        if (activeAudio !== audio) return;
+        activeAudio = null;
+        resetSpeechButton(btn);
+        speakWithWebSpeech(cleanText, btn, lang);
+      };
+
+      audio.onended = () => {
+        if (activeAudio === audio) {
+          activeAudio = null;
+          resetSpeechButton(btn);
+        }
+      };
+      audio.onerror = fail;
+
+      try {
+        await audio.play();
+        if (activeAudio === audio) setSpeechButtonState(btn, 'playing');
+      } catch (e) {
+        fail();
+      }
+    }
+
+    async function playAria(aria, btn) {
+      if (!aria) return;
+      await playPronunciation(aria.text, btn, { ariaId: aria.id });
+    }
+
+    function renderThemeSwitcher() {
+      return `
+        <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group">
+          ${THEMES.map(t => `
+            <button type="button" data-set-theme="${t.id}" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+              state.theme === t.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+            }">${t.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindThemeButtons() {
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.setTheme;
+          applyTheme(state.theme);
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-set-label-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.labelMode = btn.dataset.setLabelMode === 'original' ? 'original' : 'uk';
+          persistUI();
+          render();
+        });
+      });
+    }
+
+    function renderLabelModeSwitcher() {
+      return `
+        <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" title="Перемикає лише метадані: назви, ролі, номери. Текст лібрето не змінюється.">
+          <button type="button" data-set-label-mode="uk" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+            state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+          }">Переклад</button>
+          <button type="button" data-set-label-mode="original" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+            state.labelMode === 'original' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+          }">Оригінал</button>
+        </div>
+      `;
+    }
+
+    async function openOpera(operaId) {
+      const opera = (DB.operas || []).find(op => op.id === operaId && !isChamberWork(op));
+      if (!opera) return;
+
+      stopPronunciation();
+      loadAudioManifest();
+      const allScenes = (opera.acts || []).flatMap(act => act.scenes || []);
+      const currentSceneBelongs = allScenes.some(scene => scene.id === state.selectedSceneId);
+
+      state.catalogSection = 'opera';
+      state.selectedOperaId = opera.id;
+      state.screen = 'scenes';
+      state.activeWordFlatIndex = null;
+      if (!currentSceneBelongs) {
+        state.selectedSceneId = allScenes[0] ? allScenes[0].id : '';
+      }
+
+      if (state.selectedSceneId) {
+        state.currentLoadedAct = await ensureActLoaded(opera, state.selectedSceneId);
+      } else {
+        state.currentLoadedAct = null;
+      }
+
+      persistUI();
+      render();
+    }
+
+    function openChamberCatalog() {
+      stopPronunciation();
+      state.catalogSection = 'chamber';
+      state.screen = 'catalog';
+      state.searchQuery = '';
+      state.activeWordFlatIndex = null;
+      state.showHidden = false;
+      state.currentLoadedAct = null;
+      persistUI();
+      render();
+    }
+
+    function openOperaCatalog() {
+      stopPronunciation();
+      state.catalogSection = 'opera';
+      state.screen = 'catalog';
+      state.searchQuery = '';
+      state.activeWordFlatIndex = null;
+      state.showHidden = false;
+      state.currentLoadedAct = null;
+      persistUI();
+      render();
+    }
+
+    async function openChamberWork(workId) {
+      const work = getWorkById(workId);
+      if (!work || !isChamberWork(work)) return;
+
+      stopPronunciation();
+      loadAudioManifest();
+      state.catalogSection = 'chamber';
+      state.selectedChamberId = work.id;
+      state.screen = 'scenes';
+      state.activeWordFlatIndex = null;
+
+      const hidden = getChamberHiddenIds(work.id);
+      const allScenes = getWorkSceneIds(work);
+      const visible = getChamberVisibleNumbers(work);
+      let sceneId = state.selectedChamberSceneId;
+      if (!allScenes.includes(sceneId) || (hidden.has(sceneId) && !state.showHidden)) {
+        sceneId = visible[0] ? visible[0].id : (allScenes[0] || '');
+      }
+      state.selectedChamberSceneId = sceneId;
+      state.currentLoadedAct = sceneId ? await ensureActLoaded(work, sceneId) : null;
+
+      persistUI();
+      render();
+    }
+
+    async function openScene(operaId, sceneId) {
+      stopPronunciation();
+      loadAudioManifest();
+      const work = getWorkById(operaId);
+      if (!work) return;
+      if (isChamberWork(work)) {
+        state.catalogSection = 'chamber';
+        state.selectedChamberId = work.id;
+        state.selectedChamberSceneId = sceneId;
+      } else {
+        state.catalogSection = 'opera';
+        state.selectedOperaId = work.id;
+        state.selectedSceneId = sceneId;
+      }
+      state.activeWordFlatIndex = null;
+      expandedHiddenBlocks.clear();
+
+      const opera = getSelectedOpera();
+      state.currentLoadedAct = await ensureActLoaded(opera, sceneId);
+
+      if (sceneId && !state.progress[sceneId]) {
+        state.progress[sceneId] = 'in_progress';
+        saveJSON(STORAGE_KEY, state.progress);
+      }
+      persistUI();
+      render();
+    }
+
+    function chamberNavigationIndex(work) {
+      const list = getChamberNavigation(work);
+      const currentId = getActiveSceneId();
+      const index = list.findIndex(scene => scene.id === currentId);
+      return { list, index };
+    }
+
+    async function goChamberScene(workId, sceneId) {
+      if (!sceneId) return;
+      await openScene(workId, sceneId);
+    }
+
+    async function moveChamberScene(work, direction) {
+      const { list, index } = chamberNavigationIndex(work);
+      if (!list.length) return;
+      const start = index < 0 ? (direction > 0 ? -1 : list.length) : index;
+      const next = list[start + direction];
+      if (next) await goChamberScene(work.id, next.id);
+    }
+
+    async function toggleChamberHidden(workId, sceneId) {
+      const work = getWorkById(workId);
+      if (!work) return;
+      const hidden = getChamberHiddenIds(workId);
+      const wasHidden = hidden.has(sceneId);
+      if (wasHidden) hidden.delete(sceneId);
+      else hidden.add(sceneId);
+      setChamberBucket('hidden', workId, Array.from(hidden));
+
+      if (!wasHidden && getActiveSceneId() === sceneId && !state.showHidden) {
+        const pool = state.chamberView === 'selection'
+          ? getChamberSelectionNumbers(work)
+          : getChamberVisibleNumbers(work);
+        const original = getChamberNumbers(work);
+        const oldIndex = original.findIndex(scene => scene.id === sceneId);
+        const rank = scene => original.findIndex(item => item.id === scene.id);
+        const after = pool.find(scene => rank(scene) > oldIndex);
+        const before = [...pool].reverse().find(scene => rank(scene) < oldIndex);
+        const next = after || before || null;
+        if (next) {
+          await goChamberScene(work.id, next.id);
+          return;
+        }
+        state.selectedChamberSceneId = '';
+        state.currentLoadedAct = null;
+      }
+      persistUI();
+      render();
+    }
+
+    function resetChamberHidden(workId) {
+      setChamberBucket('hidden', workId, []);
+      const work = getWorkById(workId);
+      if (work && state.catalogSection === 'chamber' && state.chamberView === 'selection') {
+        const selected = getChamberSelectionNumbers(work);
+        if (!selected.some(scene => scene.id === getActiveSceneId()) && selected[0]) {
+          goChamberScene(work.id, selected[0].id);
+          return;
+        }
+      }
+      render();
+    }
+
+    function toggleChamberSelection(workId, sceneId) {
+      const selection = getChamberSelectionIds(workId);
+      const adding = !selection.has(sceneId);
+      if (adding) selection.add(sceneId);
+      else selection.delete(sceneId);
+      setChamberBucket('selections', workId, Array.from(selection));
+
+      if (!adding && state.chamberView === 'selection' && getActiveSceneId() === sceneId) {
+        const work = getWorkById(workId);
+        const remaining = work ? getChamberSelectionNumbers(work) : [];
+        if (remaining[0]) {
+          goChamberScene(workId, remaining[0].id);
+          return;
+        }
+        state.selectedChamberSceneId = '';
+        state.currentLoadedAct = null;
+        persistUI();
+        render();
+        return;
+      }
+
+      showToast(adding ? 'Додано до добірки.' : 'Прибрано з добірки.');
+      render();
+    }
+
+    function resetChamberSelection(workId) {
+      setChamberBucket('selections', workId, []);
+      if (state.chamberView === 'selection') {
+        state.selectedChamberSceneId = '';
+        state.currentLoadedAct = null;
+      }
+      persistUI();
+      render();
+    }
+
+    async function setChamberView(view) {
+      const work = getSelectedOpera();
+      if (!work) return;
+      state.chamberView = view === 'selection' ? 'selection' : 'numbers';
+      state.showHidden = false;
+      const list = getChamberNavigation(work);
+      if (!list.some(scene => scene.id === getActiveSceneId())) {
+        const next = list[0] || null;
+        state.selectedChamberSceneId = next ? next.id : '';
+        state.currentLoadedAct = next ? await ensureActLoaded(work, next.id) : null;
+        if (next && !state.progress[next.id]) {
+          state.progress[next.id] = 'in_progress';
+          saveJSON(STORAGE_KEY, state.progress);
+        }
+      }
+      persistUI();
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 4. ТОЧКОВЕ ВИДІЛЕННЯ СЛОВА ТА ІНСПЕКТОР
+     * =========================================================================
+     */
+    function selectWordOptimized(flatIdx) {
+      const scene = getSelectedScene();
+      const flatWords = getFlattenedSceneWords(scene);
+      if (flatIdx < 0 || flatIdx >= flatWords.length) return;
+
+      stopPronunciation();
+      // Підвантажуємо маніфест заздалегідь, щоб клік «Вимова» не втрачав жест користувача.
+      loadAudioManifest();
+
+      if (state.activeWordFlatIndex !== null) {
+        const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
+        if (prevEl) prevEl.classList.remove('is-selected');
+      }
+
+      state.activeWordFlatIndex = flatIdx;
+      const nextEl = document.querySelector(`.word-chip[data-flat-idx="${flatIdx}"]`);
+      if (nextEl) {
+        nextEl.classList.add('is-selected');
+        nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if (isDesktopViewport()) {
+        const inspector = document.getElementById('desktop-word-inspector');
+        if (inspector) {
+          inspector.innerHTML = renderDesktopWordInspector(scene);
+          bindDesktopInspectorEvents();
+        }
+        const root = document.getElementById('desktop-word-inspector-root');
+        if (root) {
+          root.classList.remove('hidden');
+          root.setAttribute('aria-hidden', 'false');
+          const workspace = root.closest('.desktop-workspace');
+          if (workspace) workspace.dataset.inspector = 'open';
+        }
+      } else {
+        openMobileWordSheet(flatIdx);
+      }
+    }
+
+    /**
+     * Клік відкриває картку слова, але не заважає виділяти текст для копіювання.
+     * Після протягування мишею виділення не згортається — картку не відкриваємо.
+     */
+    function bindWordChipEvents() {
+      document.querySelectorAll('.word-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const selection = window.getSelection();
+          if (selection && !selection.isCollapsed && selection.toString().trim()) return;
+          const flatIdx = Number(chip.dataset.flatIdx);
+          // Повторний клік по вже вибраному слову закриває картку.
+          if (state.activeWordFlatIndex === flatIdx) {
+            clearSelectedWordOptimized();
+            return;
+          }
+          selectWordOptimized(flatIdx);
+        });
+      });
+    }
+
+    function clearSelectedWordOptimized() {
+      stopPronunciation();
+      if (state.activeWordFlatIndex !== null) {
+        const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
+        if (prevEl) prevEl.classList.remove('is-selected');
+      }
+      state.activeWordFlatIndex = null;
+
+      if (isDesktopViewport()) {
+        const inspector = document.getElementById('desktop-word-inspector');
+        if (inspector) inspector.innerHTML = renderDesktopWordInspector(getSelectedScene());
+        const root = document.getElementById('desktop-word-inspector-root');
+        if (root) {
+          root.classList.add('hidden');
+          root.setAttribute('aria-hidden', 'true');
+          const workspace = root.closest('.desktop-workspace');
+          if (workspace) workspace.dataset.inspector = 'closed';
+        }
+      } else {
+        document.getElementById('word-sheet-root').classList.add('hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. РЕНДЕР ІНТЕРФЕЙСУ (ДЕСКТОП І МОБІЛЬНИЙ)
+     * =========================================================================
+     */
+    function render() {
+      const app = document.getElementById('app');
+      const opera = getSelectedOpera();
+      const validRoles = ['all', ...((opera && opera.roles) || []).map(r => r.id)];
+      if (!validRoles.includes(state.selectedRoleId)) state.selectedRoleId = 'all';
+
+      const chamber = state.catalogSection === 'chamber';
+      if (isDesktopViewport()) {
+        app.innerHTML = renderDesktopWorkspace();
+        bindDesktopEvents();
+        bindDesktopInspectorEvents();
+      } else {
+        if (state.screen === 'catalog') {
+          app.innerHTML = chamber ? renderChamberCatalogScreen() : renderCatalogScreen();
+          bindCatalogEvents();
+        } else if (state.screen === 'scenes') {
+          app.innerHTML = chamber ? renderChamberScenesScreen() : renderScenesScreen();
+          bindScenesEvents();
+        } else {
+          app.innerHTML = chamber ? renderChamberReaderScreen() : renderReaderScreen();
+          bindReaderEvents();
+        }
+      }
+      bindChamberControls();
+      bindThemeButtons();
+      bindSearchClearButtons();
+      applyPendingHighlight();
+    }
+
+    function renderChamberEntryButton() {
+      const active = state.catalogSection === 'chamber';
+      return `
+        <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси, арії та вокальні цикли"
+          class="min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition whitespace-nowrap ${
+            active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+          }">Камерний вокал</button>
+      `;
+    }
+
+    function renderChamberTypeFilter(variant = 'desktop') {
+      const options = [{ id: 'all', label: 'Усі' }, ...CHAMBER_TYPES.map(type => ({ id: type.id, label: type.label }))];
+      const base = variant === 'desktop'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition whitespace-nowrap';
+      return `
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Тип камерного твору">
+          ${options.map(option => `
+            <button type="button" data-chamber-type-filter="${option.id}" aria-pressed="${state.chamberTypeFilter === option.id}" class="${base} ${
+              state.chamberTypeFilter === option.id ? 'bg-ink text-paper border-ink' : 'bg-card text-muted border-borderline hover:text-ink'
+            }">${option.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function getFilteredChamberWorks() {
+      return getChamberWorks().filter(work => state.chamberTypeFilter === 'all' || work.chamberType === state.chamberTypeFilter);
+    }
+
+    function renderDesktopHeader() {
+      return `
+        <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-xl bg-accent text-white font-serif font-bold text-lg flex items-center justify-center shadow-xs">L</span>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 class="text-lg font-bold tracking-tight text-ink">Libretto Studio</h1>
+                <span class="px-2.5 py-0.5 rounded-md bg-goldSoft border border-gold/25 text-gold text-xs font-semibold">Модульна база JSON</span>
+              </div>
+              <p class="text-xs text-muted">Каталог опер із лінивим підвантаженням дій по кліку</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap justify-end">
+            ${renderChamberEntryButton()}
+            ${renderLabelModeSwitcher()}
+            ${renderThemeSwitcher()}
+          </div>
+        </header>
+      `;
+    }
+
+    function renderDesktopSearchBox() {
+      return `
+        <div class="relative">
+          <input id="desktop-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук опери, сцени, рядка, слова..."
+            class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
+          <button type="button" data-clear-search="desktop-search" aria-label="Очистити пошук" title="Очистити пошук"
+            class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.searchQuery ? '' : 'hidden'}">✕</button>
+        </div>
+      `;
+    }
+
+    function renderDesktopSearchResults(searchResults) {
+      return `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-bold uppercase text-muted">Результати пошуку</span>
+            <span class="text-[11px] text-muted">${searchResults.length}${searchResults.length === 60 ? '+' : ''}</span>
+          </div>
+          ${searchResults.length === 0 ? `
+            <div class="bg-card border border-borderline rounded-xl px-3 py-3 text-xs text-muted">Нічого не знайдено. Пошук охоплює каталог і вже завантажені дії.</div>
+          ` : searchResults.map((result, resultIdx) => `
+            <button type="button" data-search-result="${resultIdx}" data-result-opera="${escapeHTML(result.operaId)}" data-result-scene="${escapeHTML(result.sceneId)}" data-result-line="${escapeHTML(result.lineId || '')}"
+              class="search-snippet w-full text-left bg-card border border-borderline hover:border-accent/50 rounded-xl px-3 py-2.5 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase text-accent">${escapeHTML(result.label)}</span>
+                <span class="text-[10px] text-muted shrink-0">${escapeHTML(result.meta || '')}</span>
+              </div>
+              <div class="text-xs font-semibold text-ink mt-1 truncate">${escapeHTML(result.title || '')}</div>
+              <div class="text-[11px] text-muted leading-relaxed mt-1">${result.snippet}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderDesktopCatalog() {
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      const languages = ['Усі', ...Array.from(new Set(getOperas().map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
+      if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
+      const filteredOperas = getOperas().filter(op => {
+        const matchesLang = state.languageFilter === 'Усі' || pickLabel(op, 'language', 'languageOriginal') === state.languageFilter;
+        return matchesLang;
+      });
+
+      return `<div class="min-h-screen">
+        ${renderDesktopHeader()}
+        <main class="px-7 py-10 flex justify-center">
+          <div class="w-full max-w-[1080px] space-y-7">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+              <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Каталог</span>
+              <h2 class="font-serif text-4xl font-semibold text-ink">Оберіть оперу</h2>
+              <p class="text-sm text-muted leading-relaxed">Почніть із твору, потім оберіть музичний номер. Список опер перейде ліворуч, а номери залишаться посередині.</p>
+              ${renderDesktopSearchBox()}
+              <div class="flex flex-wrap justify-center gap-1.5">
+                ${languages.map(lang => `
+                  <button data-lang="${lang}" class="desktop-lang-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    state.languageFilter === lang ? 'bg-ink text-paper border-ink' : 'bg-card text-muted border-borderline hover:text-ink'
+                  }">${lang}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${q ? `<div class="max-w-3xl mx-auto">${renderDesktopSearchResults(searchResults)}</div>` : ''}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filteredOperas.map(op => {
+                const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+                const actCount = (op.acts || []).length;
+                return `
+                  <button type="button" data-open-opera="${op.id}" class="group w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-2xl p-5 transition">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+                          <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
+                          ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+                        </div>
+                        <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(op))}</div>
+                        ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+                        <div class="text-xs text-muted mt-3">${actCount} ${pluralUk(actCount, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                      </div>
+                      <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </main>
+      </div>`;
+    }
+
+    function renderDesktopChamberCatalog() {
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      const works = getFilteredChamberWorks();
+
+      return `<div class="min-h-screen">
+        ${renderDesktopHeader()}
+        <main class="px-7 py-10 flex justify-center">
+          <div class="w-full max-w-[1080px] space-y-7">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
+              <span class="inline-flex px-2.5 py-0.5 rounded-md bg-navySoft text-navy text-[11px] font-bold uppercase tracking-wide">Окремий розділ</span>
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+              <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Камерний вокал</span>
+              <h2 class="font-serif text-4xl font-semibold text-ink">Оберіть твір</h2>
+              <p class="text-sm text-muted leading-relaxed">Романси, арії та вокальні цикли. У циклі можна приховати зайві номери й зібрати власну добірку для роботи.</p>
+              ${renderDesktopSearchBox()}
+              <div class="flex justify-center">${renderChamberTypeFilter('desktop')}</div>
+            </div>
+
+            ${q ? `<div class="max-w-3xl mx-auto">${renderDesktopSearchResults(searchResults)}</div>` : ''}
+
+            ${works.length === 0 ? `
+              <div class="max-w-2xl mx-auto bg-card border border-borderline rounded-2xl p-8 text-center">
+                <div class="font-serif text-xl font-semibold text-ink">Творів цього типу ще немає</div>
+                <p class="text-sm text-muted mt-2">Додайте камерний твір через <code class="font-mono text-ink">tools/import_chamber.py</code> або змініть фільтр.</p>
+                <button type="button" data-chamber-type-filter="all" class="mt-4 min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">Показати всі</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${works.map(work => {
+                  const numbers = getChamberNumbers(work);
+                  return `
+                    <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="group w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-2xl p-5 transition">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+                          </div>
+                          <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
+                          ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+                          <div class="text-xs text-muted mt-3">
+                            ${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}
+                          </div>
+                        </div>
+                        <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </main>
+      </div>`;
+    }
+
+    function renderChamberNumberRow(work, scene, options = {}) {
+      const hidden = options.hidden ? options.hidden.has(scene.id) : false;
+      const selected = options.selection ? options.selection.has(scene.id) : false;
+      const active = scene.id === getActiveSceneId();
+      const compact = options.variant === 'mobile';
+      const number = getSceneNumber(scene);
+      const key = getChamberKey(scene);
+
+      return `
+        <div class="rounded-xl border transition ${active ? 'bg-card border-accent shadow-xs' : 'border-transparent hover:bg-card/80'} ${hidden ? 'opacity-60' : ''}">
+          <div class="flex items-stretch gap-1 p-1">
+            <button type="button" data-chamber-open-scene="${escapeHTML(scene.id)}" class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold ${active ? 'text-accent' : 'text-muted'}">${escapeHTML(number)}</span>
+                <span class="flex items-center gap-1 flex-wrap justify-end">
+                  ${hidden ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
+                  ${selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">У добірці</span>' : ''}
+                </span>
+              </div>
+              <div class="font-serif ${compact ? 'text-base' : 'text-sm'} font-semibold text-ink mt-1 leading-snug">${escapeHTML(getSceneTitleDisplay(scene))}</div>
+              ${key ? `<div class="text-[10px] font-mono text-navy mt-1">${escapeHTML(key)}</div>` : ''}
+            </button>
+            <div class="flex flex-col justify-center gap-1 pr-0.5">
+              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з добірки' : 'Додати до добірки'}" aria-label="${selected ? 'Прибрати з добірки' : 'Додати до добірки'}"
+                class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accent text-white border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
+              <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" title="${hidden ? 'Показати номер' : 'Приховати номер'}" aria-label="${hidden ? 'Показати номер' : 'Приховати номер'}"
+                class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">${hidden ? '↺' : '−'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChamberEmptyReader(work, message, actions = '') {
+      return `
+        <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-xl font-bold flex items-center justify-center mx-auto">♪</div>
+          <div class="font-serif text-xl font-semibold text-ink">${escapeHTML(message)}</div>
+          <p class="text-sm text-muted max-w-md mx-auto">${work ? `«${escapeHTML(getOperaTitle(work))}»` : ''} Номери можна показати або зібрати в добірку.</p>
+          <div class="flex flex-wrap justify-center gap-2">${actions}</div>
+        </div>
+      `;
+    }
+
+    function renderChamberLines(work, scene, variant = 'desktop') {
+      const desktop = variant === 'desktop';
+      let runningWordIndex = 0;
+
+      if (!scene || !Array.isArray(scene.lines) || scene.lines.length === 0) {
+        return `
+          <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
+            У цьому номері ще немає заповнених рядків. Додайте їх у <code class="font-mono text-ink">data/chamber/${escapeHTML(work.id)}/act1.json</code>.
+          </div>
+        `;
+      }
+
+      return `<div class="${desktop ? 'space-y-4 pb-20' : 'space-y-3'}">
+        ${scene.lines.map(line => {
+          const lineStartFlatIdx = runningWordIndex;
+          runningWordIndex += (line.words || []).length;
+          const section = getLineSection(line);
+          const wordsHtml = (line.words || []).map((word, wIdx) => {
+            const currentFlatIdx = lineStartFlatIdx + wIdx;
+            const isSelected = state.activeWordFlatIndex === currentFlatIdx;
+            const hasNote = Boolean(word.note && word.note.trim().length > 0);
+            return `
+              <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left ${desktop ? 'px-3 py-2.5' : 'px-2 py-1.5'} rounded-xl border ${
+                isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
+              }">
+                <span class="word-original font-serif ${desktop ? 'text-[23px]' : 'text-[19px]'} text-ink font-medium ${hasNote ? 'has-note-underline' : ''} leading-snug">${escapeHTML(word.text)}</span>
+                ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug ${desktop ? 'max-w-[220px]' : 'max-w-[170px]'}">${escapeHTML(word.literal)}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border border-borderline rounded-2xl ${desktop ? 'p-6' : 'p-4'}">
+              <div class="flex items-start gap-4">
+                <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center ${desktop ? '' : 'pt-1'}">${line.num}</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap ${desktop ? 'mb-2.5' : 'mb-2'}">
+                    ${section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                    ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
+                  </div>
+                  <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
+                  ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 flex items-start gap-2 ${desktop ? 'text-[15px]' : 'text-xs'} text-muted italic">
+                    <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                    <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+                  </div>` : ''}
+                </div>
+              </div>
+            </section>
+          `;
+        }).join('')}
+      </div>`;
+    }
+
+    function renderChamberReader(work, scene, variant = 'desktop') {
+      const desktop = variant === 'desktop';
+      const numbers = getChamberNumbers(work);
+      const hidden = getChamberHiddenIds(work.id);
+      const selection = getChamberSelectionIds(work.id);
+      const nav = getChamberNavigation(work);
+      const activeId = getActiveSceneId();
+      const navIndex = nav.findIndex(item => item.id === activeId);
+      const isHidden = scene && hidden.has(scene.id);
+      const isSelected = scene && selection.has(scene.id);
+      const number = scene ? getSceneNumber(scene) : '';
+      const key = scene ? getChamberKey(scene) : '';
+
+      if (!numbers.length) {
+        return renderChamberEmptyReader(work, 'У творі ще немає номерів');
+      }
+
+      const showHiddenAction = hidden.size > 0;
+      const emptyActions = `
+        ${state.chamberView === 'selection'
+          ? '<button type="button" data-chamber-view="numbers" class="min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>'
+          : ''}
+        ${showHiddenAction ? `<button type="button" data-chamber-toggle-show-hidden class="min-h-[40px] px-4 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
+        ${hidden.size ? '<button type="button" data-chamber-reset-hidden class="min-h-[40px] px-4 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>' : ''}
+      `;
+
+      const inNav = scene && nav.some(item => item.id === scene.id);
+      if (!scene || !scene.id || !inNav) {
+        const message = state.chamberView === 'selection'
+          ? (selection.size ? 'У добірці немає видимих номерів' : 'Добірка порожня')
+          : (numbers.length && hidden.size >= numbers.length ? 'Усі номери приховані' : 'Оберіть номер');
+        return renderChamberEmptyReader(work, message, emptyActions);
+      }
+
+      const hasPrev = navIndex > 0;
+      const hasNext = navIndex >= 0 && navIndex < nav.length - 1;
+
+      return `
+        <div class="${desktop ? 'w-full max-w-[900px] space-y-5' : 'space-y-4'}">
+          <div class="bg-card border border-borderline rounded-2xl ${desktop ? 'p-6' : 'p-4'} space-y-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+                ${isHidden ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
+                ${isSelected ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accentSoft text-accent">У добірці</span>' : ''}
+              </div>
+              <h2 class="font-serif ${desktop ? 'text-2xl' : 'text-xl'} font-semibold text-ink mt-1.5">${escapeHTML(getOperaTitle(work))}</h2>
+              ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+              <div class="pt-3 mt-3 border-t border-borderline">
+                <div class="text-[11px] font-semibold text-muted">${escapeHTML(number)}${key ? ` · ${escapeHTML(key)}` : ''}${scene.tempoNote ? ` · ${escapeHTML(scene.tempoNote)}` : ''}</div>
+                <div class="font-serif text-xl font-semibold text-ink mt-1">${escapeHTML(getSceneTitleDisplay(scene))}</div>
+                ${scene.duration ? `<div class="text-[11px] text-muted mt-1">${escapeHTML(scene.duration)}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-chamber-nav="-1" ${hasPrev ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">← Попередній</button>
+              <button type="button" data-chamber-nav="1" ${hasNext ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasNext ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">Наступний →</button>
+              <span class="text-[11px] text-muted">${navIndex >= 0 ? `${navIndex + 1} з ${nav.length}` : ''}</span>
+              <span class="flex-1"></span>
+              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ У добірці' : '＋ У добірку'}</button>
+              <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">${isHidden ? '↺ Показати' : '− Приховати'}</button>
+            </div>
+          </div>
+
+          ${renderChamberLines(work, scene, variant)}
+        </div>
+      `;
+    }
+
+    function renderDesktopChamberStudio() {
+      const work = getSelectedOpera();
+      if (!work) {
+        return `<div class="min-h-screen">${renderDesktopHeader()}<main class="p-10 text-center text-sm text-muted">Камерних творів ще немає.</main></div>`;
+      }
+      const scene = getSelectedScene();
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      const works = getFilteredChamberWorks();
+      const numbers = getChamberNumbers(work);
+      const hidden = getChamberHiddenIds(work.id);
+      const selection = getChamberSelectionIds(work.id);
+      const visibleNumbers = getChamberVisibleNumbers(work);
+      const selectionNumbers = getChamberSelectionNumbers(work);
+      const list = state.chamberView === 'selection' ? selectionNumbers : visibleNumbers;
+      const visibleSelectionCount = [...selection].filter(id => state.showHidden || !hidden.has(id)).length;
+      const hiddenCount = hidden.size;
+      const allHidden = numbers.length > 0 && hiddenCount >= numbers.length;
+
+      return `<div class="min-h-screen">
+        ${renderDesktopHeader()}
+
+        <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
+          <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
+            <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Камерний вокал</button>
+
+            ${renderDesktopSearchBox()}
+
+            ${q ? renderDesktopSearchResults(searchResults) : ''}
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase text-muted px-1">Тип твору</div>
+              ${renderChamberTypeFilter('desktop')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase text-muted px-1">Твори</div>
+              ${works.length === 0 ? '<div class="px-2 py-1.5 text-xs text-muted italic">Немає творів цього типу</div>' : works.map(item => {
+                const isActive = item.id === work.id;
+                const count = getChamberNumbers(item).length;
+                return `
+                  <button type="button" data-open-chamber-work="${escapeHTML(item.id)}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
+                    isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
+                  }">
+                    <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate">${escapeHTML(getOperaComposer(item))}</div>
+                    <div class="text-sm font-semibold text-ink mt-0.5 leading-snug">${escapeHTML(getOperaTitle(item))}</div>
+                    <div class="text-[10px] text-muted mt-1">${escapeHTML(getChamberTypeLabel(item))} · ${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+
+          <aside class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+            <div class="bg-card border border-borderline rounded-2xl p-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+              </div>
+              <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
+              ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
+              <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView === 'numbers'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
+                state.chamberView === 'numbers' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+              }">Номери (${numbers.length})</button>
+              <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
+                state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+              }">Добірка (${selection.size})</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
+              <span class="text-[10px] text-muted">
+                ${state.chamberView === 'selection'
+                  ? `Видно ${visibleSelectionCount} з ${selection.size}`
+                  : (hiddenCount ? `Видно ${visibleNumbers.length} з ${numbers.length}` : `${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}`)}
+              </span>
+              <div class="flex flex-wrap gap-1">
+                ${hiddenCount ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
+                ${hiddenCount ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">Скинути приховування</button>' : ''}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${allHidden && !state.showHidden ? `
+                <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-3">
+                  <div class="text-sm font-semibold text-ink">Усі номери приховані</div>
+                  <div class="flex flex-col gap-1.5">
+                    <button type="button" data-chamber-toggle-show-hidden class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">Показати приховані</button>
+                    <button type="button" data-chamber-reset-hidden class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>
+                  </div>
+                </div>
+              ` : list.length === 0 ? `
+                <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
+                  <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Добірка порожня' : 'Немає видимих номерів'}</div>
+                  <p class="text-[11px] text-muted leading-relaxed">${state.chamberView === 'selection' ? 'Позначте номери кнопкою «＋», щоб зібрати добірку.' : 'Покажіть приховані номери або скиньте приховування.'}</p>
+                  ${state.chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[34px] px-3 rounded-xl bg-ink text-paper text-[11px] font-semibold">До номерів</button>' : ''}
+                  ${state.chamberView === 'selection' && selection.size ? '<button type="button" data-chamber-reset-selection class="min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-ink">Очистити добірку</button>' : ''}
+                </div>
+              ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'desktop' })).join('')}
+            </div>
+
+            ${selection.size ? `
+              <button type="button" data-chamber-reset-selection class="w-full min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Очистити добірку (${selection.size})</button>
+            ` : ''}
+          </aside>
+
+          <main id="desktop-reader" class="min-w-0 px-6 py-7 flex justify-center">
+            ${renderChamberReader(work, scene, 'desktop')}
+          </main>
+
+          <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
+            class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
+            <div id="desktop-word-inspector">
+              ${renderDesktopWordInspector(scene)}
+            </div>
+          </aside>
+        </div>
+      </div>`;
+    }
+
+    function renderDesktopStudio() {
+      const opera = getSelectedOpera();
+      const scene = getSelectedScene();
+      const languages = ['Усі', ...Array.from(new Set(getOperas().map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
+      if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      const filteredOperas = getOperas().filter(op => {
+        const matchesLang = state.languageFilter === 'Усі' || pickLabel(op, 'language', 'languageOriginal') === state.languageFilter;
+        return matchesLang;
+      });
+
+      let runningWordIndex = 0;
+      const presentRoleIds = getPresentRoleIds(scene);
+      const effectiveRoleId = getEffectiveRoleId(scene);
+      const isRoleMode = state.readMode === 'role';
+      const visibleLineCount = (scene.lines || []).filter(line => {
+        if (!isRoleMode || effectiveRoleId === 'all') return true;
+        return (line.roles || []).includes(effectiveRoleId);
+      }).length;
+
+      return `<div class="min-h-screen">
+        ${renderDesktopHeader()}
+
+        <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
+          <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
+            <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Каталог опер</button>
+
+            ${renderDesktopSearchBox()}
+
+            ${q ? renderDesktopSearchResults(searchResults) : ''}
+
+            <div class="flex flex-wrap gap-1.5">
+              ${languages.map(lang => `
+                <button data-lang="${lang}" class="desktop-lang-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                  state.languageFilter === lang ? 'bg-ink text-paper border-ink' : 'bg-card text-muted border-borderline hover:text-ink'
+                }">${lang}</button>
+              `).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase text-muted px-1">Опери</div>
+              ${filteredOperas.map(op => {
+                const isActive = op.id === opera.id;
+                const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+                return `
+                  <button type="button" data-open-opera="${op.id}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
+                    isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
+                  }">
+                    <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate">${escapeHTML(getOperaComposer(op))}</div>
+                    <div class="text-sm font-semibold ${isActive ? 'text-ink' : 'text-ink/85'} mt-0.5 leading-snug">${escapeHTML(getOperaTitle(op))}</div>
+                    <div class="text-[10px] text-muted mt-1">${escapeHTML(getOperaLanguage(op))} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+
+          <aside class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+            <div class="bg-card border border-borderline rounded-2xl p-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(opera))}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(opera))}</span>
+                ${opera.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(opera.catalogNumber)}</span>` : ''}
+              </div>
+              <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(opera))}</div>
+              ${getOperaSubtitle(opera) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(opera))}</div>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-1">
+              <span class="text-[11px] font-bold uppercase text-muted">Порядок сцен</span>
+              ${renderSceneSortSwitcher()}
+            </div>
+            <div class="px-1 text-[10px] text-muted">
+              ${state.sceneSort === 'number' ? 'Спільні музичні номери об’єднано в блоки' : 'Сцени в порядку лібрето'}
+            </div>
+
+            <div class="space-y-4">
+              ${(opera.acts || []).map(act => `
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-navy px-1 mb-1.5">${escapeHTML(getActTitle(act))}</div>
+                  ${(act.scenes || []).length === 0 ? `
+                    <div class="px-2 py-1.5 text-xs text-muted italic">Поки немає доданих сцен</div>
+                  ` : renderSceneBlockList(act.scenes || [], {
+                    variant: 'desktop',
+                    operaId: opera.id,
+                    activeSceneId: scene.id
+                  })}
+                </div>
+              `).join('')}
+            </div>
+          </aside>
+
+          <main id="desktop-reader" class="min-w-0 px-6 py-7 flex justify-center">
+            <div class="w-full max-w-[900px] space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${renderReadingModeSwitcher()}
+                  ${renderOperaPieceFilterSwitcher()}
+                </div>
+                <span class="text-[11px] text-muted">${isRoleMode && effectiveRoleId !== 'all' ? `Партія «${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}»: ${visibleLineCount}` : 'Усі репліки в порядку лібрето'}</span>
+              </div>
+
+              <div class="bg-card border border-borderline rounded-2xl p-6 space-y-4">
+                <div>
+                  <div class="text-xs font-semibold text-accent flex items-center gap-1.5 flex-wrap">
+                    <span>${escapeHTML(getOperaTitle(opera))}</span>
+                    ${opera.catalogNumber ? `<span class="text-gold">· ${escapeHTML(opera.catalogNumber)}</span>` : ''}
+                    <span>· ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : pickLabel(scene, 'actTitle', 'actTitleOriginal'))}</span>
+                    <span>· ${escapeHTML(getSceneNumber(scene))}</span>
+                  </div>
+                  <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">${escapeHTML(getSceneTitleDisplay(scene))}</h2>
+                  ${getSceneSetting(scene) ? `<p class="text-xs text-muted mt-1.5 italic">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
+                  ${scene.tempoNote ? `<p class="text-[11px] font-mono text-navy mt-1">${escapeHTML(scene.tempoNote)}</p>` : ''}
+                  ${getSceneArias(scene).length ? `
+                    <div class="flex flex-wrap gap-2 mt-3">
+                      ${getSceneArias(scene).map(aria => `
+                        <button type="button" data-play-aria="${escapeHTML(aria.id)}" aria-pressed="false" aria-label="Прослухати арію" class="min-h-[36px] px-3 rounded-xl bg-navySoft border border-navy/25 text-navy text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition">
+                          <span aria-hidden="true">🔊</span><span>${escapeHTML(pickLabel(aria, 'label', 'labelOriginal'))}: ${escapeHTML(aria.title)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pt-3.5 border-t border-borderline flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-semibold text-muted mr-1">${isRoleMode ? 'Партія:' : 'Моя партія:'}</span>
+                    ${presentRoleIds.map(roleId => {
+                      const role = getRoleMeta(opera, roleId);
+                      const isActive = effectiveRoleId === role.id;
+                      return `
+                        <button type="button" data-select-role="${role.id}" title="${escapeHTML(getRoleVoice(role) || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                          isActive ? 'bg-accent text-white border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+                        }">${escapeHTML(getRoleName(role))}</button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${!isRoleMode && effectiveRoleId !== 'all' ? `
+                    <button type="button" id="toggle-dim-roles" class="px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
+                      ${state.dimOtherRoles ? 'Інші партії: приглушені' : 'Інші партії: приховані'}
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="space-y-4 pb-20">
+                ${(scene.lines || []).length === 0 ? `
+                  <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
+                    У цій сцені або дії ще немає заповнених рядків. Додайте їх у відповідний файл <code class="font-mono text-ink">data/${escapeHTML(opera.id)}/act*.json</code>.
+                  </div>
+                ` : buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).map(item => {
+                  if (item.type === 'hidden-block') {
+                    return `
+                      <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="${item.expanded ? 'true' : 'false'}"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted hover:text-ink hover:border-gold/40 transition">
+                        <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                        <span class="text-[11px] font-semibold shrink-0">${item.expanded ? 'Сховати' : 'Відкрити'}</span>
+                      </button>
+                    `;
+                  }
+                  const line = item.line;
+                  const lineRoles = line.roles || [];
+                  const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+                  const lineStartFlatIdx = runningWordIndex;
+                  runningWordIndex += (line.words || []).length;
+                  const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
+                  const wordsHtml = (line.words || []).map((word, wIdx) => {
+                    const currentFlatIdx = lineStartFlatIdx + wIdx;
+                    const isSelected = state.activeWordFlatIndex === currentFlatIdx;
+                    const hasNote = Boolean(word.note && word.note.trim().length > 0);
+                    return `
+                      <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-3 py-2.5 rounded-xl border ${
+                        isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
+                      }">
+                        <span class="word-original font-serif text-[23px] text-ink font-medium ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                        ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug max-w-[220px]">${escapeHTML(word.literal)}</span>` : ''}
+                      </button>
+                    `;
+                  }).join('');
+
+                  const formBadgeText = getLineSection(line);
+
+                  return `
+                    <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''} ${item.isHiddenRevealed ? 'ring-1 ring-gold/20' : ''}">
+                      <div class="flex items-center gap-4">
+                        <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center">${line.num}</span>
+
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap mb-2.5">
+                            ${lineRoles.map(rId => {
+                              const role = getRoleMeta(opera, rId);
+                              const isRoleActive = effectiveRoleId === rId;
+                              return `
+                                <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
+                                  isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
+                                }">${escapeHTML(getRoleName(role))}</span>
+                              `;
+                            }).join(' ')}
+                            ${formBadgeText ? `
+                              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">
+                                ${escapeHTML(formBadgeText)}
+                              </span>
+                            ` : ''}
+                            ${renderStageDirection(line, 'text-xs')}
+                          </div>
+
+                          <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
+                          ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 flex items-start gap-2 text-[15px] text-muted italic">
+                            <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                            <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+                          </div>` : ''}
+                        </div>
+                      </div>
+                    </section>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </main>
+
+          <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
+            class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
+            <div id="desktop-word-inspector">
+              ${renderDesktopWordInspector(scene)}
+            </div>
+          </aside>
+        </div>
+      </div>`;
+    }
+
+    function renderDesktopWorkspace() {
+      if (state.screen === 'catalog') {
+        return state.catalogSection === 'chamber' ? renderDesktopChamberCatalog() : renderDesktopCatalog();
+      }
+      return state.catalogSection === 'chamber' ? renderDesktopChamberStudio() : renderDesktopStudio();
+    }
+
+    function renderDesktopWordInspector(scene) {
+      const opera = getSelectedOpera();
+      const flatWords = getFlattenedSceneWords(scene);
+      const idx = state.activeWordFlatIndex;
+
+      if (idx === null || idx < 0 || idx >= flatWords.length) {
+        return `
+          <div class="bg-paper border border-borderline rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-2xl font-bold flex items-center justify-center mx-auto">Aa</div>
+            <h4 class="text-base font-bold text-ink mt-3.5">Оберіть слово у тексті</h4>
+            <p class="text-sm text-muted mt-2">Натисніть на будь-яке слово, щоб побачити IPA, переклад, словникову форму та примітки.</p>
+          </div>
+        `;
+      }
+
+      const wordData = flatWords[idx];
+      const hasPrev = idx > 0;
+      const hasNext = idx < flatWords.length - 1;
+      const speakerNames = (wordData.lineRoles || []).map(rId => getRoleName(getRoleMeta(opera, rId))).join(', ');
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between pb-3.5 border-b border-borderline">
+            <h3 class="text-xs font-bold uppercase text-muted">Картка слова (${idx + 1}/${flatWords.length})</h3>
+            <button id="desktop-clear-word" class="px-3 py-1 rounded-lg bg-elevated border border-borderline text-xs text-muted hover:text-ink">Закрити</button>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent text-xs font-semibold">${escapeHTML(wordData.pos || 'слово')}</span>
+              ${speakerNames ? `<span class="text-xs font-semibold text-navy">${escapeHTML(speakerNames)}</span>` : ''}
+            </div>
+            <div class="flex items-start justify-between gap-3 mt-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <h2 class="font-serif text-4xl font-semibold text-ink break-words">${escapeHTML(wordData.text)}</h2>
+                <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово" title="Копіювати слово" class="shrink-0 mt-1 px-1.5 py-1 rounded-md text-sm text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+              </div>
+              <button type="button" data-pronounce-word="${escapeHTML(wordData.text)}" aria-pressed="false" aria-label="Прослухати вимову" class="shrink-0 min-h-[40px] px-3 rounded-xl bg-navy text-paper text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition">
+                <span aria-hidden="true">🔊</span><span>Вимова</span>
+              </button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-navySoft border border-navy/20">
+            <div class="text-[11px] font-bold uppercase text-navy/85">IPA транскрипція</div>
+            <div class="font-mono text-2xl font-bold text-navy mt-1">${escapeHTML(wordData.ipa || '—')}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper border border-borderline">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs text-muted">Дослівний переклад</div>
+                <div class="text-base font-semibold text-ink mt-0.5">${escapeHTML(wordData.literal || '—')}</div>
+              </div>
+              ${wordData.literal ? `<button type="button" data-copy-value="${escapeHTML(wordData.literal)}" aria-label="Копіювати переклад слова" title="Копіювати переклад слова" class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>` : ''}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper border border-borderline">
+            <div class="text-xs text-muted">Початкова форма</div>
+            <div class="font-serif italic text-base text-ink mt-0.5">${escapeHTML(wordData.base || wordData.text)}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-goldSoft border border-gold/25">
+            <div class="text-xs font-bold uppercase text-gold mb-1">Примітка</div>
+            <p class="text-sm text-ink">${wordData.note ? escapeHTML(wordData.note) : 'Стандартна словникова форма.'}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="desktop-prev-word" ${!hasPrev ? 'disabled' : ''} class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Попереднє</button>
+            <button id="desktop-next-word" ${!hasNext ? 'disabled' : ''} class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Наступне →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDesktopInspectorEvents() {
+      const clearBtn = document.getElementById('desktop-clear-word');
+      if (clearBtn) clearBtn.addEventListener('click', clearSelectedWordOptimized);
+      const prevBtn = document.getElementById('desktop-prev-word');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
+      const nextBtn = document.getElementById('desktop-next-word');
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        const total = getFlattenedSceneWords(getSelectedScene()).length;
+        if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < total - 1) selectWordOptimized(state.activeWordFlatIndex + 1);
+      });
+      const pronounceBtn = document.querySelector('[data-pronounce-word]');
+      if (pronounceBtn) pronounceBtn.addEventListener('click', () => playPronunciation(pronounceBtn.dataset.pronounceWord, pronounceBtn));
+    }
+
+    function bindSearchClearButtons() {
+      document.querySelectorAll('[data-clear-search]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inputId = btn.dataset.clearSearch;
+          state.searchQuery = '';
+          render();
+          const input = document.getElementById(inputId);
+          if (input) input.focus();
+        });
+      });
+    }
+
+    function bindDesktopEvents() {
+      const searchInput = document.getElementById('desktop-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          render();
+          const next = document.getElementById('desktop-search');
+          if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+        });
+      }
+      document.querySelectorAll('[data-search-result]').forEach(btn => {
+        btn.addEventListener('click', () => openSearchResult(
+          btn.dataset.resultOpera,
+          btn.dataset.resultScene,
+          btn.dataset.resultLine || ''
+        ));
+      });
+      document.querySelectorAll('[data-play-aria]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const aria = getSceneArias(getSelectedScene()).find(item => item.id === btn.dataset.playAria);
+          playAria(aria, btn);
+        });
+      });
+      document.querySelectorAll('.desktop-lang-chip').forEach(btn => {
+        btn.addEventListener('click', () => { state.languageFilter = btn.dataset.lang; persistUI(); render(); });
+      });
+      document.querySelectorAll('[data-scene-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
+          if (state.sceneSort === next) return;
+          state.sceneSort = next;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-open-opera]').forEach(btn => {
+        btn.addEventListener('click', () => openOpera(btn.dataset.openOpera));
+      });
+      const backToCatalog = document.getElementById('desktop-back-to-catalog');
+      if (backToCatalog) backToCatalog.addEventListener('click', () => {
+        state.screen = 'catalog';
+        state.activeWordFlatIndex = null;
+        persistUI();
+        render();
+      });
+      document.querySelectorAll('[data-read-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
+          if (state.readMode === next) return;
+          state.readMode = next;
+          state.activeWordFlatIndex = null;
+          if (next === 'role') {
+            const firstRole = getPresentRoleIds(getSelectedScene())[0];
+            if (firstRole) state.selectedRoleId = firstRole;
+          } else {
+            state.selectedRoleId = 'all';
+          }
+          persistUI();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.operaPieceFilter;
+          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
+          state.operaPieceFilter = next;
+          expandedHiddenBlocks.clear();
+          state.activeWordFlatIndex = null;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleHiddenBlock || '';
+          if (!key) return;
+          if (expandedHiddenBlocks.has(key)) expandedHiddenBlocks.delete(key); else expandedHiddenBlocks.add(key);
+          state.activeWordFlatIndex = null;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-select-scene]').forEach(btn => {
+        btn.addEventListener('click', () => openScene(btn.dataset.selectOpera, btn.dataset.selectScene));
+      });
+      document.querySelectorAll('[data-select-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const clickedRole = btn.dataset.selectRole;
+          if (state.readMode === 'role') {
+            state.selectedRoleId = clickedRole;
+          } else {
+            state.selectedRoleId = state.selectedRoleId === clickedRole ? 'all' : clickedRole;
+          }
+          state.activeWordFlatIndex = null;
+          persistUI();
+          render();
+        });
+      });
+      const dimBtn = document.getElementById('toggle-dim-roles');
+      if (dimBtn) dimBtn.addEventListener('click', () => { state.dimOtherRoles = !state.dimOtherRoles; persistUI(); render(); });
+      bindWordChipEvents();
+    }
+
+    async function toggleChamberShowHidden() {
+      const work = getSelectedOpera();
+      if (!work) return;
+      state.showHidden = !state.showHidden;
+      if (!state.showHidden) {
+        const nav = getChamberNavigation(work);
+        if (!nav.some(scene => scene.id === getActiveSceneId())) {
+          const next = nav[0] || null;
+          state.selectedChamberSceneId = next ? next.id : '';
+          state.currentLoadedAct = next ? await ensureActLoaded(work, next.id) : null;
+          if (next && !state.progress[next.id]) {
+            state.progress[next.id] = 'in_progress';
+            saveJSON(STORAGE_KEY, state.progress);
+          }
+        }
+      }
+      persistUI();
+      render();
+    }
+
+    function bindChamberControls() {
+      document.querySelectorAll('[data-open-chamber-catalog]').forEach(btn => {
+        btn.addEventListener('click', openChamberCatalog);
+      });
+      document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
+        btn.addEventListener('click', openOperaCatalog);
+      });
+      document.querySelectorAll('[data-chamber-back-catalog]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.screen = 'catalog';
+          state.searchQuery = '';
+          state.activeWordFlatIndex = null;
+          state.showHidden = false;
+          state.currentLoadedAct = null;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-chamber-type-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.chamberTypeFilter = btn.dataset.chamberTypeFilter || 'all';
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-open-chamber-work]').forEach(btn => {
+        btn.addEventListener('click', () => openChamberWork(btn.dataset.openChamberWork));
+      });
+      document.querySelectorAll('[data-chamber-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.chamberView === btn.dataset.chamberView) return;
+          setChamberView(btn.dataset.chamberView);
+        });
+      });
+      document.querySelectorAll('[data-chamber-toggle-show-hidden]').forEach(btn => {
+        btn.addEventListener('click', toggleChamberShowHidden);
+      });
+      document.querySelectorAll('[data-chamber-reset-hidden]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) resetChamberHidden(work.id);
+        });
+      });
+      document.querySelectorAll('[data-chamber-reset-selection]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) resetChamberSelection(work.id);
+        });
+      });
+      document.querySelectorAll('[data-chamber-open-scene]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const work = getSelectedOpera();
+          if (!work) return;
+          if (!isDesktopViewport()) state.screen = 'reader';
+          await goChamberScene(work.id, btn.dataset.chamberOpenScene);
+        });
+      });
+      document.querySelectorAll('[data-chamber-toggle-select]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) toggleChamberSelection(work.id, btn.dataset.chamberToggleSelect);
+        });
+      });
+      document.querySelectorAll('[data-chamber-toggle-hidden]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) toggleChamberHidden(work.id, btn.dataset.chamberToggleHidden);
+        });
+      });
+      document.querySelectorAll('[data-chamber-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) moveChamberScene(work, Number(btn.dataset.chamberNav) || 0);
+        });
+      });
+    }
+
+    // Мобільні екрани (< 960px)
+    function renderMobileTopBar() {
+      return `
+        <div class="sticky top-0 z-20 bg-paper/95 backdrop-blur-sm border-b border-borderline px-4 py-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-accent text-white font-serif font-bold flex items-center justify-center shrink-0">L</span>
+              <div class="min-w-0">
+                <div class="text-base font-bold leading-tight">Libretto Studio</div>
+                <div class="text-[11px] text-muted truncate">Інтерактивний підстрочник</div>
+              </div>
+            </div>
+            ${renderThemeSwitcher()}
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${renderChamberEntryButton()}
+            ${renderLabelModeSwitcher()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalogScreen() {
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-3">
+          <div class="px-1">
+            <div class="text-[11px] font-bold uppercase text-accent">Каталог</div>
+            <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Оберіть оперу</h1>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Далі оберіть музичний номер — список сцен залишиться під рукою.</p>
+          </div>
+          <div class="relative">
+            <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук опери, сцени, рядка, слова..."
+              class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
+            <button type="button" data-clear-search="mobile-search" aria-label="Очистити пошук" title="Очистити пошук"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.searchQuery ? '' : 'hidden'}">✕</button>
+          </div>
+          ${q ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-bold uppercase text-muted">Результати</span>
+                <span class="text-[11px] text-muted">${searchResults.length}${searchResults.length === 60 ? '+' : ''}</span>
+              </div>
+              ${searchResults.length === 0 ? `<div class="bg-card border border-borderline rounded-xl px-3 py-3 text-xs text-muted">Нічого не знайдено.</div>` : searchResults.map((result, resultIdx) => `
+                <button type="button" data-search-result="${resultIdx}" data-result-opera="${escapeHTML(result.operaId)}" data-result-scene="${escapeHTML(result.sceneId)}" data-result-line="${escapeHTML(result.lineId || '')}"
+                  class="search-snippet w-full text-left bg-card border border-borderline rounded-xl px-3 py-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase text-accent">${escapeHTML(result.label)}</span>
+                    <span class="text-[10px] text-muted shrink-0">${escapeHTML(result.meta || '')}</span>
+                  </div>
+                  <div class="text-xs font-semibold text-ink mt-1 truncate">${escapeHTML(result.title || '')}</div>
+                  <div class="text-[11px] text-muted leading-relaxed mt-1">${result.snippet}</div>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${getOperas().map(op => {
+            const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+            return `
+              <button type="button" data-opera-id="${op.id}" class="opera-card w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
+                  ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+                </div>
+                <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(op))}</div>
+                ${getOperaSubtitle(op) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+                <div class="text-[11px] text-muted mt-2">${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+    function bindCatalogEvents() {
+      const search = document.getElementById('mobile-search');
+      if (search) {
+        search.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          render();
+          const next = document.getElementById('mobile-search');
+          if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+        });
+      }
+      document.querySelectorAll('[data-search-result]').forEach(btn => {
+        btn.addEventListener('click', () => openSearchResult(
+          btn.dataset.resultOpera,
+          btn.dataset.resultScene,
+          btn.dataset.resultLine || ''
+        ));
+      });
+      document.querySelectorAll('.opera-card').forEach(c => c.addEventListener('click', () => {
+        state.selectedOperaId = c.dataset.operaId;
+        state.screen = 'scenes';
+        persistUI();
+        render();
+      }));
+    }
+    function renderChamberCatalogScreen() {
+      const q = state.searchQuery.trim();
+      const searchResults = collectSearchResults(q);
+      const works = getFilteredChamberWorks();
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-3">
+          <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+          <div class="px-1">
+            <div class="text-[11px] font-bold uppercase text-accent">Окремий розділ</div>
+            <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Камерний вокал</h1>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Романси, арії та вокальні цикли. Приховуйте номери й збирайте власну добірку.</p>
+          </div>
+          <div class="relative">
+            <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук твору, номера, рядка, слова..."
+              class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
+            <button type="button" data-clear-search="mobile-search" aria-label="Очистити пошук" title="Очистити пошук"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.searchQuery ? '' : 'hidden'}">✕</button>
+          </div>
+          ${renderChamberTypeFilter('mobile')}
+          ${q ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-bold uppercase text-muted">Результати</span>
+                <span class="text-[11px] text-muted">${searchResults.length}${searchResults.length === 60 ? '+' : ''}</span>
+              </div>
+              ${searchResults.length === 0 ? `<div class="bg-card border border-borderline rounded-xl px-3 py-3 text-xs text-muted">Нічого не знайдено.</div>` : searchResults.map((result, resultIdx) => `
+                <button type="button" data-search-result="${resultIdx}" data-result-opera="${escapeHTML(result.operaId)}" data-result-scene="${escapeHTML(result.sceneId)}" data-result-line="${escapeHTML(result.lineId || '')}"
+                  class="search-snippet w-full text-left bg-card border border-borderline rounded-xl px-3 py-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase text-accent">${escapeHTML(result.label)}</span>
+                    <span class="text-[10px] text-muted shrink-0">${escapeHTML(result.meta || '')}</span>
+                  </div>
+                  <div class="text-xs font-semibold text-ink mt-1 truncate">${escapeHTML(result.title || '')}</div>
+                  <div class="text-[11px] text-muted leading-relaxed mt-1">${result.snippet}</div>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${works.length === 0 ? `
+            <div class="bg-card border border-borderline rounded-2xl p-5 text-center">
+              <div class="text-sm font-semibold text-ink">Творів цього типу ще немає</div>
+              <button type="button" data-chamber-type-filter="all" class="mt-3 min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">Показати всі</button>
+            </div>
+          ` : works.map(work => {
+            const count = getChamberNumbers(work).length;
+            return `
+              <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+                </div>
+                <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(work))}</div>
+                ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+                <div class="text-[11px] text-muted mt-2">${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function renderChamberScenesScreen() {
+      const work = getSelectedOpera();
+      if (!work) {
+        return `<div class="min-h-screen">${renderMobileTopBar()}<div class="p-4"><button data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог</button><div class="p-8 text-center text-sm text-muted">Камерних творів ще немає.</div></div></div>`;
+      }
+      const numbers = getChamberNumbers(work);
+      const hidden = getChamberHiddenIds(work.id);
+      const selection = getChamberSelectionIds(work.id);
+      const visibleNumbers = getChamberVisibleNumbers(work);
+      const selectionNumbers = getChamberSelectionNumbers(work);
+      const list = state.chamberView === 'selection' ? selectionNumbers : visibleNumbers;
+      const visibleSelectionCount = [...selection].filter(id => state.showHidden || !hidden.has(id)).length;
+      const allHidden = numbers.length > 0 && hidden.size >= numbers.length;
+
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-4">
+          <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Камерний вокал</button>
+          <div>
+            <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
+            <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(work))}</h1>
+            ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+            <div class="flex items-center gap-1.5 flex-wrap mt-2">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+              ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+              <span class="text-[11px] text-muted">${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
+            <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView === 'numbers'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold ${
+              state.chamberView === 'numbers' ? 'bg-card text-ink shadow-xs' : 'text-muted'
+            }">Номери (${numbers.length})</button>
+            <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold ${
+              state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
+            }">Добірка (${selection.size})</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
+            <span class="text-[10px] text-muted">
+              ${state.chamberView === 'selection'
+                ? `Видно ${visibleSelectionCount} з ${selection.size}`
+                : (hidden.size ? `Видно ${visibleNumbers.length} з ${numbers.length}` : 'Усі номери')}
+            </span>
+            <div class="flex flex-wrap gap-1">
+              ${hidden.size ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
+              ${hidden.size ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">Скинути</button>' : ''}
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            ${allHidden && !state.showHidden ? `
+              <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-3">
+                <div class="text-sm font-semibold text-ink">Усі номери приховані</div>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" data-chamber-toggle-show-hidden class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">Показати приховані</button>
+                  <button type="button" data-chamber-reset-hidden class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>
+                </div>
+              </div>
+            ` : list.length === 0 ? `
+              <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
+                <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Добірка порожня' : 'Немає видимих номерів'}</div>
+                <p class="text-[11px] text-muted leading-relaxed">${state.chamberView === 'selection' ? 'Позначте номери кнопкою «＋», щоб зібрати добірку.' : 'Покажіть приховані номери або скиньте приховування.'}</p>
+                ${state.chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[34px] px-3 rounded-xl bg-ink text-paper text-[11px] font-semibold">До номерів</button>' : ''}
+              </div>
+            ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'mobile' })).join('')}
+          </div>
+
+          ${selection.size ? `
+            <button type="button" data-chamber-reset-selection class="w-full min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Очистити добірку (${selection.size})</button>
+          ` : ''}
+        </div>
+      </div>`;
+    }
+
+    function renderChamberReaderScreen() {
+      const work = getSelectedOpera();
+      if (!work) return renderChamberCatalogScreen();
+      const scene = getSelectedScene();
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-4 pb-24">
+          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          ${renderChamberReader(work, scene, 'mobile')}
+        </div>
+      </div>`;
+    }
+
+    function renderScenesScreen() {
+      const op = getSelectedOpera();
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-4">
+          <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог</button>
+          <div>
+            <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>
+            <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(op))}</h1>
+            ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase text-muted">Порядок сцен</span>
+            ${renderSceneSortSwitcher()}
+          </div>
+          <div class="text-[10px] text-muted">
+            ${state.sceneSort === 'number' ? 'Спільні музичні номери об’єднано в блоки' : 'Сцени в порядку лібрето'}
+          </div>
+          ${(op.acts || []).map(a => `
+            <div>
+              <div class="font-bold text-navy text-sm mb-2">${escapeHTML(getActTitle(a))}</div>
+              ${(a.scenes || []).length === 0 ? `<div class="text-xs text-muted italic px-1">Поки немає доданих сцен</div>` : ''}
+              ${renderSceneBlockList(a.scenes || [], {
+                variant: 'mobile',
+                activeSceneId: state.selectedSceneId
+              })}
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+    function bindScenesEvents() {
+      document.getElementById('back-to-catalog')?.addEventListener('click', () => { state.screen = 'catalog'; persistUI(); render(); });
+      document.querySelectorAll('[data-scene-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
+          if (state.sceneSort === next) return;
+          state.sceneSort = next;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('.scene-card').forEach(c => c.addEventListener('click', async () => {
+        state.screen = 'reader';
+        await openScene(state.selectedOperaId, c.dataset.sceneId);
+      }));
+    }
+
+    function renderReaderScreen() {
+      const scene = getSelectedScene();
+      const opera = getSelectedOpera();
+      const presentRoleIds = getPresentRoleIds(scene);
+      const effectiveRoleId = getEffectiveRoleId(scene);
+      const isRoleMode = state.readMode === 'role';
+      const visibleLineCount = (scene.lines || []).filter(line => {
+        if (!isRoleMode || effectiveRoleId === 'all') return true;
+        return (line.roles || []).includes(effectiveRoleId);
+      }).length;
+      const arias = getSceneArias(scene);
+      let runningWordIndex = 0;
+
+      return `<div class="min-h-screen">
+        ${renderMobileTopBar()}
+        <div class="p-4 space-y-4 pb-24">
+          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+
+          <div class="bg-card border border-borderline rounded-2xl p-4 space-y-3">
+            <div>
+              <div class="text-[11px] font-semibold text-accent flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHTML(getOperaTitle(opera))}</span>
+                <span>· ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')}</span>
+                <span>· ${escapeHTML(getSceneNumber(scene))}</span>
+              </div>
+              <h1 class="font-serif text-xl font-semibold mt-1">${escapeHTML(getSceneTitleDisplay(scene))}</h1>
+              ${getSceneSetting(scene) ? `<p class="text-xs text-muted italic mt-1.5">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
+              <div class="flex items-center justify-between gap-2 flex-wrap mt-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${renderReadingModeSwitcher()}
+                  ${renderOperaPieceFilterSwitcher()}
+                </div>
+                <span class="text-[10px] text-muted">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки в порядку лібрето'}</span>
+              </div>
+              ${arias.length ? `
+                <div class="flex flex-wrap gap-2 mt-3">
+                  ${arias.map(aria => `
+                    <button type="button" data-play-aria="${escapeHTML(aria.id)}" aria-pressed="false" aria-label="Прослухати арію" class="min-h-[36px] px-3 rounded-xl bg-navySoft border border-navy/25 text-navy text-xs font-semibold flex items-center gap-1.5">
+                      <span aria-hidden="true">🔊</span><span>${escapeHTML(pickLabel(aria, 'label', 'labelOriginal'))}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap pt-3 border-t border-borderline">
+              <span class="text-[11px] font-semibold text-muted mr-1">${isRoleMode ? 'Партія:' : 'Моя партія:'}</span>
+              ${presentRoleIds.map(roleId => {
+                const role = getRoleMeta(opera, roleId);
+                const isActive = effectiveRoleId === role.id;
+                return `
+                  <button type="button" data-select-role="${role.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                    isActive ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline'
+                  }">${escapeHTML(getRoleName(role))}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).map(item => {
+              if (item.type === 'hidden-block') {
+                return `
+                  <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="${item.expanded ? 'true' : 'false'}"
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted">
+                    <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                    <span class="text-[10px] font-semibold shrink-0">${item.expanded ? 'Сховати' : 'Відкрити'}</span>
+                  </button>
+                `;
+              }
+              const line = item.line;
+              const lineRoles = line.roles || [];
+              const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+              const lineStartFlatIdx = runningWordIndex;
+              runningWordIndex += (line.words || []).length;
+              const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
+              const section = getLineSection(line);
+              return `
+                <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''} ${item.isHiddenRevealed ? 'ring-1 ring-gold/20' : ''}">
+                  <div class="flex items-start gap-3">
+                    <span class="text-xs font-mono text-muted/75 w-6 shrink-0 text-center pt-1">${line.num}</span>
+                    <div class="flex-1 min-w-0 space-y-2">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${lineRoles.map(rId => {
+                          const role = getRoleMeta(opera, rId);
+                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+                        }).join('')}
+                        ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                      </div>
+                      ${line.stageDirection ? `<div>${renderStageDirection(line, 'text-[11px]')}</div>` : ''}
+                      <div class="flex flex-wrap items-end gap-x-1.5 gap-y-2">
+                        ${(line.words || []).map((word, wIdx) => {
+                          const currentFlatIdx = lineStartFlatIdx + wIdx;
+                          const isSelected = state.activeWordFlatIndex === currentFlatIdx;
+                          const hasNote = Boolean(word.note && word.note.trim().length > 0);
+                          return `
+                            <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-2 py-1.5 rounded-lg border ${isSelected ? 'is-selected' : 'bg-transparent border-transparent active:bg-elevated'}">
+                              <span class="word-original font-serif text-[19px] font-medium text-ink ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                              ${word.literal ? `<span class="word-translation text-[10px] text-muted leading-snug max-w-[170px]">${escapeHTML(word.literal)}</span>` : ''}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${line.meaning ? `<div class="flex items-start gap-2 text-xs text-muted italic pt-2 border-t border-borderline/75">
+                        <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                        <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1 py-0.5 rounded text-[11px] not-italic text-muted/70 active:bg-elevated">⧉</button>
+                      </div>` : ''}
+                    </div>
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function bindReaderEvents() {
+      document.getElementById('back-to-scenes')?.addEventListener('click', () => { state.screen = 'scenes'; persistUI(); render(); });
+      document.querySelectorAll('[data-read-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
+          if (state.readMode === next) return;
+          state.readMode = next;
+          state.activeWordFlatIndex = null;
+          if (next === 'role') {
+            const firstRole = getPresentRoleIds(getSelectedScene())[0];
+            if (firstRole) state.selectedRoleId = firstRole;
+          } else {
+            state.selectedRoleId = 'all';
+          }
+          persistUI();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.operaPieceFilter;
+          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
+          state.operaPieceFilter = next;
+          expandedHiddenBlocks.clear();
+          state.activeWordFlatIndex = null;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleHiddenBlock || '';
+          if (!key) return;
+          if (expandedHiddenBlocks.has(key)) expandedHiddenBlocks.delete(key); else expandedHiddenBlocks.add(key);
+          state.activeWordFlatIndex = null;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-select-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const clickedRole = btn.dataset.selectRole;
+          if (state.readMode === 'role') {
+            state.selectedRoleId = clickedRole;
+          } else {
+            state.selectedRoleId = state.selectedRoleId === clickedRole ? 'all' : clickedRole;
+          }
+          state.activeWordFlatIndex = null;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-opera-piece-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.operaPieceFilter;
+          if (!['all','aria','recitative'].includes(next) || state.operaPieceFilter === next) return;
+          state.operaPieceFilter = next;
+          expandedHiddenBlocks.clear();
+          state.activeWordFlatIndex = null;
+          persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleHiddenBlock || '';
+          if (!key) return;
+          if (expandedHiddenBlocks.has(key)) expandedHiddenBlocks.delete(key); else expandedHiddenBlocks.add(key);
+          state.activeWordFlatIndex = null;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-play-aria]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const aria = getSceneArias(getSelectedScene()).find(item => item.id === btn.dataset.playAria);
+          playAria(aria, btn);
+        });
+      });
+      bindWordChipEvents();
+    }
+
+    function renderMobileWordSheet(flatWords, idx) {
+      const opera = getSelectedOpera();
+      const wordData = flatWords[idx];
+      if (!wordData) return '';
+      const hasPrev = idx > 0;
+      const hasNext = idx < flatWords.length - 1;
+      const speakerNames = (wordData.lineRoles || []).map(rId => getRoleName(getRoleMeta(opera, rId))).join(', ');
+      return `
+        <div class="w-10 h-1 rounded-full bg-borderline mx-auto mb-4"></div>
+        <div class="flex items-center justify-between pb-3 border-b border-borderline">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase text-muted">Рядок ${wordData.lineNum} · слово ${idx + 1}/${flatWords.length}</div>
+            ${speakerNames ? `<div class="text-[11px] font-semibold text-navy truncate">${escapeHTML(speakerNames)}</div>` : ''}
+          </div>
+          <button id="mobile-close-word" class="w-9 h-9 rounded-full flex items-center justify-center text-muted bg-elevated" aria-label="Закрити">✕</button>
+        </div>
+        <div class="mobile-sheet-scroll py-4 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="inline-flex px-2.5 py-1 rounded-md bg-accentSoft text-accent text-xs font-semibold">${escapeHTML(wordData.pos || 'слово')}</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <h2 class="font-serif text-3xl font-semibold text-ink break-words">${escapeHTML(wordData.text)}</h2>
+                <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово" title="Копіювати слово" class="shrink-0 px-2 py-1 rounded-md text-base text-muted/70 active:bg-elevated">⧉</button>
+              </div>
+            </div>
+            <button type="button" data-pronounce-word="${escapeHTML(wordData.text)}" aria-pressed="false" aria-label="Прослухати вимову" class="shrink-0 min-h-[42px] px-3 rounded-xl bg-navy text-paper text-xs font-semibold flex items-center gap-1.5">
+              <span aria-hidden="true">🔊</span><span>Вимова</span>
+            </button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-navySoft border border-navy/20">
+            <div class="text-[10px] font-bold uppercase text-navy/85">IPA</div>
+            <div class="font-mono text-xl font-bold text-navy mt-0.5">${escapeHTML(wordData.ipa || '—')}</div>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            <div class="p-3 rounded-xl bg-paper border border-borderline">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] text-muted">Дослівний переклад</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">${escapeHTML(wordData.literal || '—')}</div>
+                </div>
+                ${wordData.literal ? `<button type="button" data-copy-value="${escapeHTML(wordData.literal)}" aria-label="Копіювати переклад слова" title="Копіювати переклад слова" class="shrink-0 mt-0.5 px-1 py-0.5 rounded text-[11px] text-muted/70 active:bg-elevated">⧉</button>` : ''}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-paper border border-borderline">
+              <div class="text-[11px] text-muted">Початкова форма</div>
+              <div class="font-serif italic text-sm text-ink mt-0.5">${escapeHTML(wordData.base || wordData.text)}</div>
+            </div>
+            ${wordData.note ? `
+              <div class="p-3 rounded-xl bg-goldSoft border border-gold/25">
+                <div class="text-[11px] font-bold uppercase text-gold">Примітка</div>
+                <div class="text-xs text-ink mt-0.5">${escapeHTML(wordData.note)}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+        <div class="grid grid-cols-[1fr_1.4fr] gap-2.5 pt-3 border-t border-borderline">
+          <button id="mobile-prev-word" ${!hasPrev ? 'disabled' : ''} class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Назад</button>
+          <button id="mobile-next-word" ${!hasNext ? 'disabled' : ''} class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Далі →</button>
+        </div>
+      `;
+    }
+
+    function openMobileWordSheet(flatIdx) {
+      const scene = getSelectedScene();
+      const flatWords = getFlattenedSceneWords(scene);
+      if (flatIdx < 0 || flatIdx >= flatWords.length) return;
+      state.activeWordFlatIndex = flatIdx;
+
+      const root = document.getElementById('word-sheet-root');
+      const panel = document.getElementById('word-sheet-panel');
+      if (!root || !panel) return;
+      panel.innerHTML = renderMobileWordSheet(flatWords, flatIdx);
+      root.classList.remove('hidden');
+
+      document.getElementById('mobile-close-word')?.addEventListener('click', clearSelectedWordOptimized);
+      document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
+      document.getElementById('mobile-next-word')?.addEventListener('click', () => {
+        if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < flatWords.length - 1) selectWordOptimized(state.activeWordFlatIndex + 1);
+      });
+      const pronounceBtn = panel.querySelector('[data-pronounce-word]');
+      if (pronounceBtn) pronounceBtn.addEventListener('click', () => playPronunciation(pronounceBtn.dataset.pronounceWord, pronounceBtn));
+    }
+
+    // Переклад ремарки: на мобільних достатньо тапу, на десктопі — наведення.
+    function positionStageTooltip(trigger) {
+      const tip = trigger.querySelector('.sd-tooltip');
+      if (!tip) return;
+      const margin = 8;
+      const gap = 9;
+      const btn = trigger.getBoundingClientRect();
+      const tipRect = tip.getBoundingClientRect();
+      const width = tipRect.width;
+      const height = tipRect.height;
+      const idealLeft = btn.left + btn.width / 2 - width / 2;
+      const left = Math.max(margin, Math.min(idealLeft, window.innerWidth - width - margin));
+      // Ремарка може стояти біля правого краю: зсуваємо підказку всередину екрана.
+      tip.style.setProperty('--sd-shift', `${left - idealLeft}px`);
+      const fitsBelow = btn.bottom + gap + height <= window.innerHeight - margin;
+      const fitsAbove = btn.top - gap - height >= margin;
+      tip.classList.toggle('is-above', !fitsBelow && fitsAbove);
+      const arrowLeft = Math.max(14, Math.min(btn.left + btn.width / 2 - left, width - 14));
+      tip.style.setProperty('--sd-arrow-left', `${arrowLeft}px`);
+    }
+
+    function positionOpenStageTooltips() {
+      document.querySelectorAll('.sd-trigger:hover, .sd-trigger:focus-visible, .sd-trigger.is-open').forEach(positionStageTooltip);
+    }
+
+    document.addEventListener('mouseover', (event) => {
+      const trigger = event.target.closest ? event.target.closest('.sd-trigger') : null;
+      if (trigger) positionStageTooltip(trigger);
+    });
+    document.addEventListener('focusin', (event) => {
+      const trigger = event.target.closest ? event.target.closest('.sd-trigger') : null;
+      if (trigger) positionStageTooltip(trigger);
+    });
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest ? event.target.closest('.sd-trigger') : null;
+      document.querySelectorAll('.sd-trigger.is-open').forEach(el => {
+        if (el !== trigger) el.classList.remove('is-open');
+      });
+      if (trigger) {
+        const opened = trigger.classList.toggle('is-open');
+        if (opened) positionStageTooltip(trigger);
+        else trigger.blur();
+      }
+    });
+
+    // Копіювання виділеного фрагмента: у буфер іде лише оригінальний текст.
+    document.addEventListener('copy', (event) => {
+      if (event.target && event.target.closest && event.target.closest('input, textarea, [contenteditable="true"]')) return;
+      const original = selectedLibrettoOriginalText();
+      if (!original || !event.clipboardData) return;
+      event.clipboardData.setData('text/plain', original);
+      event.preventDefault();
+    });
+
+    // Окремі кнопки «⧉» копіюють переклад рядка або слова.
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest ? event.target.closest('[data-copy-value]') : null;
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      copyPlainText(button.dataset.copyValue || '');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (state.activeWordFlatIndex !== null) {
+        clearSelectedWordOptimized();
+        return;
+      }
+      document.querySelectorAll('.sd-trigger.is-open').forEach(el => el.classList.remove('is-open'));
+      if (document.activeElement && document.activeElement.classList.contains('sd-trigger')) {
+        document.activeElement.blur();
+      }
+    });
+    window.addEventListener('resize', positionOpenStageTooltips);
+
+    // Не залишаємо звук грати, коли вкладку приховано або закрито.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPronunciation();
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadCatalog();
+      loadAudioManifest();
+      pruneChamberState();
+
+      if (state.catalogSection === 'chamber' && getChamberWorks().length === 0) {
+        state.catalogSection = 'opera';
+        state.screen = 'catalog';
+      }
+
+      if (state.catalogSection === 'chamber') {
+        const work = getSelectedChamberWork();
+        if (work) {
+          state.selectedChamberId = work.id;
+          const allSceneIds = getWorkSceneIds(work);
+          const visible = getChamberVisibleNumbers(work);
+          if (!allSceneIds.includes(state.selectedChamberSceneId) || (!state.showHidden && !visible.some(scene => scene.id === state.selectedChamberSceneId))) {
+            state.selectedChamberSceneId = visible[0] ? visible[0].id : (allSceneIds[0] || '');
+          }
+          if (state.selectedChamberSceneId) {
+            state.currentLoadedAct = await ensureActLoaded(work, state.selectedChamberSceneId);
+          }
+        }
+      } else {
+        const opera = getSelectedOpera();
+        if (opera) {
+          const allSceneIds = (opera.acts || []).flatMap(a => (a.scenes || []).map(s => s.id));
+          if (!allSceneIds.includes(state.selectedSceneId)) {
+            state.selectedSceneId = allSceneIds[0] || '';
+          }
+          if (state.selectedSceneId) {
+            state.currentLoadedAct = await ensureActLoaded(opera, state.selectedSceneId);
+          }
+        }
+      }
+      render();
+    });
+  </script>
+</body>
+</html>
