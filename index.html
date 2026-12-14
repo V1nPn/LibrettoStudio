@@ -117,6 +117,14 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* Плавний перехід лише під час перемикання теми (без постійних transition на всьому UI). */
+    html.theme-animating body,
+    html.theme-animating body *,
+    html.theme-animating body *::before,
+    html.theme-animating body *::after {
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, fill 0.24s ease, stroke 0.24s ease !important;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -481,6 +489,25 @@
       } catch (e) {
         return null;
       }
+    }
+
+    let themeTransitionTimer = null;
+    function beginThemeTransition() {
+      const root = document.documentElement;
+      root.classList.add('theme-animating');
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => root.classList.remove('theme-animating'), 280);
+    }
+
+    function syncThemeButtons() {
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        const active = btn.dataset.setTheme === state.theme;
+        btn.classList.toggle('bg-card', active);
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-muted', !active);
+        btn.classList.toggle('hover:text-ink', !active);
+      });
     }
 
     function applyTheme(themeId) {
@@ -1918,10 +1945,12 @@
     function bindThemeButtons() {
       document.querySelectorAll('[data-set-theme]').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (state.theme === btn.dataset.setTheme) return;
           state.theme = btn.dataset.setTheme;
+          beginThemeTransition();
           applyTheme(state.theme);
           persistUI();
-          render();
+          syncThemeButtons();
         });
       });
       document.querySelectorAll('[data-set-label-mode]').forEach(btn => {
@@ -1936,12 +1965,12 @@
     function renderLabelModeSwitcher() {
       return `
         <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" title="Перемикає лише метадані: назви, ролі, номери. Текст лібрето не змінюється.">
-          <button type="button" data-set-label-mode="uk" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
-            state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-          }">Переклад</button>
           <button type="button" data-set-label-mode="original" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
             state.labelMode === 'original' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
           }">Оригінал</button>
+          <button type="button" data-set-label-mode="uk" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+            state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+          }">Переклад</button>
         </div>
       `;
     }
