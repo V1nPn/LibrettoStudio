@@ -163,20 +163,18 @@
       }
     }
 
-    @keyframes sheetSlideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .sheet-animate {
-      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
     .backdrop-animate {
       animation: fadeIn 0.2s ease-out forwards;
+    }
+    #word-sheet-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    #word-sheet-root.sheet-closing #word-sheet-backdrop {
+      opacity: 0;
     }
 
     .word-chip {
@@ -317,7 +315,7 @@
 
     @media (max-width: 959px) {
       .mobile-sheet-scroll {
-        max-height: 62vh;
+        max-height: min(62dvh, calc(100dvh - 220px));
         overflow-y: auto;
         overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
@@ -335,8 +333,9 @@
     #word-sheet-panel {
       touch-action: pan-y;
       overscroll-behavior: contain;
-      transition: transform 0.18s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+      max-height: calc(100dvh - 16px);
     }
     #word-sheet-panel.dragging {
       transition: none;
@@ -356,8 +355,8 @@
   <div id="app" class="w-full max-w-[560px] min-[960px]:max-w-[1800px] min-h-screen bg-paper min-[960px]:border-x min-[960px]:border-borderline min-[960px]:shadow-md flex flex-col relative transition-colors duration-200"></div>
 
   <div id="word-sheet-root" class="hidden min-[960px]:hidden fixed inset-0 z-50 flex justify-center items-end">
-    <div id="word-sheet-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] backdrop-animate"></div>
-    <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl px-5 pt-3 pb-6 z-10 sheet-animate"></div>
+    <div id="word-sheet-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl px-5 pt-3 pb-6 z-10" style="transform: translateY(100%);"></div>
   </div>
 
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
@@ -2195,6 +2194,8 @@
       // Підвантажуємо маніфест заздалегідь, щоб клік «Вимова» не втрачав жест користувача.
       loadAudioManifest();
 
+      const mobileSheetOpen = isMobileWordSheetOpen();
+
       if (state.activeWordFlatIndex !== null) {
         const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
         if (prevEl) prevEl.classList.remove('is-selected');
@@ -2204,7 +2205,10 @@
       const nextEl = document.querySelector(`.word-chip[data-flat-idx="${flatIdx}"]`);
       if (nextEl) {
         nextEl.classList.add('is-selected');
-        nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // Не скролимо основну стрічку, коли мобільна картка вже відкрита (інакше фон "стрибає").
+        if (!mobileSheetOpen) {
+          nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
       if (isDesktopViewport()) {
@@ -2264,10 +2268,7 @@
           if (workspace) workspace.dataset.inspector = 'closed';
         }
       } else {
-        const panel = document.getElementById('word-sheet-panel');
-        if (panel) panel.style.transform = '';
-        document.getElementById('word-sheet-root').classList.add('hidden');
-        unlockMobileSheetBackground();
+        closeMobileWordSheetAnimated();
       }
     }
 
@@ -3935,7 +3936,13 @@
 
     let mobileSheetScrollY = 0;
 
+    function isMobileWordSheetOpen() {
+      const root = document.getElementById('word-sheet-root');
+      return !!(root && !root.classList.contains('hidden') && document.body.classList.contains('sheet-open'));
+    }
+
     function lockMobileSheetBackground() {
+      if (document.body.classList.contains('sheet-open')) return;
       mobileSheetScrollY = window.scrollY || window.pageYOffset || 0;
       document.body.classList.add('sheet-open');
       document.body.style.position = 'fixed';
@@ -3954,6 +3961,58 @@
       document.body.style.right = '';
       document.body.style.width = '';
       window.scrollTo(0, mobileSheetScrollY);
+    }
+
+    function closeMobileWordSheetAnimated() {
+      const root = document.getElementById('word-sheet-root');
+      const panel = document.getElementById('word-sheet-panel');
+      if (!root || root.classList.contains('hidden')) {
+        unlockMobileSheetBackground();
+        return;
+      }
+      if (root.dataset.closing === '1') return;
+      root.dataset.closing = '1';
+      root.classList.add('sheet-closing');
+      if (panel) {
+        panel.classList.remove('dragging');
+        panel.style.transform = 'translateY(100%)';
+      }
+      const finish = () => {
+        if (!root || root.dataset.closing !== '1') return;
+        root.dataset.closing = '0';
+        root.classList.remove('sheet-closing');
+        root.classList.add('hidden');
+        if (panel) panel.style.transform = 'translateY(100%)';
+        unlockMobileSheetBackground();
+      };
+      let done = false;
+      const once = () => { if (done) return; done = true; finish(); };
+      if (panel) {
+        panel.addEventListener('transitionend', (e) => {
+          if (e.target === panel && e.propertyName === 'transform') once();
+        }, { once: true });
+      }
+      setTimeout(once, 240);
+    }
+
+    function bindMobileSheetBackdrop() {
+      const root = document.getElementById('word-sheet-root');
+      const backdrop = document.getElementById('word-sheet-backdrop');
+      if (root && root.dataset.bound !== '1') {
+        root.dataset.bound = '1';
+        // Блокуємо скрол фону під карткою (iOS/Android), але не чіпаємо саму панель.
+        root.addEventListener('touchmove', (e) => {
+          const panel = document.getElementById('word-sheet-panel');
+          if (panel && panel.contains(e.target)) return;
+          e.preventDefault();
+        }, { passive: false });
+      }
+      if (!backdrop || backdrop.dataset.bound === '1') return;
+      backdrop.dataset.bound = '1';
+      backdrop.addEventListener('click', () => {
+        // Tap on backdrop (top area) closes the card and returns to main strip.
+        clearSelectedWordOptimized();
+      });
     }
 
     function bindMobileSheetDrag(panel) {
@@ -3988,7 +4047,7 @@
         if (!dragging) {
           if (Math.abs(dy) < 8) return;
           if (Math.abs(dx) > Math.abs(dy)) return;
-          if (dy < 0) return; // upward swipe: let normal behavior
+          if (dy <= 0) return; // upward swipe: normal content scroll
           const sc = scrollEl();
           if (startedInScroll && sc && sc.scrollTop > 0) return;
           dragging = true;
@@ -4006,11 +4065,9 @@
         panel.classList.remove('dragging');
         const shouldClose = dragY > 90;
         if (shouldClose) {
-          panel.style.transform = '';
           clearSelectedWordOptimized();
         } else {
-          panel.style.transform = 'translateY(0)';
-          setTimeout(() => { if (panel) panel.style.transform = ''; }, 180);
+          panel.style.transform = 'translateY(0px)';
         }
         dragging = false;
         canDismiss = false;
@@ -4019,7 +4076,7 @@
 
       panel.addEventListener('touchcancel', () => {
         panel.classList.remove('dragging');
-        panel.style.transform = '';
+        panel.style.transform = 'translateY(0px)';
         dragging = false;
         canDismiss = false;
         dragY = 0;
@@ -4035,11 +4092,28 @@
       const root = document.getElementById('word-sheet-root');
       const panel = document.getElementById('word-sheet-panel');
       if (!root || !panel) return;
+      const wasOpen = isMobileWordSheetOpen();
       panel.innerHTML = renderMobileWordSheet(flatWords, flatIdx);
-      panel.style.transform = '';
       root.classList.remove('hidden');
+      root.classList.remove('sheet-closing');
+      root.dataset.closing = '0';
       lockMobileSheetBackground();
+      bindMobileSheetBackdrop();
       bindMobileSheetDrag(panel);
+
+      // Keep panel fully visible. If it was already open, don't replay open animation.
+      panel.classList.remove('dragging');
+      if (!wasOpen) {
+        panel.style.transform = 'translateY(100%)';
+        // Два rAF стабілізують перший показ на мобільних (уникає "напіввідкритого" стану).
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            panel.style.transform = 'translateY(0px)';
+          });
+        });
+      } else {
+        panel.style.transform = 'translateY(0px)';
+      }
 
       document.getElementById('mobile-close-word')?.addEventListener('click', clearSelectedWordOptimized);
       document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
