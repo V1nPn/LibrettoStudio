@@ -319,7 +319,35 @@
       .mobile-sheet-scroll {
         max-height: 62vh;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
       }
+    }
+
+    body.sheet-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    #word-sheet-root {
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+    #word-sheet-panel {
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      transition: transform 0.18s ease;
+      will-change: transform;
+    }
+    #word-sheet-panel.dragging {
+      transition: none;
+    }
+    .mobile-reader-sticky {
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .mobile-reader-sticky.is-hidden {
+      transform: translateY(-110%);
+      opacity: 0;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -500,6 +528,7 @@
       catalogSection: savedUI.catalogSection === 'chamber' ? 'chamber' : 'opera',
       chamberTypeFilter: ['cycle', 'romance', 'aria'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
       chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
+      chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
       operaPieceFilter: ['aria', 'recitative'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
       showHidden: false,
       pendingHighlightLineId: null,
@@ -535,8 +564,17 @@
         catalogSection: state.catalogSection,
         chamberTypeFilter: state.chamberTypeFilter,
         chamberView: state.chamberView,
+        chamberSelectionEnabled: state.chamberSelectionEnabled,
         operaPieceFilter: state.operaPieceFilter
       });
+    }
+
+    function isChamberSelectionMode() {
+      return state.catalogSection === 'chamber' && state.chamberView === 'selection';
+    }
+
+    function getEffectiveChamberView() {
+      return state.catalogSection === 'chamber' && state.chamberView === 'selection' ? 'selection' : 'numbers';
     }
 
     function persistChamberState() {
@@ -1295,13 +1333,19 @@
 
     function getChamberSelectionNumbers(work) {
       const selection = getChamberSelectionIds(work.id);
+      // У режимі "Окремі" навігація йде по відібраних; приховані теж враховуємо лише якщо показані.
       return getChamberVisibleNumbers(work).filter(scene => selection.has(scene.id));
     }
 
     function getChamberNavigation(work) {
-      return state.chamberView === 'selection'
-        ? getChamberSelectionNumbers(work)
-        : getChamberVisibleNumbers(work);
+      // В обох вкладках навігація йде по видимих номерах (повний список),
+      // щоб "Окремі" працювало як той самий список з керуванням +/−.
+      return getChamberVisibleNumbers(work);
+    }
+
+    function getChamberDisplayNumbers(work) {
+      // "Окремі" — режим керування: показуємо всі номери з можливістю додати/скинути.
+      return getChamberVisibleNumbers(work);
     }
 
     function pruneChamberState() {
@@ -2037,9 +2081,9 @@
       setChamberBucket('hidden', workId, Array.from(hidden));
 
       if (!wasHidden && getActiveSceneId() === sceneId && !state.showHidden) {
-        const pool = state.chamberView === 'selection'
+        const pool = getEffectiveChamberView() === 'selection'
           ? getChamberSelectionNumbers(work)
-          : getChamberVisibleNumbers(work);
+          : getChamberVisibleNumbers(work, { includeHidden: state.showHidden });
         const original = getChamberNumbers(work);
         const oldIndex = original.findIndex(scene => scene.id === sceneId);
         const rank = scene => original.findIndex(item => item.id === scene.id);
@@ -2077,7 +2121,7 @@
       else selection.delete(sceneId);
       setChamberBucket('selections', workId, Array.from(selection));
 
-      if (!adding && state.chamberView === 'selection' && getActiveSceneId() === sceneId) {
+      if (!adding && isChamberSelectionMode() && getActiveSceneId() === sceneId) {
         const work = getWorkById(workId);
         const remaining = work ? getChamberSelectionNumbers(work) : [];
         if (remaining[0]) {
@@ -2091,13 +2135,13 @@
         return;
       }
 
-      showToast(adding ? 'Додано до добірки.' : 'Прибрано з добірки.');
+      showToast(adding ? 'Додано до «Окремих».' : 'Прибрано з «Окремих».');
       render();
     }
 
     function resetChamberSelection(workId) {
       setChamberBucket('selections', workId, []);
-      if (state.chamberView === 'selection') {
+      if (isChamberSelectionMode()) {
         state.selectedChamberSceneId = '';
         state.currentLoadedAct = null;
       }
@@ -2105,10 +2149,21 @@
       render();
     }
 
+    function fillChamberSelection(workId) {
+      const work = getWorkById(workId);
+      if (!work) return;
+      const ids = getChamberNumbers(work).map(s => s.id);
+      setChamberBucket('selections', workId, ids);
+      showToast('Усі номери додано до «Окремих».');
+      render();
+    }
+
     async function setChamberView(view) {
       const work = getSelectedOpera();
       if (!work) return;
-      state.chamberView = view === 'selection' ? 'selection' : 'numbers';
+      const nextView = view === 'selection' ? 'selection' : 'numbers';
+      state.chamberView = nextView;
+      // "Окремі" не показуємо, поки режим не увімкнено.
       state.showHidden = false;
       const list = getChamberNavigation(work);
       if (!list.some(scene => scene.id === getActiveSceneId())) {
@@ -2123,6 +2178,8 @@
       persistUI();
       render();
     }
+
+
 
     /**
      * =========================================================================
@@ -2207,7 +2264,10 @@
           if (workspace) workspace.dataset.inspector = 'closed';
         }
       } else {
+        const panel = document.getElementById('word-sheet-panel');
+        if (panel) panel.style.transform = '';
         document.getElementById('word-sheet-root').classList.add('hidden');
+        unlockMobileSheetBackground();
       }
     }
 
@@ -2216,8 +2276,32 @@
      * 5. РЕНДЕР ІНТЕРФЕЙСУ (ДЕСКТОП І МОБІЛЬНИЙ)
      * =========================================================================
      */
+    function capturePreservedScrolls() {
+      const map = { __windowY: window.scrollY || 0 };
+      document.querySelectorAll('[data-preserve-scroll]').forEach(el => {
+        const key = el.getAttribute('data-preserve-scroll');
+        if (key) map[key] = el.scrollTop;
+      });
+      return map;
+    }
+    function restorePreservedScrolls(map) {
+      if (!map) return;
+      document.querySelectorAll('[data-preserve-scroll]').forEach(el => {
+        const key = el.getAttribute('data-preserve-scroll');
+        if (key && Object.prototype.hasOwnProperty.call(map, key)) {
+          el.scrollTop = map[key];
+        }
+      });
+      // Preserve window scroll for chamber desktop interactions to avoid jump-to-top on rerender.
+      // Skip when an explicit scroll-to-top/reader was requested.
+      if (isDesktopViewport() && state.catalogSection === 'chamber' && !state.pendingScrollToTop) {
+        window.scrollTo(0, map.__windowY || 0);
+      }
+    }
+
     function render() {
       const app = document.getElementById('app');
+      const preservedScrolls = capturePreservedScrolls();
       const opera = getSelectedOpera();
       const validRoles = ['all', ...((opera && opera.roles) || []).map(r => r.id)];
       if (!validRoles.includes(state.selectedRoleId)) state.selectedRoleId = 'all';
@@ -2239,6 +2323,7 @@
           bindReaderEvents();
         }
       }
+      restorePreservedScrolls(preservedScrolls);
       bindChamberControls();
       bindThemeButtons();
       bindSearchClearButtons();
@@ -2457,6 +2542,7 @@
       const selected = options.selection ? options.selection.has(scene.id) : false;
       const active = scene.id === getActiveSceneId();
       const compact = options.variant === 'mobile';
+      const manageMode = options.mode === 'selection';
       const number = getSceneNumber(scene);
       const key = getChamberKey(scene);
 
@@ -2468,18 +2554,20 @@
                 <span class="text-[11px] font-semibold ${active ? 'text-accent' : 'text-muted'}">${escapeHTML(number)}</span>
                 <span class="flex items-center gap-1 flex-wrap justify-end">
                   ${hidden ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
-                  ${selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">У добірці</span>' : ''}
+                  ${manageMode && selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
                 </span>
               </div>
               <div class="font-serif ${compact ? 'text-base' : 'text-sm'} font-semibold text-ink mt-1 leading-snug">${escapeHTML(getSceneTitleDisplay(scene))}</div>
               ${key ? `<div class="text-[10px] font-mono text-navy mt-1">${escapeHTML(key)}</div>` : ''}
             </button>
+            ${manageMode ? `
             <div class="flex flex-col justify-center gap-1 pr-0.5">
-              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з добірки' : 'Додати до добірки'}" aria-label="${selected ? 'Прибрати з добірки' : 'Додати до добірки'}"
+              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}" aria-label="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}"
                 class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accent text-white border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
               <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" title="${hidden ? 'Показати номер' : 'Приховати номер'}" aria-label="${hidden ? 'Показати номер' : 'Приховати номер'}"
                 class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">${hidden ? '↺' : '−'}</button>
             </div>
+            ` : ''}
           </div>
         </div>
       `;
@@ -2490,7 +2578,7 @@
         <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-3">
           <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-xl font-bold flex items-center justify-center mx-auto">♪</div>
           <div class="font-serif text-xl font-semibold text-ink">${escapeHTML(message)}</div>
-          <p class="text-sm text-muted max-w-md mx-auto">${work ? `«${escapeHTML(getOperaTitle(work))}»` : ''} Номери можна показати або зібрати в добірку.</p>
+          <p class="text-sm text-muted max-w-md mx-auto">${work ? `«${escapeHTML(getOperaTitle(work))}»` : ''} Оберіть номер зі списку.</p>
           <div class="flex flex-wrap justify-center gap-2">${actions}</div>
         </div>
       `;
@@ -2561,6 +2649,7 @@
       const isSelected = scene && selection.has(scene.id);
       const number = scene ? getSceneNumber(scene) : '';
       const key = scene ? getChamberKey(scene) : '';
+      const selectionMode = getEffectiveChamberView() === 'selection';
 
       if (!numbers.length) {
         return renderChamberEmptyReader(work, 'У творі ще немає номерів');
@@ -2568,7 +2657,7 @@
 
       const showHiddenAction = hidden.size > 0;
       const emptyActions = `
-        ${state.chamberView === 'selection'
+        ${selectionMode
           ? '<button type="button" data-chamber-view="numbers" class="min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>'
           : ''}
         ${showHiddenAction ? `<button type="button" data-chamber-toggle-show-hidden class="min-h-[40px] px-4 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
@@ -2577,8 +2666,8 @@
 
       const inNav = scene && nav.some(item => item.id === scene.id);
       if (!scene || !scene.id || !inNav) {
-        const message = state.chamberView === 'selection'
-          ? (selection.size ? 'У добірці немає видимих номерів' : 'Добірка порожня')
+        const message = selectionMode
+          ? (selection.size ? 'У «Окремих» немає видимих номерів' : 'Окремі порожні')
           : (numbers.length && hidden.size >= numbers.length ? 'Усі номери приховані' : 'Оберіть номер');
         return renderChamberEmptyReader(work, message, emptyActions);
       }
@@ -2595,7 +2684,7 @@
                 <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
                 ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
                 ${isHidden ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
-                ${isSelected ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accentSoft text-accent">У добірці</span>' : ''}
+                ${selectionMode && isSelected ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
               </div>
               <h2 class="font-serif ${desktop ? 'text-2xl' : 'text-xl'} font-semibold text-ink mt-1.5">${escapeHTML(getOperaTitle(work))}</h2>
               ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
@@ -2611,8 +2700,7 @@
               <button type="button" data-chamber-nav="1" ${hasNext ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasNext ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">Наступний →</button>
               <span class="text-[11px] text-muted">${navIndex >= 0 ? `${navIndex + 1} з ${nav.length}` : ''}</span>
               <span class="flex-1"></span>
-              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ У добірці' : '＋ У добірку'}</button>
-              <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">${isHidden ? '↺ Показати' : '− Приховати'}</button>
+              ${selectionMode ? `<button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ В окремих' : '＋ До окремих'}</button>` : ''}
             </div>
           </div>
 
@@ -2634,9 +2722,7 @@
       const hidden = getChamberHiddenIds(work.id);
       const selection = getChamberSelectionIds(work.id);
       const visibleNumbers = getChamberVisibleNumbers(work);
-      const selectionNumbers = getChamberSelectionNumbers(work);
-      const list = state.chamberView === 'selection' ? selectionNumbers : visibleNumbers;
-      const visibleSelectionCount = [...selection].filter(id => state.showHidden || !hidden.has(id)).length;
+      const list = getChamberDisplayNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
       const hiddenCount = hidden.size;
       const allHidden = numbers.length > 0 && hiddenCount >= numbers.length;
 
@@ -2674,7 +2760,7 @@
             </div>
           </aside>
 
-          <aside class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+          <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
             <div class="bg-card border border-borderline rounded-2xl p-4">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
@@ -2686,22 +2772,22 @@
             </div>
 
             <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
-              <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView === 'numbers'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
-                state.chamberView === 'numbers' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-              }">Номери (${numbers.length})</button>
-              <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
+              <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView !== 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
+                state.chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+              }">Номери</button>
+              <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
                 state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-              }">Добірка (${selection.size})</button>
+              }">Окремі</button>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
               <span class="text-[10px] text-muted">
                 ${state.chamberView === 'selection'
-                  ? `Видно ${visibleSelectionCount} з ${selection.size}`
+                  ? `Відібрано ${selection.size} з ${numbers.length}${hiddenCount ? ` · приховано ${hiddenCount}` : ''}`
                   : (hiddenCount ? `Видно ${visibleNumbers.length} з ${numbers.length}` : `${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}`)}
               </span>
               <div class="flex flex-wrap gap-1">
-                ${hiddenCount ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
+                ${(state.chamberView === 'selection' || hiddenCount) ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
                 ${hiddenCount ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">Скинути приховування</button>' : ''}
               </div>
             </div>
@@ -2717,16 +2803,16 @@
                 </div>
               ` : list.length === 0 ? `
                 <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-                  <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Добірка порожня' : 'Немає видимих номерів'}</div>
-                  <p class="text-[11px] text-muted leading-relaxed">${state.chamberView === 'selection' ? 'Позначте номери кнопкою «＋», щоб зібрати добірку.' : 'Покажіть приховані номери або скиньте приховування.'}</p>
-                  ${state.chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[34px] px-3 rounded-xl bg-ink text-paper text-[11px] font-semibold">До номерів</button>' : ''}
-                  ${state.chamberView === 'selection' && selection.size ? '<button type="button" data-chamber-reset-selection class="min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-ink">Очистити добірку</button>' : ''}
+                  <div class="text-sm font-semibold text-ink">Немає номерів</div>
                 </div>
-              ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'desktop' })).join('')}
+              ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'desktop', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
             </div>
 
-            ${selection.size ? `
-              <button type="button" data-chamber-reset-selection class="w-full min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Очистити добірку (${selection.size})</button>
+            ${state.chamberView === 'selection' ? `
+              <div class="flex gap-1.5">
+                <button type="button" data-chamber-select-all class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Додати всі</button>
+                <button type="button" data-chamber-reset-selection class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Скинути всі</button>
+              </div>
             ` : ''}
           </aside>
 
@@ -2802,7 +2888,7 @@
             </div>
           </aside>
 
-          <aside class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+          <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
             <div class="bg-card border border-borderline rounded-2xl p-4">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(opera))}</span>
@@ -3264,6 +3350,13 @@
           if (work) toggleChamberSelection(work.id, btn.dataset.chamberToggleSelect);
         });
       });
+
+      document.querySelectorAll('[data-chamber-select-all]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const work = getSelectedOpera();
+          if (work) fillChamberSelection(work.id);
+        });
+      });
       document.querySelectorAll('[data-chamber-toggle-hidden]').forEach(btn => {
         btn.addEventListener('click', () => {
           const work = getSelectedOpera();
@@ -3281,7 +3374,7 @@
     // Мобільні екрани (< 960px)
     function renderMobileTopBar() {
       return `
-        <div class="sticky top-0 z-20 bg-paper/95 backdrop-blur-sm border-b border-borderline px-4 py-3 space-y-2.5">
+        <div class="bg-paper border-b border-borderline px-4 py-3 space-y-2.5">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-9 h-9 rounded-xl bg-accent text-white font-serif font-bold flex items-center justify-center shrink-0">L</span>
@@ -3450,9 +3543,7 @@
       const hidden = getChamberHiddenIds(work.id);
       const selection = getChamberSelectionIds(work.id);
       const visibleNumbers = getChamberVisibleNumbers(work);
-      const selectionNumbers = getChamberSelectionNumbers(work);
-      const list = state.chamberView === 'selection' ? selectionNumbers : visibleNumbers;
-      const visibleSelectionCount = [...selection].filter(id => state.showHidden || !hidden.has(id)).length;
+      const list = getChamberDisplayNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
       const allHidden = numbers.length > 0 && hidden.size >= numbers.length;
 
       return `<div class="min-h-screen">
@@ -3471,22 +3562,22 @@
           </div>
 
           <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
-            <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView === 'numbers'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold ${
-              state.chamberView === 'numbers' ? 'bg-card text-ink shadow-xs' : 'text-muted'
-            }">Номери (${numbers.length})</button>
-            <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="px-2 py-1.5 rounded-md text-[11px] font-semibold ${
+            <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView !== 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold ${
+              state.chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
+            }">Номери</button>
+            <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold ${
               state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
-            }">Добірка (${selection.size})</button>
+            }">Окремі</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
             <span class="text-[10px] text-muted">
               ${state.chamberView === 'selection'
-                ? `Видно ${visibleSelectionCount} з ${selection.size}`
+                ? `Відібрано ${selection.size} з ${numbers.length}`
                 : (hidden.size ? `Видно ${visibleNumbers.length} з ${numbers.length}` : 'Усі номери')}
             </span>
             <div class="flex flex-wrap gap-1">
-              ${hidden.size ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
+              ${(state.chamberView === 'selection' || hidden.size) ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
               ${hidden.size ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">Скинути</button>' : ''}
             </div>
           </div>
@@ -3502,15 +3593,16 @@
               </div>
             ` : list.length === 0 ? `
               <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-                <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Добірка порожня' : 'Немає видимих номерів'}</div>
-                <p class="text-[11px] text-muted leading-relaxed">${state.chamberView === 'selection' ? 'Позначте номери кнопкою «＋», щоб зібрати добірку.' : 'Покажіть приховані номери або скиньте приховування.'}</p>
-                ${state.chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[34px] px-3 rounded-xl bg-ink text-paper text-[11px] font-semibold">До номерів</button>' : ''}
+                <div class="text-sm font-semibold text-ink">Немає номерів</div>
               </div>
-            ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'mobile' })).join('')}
+            ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'mobile', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
           </div>
 
-          ${selection.size ? `
-            <button type="button" data-chamber-reset-selection class="w-full min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Очистити добірку (${selection.size})</button>
+          ${state.chamberView === 'selection' ? `
+            <div class="flex gap-1.5">
+              <button type="button" data-chamber-select-all class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Додати всі</button>
+              <button type="button" data-chamber-reset-selection class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Скинути всі</button>
+            </div>
           ` : ''}
         </div>
       </div>`;
@@ -3523,7 +3615,9 @@
       return `<div class="min-h-screen">
         ${renderMobileTopBar()}
         <div class="p-4 space-y-4 pb-24">
-          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60">
+            <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          </div>
           ${renderChamberReader(work, scene, 'mobile')}
         </div>
       </div>`;
@@ -3593,7 +3687,16 @@
       return `<div class="min-h-screen">
         ${renderMobileTopBar()}
         <div class="p-4 space-y-4 pb-24">
-          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+          <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+              <span class="text-[10px] text-muted truncate">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки'}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${renderReadingModeSwitcher()}
+              ${renderOperaPieceFilterSwitcher()}
+            </div>
+          </div>
 
           <div class="bg-card border border-borderline rounded-2xl p-4 space-y-3">
             <div>
@@ -3604,13 +3707,6 @@
               </div>
               <h1 class="font-serif text-xl font-semibold mt-1">${escapeHTML(getSceneTitleDisplay(scene))}</h1>
               ${getSceneSetting(scene) ? `<p class="text-xs text-muted italic mt-1.5">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
-              <div class="flex items-center justify-between gap-2 flex-wrap mt-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  ${renderReadingModeSwitcher()}
-                  ${renderOperaPieceFilterSwitcher()}
-                </div>
-                <span class="text-[10px] text-muted">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки в порядку лібрето'}</span>
-              </div>
               ${arias.length ? `
                 <div class="flex flex-wrap gap-2 mt-3">
                   ${arias.map(aria => `
@@ -3837,6 +3933,99 @@
       `;
     }
 
+    let mobileSheetScrollY = 0;
+
+    function lockMobileSheetBackground() {
+      mobileSheetScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.classList.add('sheet-open');
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${mobileSheetScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    }
+
+    function unlockMobileSheetBackground() {
+      if (!document.body.classList.contains('sheet-open')) return;
+      document.body.classList.remove('sheet-open');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, mobileSheetScrollY);
+    }
+
+    function bindMobileSheetDrag(panel) {
+      if (!panel || panel.dataset.dragBound === '1') return;
+      panel.dataset.dragBound = '1';
+      let startY = 0;
+      let startX = 0;
+      let dragY = 0;
+      let dragging = false;
+      let canDismiss = false;
+      let startedInScroll = false;
+
+      const scrollEl = () => panel.querySelector('.mobile-sheet-scroll');
+
+      panel.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startY = e.touches[0].clientY;
+        startX = e.touches[0].clientX;
+        dragY = 0;
+        dragging = false;
+        canDismiss = false;
+        const sc = scrollEl();
+        startedInScroll = !!(sc && sc.contains(e.target));
+      }, { passive: true });
+
+      panel.addEventListener('touchmove', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const y = e.touches[0].clientY;
+        const x = e.touches[0].clientX;
+        const dy = y - startY;
+        const dx = x - startX;
+        if (!dragging) {
+          if (Math.abs(dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy)) return;
+          if (dy < 0) return; // upward swipe: let normal behavior
+          const sc = scrollEl();
+          if (startedInScroll && sc && sc.scrollTop > 0) return;
+          dragging = true;
+          canDismiss = true;
+          panel.classList.add('dragging');
+        }
+        if (!canDismiss) return;
+        dragY = Math.max(0, dy);
+        panel.style.transform = `translateY(${dragY}px)`;
+        e.preventDefault();
+      }, { passive: false });
+
+      panel.addEventListener('touchend', () => {
+        if (!dragging) return;
+        panel.classList.remove('dragging');
+        const shouldClose = dragY > 90;
+        if (shouldClose) {
+          panel.style.transform = '';
+          clearSelectedWordOptimized();
+        } else {
+          panel.style.transform = 'translateY(0)';
+          setTimeout(() => { if (panel) panel.style.transform = ''; }, 180);
+        }
+        dragging = false;
+        canDismiss = false;
+        dragY = 0;
+      }, { passive: true });
+
+      panel.addEventListener('touchcancel', () => {
+        panel.classList.remove('dragging');
+        panel.style.transform = '';
+        dragging = false;
+        canDismiss = false;
+        dragY = 0;
+      }, { passive: true });
+    }
+
     function openMobileWordSheet(flatIdx) {
       const scene = getSelectedScene();
       const flatWords = getFlattenedSceneWords(scene);
@@ -3847,7 +4036,10 @@
       const panel = document.getElementById('word-sheet-panel');
       if (!root || !panel) return;
       panel.innerHTML = renderMobileWordSheet(flatWords, flatIdx);
+      panel.style.transform = '';
       root.classList.remove('hidden');
+      lockMobileSheetBackground();
+      bindMobileSheetDrag(panel);
 
       document.getElementById('mobile-close-word')?.addEventListener('click', clearSelectedWordOptimized);
       document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
@@ -3932,6 +4124,29 @@
       }
     });
     window.addEventListener('resize', positionOpenStageTooltips);
+
+    // Mobile: sticky-панель "Сцени/фільтри" ховається при скролі вниз і з'являється при скролі вгору.
+    (function bindMobileStickyHeaderAutoHide() {
+      let lastY = window.scrollY || 0;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          if (isDesktopViewport()) return;
+          const panel = document.querySelector('.mobile-reader-sticky');
+          if (!panel) { lastY = window.scrollY || 0; return; }
+          if (document.body.classList.contains('sheet-open')) { lastY = window.scrollY || 0; return; }
+          const y = window.scrollY || 0;
+          const dy = y - lastY;
+          if (Math.abs(dy) < 10) return;
+          if (dy > 0 && y > 80) panel.classList.add('is-hidden');
+          else panel.classList.remove('is-hidden');
+          lastY = y;
+        });
+      }, { passive: true });
+    })();
 
     // Не залишаємо звук грати, коли вкладку приховано або закрито.
     document.addEventListener('visibilitychange', () => {
