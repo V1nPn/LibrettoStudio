@@ -1,0 +1,152 @@
+{
+  "operaId": "mozart-figaro",
+  "adapter": "impresario-v1",
+  "source": {
+    "url": "https://www.impresario.ch/libretto/libmoznoz_i.htm",
+    "cacheFile": "source.html",
+    "encodingCandidates": [
+      "utf-8",
+      "cp1252",
+      "iso-8859-1"
+    ]
+  },
+  "metadata": {
+    "titleUk": "Весілля Фігаро",
+    "titleOriginal": "Le nozze di Figaro",
+    "catalogNumber": "KV 492",
+    "composer": "В. А. Моцарт",
+    "composerOriginal": "Wolfgang Amadeus Mozart",
+    "language": "Італійська",
+    "languageOriginal": "Italiano",
+    "speechLang": "it-IT",
+    "audioLang": "it",
+    "librettist": "Лоренцо да Понте",
+    "librettistOriginal": "Lorenzo Da Ponte",
+    "premiere": "1 травня 1786, Відень",
+    "premiereOriginal": "1 maggio 1786, Vienna (Burgtheater)"
+  },
+  "actTitles": ["Дія I", "Дія II", "Дія III", "Дія IV"],
+  "actTitlesOriginal": ["Atto I", "Atto II", "Atto III", "Atto IV"],
+  "roles": [
+    {
+      "id": "conte",
+      "name": "Il Conte di Almaviva",
+      "nameUk": "Граф Альмавіва",
+      "voice": "Баритон / Бас",
+      "voiceOriginal": "baritono / basso",
+      "aliases": ["IL CONTE", "CONTE", "IL CONTE D'ALMAVIVA", "CONTE D'ALMAVIVA", "IL CONTE DI ALMAVIVA", "IL CONT"]
+    },
+    {
+      "id": "contessa",
+      "name": "La Contessa di Almaviva",
+      "nameUk": "Графиня Альмавіва",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano",
+      "aliases": ["LA CONTESSA", "CONTESSA", "LA CONTESSA D'ALMAVIVA", "CONTESSA D'ALMAVIVA"]
+    },
+    {
+      "id": "susanna",
+      "name": "Susanna",
+      "nameUk": "Сюзанна",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano",
+      "aliases": ["SUSANNA", "SUSANN"]
+    },
+    {
+      "id": "figaro",
+      "name": "Figaro",
+      "nameUk": "Фігаро",
+      "voice": "Бас / Баритон",
+      "voiceOriginal": "basso / baritono",
+      "aliases": ["FIGARO"]
+    },
+    {
+      "id": "cherubino",
+      "name": "Cherubino",
+      "nameUk": "Керубіно",
+      "voice": "Мецо-сопрано",
+      "voiceOriginal": "mezzosoprano",
+      "aliases": ["CHERUBINO", "CHERUBIN"]
+    },
+    {
+      "id": "marcellina",
+      "name": "Marcellina",
+      "nameUk": "Марцеліна",
+      "voice": "Мецо-сопрано",
+      "voiceOriginal": "mezzosoprano",
+      "aliases": ["MARCELLINA"]
+    },
+    {
+      "id": "bartolo",
+      "name": "Bartolo",
+      "nameUk": "Бартоло",
+      "voice": "Бас",
+      "voiceOriginal": "basso",
+      "aliases": ["BARTOLO", "DON BARTOLO", "DOTTOR BARTOLO"]
+    },
+    {
+      "id": "basilio",
+      "name": "Basilio",
+      "nameUk": "Базіліо",
+      "voice": "Тенор",
+      "voiceOriginal": "tenore",
+      "aliases": ["BASILIO", "DON BASILIO"]
+    },
+    {
+      "id": "curzio",
+      "name": "Don Curzio",
+      "nameUk": "Дон Курціо",
+      "voice": "Тенор",
+      "voiceOriginal": "tenore",
+      "aliases": ["DON CURZIO", "CURZIO"]
+    },
+    {
+      "id": "barbarina",
+      "name": "Barbarina",
+      "nameUk": "Барбаріна",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano",
+      "aliases": ["BARBARINA"]
+    },
+    {
+      "id": "antonio",
+      "name": "Antonio",
+      "nameUk": "Антоніо",
+      "voice": "Бас",
+      "voiceOriginal": "basso",
+      "aliases": ["ANTONIO"]
+    },
+    {
+      "id": "coro",
+      "name": "Coro",
+      "nameUk": "Хор",
+      "voice": "Хор",
+      "voiceOriginal": "coro",
+      "aliases": ["CORO", "TUTTI", "DUE DONNE", "CONTADINI", "CONTADINE", "CONTADINELLE", "IL CORO"]
+    }
+  ],
+  "choirFallbackPattern": "\\b(coro|tutti|contadini|contadine|donne|uomini)\\b",
+  "pieceRules": [
+    {"match": "Ouverture", "form": "Увертюра", "formOriginal": "Ouverture", "titleUk": "Увертюра"},
+    {"match": "Duettino", "form": "Дуетіно", "formOriginal": "Duettino", "titleUk": "Дуетіно"},
+    {"match": "Duetto", "form": "Дует", "formOriginal": "Duetto", "titleUk": "Дует"},
+    {"match": "Cavatina", "form": "Каватина", "formOriginal": "Cavatina", "titleUk": "Каватина"},
+    {"match": "Aria", "form": "Арія", "formOriginal": "Aria", "titleUk": "Арія"},
+    {"match": "Arietta", "form": "Арієтта", "formOriginal": "Arietta", "titleUk": "Арієтта"},
+    {"match": "Terzetto", "form": "Терцет", "formOriginal": "Terzetto", "titleUk": "Терцет"},
+    {"match": "Coro", "form": "Хор", "formOriginal": "Coro", "titleUk": "Хор"},
+    {"match": "Recitativo ed Aria", "form": "Речитатив і арія", "formOriginal": "Recitativo ed Aria", "titleUk": "Речитатив і арія"},
+    {"match": "Recitativo", "form": "Речитатив", "formOriginal": "Recitativo", "titleUk": "Речитатив"},
+    {"match": "Finale", "form": "Фінал", "formOriginal": "Finale", "titleUk": "Фінал"},
+    {"match": "Sestetto", "form": "Секстет", "formOriginal": "Sestetto", "titleUk": "Секстет"},
+    {"match": "Marcia", "form": "Марш", "formOriginal": "Marcia", "titleUk": "Марш"}
+  ],
+  "plainStageDirections": [
+    "da sé", "da se", "a parte", "sotto voce", "tra sé", "tra se",
+    "piano", "forte", "ridendo", "piangendo"
+  ],
+  "knownEmptyPieces": [],
+  "expectations": {
+    "actCount": 4
+  }
+}

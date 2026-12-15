@@ -53,6 +53,20 @@ ROMAN_WORDS = {
     "ONZIEME": "XI", "ONZIÈME": "XI",
     "DOUZIEME": "XII", "DOUZIÈME": "XII",
     "TREIZIEME": "XIII", "TREIZIÈME": "XIII",
+    # Italian
+    "PRIMO": "I", "PRIMA": "I",
+    "SECONDO": "II", "SECONDA": "II",
+    "TERZO": "III", "TERZA": "III",
+    "QUARTO": "IV", "QUARTA": "IV",
+    "QUINTO": "V", "QUINTA": "V",
+    "SESTO": "VI", "SESTA": "VI",
+    "SETTIMO": "VII", "SETTIMA": "VII",
+    "OTTAVO": "VIII", "OTTAVA": "VIII",
+    "NONO": "IX", "NONA": "IX",
+    "DECIMO": "X", "DECIMA": "X",
+    "UNDICESIMO": "XI", "UNDICESIMA": "XI",
+    "DODICESIMO": "XII", "DODICESIMA": "XII",
+    "ULTIMO": "ULTIMA", "ULTIMA": "ULTIMA",
 }
 
 
@@ -180,7 +194,14 @@ def extract_paragraphs(html: str) -> list[str]:
     match = re.search(r"<body[^>]*>(.*)</body>", html, flags=re.S | re.I)
     if match:
         body = match.group(1)
-    return re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)
+    # Деякі джерела (напр. impresario italian) не використовують <p>, а розділяють блоки <br><br>.
+    if len(paras) <= 2:
+        # Нормалізуємо <hr> як роздільник блоку.
+        body2 = re.sub(r"<hr[^>]*>", "<br><br>", body, flags=re.I)
+        blocks = re.split(r"(?:<br\s*/?>\s*){2,}", body2, flags=re.I)
+        return [b.strip() for b in blocks if clean_space(re.sub(r"<[^>]+>", " ", b))]
+    return paras
 
 
 def split_segments(paragraph_html: str) -> list[dict[str, Any]]:
@@ -276,7 +297,7 @@ class LibrettoParser:
         if key in self.role_aliases:
             return [self.role_aliases[key]]
 
-        parts = [p for p in re.split(r"\s*(?:,|\s+ET\s+|\s*&\s*)\s*", raw, flags=re.I) if p]
+        parts = [p for p in re.split(r"\s*(?:,|\s+E\s+|\s+ED\s+|\s+ET\s+|\s+&\s*)\s*", raw, flags=re.I) if p]
         if len(parts) > 1:
             resolved: list[str] = []
             for part in parts:
@@ -385,7 +406,7 @@ class LibrettoParser:
         first = segments[0]
         text = first["text"]
 
-        act_match = re.match(r"^ACTE\s+(.+?)$", text, flags=re.I)
+        act_match = re.match(r"^(?:ACTE|ATTO)\s+(.+?)$", text, flags=re.I)
         if act_match and not first["italic"]:
             self.started = True
             self._start_act(act_match.group(1).strip(), segments[1:])
@@ -394,14 +415,20 @@ class LibrettoParser:
         if not self.started:
             return
 
-        scene_match = re.match(r"^SC[ÈE]NE\s*(.+)?$", text, flags=re.I)
+        scene_match = re.match(r"^SC[ÈE]N[EA]\s*(.+)?$", text, flags=re.I)
         if scene_match and not first["italic"]:
             self._start_scene(scene_match.group(1) or "", segments[1:])
             return
 
-        piece_match = re.match(r"^N\s*[°ºo]\s*(\d+)\s*(?:[-–—]\s*)?(.*)$", text, flags=re.I)
+        piece_match = re.match(r"^(?:N\s*[°ºo.]|No\.?)\s*(\d+)\s*(?:[-–—.:]\s*)?(.*)$", text, flags=re.I)
         if piece_match and not first["italic"]:
             self._start_piece(int(piece_match.group(1)), clean_space(piece_match.group(2)))
+            return
+
+        # "Recitativo" / "Recitativo ed Aria" як окремий заголовок (без номера) — трактуємо як номер/секцію.
+        recit_match = re.match(r"^(Recitativo(?:\s+ed\s+Aria)?)(.*)$", text, flags=re.I)
+        if recit_match and not first["italic"] and len(segments) == 1:
+            self._start_piece_text(recit_match.group(1).strip(), clean_space(recit_match.group(2)))
             return
 
         if self._is_subheading(segments):
@@ -425,8 +452,10 @@ class LibrettoParser:
         # «Invocation», «Romance [Supplément de Gounod]» — жирний підзаголовок.
         bold_only = any(s["bold"] for s in segments) and all(s["bold"] or s["italic"] for s in segments)
         if bold_only and len(joined.split()) <= 8:
-            return True
-        # Голий рядок «Invocation» без тегів трапляється рідко.
+            # ВАЖЛИВО: не ковтати "Recitativo" тощо — це заголовки муз. номерів, які треба обробити.
+            if not re.match(r"^(?:N\s*[°ºo.]|No\.?)\s*\d+", joined, flags=re.I) and not re.match(r"^(?:Recitativo|Aria|Cavatina|Duettino|Duetto|Terzetto|Coro|Finale|Sestetto|Marcia|Ouverture|Arietta)\b", joined, flags=re.I):
+                return True
+        # Голий рядок «Invocation» / «Romance» без тегів трапляється рідко.
         if fold(joined) in {"invocation", "romance"}:
             return True
         return False
@@ -439,8 +468,14 @@ class LibrettoParser:
             return False
         if re.fullmatch(r"(I|II|III|IV|V)\.", text):
             return False
-        letters = re.sub(r"[^A-Za-zÀ-ÖØ-ÞŒÆ]", "", text)
-        return bool(letters) and letters.isupper()
+        # Лейбли спікерів у ALL CAPS (допускаємо пробіли, апострофи, коми, «e/ed/et/&» як конектори).
+        t = re.sub(r"\b(e|ed|et|y|und|and)\b", " ", text, flags=re.I)
+        t = t.replace("&", " ")
+        letters = re.sub(r"[^A-Za-zÀ-ÖØ-ÞŒÆ]", "", t)
+        if not letters or not letters.isupper():
+            return False
+        # Відсікаємо довгі заголовки/рядки, які випадково повністю в капсі.
+        return len(text.split()) <= 10
 
     def _start_act(self, raw_number: str, rest: list[dict[str, Any]]) -> None:
         key = fold(raw_number).upper()
@@ -466,23 +501,42 @@ class LibrettoParser:
         if self.act is None:
             self._ensure_act(1)
         self._finalize_scene()
-        key = fold(raw_number).upper()
+        raw = (raw_number or "").strip()
+        key = fold(raw).upper().replace(" ", "")
         roman = ROMAN_WORDS.get(key, key)
-        if roman not in ROMAN_VALUES:
+
+        # Особливий випадок: "SCENA ULTIMA" / "ULTIMA" -> наступний порядковий номер акту.
+        if roman in {"ULTIMA", "ULTIMO"} or key in {"ULTIMA", "ULTIMO"}:
             self.scene_seq = len(self.act["scenes"]) + 1
-            self._new_question(
-                "unknown_scene",
-                f"Невідомий номер сцени «{raw_number}». Використано порядковий номер.",
-                {"value": raw_number, "assigned": to_roman(self.scene_seq)},
-            )
-        else:
+            scene_number = "Scena ultima"
+            scene_number_uk = "Сцена остання"
+        elif roman in ROMAN_VALUES:
             self.scene_seq = ROMAN_VALUES[roman]
+            scene_number = f"Scena {to_roman(self.scene_seq)}"
+            scene_number_uk = f"Сцена {to_roman(self.scene_seq)}"
+        else:
+            # Напр. "XI ED ULTIMA" або інші складені форми — беремо перше римське число, якщо є.
+            m = re.search(r"\b([IVX]+)\b", raw.upper())
+            if m and m.group(1) in ROMAN_VALUES:
+                self.scene_seq = ROMAN_VALUES[m.group(1)]
+                scene_number = f"Scena {raw.strip()}" if raw.strip() else f"Scena {to_roman(self.scene_seq)}"
+                scene_number_uk = f"Сцена {raw.strip()}" if raw.strip() else f"Сцена {to_roman(self.scene_seq)}"
+            else:
+                self.scene_seq = len(self.act["scenes"]) + 1
+                scene_number = f"Scena {raw.strip()}" if raw.strip() else f"Scena {to_roman(self.scene_seq)}"
+                scene_number_uk = f"Сцена {raw.strip()}" if raw.strip() else f"Сцена {to_roman(self.scene_seq)}"
+                self._new_question(
+                    "unknown_scene",
+                    f"Невідомий номер сцени «{raw_number}». Використано порядковий номер.",
+                    {"value": raw_number, "assigned": scene_number},
+                )
+
         self.scene_line_seq = 0
         setting_parts = [s["text"] for s in rest]
         self.scene = {
             "id": f"{self.opera_id}-act{self.act['actIndex']}-sc{self.scene_seq}",
-            "number": f"Scène {to_roman(self.scene_seq)}",
-            "numberUk": f"Сцена {to_roman(self.scene_seq)}",
+            "number": scene_number,
+            "numberUk": scene_number_uk,
             "title": "—",
             "titleUk": "—",
             "tempoNote": "",
@@ -524,6 +578,35 @@ class LibrettoParser:
             "formOriginal": resolved["formOriginal"],
             "section": f"{key} · {resolved['titleUk']}" if title else key,
             "sectionOriginal": f"{key} · {title}" if title else key,
+            "emitted_start": False,
+        }
+        piece["uid"] = f"{key}#{len(self.pieces) + 1}"
+        self.current_piece = piece
+        self.pieces.append(piece)
+        self.pending_stage = []
+        if self.scene is not None:
+            self._note_piece_in_scene(piece, self.scene)
+
+    def _start_piece_text(self, form_original: str, raw_title: str = "") -> None:
+        """Для ненумерованих заголовків на кшталт 'Recitativo'."""
+        if self.act is None:
+            self._ensure_act(1)
+        title = clean_space(raw_title)
+        # Не створюємо дубль, якщо поточний шматок вже той самий ненумерований тип і ще не випущений/щойно активний.
+        if self.current_piece and self.current_piece.get("number") == 0 and fold(self.current_piece.get("formOriginal", "")) == fold(form_original):
+            return
+        resolved = self._resolve_piece(form_original if not title else f"{form_original} {title}".strip())
+        # Для чистого "Recitativo" rule дасть form, titleUk.
+        key = "Recitativo" if fold(form_original).startswith("recitativo") else form_original
+        piece = {
+            "key": key,
+            "number": 0,
+            "title": title or form_original,
+            "titleUk": resolved["titleUk"] if title else resolved.get("titleUk", "Речитатив"),
+            "form": resolved["form"],
+            "formOriginal": resolved["formOriginal"],
+            "section": f"{resolved['form']}" if not title else f"{resolved['form']} · {resolved['titleUk']}",
+            "sectionOriginal": f"{form_original}" if not title else f"{form_original} · {title}",
             "emitted_start": False,
         }
         piece["uid"] = f"{key}#{len(self.pieces) + 1}"
@@ -828,10 +911,13 @@ def build_review(spec: dict[str, Any], parsed: dict[str, Any], source_html: str)
     numbers = [p["number"] for p in parsed["pieces"]]
     seen = set()
     duplicates = sorted({n for n in numbers if n in seen or seen.add(n)}, key=lambda n: n)
+    # Ігноруємо номер 0 (ненумеровані секції типу Recitativo).
+    duplicates = [n for n in duplicates if n != 0]
     missing = []
-    if numbers:
+    numbered = [n for n in numbers if n > 0]
+    if numbered:
         present = {p["key"] for p in parsed["pieces"]}
-        for n in range(1, max(numbers) + 1):
+        for n in range(1, max(numbered) + 1):
             key = f"N° {n}"
             if key not in present:
                 missing.append(key)

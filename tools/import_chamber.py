@@ -49,7 +49,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from libretto_enrich.common import backup_files, read_json, write_json  # noqa: E402
 
 SCHEMA_VERSION = "3.2.0"
-CHAMBER_TYPES = {"cycle", "romance", "aria"}
+CHAMBER_TYPES = {"cycle", "romance", "aria", "scenic-cantata"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 WORD_CHARS_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]")
 

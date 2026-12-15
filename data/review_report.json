@@ -1,27 +1,4374 @@
 {
   "stats": {
-    "operaId": "schumann-dichterliebe",
-    "generatedAt": "2026-12-13T08:06:32",
-    "acts": 1,
-    "lines": 193,
-    "words": 964,
-    "wordsWithLetters": 964,
-    "uniqueWords": 458,
-    "selectedUniqueWords": 458,
-    "lineMeanings": 193,
-    "wordsIpa": 964,
-    "wordsLiteral": 964,
-    "wordsBase": 964,
+    "operaId": "mozart-figaro",
+    "generatedAt": "2026-12-15T10:42:48",
+    "acts": 4,
+    "lines": 2138,
+    "words": 8907,
+    "wordsWithLetters": 8907,
+    "uniqueWords": 2626,
+    "selectedUniqueWords": 2626,
+    "lineMeanings": 2138,
+    "wordsIpa": 8907,
+    "wordsLiteral": 6386,
+    "wordsBase": 8907,
     "warnings": [],
     "changedFiles": [
-      "data/chamber/schumann-dichterliebe/act1.json"
+      "data/mozart-figaro/act1.json",
+      "data/mozart-figaro/act2.json",
+      "data/mozart-figaro/act3.json",
+      "data/mozart-figaro/act4.json"
     ]
   },
   "issues": {
     "missingIpa": [],
-    "missingLiteral": [],
-    "suspiciousLiteral": [],
-    "genericPos": [],
+    "missingLiteral": [
+      {
+        "word": "Porgi",
+        "key": "porgi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-01"
+        ]
+      },
+      {
+        "word": "ristoro",
+        "key": "ristoro",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-01",
+          "mozart-figaro-4-14-20"
+        ]
+      },
+      {
+        "word": "duolo",
+        "key": "duolo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-02"
+        ]
+      },
+      {
+        "word": "sospir",
+        "key": "sospir",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-02"
+        ]
+      },
+      {
+        "word": "rendi",
+        "key": "rendi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-03"
+        ]
+      },
+      {
+        "word": "lascia",
+        "key": "lascia",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-04",
+          "mozart-figaro-3-5-53",
+          "mozart-figaro-3-5-68"
+        ]
+      },
+      {
+        "word": "almen",
+        "key": "almen",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-04",
+          "mozart-figaro-3-8-23"
+        ]
+      },
+      {
+        "word": "morir",
+        "key": "morir",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-04",
+          "mozart-figaro-2-2-152"
+        ]
+      },
+      {
+        "word": "Vieni",
+        "key": "vieni",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-1-05",
+          "mozart-figaro-2-1-22",
+          "mozart-figaro-4-10-21"
+        ]
+      },
+      {
+        "word": "finiscimi",
+        "key": "finiscimi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-06"
+        ]
+      },
+      {
+        "word": "l'istoria",
+        "key": "l'istoria",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-06"
+        ]
+      },
+      {
+        "word": "finita",
+        "key": "finita",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-07"
+        ]
+      },
+      {
+        "word": "volle",
+        "key": "volle",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-08"
+        ]
+      },
+      {
+        "word": "sedurti",
+        "key": "sedurti",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-08"
+        ]
+      },
+      {
+        "word": "complimenti",
+        "key": "complimenti",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-10"
+        ]
+      },
+      {
+        "word": "colle",
+        "key": "colle",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-11"
+        ]
+      },
+      {
+        "word": "donne",
+        "key": "donne",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-1-11",
+          "mozart-figaro-2-2-30",
+          "mozart-figaro-2-2-58"
+        ]
+      },
+      {
+        "word": "mie",
+        "key": "mie",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-11",
+          "mozart-figaro-2-3-65",
+          "mozart-figaro-3-4-27"
+        ]
+      },
+      {
+        "word": "pari",
+        "key": "pari",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-11"
+        ]
+      },
+      {
+        "word": "danari",
+        "key": "danari",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-12"
+        ]
+      },
+      {
+        "word": "crudel",
+        "key": "crudel",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-13",
+          "mozart-figaro-3-2-40",
+          "mozart-figaro-3-8-10"
+        ]
+      },
+      {
+        "word": "m'ama",
+        "key": "m'ama",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-13"
+        ]
+      },
+      {
+        "word": "geloso",
+        "key": "geloso",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-15",
+          "mozart-figaro-2-1-55",
+          "mozart-figaro-3-8-05"
+        ]
+      },
+      {
+        "word": "moderni",
+        "key": "moderni",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-17"
+        ]
+      },
+      {
+        "word": "mariti",
+        "key": "mariti",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-17",
+          "mozart-figaro-4-3-18",
+          "mozart-figaro-4-12-55"
+        ]
+      },
+      {
+        "word": "sistema",
+        "key": "sistema",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-17"
+        ]
+      },
+      {
+        "word": "infedeli",
+        "key": "infedeli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-18"
+        ]
+      },
+      {
+        "word": "genio",
+        "key": "genio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-18"
+        ]
+      },
+      {
+        "word": "capricciosi",
+        "key": "capricciosi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-18"
+        ]
+      },
+      {
+        "word": "orgoglio",
+        "key": "orgoglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-19"
+        ]
+      },
+      {
+        "word": "gelosi",
+        "key": "gelosi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-19"
+        ]
+      },
+      {
+        "word": "t'ama",
+        "key": "t'ama",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-20"
+        ]
+      },
+      {
+        "word": "potria",
+        "key": "potria",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-20",
+          "mozart-figaro-4-13-18"
+        ]
+      },
+      {
+        "word": "Eccolo",
+        "key": "eccolo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-22",
+          "mozart-figaro-3-13-39"
+        ]
+      },
+      {
+        "word": "impaziente",
+        "key": "impaziente",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-23"
+        ]
+      },
+      {
+        "word": "stare",
+        "key": "stare",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-25",
+          "mozart-figaro-4-3-13"
+        ]
+      },
+      {
+        "word": "pena",
+        "key": "pena",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-25",
+          "mozart-figaro-4-8-12"
+        ]
+      },
+      {
+        "word": "Alfin",
+        "key": "alfin",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-1-26",
+          "mozart-figaro-3-5-05",
+          "mozart-figaro-3-8-13"
+        ]
+      },
+      {
+        "word": "tratta",
+        "key": "tratta",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-26",
+          "mozart-figaro-3-13-45"
+        ]
+      },
+      {
+        "word": "indi",
+        "key": "indi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-28",
+          "mozart-figaro-3-8-13"
+        ]
+      },
+      {
+        "word": "segretamente",
+        "key": "segretamente",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-28"
+        ]
+      },
+      {
+        "word": "ricuperar",
+        "key": "ricuperar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-29"
+        ]
+      },
+      {
+        "word": "vorria",
+        "key": "vorria",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-29"
+        ]
+      },
+      {
+        "word": "Possibile",
+        "key": "possibile",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-31"
+        ]
+      },
+      {
+        "word": "naturale",
+        "key": "naturale",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-31",
+          "mozart-figaro-2-1-33",
+          "mozart-figaro-3-11-24"
+        ]
+      },
+      {
+        "word": "Possibil",
+        "key": "possibil",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-32"
+        ]
+      },
+      {
+        "word": "Naturalissima",
+        "key": "naturalissima",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-34"
+        ]
+      },
+      {
+        "word": "possibilissima",
+        "key": "possibilissima",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-35"
+        ]
+      },
+      {
+        "word": "Finiscila",
+        "key": "finiscila",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-36"
+        ]
+      },
+      {
+        "word": "finito",
+        "key": "finito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-37"
+        ]
+      },
+      {
+        "word": "Quindi",
+        "key": "quindi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-38"
+        ]
+      },
+      {
+        "word": "prese",
+        "key": "prese",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-38"
+        ]
+      },
+      {
+        "word": "sceglier",
+        "key": "sceglier",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-39"
+        ]
+      },
+      {
+        "word": "consigliera",
+        "key": "consigliera",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-40"
+        ]
+      },
+      {
+        "word": "segreta",
+        "key": "segreta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-40"
+        ]
+      },
+      {
+        "word": "d'ambasciata",
+        "key": "d'ambasciata",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-40"
+        ]
+      },
+      {
+        "word": "perch'ella",
+        "key": "perch'ella",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-41"
+        ]
+      },
+      {
+        "word": "ostinata",
+        "key": "ostinata",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-41"
+        ]
+      },
+      {
+        "word": "rifiuta",
+        "key": "rifiuta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-41"
+        ]
+      },
+      {
+        "word": "diploma",
+        "key": "diploma",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-42"
+        ]
+      },
+      {
+        "word": "d'onor",
+        "key": "d'onor",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-42",
+          "mozart-figaro-3-14-02",
+          "mozart-figaro-3-14-26"
+        ]
+      },
+      {
+        "word": "minaccia",
+        "key": "minaccia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-43"
+        ]
+      },
+      {
+        "word": "protegger",
+        "key": "protegger",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-43"
+        ]
+      },
+      {
+        "word": "l'affare",
+        "key": "l'affare",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-44"
+        ]
+      },
+      {
+        "word": "trattar",
+        "key": "trattar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-45"
+        ]
+      },
+      {
+        "word": "negozio",
+        "key": "negozio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-46"
+        ]
+      },
+      {
+        "word": "basta",
+        "key": "basta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-47"
+        ]
+      },
+      {
+        "word": "pensi",
+        "key": "pensi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-48"
+        ]
+      },
+      {
+        "word": "biglietto",
+        "key": "biglietto",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-1-49",
+          "mozart-figaro-2-10-69",
+          "mozart-figaro-3-6-08"
+        ]
+      },
+      {
+        "word": "fi",
+        "key": "fi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-50"
+        ]
+      },
+      {
+        "word": "capitar",
+        "key": "capitar",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-50",
+          "mozart-figaro-2-11-36",
+          "mozart-figaro-2-11-40"
+        ]
+      },
+      {
+        "word": "l'avvertisca",
+        "key": "l'avvertisca",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-50"
+        ]
+      },
+      {
+        "word": "appuntamento",
+        "key": "appuntamento",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-51",
+          "mozart-figaro-4-7-05"
+        ]
+      },
+      {
+        "word": "l'ora",
+        "key": "l'ora",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-52",
+          "mozart-figaro-2-1-66",
+          "mozart-figaro-4-8-01"
+        ]
+      },
+      {
+        "word": "ballo",
+        "key": "ballo",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-1-52",
+          "mozart-figaro-2-10-59",
+          "mozart-figaro-3-14-23"
+        ]
+      },
+      {
+        "word": "deste",
+        "key": "deste",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-53",
+          "mozart-figaro-2-2-19"
+        ]
+      },
+      {
+        "word": "potrem",
+        "key": "potrem",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-57"
+        ]
+      },
+      {
+        "word": "imbarazzarlo",
+        "key": "imbarazzarlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-57"
+        ]
+      },
+      {
+        "word": "confonderlo",
+        "key": "confonderlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-58"
+        ]
+      },
+      {
+        "word": "imbrogliarlo",
+        "key": "imbrogliarlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-58"
+        ]
+      },
+      {
+        "word": "rovesciargli",
+        "key": "rovesciargli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-59"
+        ]
+      },
+      {
+        "word": "progetti",
+        "key": "progetti",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-59"
+        ]
+      },
+      {
+        "word": "empierlo",
+        "key": "empierlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-60"
+        ]
+      },
+      {
+        "word": "porgli",
+        "key": "porgli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-60"
+        ]
+      },
+      {
+        "word": "moderna",
+        "key": "moderna",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-61"
+        ]
+      },
+      {
+        "word": "festa",
+        "key": "festa",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-61",
+          "mozart-figaro-3-12-09",
+          "mozart-figaro-4-6-09"
+        ]
+      },
+      {
+        "word": "tenta",
+        "key": "tenta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-62"
+        ]
+      },
+      {
+        "word": "altri",
+        "key": "altri",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-62",
+          "mozart-figaro-2-8-52"
+        ]
+      },
+      {
+        "word": "onde",
+        "key": "onde",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-1-63",
+          "mozart-figaro-2-1-78",
+          "mozart-figaro-2-2-117"
+        ]
+      },
+      {
+        "word": "perda",
+        "key": "perda",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-63"
+        ]
+      },
+      {
+        "word": "tempo",
+        "key": "tempo",
+        "count": 7,
+        "lines": [
+          "mozart-figaro-2-1-63",
+          "mozart-figaro-2-1-83",
+          "mozart-figaro-3-2-43"
+        ]
+      },
+      {
+        "word": "ivi",
+        "key": "ivi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-63",
+          "mozart-figaro-2-1-76"
+        ]
+      },
+      {
+        "word": "quasi",
+        "key": "quasi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-64"
+        ]
+      },
+      {
+        "word": "ex",
+        "key": "ex",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-64"
+        ]
+      },
+      {
+        "word": "abrupto",
+        "key": "abrupto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-64"
+        ]
+      },
+      {
+        "word": "ch'abbia",
+        "key": "ch'abbia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-64"
+        ]
+      },
+      {
+        "word": "frastonarci",
+        "key": "frastonarci",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-65"
+        ]
+      },
+      {
+        "word": "disegno",
+        "key": "disegno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-65"
+        ]
+      },
+      {
+        "word": "ch'osi",
+        "key": "ch'osi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-67"
+        ]
+      },
+      {
+        "word": "d'opporsi",
+        "key": "d'opporsi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-67"
+        ]
+      },
+      {
+        "word": "voti",
+        "key": "voti",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-67"
+        ]
+      },
+      {
+        "word": "vece",
+        "key": "vece",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-68",
+          "mozart-figaro-2-1-76",
+          "mozart-figaro-3-2-07"
+        ]
+      },
+      {
+        "word": "s'opporrà",
+        "key": "s'opporrà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-69"
+        ]
+      },
+      {
+        "word": "Aspetta",
+        "key": "aspetta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-70"
+        ]
+      },
+      {
+        "word": "farai",
+        "key": "farai",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-71"
+        ]
+      },
+      {
+        "word": "subito",
+        "key": "subito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-71"
+        ]
+      },
+      {
+        "word": "verso",
+        "key": "verso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-71"
+        ]
+      },
+      {
+        "word": "attendati",
+        "key": "attendati",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-72"
+        ]
+      },
+      {
+        "word": "giardino",
+        "key": "giardino",
+        "count": 9,
+        "lines": [
+          "mozart-figaro-2-1-72",
+          "mozart-figaro-2-4-14",
+          "mozart-figaro-2-9-26"
+        ]
+      },
+      {
+        "word": "consiglio",
+        "key": "consiglio",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-74",
+          "mozart-figaro-2-2-167"
+        ]
+      },
+      {
+        "word": "femmina",
+        "key": "femmina",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-75",
+          "mozart-figaro-4-12-30"
+        ]
+      },
+      {
+        "word": "vestito",
+        "key": "vestito",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-1-75",
+          "mozart-figaro-2-2-139",
+          "mozart-figaro-3-12-11"
+        ]
+      },
+      {
+        "word": "faremo",
+        "key": "faremo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-1-76",
+          "mozart-figaro-2-9-45"
+        ]
+      },
+      {
+        "word": "sen",
+        "key": "sen",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-1-76",
+          "mozart-figaro-3-8-22",
+          "mozart-figaro-4-12-04"
+        ]
+      },
+      {
+        "word": "vada",
+        "key": "vada",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-76"
+        ]
+      },
+      {
+        "word": "l'unica",
+        "key": "l'unica",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-77"
+        ]
+      },
+      {
+        "word": "strada",
+        "key": "strada",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-77"
+        ]
+      },
+      {
+        "word": "monsù",
+        "key": "monsù",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-78"
+        ]
+      },
+      {
+        "word": "costretto",
+        "key": "costretto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-79"
+        ]
+      },
+      {
+        "word": "Quand'egli",
+        "key": "quand'egli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-83"
+        ]
+      },
+      {
+        "word": "persuaso",
+        "key": "persuaso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-83"
+        ]
+      },
+      {
+        "word": "Ito",
+        "key": "ito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-84"
+        ]
+      },
+      {
+        "word": "caccia",
+        "key": "caccia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-84"
+        ]
+      },
+      {
+        "word": "qualch'ora",
+        "key": "qualch'ora",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-84"
+        ]
+      },
+      {
+        "word": "ritorno",
+        "key": "ritorno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-85"
+        ]
+      },
+      {
+        "word": "mando",
+        "key": "mando",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-86"
+        ]
+      },
+      {
+        "word": "vestirlo",
+        "key": "vestirlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-1-87"
+        ]
+      },
+      {
+        "word": "duolmi",
+        "key": "duolmi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-01"
+        ]
+      },
+      {
+        "word": "giovinotto",
+        "key": "giovinotto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-02"
+        ]
+      },
+      {
+        "word": "abbia",
+        "key": "abbia",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-02",
+          "mozart-figaro-3-2-14",
+          "mozart-figaro-3-13-32"
+        ]
+      },
+      {
+        "word": "stravaganze",
+        "key": "stravaganze",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-03"
+        ]
+      },
+      {
+        "word": "udite",
+        "key": "udite",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-03",
+          "mozart-figaro-2-9-04"
+        ]
+      },
+      {
+        "word": "qual",
+        "key": "qual",
+        "count": 9,
+        "lines": [
+          "mozart-figaro-2-2-04",
+          "mozart-figaro-2-11-06",
+          "mozart-figaro-3-2-57"
+        ]
+      },
+      {
+        "word": "causa",
+        "key": "causa",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-04",
+          "mozart-figaro-3-3-03",
+          "mozart-figaro-3-4-01"
+        ]
+      },
+      {
+        "word": "Dov'è",
+        "key": "dov'è",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-2-06",
+          "mozart-figaro-2-10-19",
+          "mozart-figaro-2-10-19"
+        ]
+      },
+      {
+        "word": "Eccola",
+        "key": "eccola",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-07"
+        ]
+      },
+      {
+        "word": "appunto",
+        "key": "appunto",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-07",
+          "mozart-figaro-2-3-23",
+          "mozart-figaro-2-10-54"
+        ]
+      },
+      {
+        "word": "facciam",
+        "key": "facciam",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-08"
+        ]
+      },
+      {
+        "word": "ce",
+        "key": "ce",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-08"
+        ]
+      },
+      {
+        "word": "canti",
+        "key": "canti",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-08",
+          "mozart-figaro-2-9-04",
+          "mozart-figaro-3-14-22"
+        ]
+      },
+      {
+        "word": "Zitto",
+        "key": "zitto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-09",
+          "mozart-figaro-2-10-36"
+        ]
+      },
+      {
+        "word": "desso",
+        "key": "desso",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-09",
+          "mozart-figaro-3-1-06"
+        ]
+      },
+      {
+        "word": "uffiziale",
+        "key": "uffiziale",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-10"
+        ]
+      },
+      {
+        "word": "chiamarmi",
+        "key": "chiamarmi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-11"
+        ]
+      },
+      {
+        "word": "nome",
+        "key": "nome",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-12"
+        ]
+      },
+      {
+        "word": "fatale",
+        "key": "fatale",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-12",
+          "mozart-figaro-3-8-09"
+        ]
+      },
+      {
+        "word": "rammenta",
+        "key": "rammenta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-12"
+        ]
+      },
+      {
+        "word": "abbandonar",
+        "key": "abbandonar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-13"
+        ]
+      },
+      {
+        "word": "degg'io",
+        "key": "degg'io",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-13",
+          "mozart-figaro-2-3-64"
+        ]
+      },
+      {
+        "word": "Ipocritone",
+        "key": "ipocritone",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-17"
+        ]
+      },
+      {
+        "word": "stamane",
+        "key": "stamane",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-19",
+          "mozart-figaro-3-12-07",
+          "mozart-figaro-3-12-08"
+        ]
+      },
+      {
+        "word": "cantate",
+        "key": "cantate",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-20",
+          "mozart-figaro-3-14-03",
+          "mozart-figaro-3-14-27"
+        ]
+      },
+      {
+        "word": "n'è",
+        "key": "n'è",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-21"
+        ]
+      },
+      {
+        "word": "l'autor",
+        "key": "l'autor",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-21"
+        ]
+      },
+      {
+        "word": "Guardate",
+        "key": "guardate",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-22",
+          "mozart-figaro-2-2-147",
+          "mozart-figaro-2-3-10"
+        ]
+      },
+      {
+        "word": "braccia",
+        "key": "braccia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-22"
+        ]
+      },
+      {
+        "word": "rossor",
+        "key": "rossor",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-23"
+        ]
+      },
+      {
+        "word": "sulla",
+        "key": "sulla",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-23"
+        ]
+      },
+      {
+        "word": "chitarra",
+        "key": "chitarra",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-24"
+        ]
+      },
+      {
+        "word": "l'accompagna",
+        "key": "l'accompagna",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-24"
+        ]
+      },
+      {
+        "word": "tremante",
+        "key": "tremante",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-25"
+        ]
+      },
+      {
+        "word": "provo",
+        "key": "provo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-32"
+        ]
+      },
+      {
+        "word": "ridirò",
+        "key": "ridirò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-33"
+        ]
+      },
+      {
+        "word": "pien",
+        "key": "pien",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-37"
+        ]
+      },
+      {
+        "word": "desir",
+        "key": "desir",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-37",
+          "mozart-figaro-2-9-47",
+          "mozart-figaro-3-5-53"
+        ]
+      },
+      {
+        "word": "ch'ora",
+        "key": "ch'ora",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-38",
+          "mozart-figaro-2-2-39"
+        ]
+      },
+      {
+        "word": "martir",
+        "key": "martir",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-39"
+        ]
+      },
+      {
+        "word": "Gelo",
+        "key": "gelo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-40"
+        ]
+      },
+      {
+        "word": "l'alma",
+        "key": "l'alma",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-41"
+        ]
+      },
+      {
+        "word": "avvampar",
+        "key": "avvampar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-41"
+        ]
+      },
+      {
+        "word": "torno",
+        "key": "torno",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-43",
+          "mozart-figaro-2-10-84",
+          "mozart-figaro-4-6-18"
+        ]
+      },
+      {
+        "word": "gelar",
+        "key": "gelar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-43"
+        ]
+      },
+      {
+        "word": "Ricerco",
+        "key": "ricerco",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-44"
+        ]
+      },
+      {
+        "word": "fuori",
+        "key": "fuori",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-45",
+          "mozart-figaro-2-4-13",
+          "mozart-figaro-2-9-01"
+        ]
+      },
+      {
+        "word": "chi'l",
+        "key": "chi'l",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-46",
+          "mozart-figaro-2-10-03",
+          "mozart-figaro-2-10-48"
+        ]
+      },
+      {
+        "word": "tiene",
+        "key": "tiene",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-46"
+        ]
+      },
+      {
+        "word": "Sospiro",
+        "key": "sospiro",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-48",
+          "mozart-figaro-3-4-12"
+        ]
+      },
+      {
+        "word": "gemo",
+        "key": "gemo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-48"
+        ]
+      },
+      {
+        "word": "voler",
+        "key": "voler",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-49"
+        ]
+      },
+      {
+        "word": "palpito",
+        "key": "palpito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-50"
+        ]
+      },
+      {
+        "word": "tremo",
+        "key": "tremo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-50"
+        ]
+      },
+      {
+        "word": "saper",
+        "key": "saper",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-51",
+          "mozart-figaro-3-8-02"
+        ]
+      },
+      {
+        "word": "trovo",
+        "key": "trovo",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-52",
+          "mozart-figaro-2-2-167",
+          "mozart-figaro-4-1-03"
+        ]
+      },
+      {
+        "word": "pace",
+        "key": "pace",
+        "count": 11,
+        "lines": [
+          "mozart-figaro-2-2-52",
+          "mozart-figaro-2-8-54",
+          "mozart-figaro-3-4-20"
+        ]
+      },
+      {
+        "word": "languir",
+        "key": "languir",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-55",
+          "mozart-figaro-3-2-41"
+        ]
+      },
+      {
+        "word": "voce",
+        "key": "voce",
+        "count": 7,
+        "lines": [
+          "mozart-figaro-2-2-60",
+          "mozart-figaro-4-9-04",
+          "mozart-figaro-4-12-06"
+        ]
+      },
+      {
+        "word": "sapea",
+        "key": "sapea",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-60",
+          "mozart-figaro-2-2-147"
+        ]
+      },
+      {
+        "word": "cantaste",
+        "key": "cantaste",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-61"
+        ]
+      },
+      {
+        "word": "verità",
+        "key": "verità",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-62",
+          "mozart-figaro-4-11-18"
+        ]
+      },
+      {
+        "word": "soldato",
+        "key": "soldato",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-64"
+        ]
+      },
+      {
+        "word": "v'informò",
+        "key": "v'informò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-65"
+        ]
+      },
+      {
+        "word": "Andrà",
+        "key": "andrà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-67"
+        ]
+      },
+      {
+        "word": "benissimo",
+        "key": "benissimo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-67"
+        ]
+      },
+      {
+        "word": "Siam",
+        "key": "siam",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-68",
+          "mozart-figaro-3-5-12",
+          "mozart-figaro-3-11-06"
+        ]
+      },
+      {
+        "word": "d'uguale",
+        "key": "d'uguale",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-68"
+        ]
+      },
+      {
+        "word": "statura",
+        "key": "statura",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-68"
+        ]
+      },
+      {
+        "word": "giù",
+        "key": "giù",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-2-68",
+          "mozart-figaro-2-10-10",
+          "mozart-figaro-2-10-62"
+        ]
+      },
+      {
+        "word": "manto",
+        "key": "manto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-68",
+          "mozart-figaro-4-7-37"
+        ]
+      },
+      {
+        "word": "fai",
+        "key": "fai",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-69",
+          "mozart-figaro-4-2-11",
+          "mozart-figaro-4-12-08"
+        ]
+      },
+      {
+        "word": "Niente",
+        "key": "niente",
+        "count": 9,
+        "lines": [
+          "mozart-figaro-2-2-70",
+          "mozart-figaro-2-3-16",
+          "mozart-figaro-2-6-21"
+        ]
+      },
+      {
+        "word": "paura",
+        "key": "paura",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-70"
+        ]
+      },
+      {
+        "word": "qualcuno",
+        "key": "qualcuno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-71"
+        ]
+      },
+      {
+        "word": "entrasse",
+        "key": "entrasse",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-71"
+        ]
+      },
+      {
+        "word": "facciamo",
+        "key": "facciamo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-72"
+        ]
+      },
+      {
+        "word": "chiuderò",
+        "key": "chiuderò",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-73",
+          "mozart-figaro-2-3-77"
+        ]
+      },
+      {
+        "word": "acconciargli",
+        "key": "acconciargli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-75"
+        ]
+      },
+      {
+        "word": "cappelli",
+        "key": "cappelli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-75"
+        ]
+      },
+      {
+        "word": "gabinetto",
+        "key": "gabinetto",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-2-77",
+          "mozart-figaro-2-3-14",
+          "mozart-figaro-2-4-30"
+        ]
+      },
+      {
+        "word": "carta",
+        "key": "carta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-79"
+        ]
+      },
+      {
+        "word": "patente",
+        "key": "patente",
+        "count": 7,
+        "lines": [
+          "mozart-figaro-2-2-80",
+          "mozart-figaro-2-2-85",
+          "mozart-figaro-2-10-87"
+        ]
+      },
+      {
+        "word": "sollecita",
+        "key": "sollecita",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-81"
+        ]
+      },
+      {
+        "word": "L'ebbi",
+        "key": "l'ebbi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-82"
+        ]
+      },
+      {
+        "word": "Dalla",
+        "key": "dalla",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-83"
+        ]
+      },
+      {
+        "word": "fretta",
+        "key": "fretta",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-83",
+          "mozart-figaro-2-9-08"
+        ]
+      },
+      {
+        "word": "obliato",
+        "key": "obliato",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-83"
+        ]
+      },
+      {
+        "word": "hanno",
+        "key": "hanno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-83"
+        ]
+      },
+      {
+        "word": "sigillo",
+        "key": "sigillo",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-83",
+          "mozart-figaro-2-2-84",
+          "mozart-figaro-3-10-26"
+        ]
+      },
+      {
+        "word": "Cospetto",
+        "key": "cospetto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-86",
+          "mozart-figaro-2-2-129"
+        ]
+      },
+      {
+        "word": "premura",
+        "key": "premura",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-86"
+        ]
+      },
+      {
+        "word": "Spicciati",
+        "key": "spicciati",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-88"
+        ]
+      },
+      {
+        "word": "Miserabili",
+        "key": "miserabili",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-89"
+        ]
+      },
+      {
+        "word": "Venite",
+        "key": "venite",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-2-90",
+          "mozart-figaro-3-11-21",
+          "mozart-figaro-3-13-17"
+        ]
+      },
+      {
+        "word": "inginocchiatevi",
+        "key": "inginocchiatevi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-90"
+        ]
+      },
+      {
+        "word": "fermo",
+        "key": "fermo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-91",
+          "mozart-figaro-2-2-98"
+        ]
+      },
+      {
+        "word": "giratevi",
+        "key": "giratevi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-92",
+          "mozart-figaro-2-2-99"
+        ]
+      },
+      {
+        "word": "volgetemi",
+        "key": "volgetemi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-94"
+        ]
+      },
+      {
+        "word": "Olà",
+        "key": "olà",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-2-95",
+          "mozart-figaro-2-10-74",
+          "mozart-figaro-2-11-16"
+        ]
+      },
+      {
+        "word": "Drittissimo",
+        "key": "drittissimo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-96"
+        ]
+      },
+      {
+        "word": "guardatemi",
+        "key": "guardatemi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-96",
+          "mozart-figaro-2-8-65"
+        ]
+      },
+      {
+        "word": "alto",
+        "key": "alto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-100"
+        ]
+      },
+      {
+        "word": "colletto",
+        "key": "colletto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-100"
+        ]
+      },
+      {
+        "word": "ciglio",
+        "key": "ciglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-101"
+        ]
+      },
+      {
+        "word": "basso",
+        "key": "basso",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-101",
+          "mozart-figaro-4-13-13"
+        ]
+      },
+      {
+        "word": "mani",
+        "key": "mani",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-102"
+        ]
+      },
+      {
+        "word": "sotto",
+        "key": "sotto",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-102",
+          "mozart-figaro-3-10-18",
+          "mozart-figaro-3-10-19"
+        ]
+      },
+      {
+        "word": "vedremo",
+        "key": "vedremo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-103",
+          "mozart-figaro-2-11-30"
+        ]
+      },
+      {
+        "word": "poscia",
+        "key": "poscia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-103"
+        ]
+      },
+      {
+        "word": "passo",
+        "key": "passo",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-103",
+          "mozart-figaro-3-13-16",
+          "mozart-figaro-4-13-14"
+        ]
+      },
+      {
+        "word": "sarete",
+        "key": "sarete",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-104"
+        ]
+      },
+      {
+        "word": "pie",
+        "key": "pie",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-104",
+          "mozart-figaro-2-10-71"
+        ]
+      },
+      {
+        "word": "Mirate",
+        "key": "mirate",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-105",
+          "mozart-figaro-2-2-106"
+        ]
+      },
+      {
+        "word": "bricconcello",
+        "key": "bricconcello",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-105"
+        ]
+      },
+      {
+        "word": "furba",
+        "key": "furba",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-107"
+        ]
+      },
+      {
+        "word": "guardatura",
+        "key": "guardatura",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-107"
+        ]
+      },
+      {
+        "word": "vezzo",
+        "key": "vezzo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-108"
+        ]
+      },
+      {
+        "word": "l'amano",
+        "key": "l'amano",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-109"
+        ]
+      },
+      {
+        "word": "femmine",
+        "key": "femmine",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-109",
+          "mozart-figaro-4-4-16",
+          "mozart-figaro-4-8-19"
+        ]
+      },
+      {
+        "word": "han",
+        "key": "han",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-110",
+          "mozart-figaro-2-7-13",
+          "mozart-figaro-4-7-13"
+        ]
+      },
+      {
+        "word": "buffonerie",
+        "key": "buffonerie",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-111"
+        ]
+      },
+      {
+        "word": "gelosa",
+        "key": "gelosa",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-113"
+        ]
+      },
+      {
+        "word": "serpentello",
+        "key": "serpentello",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-113"
+        ]
+      },
+      {
+        "word": "tralasciar",
+        "key": "tralasciar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-114"
+        ]
+      },
+      {
+        "word": "d'esser",
+        "key": "d'esser",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-114"
+        ]
+      },
+      {
+        "word": "Finiam",
+        "key": "finiam",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-115",
+          "mozart-figaro-2-10-59"
+        ]
+      },
+      {
+        "word": "ragazzate",
+        "key": "ragazzate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-115"
+        ]
+      },
+      {
+        "word": "quelle",
+        "key": "quelle",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-115"
+        ]
+      },
+      {
+        "word": "maniche",
+        "key": "maniche",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-115"
+        ]
+      },
+      {
+        "word": "gomito",
+        "key": "gomito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-116"
+        ]
+      },
+      {
+        "word": "alza",
+        "key": "alza",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-116"
+        ]
+      },
+      {
+        "word": "agiatamente",
+        "key": "agiatamente",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-117"
+        ]
+      },
+      {
+        "word": "adatti",
+        "key": "adatti",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-118"
+        ]
+      },
+      {
+        "word": "indietro",
+        "key": "indietro",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-120"
+        ]
+      },
+      {
+        "word": "ch'esso",
+        "key": "ch'esso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-123"
+        ]
+      },
+      {
+        "word": "involommi",
+        "key": "involommi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-123"
+        ]
+      },
+      {
+        "word": "sangue",
+        "key": "sangue",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-124",
+          "mozart-figaro-2-2-125"
+        ]
+      },
+      {
+        "word": "sdrucciolando",
+        "key": "sdrucciolando",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-126"
+        ]
+      },
+      {
+        "word": "sasso",
+        "key": "sasso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-127"
+        ]
+      },
+      {
+        "word": "pelle",
+        "key": "pelle",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-127",
+          "mozart-figaro-2-2-143",
+          "mozart-figaro-4-12-37"
+        ]
+      },
+      {
+        "word": "graffiai",
+        "key": "graffiai",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-127"
+        ]
+      },
+      {
+        "word": "piaga",
+        "key": "piaga",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-128"
+        ]
+      },
+      {
+        "word": "fasciai",
+        "key": "fasciai",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-128"
+        ]
+      },
+      {
+        "word": "Mostrate",
+        "key": "mostrate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-129"
+        ]
+      },
+      {
+        "word": "braccio",
+        "key": "braccio",
+        "count": 7,
+        "lines": [
+          "mozart-figaro-2-2-129",
+          "mozart-figaro-2-2-137",
+          "mozart-figaro-2-3-81"
+        ]
+      },
+      {
+        "word": "candido",
+        "key": "candido",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-130"
+        ]
+      },
+      {
+        "word": "ragazza",
+        "key": "ragazza",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-130"
+        ]
+      },
+      {
+        "word": "segui",
+        "key": "segui",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-131",
+          "mozart-figaro-2-10-33"
+        ]
+      },
+      {
+        "word": "pazza",
+        "key": "pazza",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-131"
+        ]
+      },
+      {
+        "word": "gabinettto",
+        "key": "gabinettto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-132"
+        ]
+      },
+      {
+        "word": "d'inglese",
+        "key": "d'inglese",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-133"
+        ]
+      },
+      {
+        "word": "taffetà",
+        "key": "taffetà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-133"
+        ]
+      },
+      {
+        "word": "ch'è",
+        "key": "ch'è",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-133",
+          "mozart-figaro-2-2-166",
+          "mozart-figaro-3-2-12"
+        ]
+      },
+      {
+        "word": "sullo",
+        "key": "sullo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-133"
+        ]
+      },
+      {
+        "word": "scrigno",
+        "key": "scrigno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-133"
+        ]
+      },
+      {
+        "word": "spiacea",
+        "key": "spiacea",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-135"
+        ]
+      },
+      {
+        "word": "privarmene",
+        "key": "privarmene",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-135"
+        ]
+      },
+      {
+        "word": "Tenete",
+        "key": "tenete",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-136"
+        ]
+      },
+      {
+        "word": "legargli",
+        "key": "legargli",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-137"
+        ]
+      },
+      {
+        "word": "insieme",
+        "key": "insieme",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-139"
+        ]
+      },
+      {
+        "word": "m'avria",
+        "key": "m'avria",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-140"
+        ]
+      },
+      {
+        "word": "guarito",
+        "key": "guarito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-140"
+        ]
+      },
+      {
+        "word": "migliore",
+        "key": "migliore",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-141"
+        ]
+      },
+      {
+        "word": "legò",
+        "key": "legò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-143"
+        ]
+      },
+      {
+        "word": "ovver",
+        "key": "ovver",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-143"
+        ]
+      },
+      {
+        "word": "toccò",
+        "key": "toccò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-143"
+        ]
+      },
+      {
+        "word": "d'oggetto",
+        "key": "d'oggetto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-144"
+        ]
+      },
+      {
+        "word": "forastiero",
+        "key": "forastiero",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-145"
+        ]
+      },
+      {
+        "word": "buon",
+        "key": "buon",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-146",
+          "mozart-figaro-3-5-72",
+          "mozart-figaro-3-11-08"
+        ]
+      },
+      {
+        "word": "ferite",
+        "key": "ferite",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-146"
+        ]
+      },
+      {
+        "word": "qualità",
+        "key": "qualità",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-147"
+        ]
+      },
+      {
+        "word": "scherza",
+        "key": "scherza",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-148",
+          "mozart-figaro-4-10-25"
+        ]
+      },
+      {
+        "word": "frattanto",
+        "key": "frattanto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-148"
+        ]
+      },
+      {
+        "word": "parto",
+        "key": "parto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-148",
+          "mozart-figaro-2-10-84"
+        ]
+      },
+      {
+        "word": "Poverin",
+        "key": "poverin",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-149"
+        ]
+      },
+      {
+        "word": "sventura",
+        "key": "sventura",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-149"
+        ]
+      },
+      {
+        "word": "piange",
+        "key": "piange",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-151"
+        ]
+      },
+      {
+        "word": "lice",
+        "key": "lice",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-152"
+        ]
+      },
+      {
+        "word": "Forse",
+        "key": "forse",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-153",
+          "mozart-figaro-2-10-56",
+          "mozart-figaro-2-10-79"
+        ]
+      },
+      {
+        "word": "all'ultimo",
+        "key": "all'ultimo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-153"
+        ]
+      },
+      {
+        "word": "bocca",
+        "key": "bocca",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-154",
+          "mozart-figaro-3-2-68",
+          "mozart-figaro-4-7-44"
+        ]
+      },
+      {
+        "word": "oseria",
+        "key": "oseria",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-154"
+        ]
+      },
+      {
+        "word": "Siate",
+        "key": "siate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-155"
+        ]
+      },
+      {
+        "word": "follia",
+        "key": "follia",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-155",
+          "mozart-figaro-4-8-16",
+          "mozart-figaro-4-15-40"
+        ]
+      },
+      {
+        "word": "picchia",
+        "key": "picchia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-156"
+        ]
+      },
+      {
+        "word": "chiusa",
+        "key": "chiusa",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-2-157",
+          "mozart-figaro-3-1-03"
+        ]
+      },
+      {
+        "word": "morta",
+        "key": "morta",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-158",
+          "mozart-figaro-2-8-01",
+          "mozart-figaro-4-5-10"
+        ]
+      },
+      {
+        "word": "mantello",
+        "key": "mantello",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-159"
+        ]
+      },
+      {
+        "word": "stato",
+        "key": "stato",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-160",
+          "mozart-figaro-2-6-09",
+          "mozart-figaro-2-10-02"
+        ]
+      },
+      {
+        "word": "ricevuto",
+        "key": "ricevuto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-160"
+        ]
+      },
+      {
+        "word": "foglio",
+        "key": "foglio",
+        "count": 11,
+        "lines": [
+          "mozart-figaro-2-2-160",
+          "mozart-figaro-2-3-10",
+          "mozart-figaro-2-3-11"
+        ]
+      },
+      {
+        "word": "gelosia",
+        "key": "gelosia",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-2-161",
+          "mozart-figaro-2-6-31",
+          "mozart-figaro-3-8-12"
+        ]
+      },
+      {
+        "word": "indugiate",
+        "key": "indugiate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-162"
+        ]
+      },
+      {
+        "word": "sola",
+        "key": "sola",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-2-163",
+          "mozart-figaro-2-2-163",
+          "mozart-figaro-2-7-15"
+        ]
+      },
+      {
+        "word": "parlate",
+        "key": "parlate",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-164",
+          "mozart-figaro-2-3-50",
+          "mozart-figaro-2-5-23"
+        ]
+      },
+      {
+        "word": "successo",
+        "key": "successo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-166"
+        ]
+      },
+      {
+        "word": "furore",
+        "key": "furore",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-2-166",
+          "mozart-figaro-2-6-03",
+          "mozart-figaro-2-8-59"
+        ]
+      },
+      {
+        "word": "difenda",
+        "key": "difenda",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-168"
+        ]
+      },
+      {
+        "word": "periglio",
+        "key": "periglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-168"
+        ]
+      },
+      {
+        "word": "fu",
+        "key": "fu",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-3-01",
+          "mozart-figaro-2-8-44",
+          "mozart-figaro-2-8-46"
+        ]
+      },
+      {
+        "word": "usanza",
+        "key": "usanza",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-01",
+          "mozart-figaro-3-14-11"
+        ]
+      },
+      {
+        "word": "rinchiudervi",
+        "key": "rinchiudervi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-02"
+        ]
+      },
+      {
+        "word": "stava",
+        "key": "stava",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-04"
+        ]
+      },
+      {
+        "word": "mettendo",
+        "key": "mettendo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-04",
+          "mozart-figaro-2-3-05"
+        ]
+      },
+      {
+        "word": "robe...era",
+        "key": "robe...era",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-06"
+        ]
+      },
+      {
+        "word": "andata",
+        "key": "andata",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-07"
+        ]
+      },
+      {
+        "word": "modo",
+        "key": "modo",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-08",
+          "mozart-figaro-3-4-03",
+          "mozart-figaro-3-12-10"
+        ]
+      },
+      {
+        "word": "tranquilla",
+        "key": "tranquilla",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-09"
+        ]
+      },
+      {
+        "word": "Numi",
+        "key": "numi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-11"
+        ]
+      },
+      {
+        "word": "scrisse",
+        "key": "scrisse",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-12"
+        ]
+      },
+      {
+        "word": "codesto",
+        "key": "codesto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-13"
+        ]
+      },
+      {
+        "word": "strepito",
+        "key": "strepito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-13"
+        ]
+      },
+      {
+        "word": "caduta",
+        "key": "caduta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-15"
+        ]
+      },
+      {
+        "word": "intesi",
+        "key": "intesi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-16"
+        ]
+      },
+      {
+        "word": "abbiate",
+        "key": "abbiate",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-17",
+          "mozart-figaro-2-8-37",
+          "mozart-figaro-2-8-40"
+        ]
+      },
+      {
+        "word": "pensieri",
+        "key": "pensieri",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-17"
+        ]
+      },
+      {
+        "word": "mente",
+        "key": "mente",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-17",
+          "mozart-figaro-2-9-32"
+        ]
+      },
+      {
+        "word": "qualchuno",
+        "key": "qualchuno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-19"
+        ]
+      },
+      {
+        "word": "vengo",
+        "key": "vengo",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-3-22",
+          "mozart-figaro-2-11-19",
+          "mozart-figaro-2-11-21"
+        ]
+      },
+      {
+        "word": "passò",
+        "key": "passò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-24"
+        ]
+      },
+      {
+        "word": "diceste",
+        "key": "diceste",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-24"
+        ]
+      },
+      {
+        "word": "vidi",
+        "key": "vidi",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-3-25",
+          "mozart-figaro-2-10-10",
+          "mozart-figaro-2-10-23"
+        ]
+      },
+      {
+        "word": "donde",
+        "key": "donde",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-26"
+        ]
+      },
+      {
+        "word": "turbata",
+        "key": "turbata",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-27",
+          "mozart-figaro-2-3-30"
+        ]
+      },
+      {
+        "word": "cameriera",
+        "key": "cameriera",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-28",
+          "mozart-figaro-3-1-03"
+        ]
+      },
+      {
+        "word": "senz'altro",
+        "key": "senz'altro",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-30",
+          "mozart-figaro-3-2-67"
+        ]
+      },
+      {
+        "word": "vedrete",
+        "key": "vedrete",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-3-33",
+          "mozart-figaro-2-5-10",
+          "mozart-figaro-2-8-63"
+        ]
+      },
+      {
+        "word": "Fermatevi",
+        "key": "fermatevi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-36"
+        ]
+      },
+      {
+        "word": "Sortire",
+        "key": "sortire",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-37"
+        ]
+      },
+      {
+        "word": "codesta",
+        "key": "codesta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-38"
+        ]
+      },
+      {
+        "word": "lite",
+        "key": "lite",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-38",
+          "mozart-figaro-3-5-01"
+        ]
+      },
+      {
+        "word": "andò",
+        "key": "andò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-39"
+        ]
+      },
+      {
+        "word": "vietarlo",
+        "key": "vietarlo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-40"
+        ]
+      },
+      {
+        "word": "osa",
+        "key": "osa",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-40"
+        ]
+      },
+      {
+        "word": "vieta",
+        "key": "vieta",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-41"
+        ]
+      },
+      {
+        "word": "l'onestà",
+        "key": "l'onestà",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-41",
+          "mozart-figaro-2-5-18"
+        ]
+      },
+      {
+        "word": "abito",
+        "key": "abito",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-42"
+        ]
+      },
+      {
+        "word": "provando",
+        "key": "provando",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-43"
+        ]
+      },
+      {
+        "word": "Chiarissima",
+        "key": "chiarissima",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-44"
+        ]
+      },
+      {
+        "word": "l'amante",
+        "key": "l'amante",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-45"
+        ]
+      },
+      {
+        "word": "Bruttissima",
+        "key": "bruttissima",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-46"
+        ]
+      },
+      {
+        "word": "veggiamo",
+        "key": "veggiamo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-49",
+          "mozart-figaro-2-4-13"
+        ]
+      },
+      {
+        "word": "almeno",
+        "key": "almeno",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-50",
+          "mozart-figaro-4-15-29"
+        ]
+      },
+      {
+        "word": "Nemmen",
+        "key": "nemmen",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-52",
+          "mozart-figaro-2-3-52"
+        ]
+      },
+      {
+        "word": "nemmeno",
+        "key": "nemmeno",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-52"
+        ]
+      },
+      {
+        "word": "v'ordino",
+        "key": "v'ordino",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-53"
+        ]
+      },
+      {
+        "word": "tacete",
+        "key": "tacete",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-53",
+          "mozart-figaro-4-13-06"
+        ]
+      },
+      {
+        "word": "scandalo",
+        "key": "scandalo",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-3-55",
+          "mozart-figaro-2-3-58",
+          "mozart-figaro-2-3-61"
+        ]
+      },
+      {
+        "word": "disordine",
+        "key": "disordine",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-55",
+          "mozart-figaro-2-3-58",
+          "mozart-figaro-2-3-61"
+        ]
+      },
+      {
+        "word": "schiviam",
+        "key": "schiviam",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-56",
+          "mozart-figaro-2-3-62"
+        ]
+      },
+      {
+        "word": "precipizio",
+        "key": "precipizio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-57"
+        ]
+      },
+      {
+        "word": "nascerà",
+        "key": "nascerà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-59"
+        ]
+      },
+      {
+        "word": "aprite",
+        "key": "aprite",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-3-63",
+          "mozart-figaro-2-4-01",
+          "mozart-figaro-2-4-01"
+        ]
+      },
+      {
+        "word": "camere",
+        "key": "camere",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-65"
+        ]
+      },
+      {
+        "word": "aprir",
+        "key": "aprir",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-65",
+          "mozart-figaro-2-5-02"
+        ]
+      },
+      {
+        "word": "lasciate",
+        "key": "lasciate",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-66",
+          "mozart-figaro-3-5-20",
+          "mozart-figaro-3-13-09"
+        ]
+      },
+      {
+        "word": "l'aprirem",
+        "key": "l'aprirem",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-67"
+        ]
+      },
+      {
+        "word": "chiavi",
+        "key": "chiavi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-67"
+        ]
+      },
+      {
+        "word": "Porreste",
+        "key": "porreste",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-69"
+        ]
+      },
+      {
+        "word": "repentaglio",
+        "key": "repentaglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-69"
+        ]
+      },
+      {
+        "word": "d'una",
+        "key": "d'una",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-70",
+          "mozart-figaro-3-13-46",
+          "mozart-figaro-3-14-16"
+        ]
+      },
+      {
+        "word": "l'onore",
+        "key": "l'onore",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-70",
+          "mozart-figaro-3-1-12"
+        ]
+      },
+      {
+        "word": "sbaglio",
+        "key": "sbaglio",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-71",
+          "mozart-figaro-2-8-05"
+        ]
+      },
+      {
+        "word": "rumore",
+        "key": "rumore",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-72"
+        ]
+      },
+      {
+        "word": "nostra",
+        "key": "nostra",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-73"
+        ]
+      },
+      {
+        "word": "prender",
+        "key": "prender",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-74"
+        ]
+      },
+      {
+        "word": "l'occorrente",
+        "key": "l'occorrente",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-74"
+        ]
+      },
+      {
+        "word": "Attendete",
+        "key": "attendete",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-75"
+        ]
+      },
+      {
+        "word": "dubbio",
+        "key": "dubbio",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-3-76",
+          "mozart-figaro-2-9-10",
+          "mozart-figaro-3-1-10"
+        ]
+      },
+      {
+        "word": "distrutto",
+        "key": "distrutto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-76"
+        ]
+      },
+      {
+        "word": "anco",
+        "key": "anco",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-76",
+          "mozart-figaro-4-12-44"
+        ]
+      },
+      {
+        "word": "porte",
+        "key": "porte",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-76",
+          "mozart-figaro-2-4-09"
+        ]
+      },
+      {
+        "word": "imprudenza",
+        "key": "imprudenza",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-78"
+        ]
+      },
+      {
+        "word": "condiscendenza",
+        "key": "condiscendenza",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-79"
+        ]
+      },
+      {
+        "word": "venir",
+        "key": "venir",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-3-80",
+          "mozart-figaro-3-10-31",
+          "mozart-figaro-4-6-03"
+        ]
+      },
+      {
+        "word": "avrete",
+        "key": "avrete",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-80",
+          "mozart-figaro-4-15-15"
+        ]
+      },
+      {
+        "word": "eccovi",
+        "key": "eccovi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-3-81",
+          "mozart-figaro-3-6-01"
+        ]
+      },
+      {
+        "word": "andiamo",
+        "key": "andiamo",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-2-3-81",
+          "mozart-figaro-2-3-82",
+          "mozart-figaro-3-13-13"
+        ]
+      },
+      {
+        "word": "starà",
+        "key": "starà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-83"
+        ]
+      },
+      {
+        "word": "torniamo",
+        "key": "torniamo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-3-83"
+        ]
+      },
+      {
+        "word": "scena",
+        "key": "scena",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-4-05",
+          "mozart-figaro-4-15-12"
+        ]
+      },
+      {
+        "word": "orribile",
+        "key": "orribile",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-4-05",
+          "mozart-figaro-4-7-41"
+        ]
+      },
+      {
+        "word": "fatalità",
+        "key": "fatalità",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-06"
+        ]
+      },
+      {
+        "word": "tardate",
+        "key": "tardate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-07"
+        ]
+      },
+      {
+        "word": "serrate",
+        "key": "serrate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-09"
+        ]
+      },
+      {
+        "word": "perdersi",
+        "key": "perdersi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-11"
+        ]
+      },
+      {
+        "word": "giova",
+        "key": "giova",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-4-11",
+          "mozart-figaro-3-4-11",
+          "mozart-figaro-4-7-36"
+        ]
+      },
+      {
+        "word": "V'uccide",
+        "key": "v'uccide",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-12"
+        ]
+      },
+      {
+        "word": "trova",
+        "key": "trova",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-4-12",
+          "mozart-figaro-3-7-05",
+          "mozart-figaro-3-7-08"
+        ]
+      },
+      {
+        "word": "Dà",
+        "key": "dà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-14"
+        ]
+      },
+      {
+        "word": "proprio",
+        "key": "proprio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-14"
+        ]
+      },
+      {
+        "word": "Fermate",
+        "key": "fermate",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-2-4-15",
+          "mozart-figaro-2-4-16",
+          "mozart-figaro-2-4-20"
+        ]
+      },
+      {
+        "word": "vaso",
+        "key": "vaso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-17"
+        ]
+      },
+      {
+        "word": "avverrà",
+        "key": "avverrà",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-18"
+        ]
+      },
+      {
+        "word": "Tropp'alto",
+        "key": "tropp'alto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-19"
+        ]
+      },
+      {
+        "word": "salto",
+        "key": "salto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-4-19",
+          "mozart-figaro-2-10-46"
+        ]
+      },
+      {
+        "word": "Lasciami",
+        "key": "lasciami",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-21"
+        ]
+      },
+      {
+        "word": "nuocerle",
+        "key": "nuocerle",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-21"
+        ]
+      },
+      {
+        "word": "fuoco",
+        "key": "fuoco",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-22"
+        ]
+      },
+      {
+        "word": "volerei",
+        "key": "volerei",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-22"
+        ]
+      },
+      {
+        "word": "Abbraccio",
+        "key": "abbraccio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-23"
+        ]
+      },
+      {
+        "word": "perire",
+        "key": "perire",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-25"
+        ]
+      },
+      {
+        "word": "demonietto",
+        "key": "demonietto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-27"
+        ]
+      },
+      {
+        "word": "fugge",
+        "key": "fugge",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-27"
+        ]
+      },
+      {
+        "word": "miglio",
+        "key": "miglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-28"
+        ]
+      },
+      {
+        "word": "lontano",
+        "key": "lontano",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-28"
+        ]
+      },
+      {
+        "word": "perdiamoci",
+        "key": "perdiamoci",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-29"
+        ]
+      },
+      {
+        "word": "invano",
+        "key": "invano",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-4-29",
+          "mozart-figaro-2-9-33",
+          "mozart-figaro-2-10-105"
+        ]
+      },
+      {
+        "word": "Entriam",
+        "key": "entriam",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-4-30",
+          "mozart-figaro-4-12-53"
+        ]
+      },
+      {
+        "word": "venga",
+        "key": "venga",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-31"
+        ]
+      },
+      {
+        "word": "smargiasso",
+        "key": "smargiasso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-31"
+        ]
+      },
+      {
+        "word": "l'aspetto",
+        "key": "l'aspetto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-4-31"
+        ]
+      },
+      {
+        "word": "lasciai",
+        "key": "lasciai",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-01"
+        ]
+      },
+      {
+        "word": "deggio",
+        "key": "deggio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-02"
+        ]
+      },
+      {
+        "word": "Ahimé",
+        "key": "ahimé",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-03"
+        ]
+      },
+      {
+        "word": "ascoltatemi",
+        "key": "ascoltatemi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-04"
+        ]
+      },
+      {
+        "word": "capace",
+        "key": "capace",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-05"
+        ]
+      },
+      {
+        "word": "mancar",
+        "key": "mancar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-06"
+        ]
+      },
+      {
+        "word": "Entro",
+        "key": "entro",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-08"
+        ]
+      },
+      {
+        "word": "chiuso",
+        "key": "chiuso",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-09"
+        ]
+      },
+      {
+        "word": "vedrò",
+        "key": "vedrò",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-5-09",
+          "mozart-figaro-3-4-12",
+          "mozart-figaro-3-4-16"
+        ]
+      },
+      {
+        "word": "uditemi",
+        "key": "uditemi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-11"
+        ]
+      },
+      {
+        "word": "tranquillo",
+        "key": "tranquillo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-5-11",
+          "mozart-figaro-4-13-01"
+        ]
+      },
+      {
+        "word": "oggetto",
+        "key": "oggetto",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-5-13",
+          "mozart-figaro-2-8-31",
+          "mozart-figaro-3-2-04"
+        ]
+      },
+      {
+        "word": "ragion",
+        "key": "ragion",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-5-14",
+          "mozart-figaro-4-7-15",
+          "mozart-figaro-4-8-24"
+        ]
+      },
+      {
+        "word": "lasciar",
+        "key": "lasciar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-15"
+        ]
+      },
+      {
+        "word": "burla",
+        "key": "burla",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-5-16",
+          "mozart-figaro-2-8-09"
+        ]
+      },
+      {
+        "word": "innocente",
+        "key": "innocente",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-5-16",
+          "mozart-figaro-2-6-19",
+          "mozart-figaro-4-4-02"
+        ]
+      },
+      {
+        "word": "disponeva",
+        "key": "disponeva",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-17"
+        ]
+      },
+      {
+        "word": "giuro",
+        "key": "giuro",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-5-17",
+          "mozart-figaro-2-6-08",
+          "mozart-figaro-2-8-15"
+        ]
+      },
+      {
+        "word": "l'onor",
+        "key": "l'onor",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-5-18",
+          "mozart-figaro-3-1-12"
+        ]
+      },
+      {
+        "word": "Dite",
+        "key": "dite",
+        "count": 4,
+        "lines": [
+          "mozart-figaro-2-5-19",
+          "mozart-figaro-2-8-14",
+          "mozart-figaro-2-10-77"
+        ]
+      },
+      {
+        "word": "l'ucciderò",
+        "key": "l'ucciderò",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-20"
+        ]
+      },
+      {
+        "word": "fanciul",
+        "key": "fanciul",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-25"
+        ]
+      },
+      {
+        "word": "ritrovar",
+        "key": "ritrovar",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-5-28",
+          "mozart-figaro-2-11-06"
+        ]
+      },
+      {
+        "word": "Scellerati",
+        "key": "scellerati",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-29"
+        ]
+      },
+      {
+        "word": "spiegati",
+        "key": "spiegati",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-30"
+        ]
+      },
+      {
+        "word": "l'imbroglio",
+        "key": "l'imbroglio",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-30"
+        ]
+      },
+      {
+        "word": "raggiro",
+        "key": "raggiro",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-5-31",
+          "mozart-figaro-3-4-11"
+        ]
+      },
+      {
+        "word": "m'avverte",
+        "key": "m'avverte",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-5-31"
+        ]
+      },
+      {
+        "word": "omai",
+        "key": "omai",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-01",
+          "mozart-figaro-4-8-04"
+        ]
+      },
+      {
+        "word": "garzon",
+        "key": "garzon",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-01"
+        ]
+      },
+      {
+        "word": "malnato",
+        "key": "malnato",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-01",
+          "mozart-figaro-2-7-07"
+        ]
+      },
+      {
+        "word": "sciagurato",
+        "key": "sciagurato",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-02"
+        ]
+      },
+      {
+        "word": "tardar",
+        "key": "tardar",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-02",
+          "mozart-figaro-4-10-21"
+        ]
+      },
+      {
+        "word": "signore",
+        "key": "signore",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-6-03",
+          "mozart-figaro-2-7-03",
+          "mozart-figaro-2-10-32"
+        ]
+      },
+      {
+        "word": "fammi",
+        "key": "fammi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-04",
+          "mozart-figaro-3-8-14"
+        ]
+      },
+      {
+        "word": "tremar",
+        "key": "tremar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-04"
+        ]
+      },
+      {
+        "word": "d'opporvi",
+        "key": "d'opporvi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-05"
+        ]
+      },
+      {
+        "word": "osate",
+        "key": "osate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-05"
+        ]
+      },
+      {
+        "word": "ch'ogni",
+        "key": "ch'ogni",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-08"
+        ]
+      },
+      {
+        "word": "trovate",
+        "key": "trovate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-09"
+        ]
+      },
+      {
+        "word": "sciolto",
+        "key": "sciolto",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-10",
+          "mozart-figaro-2-6-11"
+        ]
+      },
+      {
+        "word": "nudo",
+        "key": "nudo",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-10",
+          "mozart-figaro-2-6-12"
+        ]
+      },
+      {
+        "word": "Seguitate",
+        "key": "seguitate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-12"
+        ]
+      },
+      {
+        "word": "vestir",
+        "key": "vestir",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-13"
+        ]
+      },
+      {
+        "word": "femminee",
+        "key": "femminee",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-13"
+        ]
+      },
+      {
+        "word": "spoglie",
+        "key": "spoglie",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-13"
+        ]
+      },
+      {
+        "word": "comprendo",
+        "key": "comprendo",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-14"
+        ]
+      },
+      {
+        "word": "indegna",
+        "key": "indegna",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-14"
+        ]
+      },
+      {
+        "word": "vendicar",
+        "key": "vendicar",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-2-6-15",
+          "mozart-figaro-4-3-18",
+          "mozart-figaro-4-13-15"
+        ]
+      },
+      {
+        "word": "trasporto",
+        "key": "trasporto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-16"
+        ]
+      },
+      {
+        "word": "m'oltraggiate",
+        "key": "m'oltraggiate",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-17"
+        ]
+      },
+      {
+        "word": "dubitar",
+        "key": "dubitar",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-17",
+          "mozart-figaro-4-12-64"
+        ]
+      },
+      {
+        "word": "chiave",
+        "key": "chiave",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-18"
+        ]
+      },
+      {
+        "word": "dagl'occhi",
+        "key": "dagl'occhi",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-22"
+        ]
+      },
+      {
+        "word": "un'infida",
+        "key": "un'infida",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-23"
+        ]
+      },
+      {
+        "word": "un'empia",
+        "key": "un'empia",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-23"
+        ]
+      },
+      {
+        "word": "cerchi",
+        "key": "cerchi",
+        "count": 2,
+        "lines": [
+          "mozart-figaro-2-6-24",
+          "mozart-figaro-2-9-29"
+        ]
+      },
+      {
+        "word": "d'infamar",
+        "key": "d'infamar",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-24"
+        ]
+      },
+      {
+        "word": "ascolto",
+        "key": "ascolto",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-26"
+        ]
+      },
+      {
+        "word": "rea",
+        "key": "rea",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-6-27"
+        ]
+      }
+    ],
+    "suspiciousLiteral": [
+      {
+        "word": "fo",
+        "key": "fo",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-1-4-26",
+          "mozart-figaro-3-2-15",
+          "mozart-figaro-4-7-40"
+        ],
+        "literal": "fo"
+      },
+      {
+        "word": "candida",
+        "key": "candida",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-1-8-23"
+        ],
+        "literal": "Candida"
+      }
+    ],
+    "genericPos": [
+      {
+        "word": "tout",
+        "key": "tout",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-1-4-10"
+        ],
+        "pos": "слово"
+      },
+      {
+        "word": "Eh",
+        "key": "eh",
+        "count": 6,
+        "lines": [
+          "mozart-figaro-1-5-33",
+          "mozart-figaro-2-9-40",
+          "mozart-figaro-3-2-63"
+        ],
+        "pos": "слово"
+      },
+      {
+        "word": "odi",
+        "key": "odi",
+        "count": 3,
+        "lines": [
+          "mozart-figaro-1-6-09",
+          "mozart-figaro-1-7-10",
+          "mozart-figaro-3-7-10"
+        ],
+        "pos": "слово"
+      },
+      {
+        "word": "ovver",
+        "key": "ovver",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-2-2-143"
+        ],
+        "pos": "слово"
+      },
+      {
+        "word": "ve",
+        "key": "ve",
+        "count": 5,
+        "lines": [
+          "mozart-figaro-3-7-08",
+          "mozart-figaro-3-11-08",
+          "mozart-figaro-4-5-03"
+        ],
+        "pos": "слово"
+      },
+      {
+        "word": "ch'or",
+        "key": "ch'or",
+        "count": 1,
+        "lines": [
+          "mozart-figaro-4-7-17"
+        ],
+        "pos": "слово"
+      }
+    ],
     "missingMeaning": []
   }
 }

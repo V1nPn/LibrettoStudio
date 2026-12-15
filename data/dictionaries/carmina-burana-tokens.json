@@ -1,0 +1,7482 @@
+{
+  "workId": "orff-carmina-burana",
+  "sourceActs": [
+    "data/chamber/orff-carmina-burana/act1.json",
+    "data/chamber/orff-carmina-burana/act2.json",
+    "data/chamber/orff-carmina-burana/act3.json"
+  ],
+  "tokenCount": 1412,
+  "uniqueCount": 830,
+  "tokens": [
+    {
+      "key": "a|fro",
+      "word": "a",
+      "lang": "fro",
+      "forms": [
+        "a"
+      ],
+      "count": 1
+    },
+    {
+      "key": "baser|fro",
+      "word": "baser",
+      "lang": "fro",
+      "forms": [
+        "baser"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dolur|fro",
+      "word": "dolur",
+      "lang": "fro",
+      "forms": [
+        "dolur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ey|fro",
+      "word": "ey",
+      "lang": "fro",
+      "forms": [
+        "ey"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fay|fro",
+      "word": "fay",
+      "lang": "fro",
+      "forms": [
+        "fay"
+      ],
+      "count": 3
+    },
+    {
+      "key": "grand|fro",
+      "word": "grand",
+      "lang": "fro",
+      "forms": [
+        "grand"
+      ],
+      "count": 1
+    },
+    {
+      "key": "honur|fro",
+      "word": "honur",
+      "lang": "fro",
+      "forms": [
+        "honur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "me|fro",
+      "word": "me",
+      "lang": "fro",
+      "forms": [
+        "me"
+      ],
+      "count": 3
+    },
+    {
+      "key": "milies|fro",
+      "word": "milies",
+      "lang": "fro",
+      "forms": [
+        "milies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "oy|fro",
+      "word": "oy",
+      "lang": "fro",
+      "forms": [
+        "oy"
+      ],
+      "count": 1
+    },
+    {
+      "key": "per|fro",
+      "word": "per",
+      "lang": "fro",
+      "forms": [
+        "per"
+      ],
+      "count": 2
+    },
+    {
+      "key": "planszer|fro",
+      "word": "planszer",
+      "lang": "fro",
+      "forms": [
+        "planszer"
+      ],
+      "count": 2
+    },
+    {
+      "key": "plu|fro",
+      "word": "plu",
+      "lang": "fro",
+      "forms": [
+        "plu"
+      ],
+      "count": 1
+    },
+    {
+      "key": "remender|fro",
+      "word": "remender",
+      "lang": "fro",
+      "forms": [
+        "remender"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suspirer|fro",
+      "word": "suspirer",
+      "lang": "fro",
+      "forms": [
+        "suspirer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suvenz|fro",
+      "word": "suvenz",
+      "lang": "fro",
+      "forms": [
+        "suvenz"
+      ],
+      "count": 1
+    },
+    {
+      "key": "temer|fro",
+      "word": "temer",
+      "lang": "fro",
+      "forms": [
+        "temer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "un|fro",
+      "word": "un",
+      "lang": "fro",
+      "forms": [
+        "un"
+      ],
+      "count": 1
+    },
+    {
+      "key": "voster|fro",
+      "word": "voster",
+      "lang": "fro",
+      "forms": [
+        "voster"
+      ],
+      "count": 1
+    },
+    {
+      "key": "alle|gmh",
+      "word": "alle",
+      "lang": "gmh",
+      "forms": [
+        "alle"
+      ],
+      "count": 1
+    },
+    {
+      "key": "allen|gmh",
+      "word": "allen",
+      "lang": "gmh",
+      "forms": [
+        "allen"
+      ],
+      "count": 2
+    },
+    {
+      "key": "allenthalben|gmh",
+      "word": "allenthalben",
+      "lang": "gmh",
+      "forms": [
+        "allenthalben"
+      ],
+      "count": 1
+    },
+    {
+      "key": "allez|gmh",
+      "word": "allez",
+      "lang": "gmh",
+      "forms": [
+        "allez"
+      ],
+      "count": 2
+    },
+    {
+      "key": "alse|gmh",
+      "word": "alse",
+      "lang": "gmh",
+      "forms": [
+        "alse"
+      ],
+      "count": 1
+    },
+    {
+      "key": "an|gmh",
+      "word": "an",
+      "lang": "gmh",
+      "forms": [
+        "an"
+      ],
+      "count": 6
+    },
+    {
+      "key": "armen|gmh",
+      "word": "armen",
+      "lang": "gmh",
+      "forms": [
+        "armen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "chramer|gmh",
+      "word": "chramer",
+      "lang": "gmh",
+      "forms": [
+        "chramer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "chum|gmh",
+      "word": "chum",
+      "lang": "gmh",
+      "forms": [
+        "chum"
+      ],
+      "count": 4
+    },
+    {
+      "key": "chume|gmh",
+      "word": "chume",
+      "lang": "gmh",
+      "forms": [
+        "chume"
+      ],
+      "count": 2
+    },
+    {
+      "key": "chumet|gmh",
+      "word": "chumet",
+      "lang": "gmh",
+      "forms": [
+        "chumet"
+      ],
+      "count": 3
+    },
+    {
+      "key": "chunegin|gmh",
+      "word": "chunegin",
+      "lang": "gmh",
+      "forms": [
+        "chunegin"
+      ],
+      "count": 1
+    },
+    {
+      "key": "damit|gmh",
+      "word": "damit",
+      "lang": "gmh",
+      "forms": [
+        "damit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "danch|gmh",
+      "word": "danch",
+      "lang": "gmh",
+      "forms": [
+        "danch"
+      ],
+      "count": 1
+    },
+    {
+      "key": "darben|gmh",
+      "word": "darben",
+      "lang": "gmh",
+      "forms": [
+        "darben"
+      ],
+      "count": 1
+    },
+    {
+      "key": "daz|gmh",
+      "word": "daz",
+      "lang": "gmh",
+      "forms": [
+        "daz"
+      ],
+      "count": 3
+    },
+    {
+      "key": "dem|gmh",
+      "word": "dem",
+      "lang": "gmh",
+      "forms": [
+        "dem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "den|gmh",
+      "word": "den",
+      "lang": "gmh",
+      "forms": [
+        "den"
+      ],
+      "count": 2
+    },
+    {
+      "key": "der|gmh",
+      "word": "der",
+      "lang": "gmh",
+      "forms": [
+        "der"
+      ],
+      "count": 3
+    },
+    {
+      "key": "des|gmh",
+      "word": "des",
+      "lang": "gmh",
+      "forms": [
+        "des"
+      ],
+      "count": 1
+    },
+    {
+      "key": "die|gmh",
+      "word": "die",
+      "lang": "gmh",
+      "forms": [
+        "die"
+      ],
+      "count": 4
+    },
+    {
+      "key": "din|gmh",
+      "word": "din",
+      "lang": "gmh",
+      "forms": [
+        "din"
+      ],
+      "count": 1
+    },
+    {
+      "key": "disen|gmh",
+      "word": "disen",
+      "lang": "gmh",
+      "forms": [
+        "disen"
+      ],
+      "count": 2
+    },
+    {
+      "key": "diu|gmh",
+      "word": "diu",
+      "lang": "gmh",
+      "forms": [
+        "diu"
+      ],
+      "count": 2
+    },
+    {
+      "key": "enbite|gmh",
+      "word": "enbite",
+      "lang": "gmh",
+      "forms": [
+        "enbite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "engellant|gmh",
+      "word": "engellant",
+      "lang": "gmh",
+      "forms": [
+        "engellant"
+      ],
+      "count": 1
+    },
+    {
+      "key": "frouwen|gmh",
+      "word": "frouwen",
+      "lang": "gmh",
+      "forms": [
+        "frouwen"
+      ],
+      "count": 2
+    },
+    {
+      "key": "gan|gmh",
+      "word": "gan",
+      "lang": "gmh",
+      "forms": [
+        "gan"
+      ],
+      "count": 2
+    },
+    {
+      "key": "gat|gmh",
+      "word": "gat",
+      "lang": "gmh",
+      "forms": [
+        "gat"
+      ],
+      "count": 2
+    },
+    {
+      "key": "geriten|gmh",
+      "word": "geriten",
+      "lang": "gmh",
+      "forms": [
+        "geriten"
+      ],
+      "count": 1
+    },
+    {
+      "key": "geselle|gmh",
+      "word": "geselle",
+      "lang": "gmh",
+      "forms": [
+        "geselle"
+      ],
+      "count": 6
+    },
+    {
+      "key": "gesellen|gmh",
+      "word": "gesellen",
+      "lang": "gmh",
+      "forms": [
+        "gesellen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gesunt|gmh",
+      "word": "gesunt",
+      "lang": "gmh",
+      "forms": [
+        "gesunt"
+      ],
+      "count": 2
+    },
+    {
+      "key": "geuallen|gmh",
+      "word": "geuallen",
+      "lang": "gmh",
+      "forms": [
+        "gevallen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gip|gmh",
+      "word": "gip",
+      "lang": "gmh",
+      "forms": [
+        "gip"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gruonet|gmh",
+      "word": "gruonet",
+      "lang": "gmh",
+      "forms": [
+        "gruonet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "harte|gmh",
+      "word": "harte",
+      "lang": "gmh",
+      "forms": [
+        "harte"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hei|gmh",
+      "word": "hei",
+      "lang": "gmh",
+      "forms": [
+        "hei"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hie|gmh",
+      "word": "hie",
+      "lang": "gmh",
+      "forms": [
+        "hie"
+      ],
+      "count": 2
+    },
+    {
+      "key": "hinnen|gmh",
+      "word": "hinnen",
+      "lang": "gmh",
+      "forms": [
+        "hinnen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ich|gmh",
+      "word": "ich",
+      "lang": "gmh",
+      "forms": [
+        "ich"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ih|gmh",
+      "word": "ih",
+      "lang": "gmh",
+      "forms": [
+        "ih"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ir|gmh",
+      "word": "ir",
+      "lang": "gmh",
+      "forms": [
+        "ir"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ist|gmh",
+      "word": "ist",
+      "lang": "gmh",
+      "forms": [
+        "ist"
+      ],
+      "count": 3
+    },
+    {
+      "key": "iu|gmh",
+      "word": "iu",
+      "lang": "gmh",
+      "forms": [
+        "iu"
+      ],
+      "count": 1
+    },
+    {
+      "key": "jungen|gmh",
+      "word": "jungen",
+      "lang": "gmh",
+      "forms": [
+        "jungen"
+      ],
+      "count": 2
+    },
+    {
+      "key": "lange|gmh",
+      "word": "lange",
+      "lang": "gmh",
+      "forms": [
+        "lange"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lat|gmh",
+      "word": "lat",
+      "lang": "gmh",
+      "forms": [
+        "lat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lege|gmh",
+      "word": "lege",
+      "lang": "gmh",
+      "forms": [
+        "lege"
+      ],
+      "count": 1
+    },
+    {
+      "key": "liet|gmh",
+      "word": "liet",
+      "lang": "gmh",
+      "forms": [
+        "liet"
+      ],
+      "count": 6
+    },
+    {
+      "key": "mache|gmh",
+      "word": "mache",
+      "lang": "gmh",
+      "forms": [
+        "mache"
+      ],
+      "count": 2
+    },
+    {
+      "key": "man|gmh",
+      "word": "man",
+      "lang": "gmh",
+      "forms": [
+        "man"
+      ],
+      "count": 6
+    },
+    {
+      "key": "manda|gmh",
+      "word": "manda",
+      "lang": "gmh",
+      "forms": [
+        "manda"
+      ],
+      "count": 6
+    },
+    {
+      "key": "megede|gmh",
+      "word": "megede",
+      "lang": "gmh",
+      "forms": [
+        "megede"
+      ],
+      "count": 2
+    },
+    {
+      "key": "mere|gmh",
+      "word": "mere",
+      "lang": "gmh",
+      "forms": [
+        "mere"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mich|gmh",
+      "word": "mich",
+      "lang": "gmh",
+      "forms": [
+        "mich"
+      ],
+      "count": 5
+    },
+    {
+      "key": "mih|gmh",
+      "word": "mih",
+      "lang": "gmh",
+      "forms": [
+        "mih"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mime|gmh",
+      "word": "mime",
+      "lang": "gmh",
+      "forms": [
+        "mime"
+      ],
+      "count": 1
+    },
+    {
+      "key": "min|gmh",
+      "word": "min",
+      "lang": "gmh",
+      "forms": [
+        "min"
+      ],
+      "count": 8
+    },
+    {
+      "key": "minen|gmh",
+      "word": "minen",
+      "lang": "gmh",
+      "forms": [
+        "minen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "minnecliche|gmh",
+      "word": "minnecliche",
+      "lang": "gmh",
+      "forms": [
+        "minnecliche"
+      ],
+      "count": 2
+    },
+    {
+      "key": "minnen|gmh",
+      "word": "minnen",
+      "lang": "gmh",
+      "forms": [
+        "minnen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "minnenliebe|gmh",
+      "word": "minnenliebe",
+      "lang": "gmh",
+      "forms": [
+        "minnenliebe"
+      ],
+      "count": 1
+    },
+    {
+      "key": "minnet|gmh",
+      "word": "minnet",
+      "lang": "gmh",
+      "forms": [
+        "minnet"
+      ],
+      "count": 2
+    },
+    {
+      "key": "mir|gmh",
+      "word": "mir",
+      "lang": "gmh",
+      "forms": [
+        "mir"
+      ],
+      "count": 2
+    },
+    {
+      "key": "munt|gmh",
+      "word": "munt",
+      "lang": "gmh",
+      "forms": [
+        "munt"
+      ],
+      "count": 2
+    },
+    {
+      "key": "nah|gmh",
+      "word": "nah",
+      "lang": "gmh",
+      "forms": [
+        "nah"
+      ],
+      "count": 1
+    },
+    {
+      "key": "niet|gmh",
+      "word": "niet",
+      "lang": "gmh",
+      "forms": [
+        "niet"
+      ],
+      "count": 3
+    },
+    {
+      "key": "noete|gmh",
+      "word": "noete",
+      "lang": "gmh",
+      "forms": [
+        "noete"
+      ],
+      "count": 1
+    },
+    {
+      "key": "owî|gmh",
+      "word": "owî",
+      "lang": "gmh",
+      "forms": [
+        "owî"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rin|gmh",
+      "word": "rin",
+      "lang": "gmh",
+      "forms": [
+        "rin"
+      ],
+      "count": 1
+    },
+    {
+      "key": "roete|gmh",
+      "word": "roete",
+      "lang": "gmh",
+      "forms": [
+        "roete"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rosenuarwer|gmh",
+      "word": "rosenuarwer",
+      "lang": "gmh",
+      "forms": [
+        "rosenvarwer"
+      ],
+      "count": 2
+    },
+    {
+      "key": "seht|gmh",
+      "word": "seht",
+      "lang": "gmh",
+      "forms": [
+        "seht"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sint|gmh",
+      "word": "sint",
+      "lang": "gmh",
+      "forms": [
+        "sint"
+      ],
+      "count": 2
+    },
+    {
+      "key": "sol|gmh",
+      "word": "sol",
+      "lang": "gmh",
+      "forms": [
+        "sol"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sumer|gmh",
+      "word": "sumer",
+      "lang": "gmh",
+      "forms": [
+        "sumer"
+      ],
+      "count": 2
+    },
+    {
+      "key": "suozer|gmh",
+      "word": "suozer",
+      "lang": "gmh",
+      "forms": [
+        "suozer"
+      ],
+      "count": 2
+    },
+    {
+      "key": "swaz|gmh",
+      "word": "swaz",
+      "lang": "gmh",
+      "forms": [
+        "swaz"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tugentliche|gmh",
+      "word": "tugentliche",
+      "lang": "gmh",
+      "forms": [
+        "tugentliche"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uarwe|gmh",
+      "word": "uarwe",
+      "lang": "gmh",
+      "forms": [
+        "varwe"
+      ],
+      "count": 1
+    },
+    {
+      "key": "umbe|gmh",
+      "word": "umbe",
+      "lang": "gmh",
+      "forms": [
+        "umbe"
+      ],
+      "count": 2
+    },
+    {
+      "key": "unde|gmh",
+      "word": "unde",
+      "lang": "gmh",
+      "forms": [
+        "unde"
+      ],
+      "count": 2
+    },
+    {
+      "key": "unze|gmh",
+      "word": "unze",
+      "lang": "gmh",
+      "forms": [
+        "unze"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uon|gmh",
+      "word": "uon",
+      "lang": "gmh",
+      "forms": [
+        "von"
+      ],
+      "count": 2
+    },
+    {
+      "key": "walt|gmh",
+      "word": "walt",
+      "lang": "gmh",
+      "forms": [
+        "walt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wellent|gmh",
+      "word": "wellent",
+      "lang": "gmh",
+      "forms": [
+        "wellent"
+      ],
+      "count": 2
+    },
+    {
+      "key": "wengel|gmh",
+      "word": "wengel",
+      "lang": "gmh",
+      "forms": [
+        "wengel"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wer|gmh",
+      "word": "wer",
+      "lang": "gmh",
+      "forms": [
+        "wer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "were|gmh",
+      "word": "were",
+      "lang": "gmh",
+      "forms": [
+        "were"
+      ],
+      "count": 1
+    },
+    {
+      "key": "werlt|gmh",
+      "word": "werlt",
+      "lang": "gmh",
+      "forms": [
+        "werlt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wolt|gmh",
+      "word": "wolt",
+      "lang": "gmh",
+      "forms": [
+        "wolt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wâ|gmh",
+      "word": "wâ",
+      "lang": "gmh",
+      "forms": [
+        "wâ"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wê|gmh",
+      "word": "wê",
+      "lang": "gmh",
+      "forms": [
+        "wê"
+      ],
+      "count": 1
+    },
+    {
+      "key": "a|la",
+      "word": "a",
+      "lang": "la",
+      "forms": [
+        "a"
+      ],
+      "count": 1
+    },
+    {
+      "key": "abbas|la",
+      "word": "abbas",
+      "lang": "la",
+      "forms": [
+        "abbas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "absens|la",
+      "word": "absens",
+      "lang": "la",
+      "forms": [
+        "absens"
+      ],
+      "count": 1
+    },
+    {
+      "key": "abstulisti|la",
+      "word": "abstulisti",
+      "lang": "la",
+      "forms": [
+        "abstulisti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "aciem|la",
+      "word": "aciem",
+      "lang": "la",
+      "forms": [
+        "aciem"
+      ],
+      "count": 2
+    },
+    {
+      "key": "acies|la",
+      "word": "acies",
+      "lang": "la",
+      "forms": [
+        "acies"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ad|la",
+      "word": "ad",
+      "lang": "la",
+      "forms": [
+        "ad"
+      ],
+      "count": 3
+    },
+    {
+      "key": "adiungor|la",
+      "word": "adiungor",
+      "lang": "la",
+      "forms": [
+        "adiungor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "affectus|la",
+      "word": "affectus",
+      "lang": "la",
+      "forms": [
+        "affectus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "agatur|la",
+      "word": "agatur",
+      "lang": "la",
+      "forms": [
+        "agatur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "agentibus|la",
+      "word": "agentibus",
+      "lang": "la",
+      "forms": [
+        "agentibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "agitur|la",
+      "word": "agitur",
+      "lang": "la",
+      "forms": [
+        "agitur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ah|la",
+      "word": "ah",
+      "lang": "la",
+      "forms": [
+        "ah"
+      ],
+      "count": 3
+    },
+    {
+      "key": "albus|la",
+      "word": "albus",
+      "lang": "la",
+      "forms": [
+        "albus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "alter|la",
+      "word": "alter",
+      "lang": "la",
+      "forms": [
+        "alter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "altum|la",
+      "word": "altum",
+      "lang": "la",
+      "forms": [
+        "altum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ama|la",
+      "word": "ama",
+      "lang": "la",
+      "forms": [
+        "ama"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amabilis|la",
+      "word": "amabilis",
+      "lang": "la",
+      "forms": [
+        "amabilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amabit|la",
+      "word": "amabit",
+      "lang": "la",
+      "forms": [
+        "amabit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amaritudine|la",
+      "word": "amaritudine",
+      "lang": "la",
+      "forms": [
+        "amaritudine"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amat|la",
+      "word": "amat",
+      "lang": "la",
+      "forms": [
+        "amat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amena|la",
+      "word": "amena",
+      "lang": "la",
+      "forms": [
+        "amena"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amicus|la",
+      "word": "amicus",
+      "lang": "la",
+      "forms": [
+        "amicus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "amor|la",
+      "word": "amor",
+      "lang": "la",
+      "forms": [
+        "amor"
+      ],
+      "count": 6
+    },
+    {
+      "key": "amore|la",
+      "word": "amore",
+      "lang": "la",
+      "forms": [
+        "amore"
+      ],
+      "count": 6
+    },
+    {
+      "key": "amorem|la",
+      "word": "amorem",
+      "lang": "la",
+      "forms": [
+        "amorem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ancilla|la",
+      "word": "ancilla",
+      "lang": "la",
+      "forms": [
+        "ancilla"
+      ],
+      "count": 1
+    },
+    {
+      "key": "angaria|la",
+      "word": "angaria",
+      "lang": "la",
+      "forms": [
+        "angaria"
+      ],
+      "count": 2
+    },
+    {
+      "key": "anima|la",
+      "word": "anima",
+      "lang": "la",
+      "forms": [
+        "anima"
+      ],
+      "count": 1
+    },
+    {
+      "key": "animo|la",
+      "word": "animo",
+      "lang": "la",
+      "forms": [
+        "animo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "animus|la",
+      "word": "animus",
+      "lang": "la",
+      "forms": [
+        "animus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "antiquus|la",
+      "word": "antiquus",
+      "lang": "la",
+      "forms": [
+        "antiquus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "anus|la",
+      "word": "anus",
+      "lang": "la",
+      "forms": [
+        "anus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "aprilis|la",
+      "word": "aprilis",
+      "lang": "la",
+      "forms": [
+        "aprilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ardeo|la",
+      "word": "ardeo",
+      "lang": "la",
+      "forms": [
+        "ardeo"
+      ],
+      "count": 4
+    },
+    {
+      "key": "attamen|la",
+      "word": "attamen",
+      "lang": "la",
+      "forms": [
+        "attamen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "auctoritas|la",
+      "word": "auctoritas",
+      "lang": "la",
+      "forms": [
+        "auctoritas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "audiatur|la",
+      "word": "audiatur",
+      "lang": "la",
+      "forms": [
+        "audiatur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "aue|la",
+      "word": "aue",
+      "lang": "la",
+      "forms": [
+        "ave"
+      ],
+      "count": 4
+    },
+    {
+      "key": "auidus|la",
+      "word": "auidus",
+      "lang": "la",
+      "forms": [
+        "avidus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "auis|la",
+      "word": "auis",
+      "lang": "la",
+      "forms": [
+        "avis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "auium|la",
+      "word": "auium",
+      "lang": "la",
+      "forms": [
+        "avium"
+      ],
+      "count": 1
+    },
+    {
+      "key": "aut|la",
+      "word": "aut",
+      "lang": "la",
+      "forms": [
+        "aut"
+      ],
+      "count": 2
+    },
+    {
+      "key": "auulso|la",
+      "word": "auulso",
+      "lang": "la",
+      "forms": [
+        "avulso"
+      ],
+      "count": 1
+    },
+    {
+      "key": "axe|la",
+      "word": "axe",
+      "lang": "la",
+      "forms": [
+        "axe"
+      ],
+      "count": 1
+    },
+    {
+      "key": "baccho|la",
+      "word": "baccho",
+      "lang": "la",
+      "forms": [
+        "baccho"
+      ],
+      "count": 1
+    },
+    {
+      "key": "beatus|la",
+      "word": "beatus",
+      "lang": "la",
+      "forms": [
+        "beatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "bibant|la",
+      "word": "bibant",
+      "lang": "la",
+      "forms": [
+        "bibant"
+      ],
+      "count": 1
+    },
+    {
+      "key": "bibit|la",
+      "word": "bibit",
+      "lang": "la",
+      "forms": [
+        "bibit"
+      ],
+      "count": 26
+    },
+    {
+      "key": "bibulis|la",
+      "word": "bibulis",
+      "lang": "la",
+      "forms": [
+        "bibulis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "bibunt|la",
+      "word": "bibunt",
+      "lang": "la",
+      "forms": [
+        "bibunt"
+      ],
+      "count": 8
+    },
+    {
+      "key": "blanziflor|la",
+      "word": "blanziflor",
+      "lang": "la",
+      "forms": [
+        "blanziflor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "brauio|la",
+      "word": "brauio",
+      "lang": "la",
+      "forms": [
+        "bravio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "bruma|la",
+      "word": "bruma",
+      "lang": "la",
+      "forms": [
+        "bruma"
+      ],
+      "count": 1
+    },
+    {
+      "key": "brumali|la",
+      "word": "brumali",
+      "lang": "la",
+      "forms": [
+        "brumali"
+      ],
+      "count": 1
+    },
+    {
+      "key": "caluata|la",
+      "word": "caluata",
+      "lang": "la",
+      "forms": [
+        "calvata"
+      ],
+      "count": 1
+    },
+    {
+      "key": "candidior|la",
+      "word": "candidior",
+      "lang": "la",
+      "forms": [
+        "candidior"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cantat|la",
+      "word": "cantat",
+      "lang": "la",
+      "forms": [
+        "cantat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cantico|la",
+      "word": "cantico",
+      "lang": "la",
+      "forms": [
+        "cantico"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cantu|la",
+      "word": "cantu",
+      "lang": "la",
+      "forms": [
+        "cantu"
+      ],
+      "count": 1
+    },
+    {
+      "key": "canus|la",
+      "word": "canus",
+      "lang": "la",
+      "forms": [
+        "canus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "capillata|la",
+      "word": "capillata",
+      "lang": "la",
+      "forms": [
+        "capillata"
+      ],
+      "count": 1
+    },
+    {
+      "key": "capillorum|la",
+      "word": "capillorum",
+      "lang": "la",
+      "forms": [
+        "capillorum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "captiuis|la",
+      "word": "captiuis",
+      "lang": "la",
+      "forms": [
+        "captivis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "captus|la",
+      "word": "captus",
+      "lang": "la",
+      "forms": [
+        "captus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "caret|la",
+      "word": "caret",
+      "lang": "la",
+      "forms": [
+        "caret"
+      ],
+      "count": 1
+    },
+    {
+      "key": "caueat|la",
+      "word": "caueat",
+      "lang": "la",
+      "forms": [
+        "caveat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cedant|la",
+      "word": "cedant",
+      "lang": "la",
+      "forms": [
+        "cedant"
+      ],
+      "count": 1
+    },
+    {
+      "key": "celebratur|la",
+      "word": "celebratur",
+      "lang": "la",
+      "forms": [
+        "celebratur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cellula|la",
+      "word": "cellula",
+      "lang": "la",
+      "forms": [
+        "cellula"
+      ],
+      "count": 1
+    },
+    {
+      "key": "centum|la",
+      "word": "centum",
+      "lang": "la",
+      "forms": [
+        "centum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "certatim|la",
+      "word": "certatim",
+      "lang": "la",
+      "forms": [
+        "certatim"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cetera|la",
+      "word": "cetera",
+      "lang": "la",
+      "forms": [
+        "cetera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cetus|la",
+      "word": "cetus",
+      "lang": "la",
+      "forms": [
+        "cetus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "chorus|la",
+      "word": "chorus",
+      "lang": "la",
+      "forms": [
+        "chorus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "christianis|la",
+      "word": "christianis",
+      "lang": "la",
+      "forms": [
+        "christianis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cignus|la",
+      "word": "cignus",
+      "lang": "la",
+      "forms": [
+        "cignus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cinis|la",
+      "word": "cinis",
+      "lang": "la",
+      "forms": [
+        "cinis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "circa|la",
+      "word": "circa",
+      "lang": "la",
+      "forms": [
+        "circa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "clamabit|la",
+      "word": "clamabit",
+      "lang": "la",
+      "forms": [
+        "clamabit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "clara|la",
+      "word": "clara",
+      "lang": "la",
+      "forms": [
+        "clara"
+      ],
+      "count": 1
+    },
+    {
+      "key": "clauis|la",
+      "word": "clauis",
+      "lang": "la",
+      "forms": [
+        "clavis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "clerus|la",
+      "word": "clerus",
+      "lang": "la",
+      "forms": [
+        "clerus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "colloquia|la",
+      "word": "colloquia",
+      "lang": "la",
+      "forms": [
+        "colloquia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "collum|la",
+      "word": "collum",
+      "lang": "la",
+      "forms": [
+        "collum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "comparor|la",
+      "word": "comparor",
+      "lang": "la",
+      "forms": [
+        "comparor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "conantur|la",
+      "word": "conantur",
+      "lang": "la",
+      "forms": [
+        "conantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "confortat|la",
+      "word": "confortat",
+      "lang": "la",
+      "forms": [
+        "confortat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "confundantur|la",
+      "word": "confundantur",
+      "lang": "la",
+      "forms": [
+        "confundantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "congaudete|la",
+      "word": "congaudete",
+      "lang": "la",
+      "forms": [
+        "congaudete"
+      ],
+      "count": 1
+    },
+    {
+      "key": "coniunctio|la",
+      "word": "coniunctio",
+      "lang": "la",
+      "forms": [
+        "coniunctio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "coniungantur|la",
+      "word": "coniungantur",
+      "lang": "la",
+      "forms": [
+        "coniungantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "consilium|la",
+      "word": "consilium",
+      "lang": "la",
+      "forms": [
+        "consilium"
+      ],
+      "count": 1
+    },
+    {
+      "key": "constans|la",
+      "word": "constans",
+      "lang": "la",
+      "forms": [
+        "constans"
+      ],
+      "count": 1
+    },
+    {
+      "key": "consulite|la",
+      "word": "consulite",
+      "lang": "la",
+      "forms": [
+        "consulite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "contraria|la",
+      "word": "contraria",
+      "lang": "la",
+      "forms": [
+        "contraria"
+      ],
+      "count": 4
+    },
+    {
+      "key": "corde|la",
+      "word": "corde",
+      "lang": "la",
+      "forms": [
+        "corde"
+      ],
+      "count": 4
+    },
+    {
+      "key": "cordibus|la",
+      "word": "cordibus",
+      "lang": "la",
+      "forms": [
+        "cordibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cordis|la",
+      "word": "cordis",
+      "lang": "la",
+      "forms": [
+        "cordis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "coronatus|la",
+      "word": "coronatus",
+      "lang": "la",
+      "forms": [
+        "coronatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "corrui|la",
+      "word": "corrui",
+      "lang": "la",
+      "forms": [
+        "corrui"
+      ],
+      "count": 1
+    },
+    {
+      "key": "crepuit|la",
+      "word": "crepuit",
+      "lang": "la",
+      "forms": [
+        "crepuit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "crescis|la",
+      "word": "crescis",
+      "lang": "la",
+      "forms": [
+        "crescis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "cucaniensis|la",
+      "word": "cucaniensis",
+      "lang": "la",
+      "forms": [
+        "cucaniensis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cui|la",
+      "word": "cui",
+      "lang": "la",
+      "forms": [
+        "cui"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cum|la",
+      "word": "cum",
+      "lang": "la",
+      "forms": [
+        "cum"
+      ],
+      "count": 7
+    },
+    {
+      "key": "cunctis|la",
+      "word": "cunctis",
+      "lang": "la",
+      "forms": [
+        "cunctis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cupidinis|la",
+      "word": "cupidinis",
+      "lang": "la",
+      "forms": [
+        "cupidinis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "curam|la",
+      "word": "curam",
+      "lang": "la",
+      "forms": [
+        "curam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "curamus|la",
+      "word": "curamus",
+      "lang": "la",
+      "forms": [
+        "curamus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "curat|la",
+      "word": "curat",
+      "lang": "la",
+      "forms": [
+        "curat"
+      ],
+      "count": 2
+    },
+    {
+      "key": "curramus|la",
+      "word": "curramus",
+      "lang": "la",
+      "forms": [
+        "curramus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cutis|la",
+      "word": "cutis",
+      "lang": "la",
+      "forms": [
+        "cutis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cypridis|la",
+      "word": "cypridis",
+      "lang": "la",
+      "forms": [
+        "cypridis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cytharizat|la",
+      "word": "cytharizat",
+      "lang": "la",
+      "forms": [
+        "cytharizat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dapifer|la",
+      "word": "dapifer",
+      "lang": "la",
+      "forms": [
+        "dapifer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dat|la",
+      "word": "dat",
+      "lang": "la",
+      "forms": [
+        "dat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "de|la",
+      "word": "de",
+      "lang": "la",
+      "forms": [
+        "de"
+      ],
+      "count": 4
+    },
+    {
+      "key": "decanus|la",
+      "word": "decanus",
+      "lang": "la",
+      "forms": [
+        "decanus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "decies|la",
+      "word": "decies",
+      "lang": "la",
+      "forms": [
+        "decies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "decii|la",
+      "word": "decii",
+      "lang": "la",
+      "forms": [
+        "decii"
+      ],
+      "count": 1
+    },
+    {
+      "key": "decrescis|la",
+      "word": "decrescis",
+      "lang": "la",
+      "forms": [
+        "decrescis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "decrescit|la",
+      "word": "decrescit",
+      "lang": "la",
+      "forms": [
+        "decrescit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "decus|la",
+      "word": "decus",
+      "lang": "la",
+      "forms": [
+        "decus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "defectus|la",
+      "word": "defectus",
+      "lang": "la",
+      "forms": [
+        "defectus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "defunctis|la",
+      "word": "defunctis",
+      "lang": "la",
+      "forms": [
+        "defunctis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dentes|la",
+      "word": "dentes",
+      "lang": "la",
+      "forms": [
+        "dentes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "denudantur|la",
+      "word": "denudantur",
+      "lang": "la",
+      "forms": [
+        "denudantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "denudatus|la",
+      "word": "denudatus",
+      "lang": "la",
+      "forms": [
+        "denudatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "deportat|la",
+      "word": "deportat",
+      "lang": "la",
+      "forms": [
+        "deportat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "descendo|la",
+      "word": "descendo",
+      "lang": "la",
+      "forms": [
+        "descendo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "detestabilis|la",
+      "word": "detestabilis",
+      "lang": "la",
+      "forms": [
+        "detestabilis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "deus|la",
+      "word": "deus",
+      "lang": "la",
+      "forms": [
+        "deus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "dextera|la",
+      "word": "dextera",
+      "lang": "la",
+      "forms": [
+        "dextera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dicite|la",
+      "word": "dicite",
+      "lang": "la",
+      "forms": [
+        "dicite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dies|la",
+      "word": "dies",
+      "lang": "la",
+      "forms": [
+        "dies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dii|la",
+      "word": "dii",
+      "lang": "la",
+      "forms": [
+        "dii"
+      ],
+      "count": 1
+    },
+    {
+      "key": "diligenda|la",
+      "word": "diligenda",
+      "lang": "la",
+      "forms": [
+        "diligenda"
+      ],
+      "count": 1
+    },
+    {
+      "key": "discordantibus|la",
+      "word": "discordantibus",
+      "lang": "la",
+      "forms": [
+        "discordantibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dispersis|la",
+      "word": "dispersis",
+      "lang": "la",
+      "forms": [
+        "dispersis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dissolubilis|la",
+      "word": "dissolubilis",
+      "lang": "la",
+      "forms": [
+        "dissolubilis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "dissoluit|la",
+      "word": "dissoluit",
+      "lang": "la",
+      "forms": [
+        "dissolvit"
+      ],
+      "count": 2
+    },
+    {
+      "key": "domicella|la",
+      "word": "domicella",
+      "lang": "la",
+      "forms": [
+        "domicella"
+      ],
+      "count": 1
+    },
+    {
+      "key": "donat|la",
+      "word": "donat",
+      "lang": "la",
+      "forms": [
+        "donat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dorsum|la",
+      "word": "dorsum",
+      "lang": "la",
+      "forms": [
+        "dorsum"
+      ],
+      "count": 2
+    },
+    {
+      "key": "dubia|la",
+      "word": "dubia",
+      "lang": "la",
+      "forms": [
+        "dubia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulce|la",
+      "word": "dulce",
+      "lang": "la",
+      "forms": [
+        "dulce"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulcedinis|la",
+      "word": "dulcedinis",
+      "lang": "la",
+      "forms": [
+        "dulcedinis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulciorque|la",
+      "word": "dulciorque",
+      "lang": "la",
+      "forms": [
+        "dulciorque"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulcis|la",
+      "word": "dulcis",
+      "lang": "la",
+      "forms": [
+        "dulcis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulcisono|la",
+      "word": "dulcisono",
+      "lang": "la",
+      "forms": [
+        "dulcisono"
+      ],
+      "count": 1
+    },
+    {
+      "key": "dulcissime|la",
+      "word": "dulcissime",
+      "lang": "la",
+      "forms": [
+        "dulcissime"
+      ],
+      "count": 1
+    },
+    {
+      "key": "duodecies|la",
+      "word": "duodecies",
+      "lang": "la",
+      "forms": [
+        "duodecies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "durant|la",
+      "word": "durant",
+      "lang": "la",
+      "forms": [
+        "durant"
+      ],
+      "count": 1
+    },
+    {
+      "key": "e|la",
+      "word": "e",
+      "lang": "la",
+      "forms": [
+        "e"
+      ],
+      "count": 1
+    },
+    {
+      "key": "eam|la",
+      "word": "eam",
+      "lang": "la",
+      "forms": [
+        "eam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ecce|la",
+      "word": "ecce",
+      "lang": "la",
+      "forms": [
+        "ecce"
+      ],
+      "count": 1
+    },
+    {
+      "key": "egentes|la",
+      "word": "egentes",
+      "lang": "la",
+      "forms": [
+        "egentes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "egestatem|la",
+      "word": "egestatem",
+      "lang": "la",
+      "forms": [
+        "egestatem"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ego|la",
+      "word": "ego",
+      "lang": "la",
+      "forms": [
+        "ego"
+      ],
+      "count": 3
+    },
+    {
+      "key": "egredietur|la",
+      "word": "egredietur",
+      "lang": "la",
+      "forms": [
+        "egredietur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "egrotus|la",
+      "word": "egrotus",
+      "lang": "la",
+      "forms": [
+        "egrotus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "eia|la",
+      "word": "eia",
+      "lang": "la",
+      "forms": [
+        "eia"
+      ],
+      "count": 3
+    },
+    {
+      "key": "eius|la",
+      "word": "eius",
+      "lang": "la",
+      "forms": [
+        "eius"
+      ],
+      "count": 2
+    },
+    {
+      "key": "elatus|la",
+      "word": "elatus",
+      "lang": "la",
+      "forms": [
+        "elatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "elementi|la",
+      "word": "elementi",
+      "lang": "la",
+      "forms": [
+        "elementi"
+      ],
+      "count": 1
+    },
+    {
+      "key": "eligo|la",
+      "word": "eligo",
+      "lang": "la",
+      "forms": [
+        "eligo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "enim|la",
+      "word": "enim",
+      "lang": "la",
+      "forms": [
+        "enim"
+      ],
+      "count": 2
+    },
+    {
+      "key": "eodem|la",
+      "word": "eodem",
+      "lang": "la",
+      "forms": [
+        "eodem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "equitauit|la",
+      "word": "equitauit",
+      "lang": "la",
+      "forms": [
+        "equitavit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "erimus|la",
+      "word": "erimus",
+      "lang": "la",
+      "forms": [
+        "erimus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "eris|la",
+      "word": "eris",
+      "lang": "la",
+      "forms": [
+        "aeris"
+      ],
+      "count": 1
+    },
+    {
+      "key": "esse|la",
+      "word": "esse",
+      "lang": "la",
+      "forms": [
+        "esse"
+      ],
+      "count": 1
+    },
+    {
+      "key": "est|la",
+      "word": "est",
+      "lang": "la",
+      "forms": [
+        "est"
+      ],
+      "count": 19
+    },
+    {
+      "key": "estas|la",
+      "word": "estas",
+      "lang": "la",
+      "forms": [
+        "estas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "estatis|la",
+      "word": "estatis",
+      "lang": "la",
+      "forms": [
+        "estatis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "estuans|la",
+      "word": "estuans",
+      "lang": "la",
+      "forms": [
+        "estuans"
+      ],
+      "count": 1
+    },
+    {
+      "key": "et|la",
+      "word": "et",
+      "lang": "la",
+      "forms": [
+        "et"
+      ],
+      "count": 45
+    },
+    {
+      "key": "ex|la",
+      "word": "ex",
+      "lang": "la",
+      "forms": [
+        "ex"
+      ],
+      "count": 3
+    },
+    {
+      "key": "exaltatus|la",
+      "word": "exaltatus",
+      "lang": "la",
+      "forms": [
+        "exaltatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "exul|la",
+      "word": "exul",
+      "lang": "la",
+      "forms": [
+        "exul"
+      ],
+      "count": 1
+    },
+    {
+      "key": "facias|la",
+      "word": "facias",
+      "lang": "la",
+      "forms": [
+        "facias"
+      ],
+      "count": 1
+    },
+    {
+      "key": "facie|la",
+      "word": "facie",
+      "lang": "la",
+      "forms": [
+        "facie"
+      ],
+      "count": 1
+    },
+    {
+      "key": "faciem|la",
+      "word": "faciem",
+      "lang": "la",
+      "forms": [
+        "faciem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "facies|la",
+      "word": "facies",
+      "lang": "la",
+      "forms": [
+        "facies"
+      ],
+      "count": 3
+    },
+    {
+      "key": "factus|la",
+      "word": "factus",
+      "lang": "la",
+      "forms": [
+        "factus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fauis|la",
+      "word": "fauis",
+      "lang": "la",
+      "forms": [
+        "favis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fecisti|la",
+      "word": "fecisti",
+      "lang": "la",
+      "forms": [
+        "fecisti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "felix|la",
+      "word": "felix",
+      "lang": "la",
+      "forms": [
+        "felix"
+      ],
+      "count": 2
+    },
+    {
+      "key": "fero|la",
+      "word": "fero",
+      "lang": "la",
+      "forms": [
+        "fero"
+      ],
+      "count": 2
+    },
+    {
+      "key": "feror|la",
+      "word": "feror",
+      "lang": "la",
+      "forms": [
+        "feror"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fertur|la",
+      "word": "fertur",
+      "lang": "la",
+      "forms": [
+        "fertur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fidelibus|la",
+      "word": "fidelibus",
+      "lang": "la",
+      "forms": [
+        "fidelibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fideliter|la",
+      "word": "fideliter",
+      "lang": "la",
+      "forms": [
+        "fideliter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fidem|la",
+      "word": "fidem",
+      "lang": "la",
+      "forms": [
+        "fidem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fides|la",
+      "word": "fides",
+      "lang": "la",
+      "forms": [
+        "fides"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fierem|la",
+      "word": "fierem",
+      "lang": "la",
+      "forms": [
+        "fierem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fit|la",
+      "word": "fit",
+      "lang": "la",
+      "forms": [
+        "fit"
+      ],
+      "count": 2
+    },
+    {
+      "key": "flora|la",
+      "word": "flora",
+      "lang": "la",
+      "forms": [
+        "flora"
+      ],
+      "count": 1
+    },
+    {
+      "key": "flore|la",
+      "word": "flore",
+      "lang": "la",
+      "forms": [
+        "flore"
+      ],
+      "count": 4
+    },
+    {
+      "key": "floreo|la",
+      "word": "floreo",
+      "lang": "la",
+      "forms": [
+        "floreo"
+      ],
+      "count": 4
+    },
+    {
+      "key": "floret|la",
+      "word": "floret",
+      "lang": "la",
+      "forms": [
+        "floret"
+      ],
+      "count": 3
+    },
+    {
+      "key": "floribus|la",
+      "word": "floribus",
+      "lang": "la",
+      "forms": [
+        "floribus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "florui|la",
+      "word": "florui",
+      "lang": "la",
+      "forms": [
+        "florui"
+      ],
+      "count": 1
+    },
+    {
+      "key": "floruit|la",
+      "word": "floruit",
+      "lang": "la",
+      "forms": [
+        "floruit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fluctuant|la",
+      "word": "fluctuant",
+      "lang": "la",
+      "forms": [
+        "fluctuant"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fluuio|la",
+      "word": "fluuio",
+      "lang": "la",
+      "forms": [
+        "fluvio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "foliis|la",
+      "word": "foliis",
+      "lang": "la",
+      "forms": [
+        "foliis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "folio|la",
+      "word": "folio",
+      "lang": "la",
+      "forms": [
+        "folio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "formosior|la",
+      "word": "formosior",
+      "lang": "la",
+      "forms": [
+        "formosior"
+      ],
+      "count": 1
+    },
+    {
+      "key": "formosissima|la",
+      "word": "formosissima",
+      "lang": "la",
+      "forms": [
+        "formosissima"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fortem|la",
+      "word": "fortem",
+      "lang": "la",
+      "forms": [
+        "fortem"
+      ],
+      "count": 2
+    },
+    {
+      "key": "fortiter|la",
+      "word": "fortiter",
+      "lang": "la",
+      "forms": [
+        "fortiter"
+      ],
+      "count": 4
+    },
+    {
+      "key": "fortuna|la",
+      "word": "fortuna",
+      "lang": "la",
+      "forms": [
+        "fortuna"
+      ],
+      "count": 2
+    },
+    {
+      "key": "fortune|la",
+      "word": "fortune",
+      "lang": "la",
+      "forms": [
+        "fortune"
+      ],
+      "count": 3
+    },
+    {
+      "key": "frater|la",
+      "word": "frater",
+      "lang": "la",
+      "forms": [
+        "frater"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fratribus|la",
+      "word": "fratribus",
+      "lang": "la",
+      "forms": [
+        "fratribus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "frendentes|la",
+      "word": "frendentes",
+      "lang": "la",
+      "forms": [
+        "frendentes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fronte|la",
+      "word": "fronte",
+      "lang": "la",
+      "forms": [
+        "fronte"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fugatur|la",
+      "word": "fugatur",
+      "lang": "la",
+      "forms": [
+        "fugatur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fugit|la",
+      "word": "fugit",
+      "lang": "la",
+      "forms": [
+        "fugit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fulguris|la",
+      "word": "fulguris",
+      "lang": "la",
+      "forms": [
+        "fulguris"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fundamenti|la",
+      "word": "fundamenti",
+      "lang": "la",
+      "forms": [
+        "fundamenti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "fusus|la",
+      "word": "fusus",
+      "lang": "la",
+      "forms": [
+        "fusus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "garcifer|la",
+      "word": "garcifer",
+      "lang": "la",
+      "forms": [
+        "garcifer"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gaudere|la",
+      "word": "gaudere",
+      "lang": "la",
+      "forms": [
+        "gaudere"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gaudia|la",
+      "word": "gaudia",
+      "lang": "la",
+      "forms": [
+        "gaudia"
+      ],
+      "count": 3
+    },
+    {
+      "key": "gaudio|la",
+      "word": "gaudio",
+      "lang": "la",
+      "forms": [
+        "gaudio"
+      ],
+      "count": 2
+    },
+    {
+      "key": "gemma|la",
+      "word": "gemma",
+      "lang": "la",
+      "forms": [
+        "gemma"
+      ],
+      "count": 1
+    },
+    {
+      "key": "generosa|la",
+      "word": "generosa",
+      "lang": "la",
+      "forms": [
+        "generosa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gentes|la",
+      "word": "gentes",
+      "lang": "la",
+      "forms": [
+        "gentes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gero|la",
+      "word": "gero",
+      "lang": "la",
+      "forms": [
+        "gero"
+      ],
+      "count": 1
+    },
+    {
+      "key": "girat|la",
+      "word": "girat",
+      "lang": "la",
+      "forms": [
+        "girat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "glaciem|la",
+      "word": "glaciem",
+      "lang": "la",
+      "forms": [
+        "glaciem"
+      ],
+      "count": 2
+    },
+    {
+      "key": "glacies|la",
+      "word": "glacies",
+      "lang": "la",
+      "forms": [
+        "glacies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gloria|la",
+      "word": "gloria",
+      "lang": "la",
+      "forms": [
+        "gloria"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gloriantes|la",
+      "word": "gloriantes",
+      "lang": "la",
+      "forms": [
+        "gloriantes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gloriantur|la",
+      "word": "gloriantur",
+      "lang": "la",
+      "forms": [
+        "gloriantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "glorior|la",
+      "word": "glorior",
+      "lang": "la",
+      "forms": [
+        "glorior"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gloriosa|la",
+      "word": "gloriosa",
+      "lang": "la",
+      "forms": [
+        "gloriosa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gradior|la",
+      "word": "gradior",
+      "lang": "la",
+      "forms": [
+        "gradior"
+      ],
+      "count": 1
+    },
+    {
+      "key": "grando|la",
+      "word": "grando",
+      "lang": "la",
+      "forms": [
+        "grando"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gratum|la",
+      "word": "gratum",
+      "lang": "la",
+      "forms": [
+        "gratum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "grauis|la",
+      "word": "grauis",
+      "lang": "la",
+      "forms": [
+        "gravis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "grauitas|la",
+      "word": "grauitas",
+      "lang": "la",
+      "forms": [
+        "gravitas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "gremio|la",
+      "word": "gremio",
+      "lang": "la",
+      "forms": [
+        "gremio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ha|la",
+      "word": "ha",
+      "lang": "la",
+      "forms": [
+        "ha"
+      ],
+      "count": 2
+    },
+    {
+      "key": "habet|la",
+      "word": "habet",
+      "lang": "la",
+      "forms": [
+        "habet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "habitat|la",
+      "word": "habitat",
+      "lang": "la",
+      "forms": [
+        "habitat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hac|la",
+      "word": "hac",
+      "lang": "la",
+      "forms": [
+        "hac"
+      ],
+      "count": 3
+    },
+    {
+      "key": "hec|la",
+      "word": "hec",
+      "lang": "la",
+      "forms": [
+        "hec"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hecubam|la",
+      "word": "hecubam",
+      "lang": "la",
+      "forms": [
+        "hecubam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "helena|la",
+      "word": "helena",
+      "lang": "la",
+      "forms": [
+        "helena"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hera|la",
+      "word": "hera",
+      "lang": "la",
+      "forms": [
+        "hera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "herilis|la",
+      "word": "herilis",
+      "lang": "la",
+      "forms": [
+        "herilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "herus|la",
+      "word": "herus",
+      "lang": "la",
+      "forms": [
+        "herus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hiemalis|la",
+      "word": "hiemalis",
+      "lang": "la",
+      "forms": [
+        "hiemalis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hinc|la",
+      "word": "hinc",
+      "lang": "la",
+      "forms": [
+        "hinc"
+      ],
+      "count": 1
+    },
+    {
+      "key": "his|la",
+      "word": "his",
+      "lang": "la",
+      "forms": [
+        "his"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hoc|la",
+      "word": "hoc",
+      "lang": "la",
+      "forms": [
+        "hoc"
+      ],
+      "count": 2
+    },
+    {
+      "key": "hora|la",
+      "word": "hora",
+      "lang": "la",
+      "forms": [
+        "hora"
+      ],
+      "count": 2
+    },
+    {
+      "key": "humus|la",
+      "word": "humus",
+      "lang": "la",
+      "forms": [
+        "humus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hyemis|la",
+      "word": "hyemis",
+      "lang": "la",
+      "forms": [
+        "hyemis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hyrca|la",
+      "word": "hyrca",
+      "lang": "la",
+      "forms": [
+        "hyrca"
+      ],
+      "count": 1
+    },
+    {
+      "key": "hyrce|la",
+      "word": "hyrce",
+      "lang": "la",
+      "forms": [
+        "hyrce"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iaceo|la",
+      "word": "iaceo",
+      "lang": "la",
+      "forms": [
+        "iaceo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iam|la",
+      "word": "iam",
+      "lang": "la",
+      "forms": [
+        "iam"
+      ],
+      "count": 11
+    },
+    {
+      "key": "iamiam|la",
+      "word": "iamiam",
+      "lang": "la",
+      "forms": [
+        "iamiam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ibi|la",
+      "word": "ibi",
+      "lang": "la",
+      "forms": [
+        "ibi"
+      ],
+      "count": 3
+    },
+    {
+      "key": "ignauis|la",
+      "word": "ignauis",
+      "lang": "la",
+      "forms": [
+        "ignavis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ignotus|la",
+      "word": "ignotus",
+      "lang": "la",
+      "forms": [
+        "ignotus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "illa|la",
+      "word": "illa",
+      "lang": "la",
+      "forms": [
+        "illa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ille|la",
+      "word": "ille",
+      "lang": "la",
+      "forms": [
+        "ille"
+      ],
+      "count": 2
+    },
+    {
+      "key": "illi|la",
+      "word": "illi",
+      "lang": "la",
+      "forms": [
+        "illi"
+      ],
+      "count": 1
+    },
+    {
+      "key": "immanis|la",
+      "word": "immanis",
+      "lang": "la",
+      "forms": [
+        "immanis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "immemor|la",
+      "word": "immemor",
+      "lang": "la",
+      "forms": [
+        "immemor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "immoderate|la",
+      "word": "immoderate",
+      "lang": "la",
+      "forms": [
+        "immoderate"
+      ],
+      "count": 1
+    },
+    {
+      "key": "imperat|la",
+      "word": "imperat",
+      "lang": "la",
+      "forms": [
+        "imperat"
+      ],
+      "count": 2
+    },
+    {
+      "key": "implicor|la",
+      "word": "implicor",
+      "lang": "la",
+      "forms": [
+        "implicor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "in|la",
+      "word": "in",
+      "lang": "la",
+      "forms": [
+        "in"
+      ],
+      "count": 27
+    },
+    {
+      "key": "inanis|la",
+      "word": "inanis",
+      "lang": "la",
+      "forms": [
+        "inanis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "indiscrete|la",
+      "word": "indiscrete",
+      "lang": "la",
+      "forms": [
+        "indiscrete"
+      ],
+      "count": 1
+    },
+    {
+      "key": "induuntur|la",
+      "word": "induuntur",
+      "lang": "la",
+      "forms": [
+        "induuntur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ineffabilis|la",
+      "word": "ineffabilis",
+      "lang": "la",
+      "forms": [
+        "ineffabilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "insudamus|la",
+      "word": "insudamus",
+      "lang": "la",
+      "forms": [
+        "insudamus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "interius|la",
+      "word": "interius",
+      "lang": "la",
+      "forms": [
+        "interius"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iocundis|la",
+      "word": "iocundis",
+      "lang": "la",
+      "forms": [
+        "iocundis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iocundum|la",
+      "word": "iocundum",
+      "lang": "la",
+      "forms": [
+        "iocundum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iocus|la",
+      "word": "iocus",
+      "lang": "la",
+      "forms": [
+        "iocus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ira|la",
+      "word": "ira",
+      "lang": "la",
+      "forms": [
+        "ira"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ista|la",
+      "word": "ista",
+      "lang": "la",
+      "forms": [
+        "ista"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iter|la",
+      "word": "iter",
+      "lang": "la",
+      "forms": [
+        "iter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iubet|la",
+      "word": "iubet",
+      "lang": "la",
+      "forms": [
+        "iubet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iugo|la",
+      "word": "iugo",
+      "lang": "la",
+      "forms": [
+        "iugo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iugum|la",
+      "word": "iugum",
+      "lang": "la",
+      "forms": [
+        "iugum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iussu|la",
+      "word": "iussu",
+      "lang": "la",
+      "forms": [
+        "jussu"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iustis|la",
+      "word": "iustis",
+      "lang": "la",
+      "forms": [
+        "iustis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iuuencule|la",
+      "word": "iuuencule",
+      "lang": "la",
+      "forms": [
+        "iuvencule"
+      ],
+      "count": 1
+    },
+    {
+      "key": "iuuenes|la",
+      "word": "iuuenes",
+      "lang": "la",
+      "forms": [
+        "iuvenes"
+      ],
+      "count": 2
+    },
+    {
+      "key": "iuuentutis|la",
+      "word": "iuuentutis",
+      "lang": "la",
+      "forms": [
+        "iuventutis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "labenti|la",
+      "word": "labenti",
+      "lang": "la",
+      "forms": [
+        "labenti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "labiis|la",
+      "word": "labiis",
+      "lang": "la",
+      "forms": [
+        "labiis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "labor|la",
+      "word": "labor",
+      "lang": "la",
+      "forms": [
+        "labor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lacertis|la",
+      "word": "lacertis",
+      "lang": "la",
+      "forms": [
+        "lacertis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lasciuiens|la",
+      "word": "lasciuiens",
+      "lang": "la",
+      "forms": [
+        "lasciviens"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lasciuit|la",
+      "word": "lasciuit",
+      "lang": "la",
+      "forms": [
+        "lascivit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lasciuus|la",
+      "word": "lasciuus",
+      "lang": "la",
+      "forms": [
+        "lascivus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lata|la",
+      "word": "lata",
+      "lang": "la",
+      "forms": [
+        "lata"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ledunt|la",
+      "word": "ledunt",
+      "lang": "la",
+      "forms": [
+        "ledunt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lege|la",
+      "word": "lege",
+      "lang": "la",
+      "forms": [
+        "lege"
+      ],
+      "count": 1
+    },
+    {
+      "key": "legimus|la",
+      "word": "legimus",
+      "lang": "la",
+      "forms": [
+        "legimus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "legitur|la",
+      "word": "legitur",
+      "lang": "la",
+      "forms": [
+        "legitur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "leta|la",
+      "word": "leta",
+      "lang": "la",
+      "forms": [
+        "leta"
+      ],
+      "count": 2
+    },
+    {
+      "key": "letantes|la",
+      "word": "letantes",
+      "lang": "la",
+      "forms": [
+        "letantes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "letantur|la",
+      "word": "letantur",
+      "lang": "la",
+      "forms": [
+        "letantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "libertini|la",
+      "word": "libertini",
+      "lang": "la",
+      "forms": [
+        "libertini"
+      ],
+      "count": 1
+    },
+    {
+      "key": "libidine|la",
+      "word": "libidine",
+      "lang": "la",
+      "forms": [
+        "libidine"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lilio|la",
+      "word": "lilio",
+      "lang": "la",
+      "forms": [
+        "lilio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "liquescit|la",
+      "word": "liquescit",
+      "lang": "la",
+      "forms": [
+        "liquescit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "loquar|la",
+      "word": "loquar",
+      "lang": "la",
+      "forms": [
+        "loquar"
+      ],
+      "count": 1
+    },
+    {
+      "key": "loquor|la",
+      "word": "loquor",
+      "lang": "la",
+      "forms": [
+        "loquor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lucem|la",
+      "word": "lucem",
+      "lang": "la",
+      "forms": [
+        "lucem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "lucent|la",
+      "word": "lucent",
+      "lang": "la",
+      "forms": [
+        "lucent"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ludicrum|la",
+      "word": "ludicrum",
+      "lang": "la",
+      "forms": [
+        "ludicrum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ludite|la",
+      "word": "ludite",
+      "lang": "la",
+      "forms": [
+        "ludite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ludo|la",
+      "word": "ludo",
+      "lang": "la",
+      "forms": [
+        "ludo"
+      ],
+      "count": 3
+    },
+    {
+      "key": "ludum|la",
+      "word": "ludum",
+      "lang": "la",
+      "forms": [
+        "ludum"
+      ],
+      "count": 3
+    },
+    {
+      "key": "ludunt|la",
+      "word": "ludunt",
+      "lang": "la",
+      "forms": [
+        "ludunt"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ludus|la",
+      "word": "ludus",
+      "lang": "la",
+      "forms": [
+        "ludus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "luminar|la",
+      "word": "luminar",
+      "lang": "la",
+      "forms": [
+        "luminar"
+      ],
+      "count": 1
+    },
+    {
+      "key": "luna|la",
+      "word": "luna",
+      "lang": "la",
+      "forms": [
+        "luna"
+      ],
+      "count": 2
+    },
+    {
+      "key": "magis|la",
+      "word": "magis",
+      "lang": "la",
+      "forms": [
+        "magis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "magus|la",
+      "word": "magus",
+      "lang": "la",
+      "forms": [
+        "magus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "malus|la",
+      "word": "malus",
+      "lang": "la",
+      "forms": [
+        "malus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "mane|la",
+      "word": "mane",
+      "lang": "la",
+      "forms": [
+        "mane"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mater|la",
+      "word": "mater",
+      "lang": "la",
+      "forms": [
+        "mater"
+      ],
+      "count": 1
+    },
+    {
+      "key": "materia|la",
+      "word": "materia",
+      "lang": "la",
+      "forms": [
+        "materia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "me|la",
+      "word": "me",
+      "lang": "la",
+      "forms": [
+        "me"
+      ],
+      "count": 12
+    },
+    {
+      "key": "mea|la",
+      "word": "mea",
+      "lang": "la",
+      "forms": [
+        "mea"
+      ],
+      "count": 4
+    },
+    {
+      "key": "meam|la",
+      "word": "meam",
+      "lang": "la",
+      "forms": [
+        "meam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mecum|la",
+      "word": "mecum",
+      "lang": "la",
+      "forms": [
+        "mecum"
+      ],
+      "count": 2
+    },
+    {
+      "key": "medio|la",
+      "word": "medio",
+      "lang": "la",
+      "forms": [
+        "medio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mee|la",
+      "word": "mee",
+      "lang": "la",
+      "forms": [
+        "mee"
+      ],
+      "count": 1
+    },
+    {
+      "key": "melle|la",
+      "word": "melle",
+      "lang": "la",
+      "forms": [
+        "melle"
+      ],
+      "count": 1
+    },
+    {
+      "key": "membris|la",
+      "word": "membris",
+      "lang": "la",
+      "forms": [
+        "membris"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mens|la",
+      "word": "mens",
+      "lang": "la",
+      "forms": [
+        "mens"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mente|la",
+      "word": "mente",
+      "lang": "la",
+      "forms": [
+        "mente"
+      ],
+      "count": 4
+    },
+    {
+      "key": "menti|la",
+      "word": "menti",
+      "lang": "la",
+      "forms": [
+        "menti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mentis|la",
+      "word": "mentis",
+      "lang": "la",
+      "forms": [
+        "mentis"
+      ],
+      "count": 3
+    },
+    {
+      "key": "merito|la",
+      "word": "merito",
+      "lang": "la",
+      "forms": [
+        "merito"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mesto|la",
+      "word": "mesto",
+      "lang": "la",
+      "forms": [
+        "mesto"
+      ],
+      "count": 1
+    },
+    {
+      "key": "meta|la",
+      "word": "meta",
+      "lang": "la",
+      "forms": [
+        "meta"
+      ],
+      "count": 1
+    },
+    {
+      "key": "meum|la",
+      "word": "meum",
+      "lang": "la",
+      "forms": [
+        "meum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "meus|la",
+      "word": "meus",
+      "lang": "la",
+      "forms": [
+        "meus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "michi|la",
+      "word": "michi",
+      "lang": "la",
+      "forms": [
+        "michi"
+      ],
+      "count": 8
+    },
+    {
+      "key": "mihi|la",
+      "word": "mihi",
+      "lang": "la",
+      "forms": [
+        "mihi"
+      ],
+      "count": 2
+    },
+    {
+      "key": "miles|la",
+      "word": "miles",
+      "lang": "la",
+      "forms": [
+        "miles"
+      ],
+      "count": 1
+    },
+    {
+      "key": "militibus|la",
+      "word": "militibus",
+      "lang": "la",
+      "forms": [
+        "militibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mille|la",
+      "word": "mille",
+      "lang": "la",
+      "forms": [
+        "mille"
+      ],
+      "count": 1
+    },
+    {
+      "key": "millena|la",
+      "word": "millena",
+      "lang": "la",
+      "forms": [
+        "millena"
+      ],
+      "count": 1
+    },
+    {
+      "key": "minoratus|la",
+      "word": "minoratus",
+      "lang": "la",
+      "forms": [
+        "minoratus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "miser|la",
+      "word": "miser",
+      "lang": "la",
+      "forms": [
+        "miser"
+      ],
+      "count": 6
+    },
+    {
+      "key": "misera|la",
+      "word": "misera",
+      "lang": "la",
+      "forms": [
+        "misera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "misere|la",
+      "word": "misere",
+      "lang": "la",
+      "forms": [
+        "misere"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mittunt|la",
+      "word": "mittunt",
+      "lang": "la",
+      "forms": [
+        "mittunt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "modo|la",
+      "word": "modo",
+      "lang": "la",
+      "forms": [
+        "modo"
+      ],
+      "count": 4
+    },
+    {
+      "key": "monachis|la",
+      "word": "monachis",
+      "lang": "la",
+      "forms": [
+        "monachis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mora|la",
+      "word": "mora",
+      "lang": "la",
+      "forms": [
+        "mora"
+      ],
+      "count": 2
+    },
+    {
+      "key": "morantur|la",
+      "word": "morantur",
+      "lang": "la",
+      "forms": [
+        "morantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "moraretur|la",
+      "word": "moraretur",
+      "lang": "la",
+      "forms": [
+        "moraretur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "more|la",
+      "word": "more",
+      "lang": "la",
+      "forms": [
+        "more"
+      ],
+      "count": 2
+    },
+    {
+      "key": "mori|la",
+      "word": "mori",
+      "lang": "la",
+      "forms": [
+        "mori"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mortem|la",
+      "word": "mortem",
+      "lang": "la",
+      "forms": [
+        "mortem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mortuus|la",
+      "word": "mortuus",
+      "lang": "la",
+      "forms": [
+        "mortuus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "multa|la",
+      "word": "multa",
+      "lang": "la",
+      "forms": [
+        "multa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "mundi|la",
+      "word": "mundi",
+      "lang": "la",
+      "forms": [
+        "mundi"
+      ],
+      "count": 2
+    },
+    {
+      "key": "mundo|la",
+      "word": "mundo",
+      "lang": "la",
+      "forms": [
+        "mundo"
+      ],
+      "count": 2
+    },
+    {
+      "key": "munera|la",
+      "word": "munera",
+      "lang": "la",
+      "forms": [
+        "munera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nam|la",
+      "word": "nam",
+      "lang": "la",
+      "forms": [
+        "nam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nauigantibus|la",
+      "word": "nauigantibus",
+      "lang": "la",
+      "forms": [
+        "navigantibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nauis|la",
+      "word": "nauis",
+      "lang": "la",
+      "forms": [
+        "navis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nauta|la",
+      "word": "nauta",
+      "lang": "la",
+      "forms": [
+        "nauta"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nazaza|la",
+      "word": "nazaza",
+      "lang": "la",
+      "forms": [
+        "nazaza"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ne|la",
+      "word": "ne",
+      "lang": "la",
+      "forms": [
+        "ne"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nec|la",
+      "word": "nec",
+      "lang": "la",
+      "forms": [
+        "nec"
+      ],
+      "count": 2
+    },
+    {
+      "key": "nectareo|la",
+      "word": "nectareo",
+      "lang": "la",
+      "forms": [
+        "nectareo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "negatio|la",
+      "word": "negatio",
+      "lang": "la",
+      "forms": [
+        "negatio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nemorum|la",
+      "word": "nemorum",
+      "lang": "la",
+      "forms": [
+        "nemorum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nequeo|la",
+      "word": "nequeo",
+      "lang": "la",
+      "forms": [
+        "nequeo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "niger|la",
+      "word": "niger",
+      "lang": "la",
+      "forms": [
+        "niger"
+      ],
+      "count": 4
+    },
+    {
+      "key": "nimis|la",
+      "word": "nimis",
+      "lang": "la",
+      "forms": [
+        "nimis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "niteris|la",
+      "word": "niteris",
+      "lang": "la",
+      "forms": [
+        "niteris"
+      ],
+      "count": 2
+    },
+    {
+      "key": "nix|la",
+      "word": "nix",
+      "lang": "la",
+      "forms": [
+        "nix"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nobilis|la",
+      "word": "nobilis",
+      "lang": "la",
+      "forms": [
+        "nobilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "noctis|la",
+      "word": "noctis",
+      "lang": "la",
+      "forms": [
+        "noctis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "non|la",
+      "word": "non",
+      "lang": "la",
+      "forms": [
+        "non"
+      ],
+      "count": 4
+    },
+    {
+      "key": "nonies|la",
+      "word": "nonies",
+      "lang": "la",
+      "forms": [
+        "nonies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nos|la",
+      "word": "nos",
+      "lang": "la",
+      "forms": [
+        "nos"
+      ],
+      "count": 3
+    },
+    {
+      "key": "nostre|la",
+      "word": "nostre",
+      "lang": "la",
+      "forms": [
+        "nostre"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nota|la",
+      "word": "nota",
+      "lang": "la",
+      "forms": [
+        "nota"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nouitas|la",
+      "word": "nouitas",
+      "lang": "la",
+      "forms": [
+        "novitas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nouo|la",
+      "word": "nouo",
+      "lang": "la",
+      "forms": [
+        "novo"
+      ],
+      "count": 2
+    },
+    {
+      "key": "nouus|la",
+      "word": "nouus",
+      "lang": "la",
+      "forms": [
+        "novus"
+      ],
+      "count": 8
+    },
+    {
+      "key": "nox|la",
+      "word": "nox",
+      "lang": "la",
+      "forms": [
+        "nox"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nudum|la",
+      "word": "nudum",
+      "lang": "la",
+      "forms": [
+        "nudum"
+      ],
+      "count": 2
+    },
+    {
+      "key": "nudus|la",
+      "word": "nudus",
+      "lang": "la",
+      "forms": [
+        "nudus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nullus|la",
+      "word": "nullus",
+      "lang": "la",
+      "forms": [
+        "nullus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nummata|la",
+      "word": "nummata",
+      "lang": "la",
+      "forms": [
+        "nummata"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nummate|la",
+      "word": "nummate",
+      "lang": "la",
+      "forms": [
+        "nummate"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nummus|la",
+      "word": "nummus",
+      "lang": "la",
+      "forms": [
+        "nummus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nunc|la",
+      "word": "nunc",
+      "lang": "la",
+      "forms": [
+        "nunc"
+      ],
+      "count": 10
+    },
+    {
+      "key": "nunquam|la",
+      "word": "nunquam",
+      "lang": "la",
+      "forms": [
+        "nunquam"
+      ],
+      "count": 2
+    },
+    {
+      "key": "o|la",
+      "word": "o",
+      "lang": "la",
+      "forms": [
+        "o"
+      ],
+      "count": 5
+    },
+    {
+      "key": "obdurat|la",
+      "word": "obdurat",
+      "lang": "la",
+      "forms": [
+        "obdurat"
+      ],
+      "count": 2
+    },
+    {
+      "key": "obumbrata|la",
+      "word": "obumbrata",
+      "lang": "la",
+      "forms": [
+        "obumbrata"
+      ],
+      "count": 2
+    },
+    {
+      "key": "occasio|la",
+      "word": "occasio",
+      "lang": "la",
+      "forms": [
+        "occasio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ocellis|la",
+      "word": "ocellis",
+      "lang": "la",
+      "forms": [
+        "ocellis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "octies|la",
+      "word": "octies",
+      "lang": "la",
+      "forms": [
+        "octies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "oculi|la",
+      "word": "oculi",
+      "lang": "la",
+      "forms": [
+        "oculi"
+      ],
+      "count": 1
+    },
+    {
+      "key": "oculorum|la",
+      "word": "oculorum",
+      "lang": "la",
+      "forms": [
+        "oculorum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "odore|la",
+      "word": "odore",
+      "lang": "la",
+      "forms": [
+        "odore"
+      ],
+      "count": 1
+    },
+    {
+      "key": "oh|la",
+      "word": "oh",
+      "lang": "la",
+      "forms": [
+        "oh"
+      ],
+      "count": 12
+    },
+    {
+      "key": "omnes|la",
+      "word": "omnes",
+      "lang": "la",
+      "forms": [
+        "omnes"
+      ],
+      "count": 5
+    },
+    {
+      "key": "omni|la",
+      "word": "omni",
+      "lang": "la",
+      "forms": [
+        "omni"
+      ],
+      "count": 1
+    },
+    {
+      "key": "omnia|la",
+      "word": "omnia",
+      "lang": "la",
+      "forms": [
+        "omnia"
+      ],
+      "count": 4
+    },
+    {
+      "key": "omnibus|la",
+      "word": "omnibus",
+      "lang": "la",
+      "forms": [
+        "omnibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "optatum|la",
+      "word": "optatum",
+      "lang": "la",
+      "forms": [
+        "optatum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "opus|la",
+      "word": "opus",
+      "lang": "la",
+      "forms": [
+        "opus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "os|la",
+      "word": "os",
+      "lang": "la",
+      "forms": [
+        "os"
+      ],
+      "count": 1
+    },
+    {
+      "key": "papa|la",
+      "word": "papa",
+      "lang": "la",
+      "forms": [
+        "papa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "parcite|la",
+      "word": "parcite",
+      "lang": "la",
+      "forms": [
+        "parcite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pares|la",
+      "word": "pares",
+      "lang": "la",
+      "forms": [
+        "pares"
+      ],
+      "count": 1
+    },
+    {
+      "key": "paridis|la",
+      "word": "paridis",
+      "lang": "la",
+      "forms": [
+        "paridis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pariter|la",
+      "word": "pariter",
+      "lang": "la",
+      "forms": [
+        "pariter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "parum|la",
+      "word": "parum",
+      "lang": "la",
+      "forms": [
+        "parum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "patiens|la",
+      "word": "patiens",
+      "lang": "la",
+      "forms": [
+        "patiens"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pauper|la",
+      "word": "pauper",
+      "lang": "la",
+      "forms": [
+        "pauper"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pectora|la",
+      "word": "pectora",
+      "lang": "la",
+      "forms": [
+        "pectora"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pectus|la",
+      "word": "pectus",
+      "lang": "la",
+      "forms": [
+        "pectus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "penitentibus|la",
+      "word": "penitentibus",
+      "lang": "la",
+      "forms": [
+        "penitentibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "per|la",
+      "word": "per",
+      "lang": "la",
+      "forms": [
+        "per"
+      ],
+      "count": 6
+    },
+    {
+      "key": "pereo|la",
+      "word": "pereo",
+      "lang": "la",
+      "forms": [
+        "pereo"
+      ],
+      "count": 5
+    },
+    {
+      "key": "permanenti|la",
+      "word": "permanenti",
+      "lang": "la",
+      "forms": [
+        "permanenti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "peruersis|la",
+      "word": "peruersis",
+      "lang": "la",
+      "forms": [
+        "perversis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "petram|la",
+      "word": "petram",
+      "lang": "la",
+      "forms": [
+        "petram"
+      ],
+      "count": 1
+    },
+    {
+      "key": "phebus|la",
+      "word": "phebus",
+      "lang": "la",
+      "forms": [
+        "phebus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "philomena|la",
+      "word": "philomena",
+      "lang": "la",
+      "forms": [
+        "philomena"
+      ],
+      "count": 1
+    },
+    {
+      "key": "piger|la",
+      "word": "piger",
+      "lang": "la",
+      "forms": [
+        "piger"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pincerna|la",
+      "word": "pincerna",
+      "lang": "la",
+      "forms": [
+        "pincerna"
+      ],
+      "count": 1
+    },
+    {
+      "key": "plangite|la",
+      "word": "plangite",
+      "lang": "la",
+      "forms": [
+        "plangite"
+      ],
+      "count": 2
+    },
+    {
+      "key": "plango|la",
+      "word": "plango",
+      "lang": "la",
+      "forms": [
+        "plango"
+      ],
+      "count": 1
+    },
+    {
+      "key": "plerumque|la",
+      "word": "plerumque",
+      "lang": "la",
+      "forms": [
+        "plerumque"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ponere|la",
+      "word": "ponere",
+      "lang": "la",
+      "forms": [
+        "ponere"
+      ],
+      "count": 1
+    },
+    {
+      "key": "post|la",
+      "word": "post",
+      "lang": "la",
+      "forms": [
+        "post"
+      ],
+      "count": 2
+    },
+    {
+      "key": "potestatem|la",
+      "word": "potestatem",
+      "lang": "la",
+      "forms": [
+        "potestatem"
+      ],
+      "count": 2
+    },
+    {
+      "key": "prata|la",
+      "word": "prata",
+      "lang": "la",
+      "forms": [
+        "prata"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pratum|la",
+      "word": "pratum",
+      "lang": "la",
+      "forms": [
+        "pratum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "prauis|la",
+      "word": "prauis",
+      "lang": "la",
+      "forms": [
+        "pravis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "prebeo|la",
+      "word": "prebeo",
+      "lang": "la",
+      "forms": [
+        "prebeo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "prebet|la",
+      "word": "prebet",
+      "lang": "la",
+      "forms": [
+        "prebet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "premio|la",
+      "word": "premio",
+      "lang": "la",
+      "forms": [
+        "premio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "presentialiter|la",
+      "word": "presentialiter",
+      "lang": "la",
+      "forms": [
+        "presentialiter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "presul|la",
+      "word": "presul",
+      "lang": "la",
+      "forms": [
+        "presul"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pretiosa|la",
+      "word": "pretiosa",
+      "lang": "la",
+      "forms": [
+        "pretiosa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "primo|la",
+      "word": "primo",
+      "lang": "la",
+      "forms": [
+        "primo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "principatur|la",
+      "word": "principatur",
+      "lang": "la",
+      "forms": [
+        "principatur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "priuatus|la",
+      "word": "priuatus",
+      "lang": "la",
+      "forms": [
+        "privatus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pro|la",
+      "word": "pro",
+      "lang": "la",
+      "forms": [
+        "pro"
+      ],
+      "count": 17
+    },
+    {
+      "key": "probitas|la",
+      "word": "probitas",
+      "lang": "la",
+      "forms": [
+        "probitas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "procul|la",
+      "word": "procul",
+      "lang": "la",
+      "forms": [
+        "procul"
+      ],
+      "count": 1
+    },
+    {
+      "key": "promissio|la",
+      "word": "promissio",
+      "lang": "la",
+      "forms": [
+        "promissio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "promit|la",
+      "word": "promit",
+      "lang": "la",
+      "forms": [
+        "promit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "properamus|la",
+      "word": "properamus",
+      "lang": "la",
+      "forms": [
+        "properamus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "properat|la",
+      "word": "properat",
+      "lang": "la",
+      "forms": [
+        "properat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "propinat|la",
+      "word": "propinat",
+      "lang": "la",
+      "forms": [
+        "propinat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "propinatur|la",
+      "word": "propinatur",
+      "lang": "la",
+      "forms": [
+        "propinatur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "proposui|la",
+      "word": "proposui",
+      "lang": "la",
+      "forms": [
+        "proposui"
+      ],
+      "count": 1
+    },
+    {
+      "key": "proprium|la",
+      "word": "proprium",
+      "lang": "la",
+      "forms": [
+        "proprium"
+      ],
+      "count": 1
+    },
+    {
+      "key": "prosperitatis|la",
+      "word": "prosperitatis",
+      "lang": "la",
+      "forms": [
+        "prosperitatis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pudicitia|la",
+      "word": "pudicitia",
+      "lang": "la",
+      "forms": [
+        "pudicitia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "puella|la",
+      "word": "puella",
+      "lang": "la",
+      "forms": [
+        "puella"
+      ],
+      "count": 2
+    },
+    {
+      "key": "puellula|la",
+      "word": "puellula",
+      "lang": "la",
+      "forms": [
+        "puellula"
+      ],
+      "count": 1
+    },
+    {
+      "key": "puer|la",
+      "word": "puer",
+      "lang": "la",
+      "forms": [
+        "puer"
+      ],
+      "count": 2
+    },
+    {
+      "key": "puerilis|la",
+      "word": "puerilis",
+      "lang": "la",
+      "forms": [
+        "puerilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pulchra|la",
+      "word": "pulchra",
+      "lang": "la",
+      "forms": [
+        "pulchra"
+      ],
+      "count": 3
+    },
+    {
+      "key": "pulchritudine|la",
+      "word": "pulchritudine",
+      "lang": "la",
+      "forms": [
+        "pulchritudine"
+      ],
+      "count": 1
+    },
+    {
+      "key": "pulsum|la",
+      "word": "pulsum",
+      "lang": "la",
+      "forms": [
+        "pulsum"
+      ],
+      "count": 2
+    },
+    {
+      "key": "purpuratum|la",
+      "word": "purpuratum",
+      "lang": "la",
+      "forms": [
+        "purpuratum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "purus|la",
+      "word": "purus",
+      "lang": "la",
+      "forms": [
+        "purus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quam|la",
+      "word": "quam",
+      "lang": "la",
+      "forms": [
+        "quam"
+      ],
+      "count": 3
+    },
+    {
+      "key": "quamuis|la",
+      "word": "quamuis",
+      "lang": "la",
+      "forms": [
+        "quamvis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quando|la",
+      "word": "quando",
+      "lang": "la",
+      "forms": [
+        "quando"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quater|la",
+      "word": "quater",
+      "lang": "la",
+      "forms": [
+        "quater"
+      ],
+      "count": 1
+    },
+    {
+      "key": "que|la",
+      "word": "que",
+      "lang": "la",
+      "forms": [
+        "que"
+      ],
+      "count": 3
+    },
+    {
+      "key": "queratur|la",
+      "word": "queratur",
+      "lang": "la",
+      "forms": [
+        "queratur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quero|la",
+      "word": "quero",
+      "lang": "la",
+      "forms": [
+        "quero"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quesierit|la",
+      "word": "quesierit",
+      "lang": "la",
+      "forms": [
+        "quesierit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "qui|la",
+      "word": "qui",
+      "lang": "la",
+      "forms": [
+        "qui"
+      ],
+      "count": 6
+    },
+    {
+      "key": "quicquid|la",
+      "word": "quicquid",
+      "lang": "la",
+      "forms": [
+        "quicquid"
+      ],
+      "count": 2
+    },
+    {
+      "key": "quid|la",
+      "word": "quid",
+      "lang": "la",
+      "forms": [
+        "quid"
+      ],
+      "count": 4
+    },
+    {
+      "key": "quidam|la",
+      "word": "quidam",
+      "lang": "la",
+      "forms": [
+        "quidam"
+      ],
+      "count": 6
+    },
+    {
+      "key": "quidquid|la",
+      "word": "quidquid",
+      "lang": "la",
+      "forms": [
+        "quidquid"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quinquies|la",
+      "word": "quinquies",
+      "lang": "la",
+      "forms": [
+        "quinquies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quis|la",
+      "word": "quis",
+      "lang": "la",
+      "forms": [
+        "quis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "quisquis|la",
+      "word": "quisquis",
+      "lang": "la",
+      "forms": [
+        "quisquis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "quo|la",
+      "word": "quo",
+      "lang": "la",
+      "forms": [
+        "quo"
+      ],
+      "count": 5
+    },
+    {
+      "key": "quod|la",
+      "word": "quod",
+      "lang": "la",
+      "forms": [
+        "quod"
+      ],
+      "count": 6
+    },
+    {
+      "key": "quoque|la",
+      "word": "quoque",
+      "lang": "la",
+      "forms": [
+        "quoque"
+      ],
+      "count": 2
+    },
+    {
+      "key": "radii|la",
+      "word": "radii",
+      "lang": "la",
+      "forms": [
+        "radii"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rebellis|la",
+      "word": "rebellis",
+      "lang": "la",
+      "forms": [
+        "rebellis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "recedit|la",
+      "word": "recedit",
+      "lang": "la",
+      "forms": [
+        "recedit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "redit|la",
+      "word": "redit",
+      "lang": "la",
+      "forms": [
+        "redit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "reducit|la",
+      "word": "reducit",
+      "lang": "la",
+      "forms": [
+        "reducit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rege|la",
+      "word": "rege",
+      "lang": "la",
+      "forms": [
+        "rege"
+      ],
+      "count": 1
+    },
+    {
+      "key": "reginam|la",
+      "word": "reginam",
+      "lang": "la",
+      "forms": [
+        "reginam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "regirat|la",
+      "word": "regirat",
+      "lang": "la",
+      "forms": [
+        "regirat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "reie|la",
+      "word": "reie",
+      "lang": "la",
+      "forms": [
+        "reie"
+      ],
+      "count": 1
+    },
+    {
+      "key": "remota|la",
+      "word": "remota",
+      "lang": "la",
+      "forms": [
+        "remota"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rerum|la",
+      "word": "rerum",
+      "lang": "la",
+      "forms": [
+        "rerum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "res|la",
+      "word": "res",
+      "lang": "la",
+      "forms": [
+        "res"
+      ],
+      "count": 2
+    },
+    {
+      "key": "reserassem|la",
+      "word": "reserassem",
+      "lang": "la",
+      "forms": [
+        "reserassem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "reserat|la",
+      "word": "reserat",
+      "lang": "la",
+      "forms": [
+        "reserat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "retinere|la",
+      "word": "retinere",
+      "lang": "la",
+      "forms": [
+        "retinere"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rex|la",
+      "word": "rex",
+      "lang": "la",
+      "forms": [
+        "rex"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rident|la",
+      "word": "rident",
+      "lang": "la",
+      "forms": [
+        "rident"
+      ],
+      "count": 1
+    },
+    {
+      "key": "risum|la",
+      "word": "risum",
+      "lang": "la",
+      "forms": [
+        "risum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rodunt|la",
+      "word": "rodunt",
+      "lang": "la",
+      "forms": [
+        "rodunt"
+      ],
+      "count": 2
+    },
+    {
+      "key": "rogus|la",
+      "word": "rogus",
+      "lang": "la",
+      "forms": [
+        "rogus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rosa|la",
+      "word": "rosa",
+      "lang": "la",
+      "forms": [
+        "rosa"
+      ],
+      "count": 2
+    },
+    {
+      "key": "rosula|la",
+      "word": "rosula",
+      "lang": "la",
+      "forms": [
+        "rosula"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rota|la",
+      "word": "rota",
+      "lang": "la",
+      "forms": [
+        "rota"
+      ],
+      "count": 4
+    },
+    {
+      "key": "rubicundior|la",
+      "word": "rubicundior",
+      "lang": "la",
+      "forms": [
+        "rubicundior"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rudis|la",
+      "word": "rudis",
+      "lang": "la",
+      "forms": [
+        "rudis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "rufa|la",
+      "word": "rufa",
+      "lang": "la",
+      "forms": [
+        "rufa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ruinam|la",
+      "word": "ruinam",
+      "lang": "la",
+      "forms": [
+        "ruinam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "saccis|la",
+      "word": "saccis",
+      "lang": "la",
+      "forms": [
+        "saccis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "salit|la",
+      "word": "salit",
+      "lang": "la",
+      "forms": [
+        "salit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "salus|la",
+      "word": "salus",
+      "lang": "la",
+      "forms": [
+        "salus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "salutis|la",
+      "word": "salutis",
+      "lang": "la",
+      "forms": [
+        "salutis"
+      ],
+      "count": 3
+    },
+    {
+      "key": "sapienti|la",
+      "word": "sapienti",
+      "lang": "la",
+      "forms": [
+        "sapienti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sceleris|la",
+      "word": "sceleris",
+      "lang": "la",
+      "forms": [
+        "sceleris"
+      ],
+      "count": 2
+    },
+    {
+      "key": "scitis|la",
+      "word": "scitis",
+      "lang": "la",
+      "forms": [
+        "scitis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "scribantur|la",
+      "word": "scribantur",
+      "lang": "la",
+      "forms": [
+        "scribantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "scutella|la",
+      "word": "scutella",
+      "lang": "la",
+      "forms": [
+        "scutella"
+      ],
+      "count": 1
+    },
+    {
+      "key": "secta|la",
+      "word": "secta",
+      "lang": "la",
+      "forms": [
+        "secta"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sed|la",
+      "word": "sed",
+      "lang": "la",
+      "forms": [
+        "sed"
+      ],
+      "count": 5
+    },
+    {
+      "key": "sedem|la",
+      "word": "sedem",
+      "lang": "la",
+      "forms": [
+        "sedem"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sederam|la",
+      "word": "sederam",
+      "lang": "la",
+      "forms": [
+        "sederam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sedet|la",
+      "word": "sedet",
+      "lang": "la",
+      "forms": [
+        "sedet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "semel|la",
+      "word": "semel",
+      "lang": "la",
+      "forms": [
+        "semel"
+      ],
+      "count": 1
+    },
+    {
+      "key": "semper|la",
+      "word": "semper",
+      "lang": "la",
+      "forms": [
+        "semper"
+      ],
+      "count": 8
+    },
+    {
+      "key": "septies|la",
+      "word": "septies",
+      "lang": "la",
+      "forms": [
+        "septies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sequitur|la",
+      "word": "sequitur",
+      "lang": "la",
+      "forms": [
+        "sequitur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "serena|la",
+      "word": "serena",
+      "lang": "la",
+      "forms": [
+        "serena"
+      ],
+      "count": 1
+    },
+    {
+      "key": "serenat|la",
+      "word": "serenat",
+      "lang": "la",
+      "forms": [
+        "serenat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "series|la",
+      "word": "series",
+      "lang": "la",
+      "forms": [
+        "series"
+      ],
+      "count": 1
+    },
+    {
+      "key": "seruus|la",
+      "word": "seruus",
+      "lang": "la",
+      "forms": [
+        "servus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sescente|la",
+      "word": "sescente",
+      "lang": "la",
+      "forms": [
+        "sescente"
+      ],
+      "count": 1
+    },
+    {
+      "key": "seuitia|la",
+      "word": "seuitia",
+      "lang": "la",
+      "forms": [
+        "sevitia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sexies|la",
+      "word": "sexies",
+      "lang": "la",
+      "forms": [
+        "sexies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "si|la",
+      "word": "si",
+      "lang": "la",
+      "forms": [
+        "si"
+      ],
+      "count": 3
+    },
+    {
+      "key": "sic|la",
+      "word": "sic",
+      "lang": "la",
+      "forms": [
+        "sic"
+      ],
+      "count": 3
+    },
+    {
+      "key": "sicut|la",
+      "word": "sicut",
+      "lang": "la",
+      "forms": [
+        "sicut"
+      ],
+      "count": 2
+    },
+    {
+      "key": "silua|la",
+      "word": "silua",
+      "lang": "la",
+      "forms": [
+        "silva"
+      ],
+      "count": 2
+    },
+    {
+      "key": "siluanis|la",
+      "word": "siluanis",
+      "lang": "la",
+      "forms": [
+        "silvanis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "silue|la",
+      "word": "silue",
+      "lang": "la",
+      "forms": [
+        "silve"
+      ],
+      "count": 1
+    },
+    {
+      "key": "similes|la",
+      "word": "similes",
+      "lang": "la",
+      "forms": [
+        "similes"
+      ],
+      "count": 1
+    },
+    {
+      "key": "similis|la",
+      "word": "similis",
+      "lang": "la",
+      "forms": [
+        "similis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "simus|la",
+      "word": "simus",
+      "lang": "la",
+      "forms": [
+        "simus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sine|la",
+      "word": "sine",
+      "lang": "la",
+      "forms": [
+        "sine"
+      ],
+      "count": 6
+    },
+    {
+      "key": "siqua|la",
+      "word": "siqua",
+      "lang": "la",
+      "forms": [
+        "siqua"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sit|la",
+      "word": "sit",
+      "lang": "la",
+      "forms": [
+        "sit"
+      ],
+      "count": 2
+    },
+    {
+      "key": "socio|la",
+      "word": "socio",
+      "lang": "la",
+      "forms": [
+        "socio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sodales|la",
+      "word": "sodales",
+      "lang": "la",
+      "forms": [
+        "sodales"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sol|la",
+      "word": "sol",
+      "lang": "la",
+      "forms": [
+        "sol"
+      ],
+      "count": 2
+    },
+    {
+      "key": "solio|la",
+      "word": "solio",
+      "lang": "la",
+      "forms": [
+        "solio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "solis|la",
+      "word": "solis",
+      "lang": "la",
+      "forms": [
+        "solis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "solitas|la",
+      "word": "solitas",
+      "lang": "la",
+      "forms": [
+        "solitas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "solitudinis|la",
+      "word": "solitudinis",
+      "lang": "la",
+      "forms": [
+        "solitudinis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sollemni|la",
+      "word": "sollemni",
+      "lang": "la",
+      "forms": [
+        "sollemni"
+      ],
+      "count": 1
+    },
+    {
+      "key": "soror|la",
+      "word": "soror",
+      "lang": "la",
+      "forms": [
+        "soror"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sororibus|la",
+      "word": "sororibus",
+      "lang": "la",
+      "forms": [
+        "sororibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sors|la",
+      "word": "sors",
+      "lang": "la",
+      "forms": [
+        "sors"
+      ],
+      "count": 5
+    },
+    {
+      "key": "sortem|la",
+      "word": "sortem",
+      "lang": "la",
+      "forms": [
+        "sortem"
+      ],
+      "count": 3
+    },
+    {
+      "key": "species|la",
+      "word": "species",
+      "lang": "la",
+      "forms": [
+        "species"
+      ],
+      "count": 1
+    },
+    {
+      "key": "spirans|la",
+      "word": "spirans",
+      "lang": "la",
+      "forms": [
+        "spirans"
+      ],
+      "count": 1
+    },
+    {
+      "key": "splendor|la",
+      "word": "splendor",
+      "lang": "la",
+      "forms": [
+        "splendor"
+      ],
+      "count": 1
+    },
+    {
+      "key": "splenduit|la",
+      "word": "splenduit",
+      "lang": "la",
+      "forms": [
+        "splenduit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "statim|la",
+      "word": "statim",
+      "lang": "la",
+      "forms": [
+        "statim"
+      ],
+      "count": 1
+    },
+    {
+      "key": "statu|la",
+      "word": "statu",
+      "lang": "la",
+      "forms": [
+        "statu"
+      ],
+      "count": 2
+    },
+    {
+      "key": "status|la",
+      "word": "status",
+      "lang": "la",
+      "forms": [
+        "status"
+      ],
+      "count": 2
+    },
+    {
+      "key": "sternit|la",
+      "word": "sternit",
+      "lang": "la",
+      "forms": [
+        "sternit"
+      ],
+      "count": 2
+    },
+    {
+      "key": "stetit|la",
+      "word": "stetit",
+      "lang": "la",
+      "forms": [
+        "stetit"
+      ],
+      "count": 2
+    },
+    {
+      "key": "stillantibus|la",
+      "word": "stillantibus",
+      "lang": "la",
+      "forms": [
+        "stillantibus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "stipate|la",
+      "word": "stipate",
+      "lang": "la",
+      "forms": [
+        "stipate"
+      ],
+      "count": 1
+    },
+    {
+      "key": "stultus|la",
+      "word": "stultus",
+      "lang": "la",
+      "forms": [
+        "stultus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sua|la",
+      "word": "sua",
+      "lang": "la",
+      "forms": [
+        "sua"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suaue|la",
+      "word": "suaue",
+      "lang": "la",
+      "forms": [
+        "suave"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suauis|la",
+      "word": "suauis",
+      "lang": "la",
+      "forms": [
+        "suavis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sub|la",
+      "word": "sub",
+      "lang": "la",
+      "forms": [
+        "sub"
+      ],
+      "count": 3
+    },
+    {
+      "key": "subdo|la",
+      "word": "subdo",
+      "lang": "la",
+      "forms": [
+        "subdo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "subtilis|la",
+      "word": "subtilis",
+      "lang": "la",
+      "forms": [
+        "subtilis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "subtrahit|la",
+      "word": "subtrahit",
+      "lang": "la",
+      "forms": [
+        "subtrahit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sugit|la",
+      "word": "sugit",
+      "lang": "la",
+      "forms": [
+        "sugit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sum|la",
+      "word": "sum",
+      "lang": "la",
+      "forms": [
+        "sum"
+      ],
+      "count": 3
+    },
+    {
+      "key": "summo|la",
+      "word": "summo",
+      "lang": "la",
+      "forms": [
+        "summo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sumus|la",
+      "word": "sumus",
+      "lang": "la",
+      "forms": [
+        "sumus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "sunt|la",
+      "word": "sunt",
+      "lang": "la",
+      "forms": [
+        "sunt"
+      ],
+      "count": 2
+    },
+    {
+      "key": "supra|la",
+      "word": "supra",
+      "lang": "la",
+      "forms": [
+        "supra"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suscrescente|la",
+      "word": "suscrescente",
+      "lang": "la",
+      "forms": [
+        "suscrescente"
+      ],
+      "count": 1
+    },
+    {
+      "key": "suspiria|la",
+      "word": "suspiria",
+      "lang": "la",
+      "forms": [
+        "suspiria"
+      ],
+      "count": 1
+    },
+    {
+      "key": "taberna|la",
+      "word": "taberna",
+      "lang": "la",
+      "forms": [
+        "taberna"
+      ],
+      "count": 3
+    },
+    {
+      "key": "taliter|la",
+      "word": "taliter",
+      "lang": "la",
+      "forms": [
+        "taliter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tam|la",
+      "word": "tam",
+      "lang": "la",
+      "forms": [
+        "tam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tamen|la",
+      "word": "tamen",
+      "lang": "la",
+      "forms": [
+        "tamen"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tamquam|la",
+      "word": "tamquam",
+      "lang": "la",
+      "forms": [
+        "tamquam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tangite|la",
+      "word": "tangite",
+      "lang": "la",
+      "forms": [
+        "tangite"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tanta|la",
+      "word": "tanta",
+      "lang": "la",
+      "forms": [
+        "tanta"
+      ],
+      "count": 1
+    },
+    {
+      "key": "te|la",
+      "word": "te",
+      "lang": "la",
+      "forms": [
+        "te"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tedio|la",
+      "word": "tedio",
+      "lang": "la",
+      "forms": [
+        "tedio"
+      ],
+      "count": 1
+    },
+    {
+      "key": "temperat|la",
+      "word": "temperat",
+      "lang": "la",
+      "forms": [
+        "temperat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tempore|la",
+      "word": "tempore",
+      "lang": "la",
+      "forms": [
+        "tempore"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tempus|la",
+      "word": "tempus",
+      "lang": "la",
+      "forms": [
+        "tempus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tenebre|la",
+      "word": "tenebre",
+      "lang": "la",
+      "forms": [
+        "tenebre"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tenebris|la",
+      "word": "tenebris",
+      "lang": "la",
+      "forms": [
+        "tenebris"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tenent|la",
+      "word": "tenent",
+      "lang": "la",
+      "forms": [
+        "tenent"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tenet|la",
+      "word": "tenet",
+      "lang": "la",
+      "forms": [
+        "tenet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ter|la",
+      "word": "ter",
+      "lang": "la",
+      "forms": [
+        "ter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tetigit|la",
+      "word": "tetigit",
+      "lang": "la",
+      "forms": [
+        "tetigit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tibi|la",
+      "word": "tibi",
+      "lang": "la",
+      "forms": [
+        "tibi"
+      ],
+      "count": 2
+    },
+    {
+      "key": "timet|la",
+      "word": "timet",
+      "lang": "la",
+      "forms": [
+        "timet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tollitur|la",
+      "word": "tollitur",
+      "lang": "la",
+      "forms": [
+        "tollitur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tota|la",
+      "word": "tota",
+      "lang": "la",
+      "forms": [
+        "tota"
+      ],
+      "count": 2
+    },
+    {
+      "key": "totaliter|la",
+      "word": "totaliter",
+      "lang": "la",
+      "forms": [
+        "totaliter"
+      ],
+      "count": 1
+    },
+    {
+      "key": "totam|la",
+      "word": "totam",
+      "lang": "la",
+      "forms": [
+        "totam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "totus|la",
+      "word": "totus",
+      "lang": "la",
+      "forms": [
+        "totus"
+      ],
+      "count": 8
+    },
+    {
+      "key": "tramite|la",
+      "word": "tramite",
+      "lang": "la",
+      "forms": [
+        "tramite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "transeo|la",
+      "word": "transeo",
+      "lang": "la",
+      "forms": [
+        "transeo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tredecies|la",
+      "word": "tredecies",
+      "lang": "la",
+      "forms": [
+        "tredecies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "trilliriuos|la",
+      "word": "trilliriuos",
+      "lang": "la",
+      "forms": [
+        "trillirivos"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tristia|la",
+      "word": "tristia",
+      "lang": "la",
+      "forms": [
+        "tristia"
+      ],
+      "count": 1
+    },
+    {
+      "key": "trutina|la",
+      "word": "trutina",
+      "lang": "la",
+      "forms": [
+        "trutina"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tu|la",
+      "word": "tu",
+      "lang": "la",
+      "forms": [
+        "tu"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tua|la",
+      "word": "tua",
+      "lang": "la",
+      "forms": [
+        "tua"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tui|la",
+      "word": "tui",
+      "lang": "la",
+      "forms": [
+        "tui"
+      ],
+      "count": 3
+    },
+    {
+      "key": "tunc|la",
+      "word": "tunc",
+      "lang": "la",
+      "forms": [
+        "tunc"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tunica|la",
+      "word": "tunica",
+      "lang": "la",
+      "forms": [
+        "tunica"
+      ],
+      "count": 2
+    },
+    {
+      "key": "tuo|la",
+      "word": "tuo",
+      "lang": "la",
+      "forms": [
+        "tuo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "turpissima|la",
+      "word": "turpissima",
+      "lang": "la",
+      "forms": [
+        "turpissima"
+      ],
+      "count": 1
+    },
+    {
+      "key": "tuum|la",
+      "word": "tuum",
+      "lang": "la",
+      "forms": [
+        "tuum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uaga|la",
+      "word": "uaga",
+      "lang": "la",
+      "forms": [
+        "vaga"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uagus|la",
+      "word": "uagus",
+      "lang": "la",
+      "forms": [
+        "vagus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uana|la",
+      "word": "uana",
+      "lang": "la",
+      "forms": [
+        "vana"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uanis|la",
+      "word": "uanis",
+      "lang": "la",
+      "forms": [
+        "vanis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uariabilis|la",
+      "word": "uariabilis",
+      "lang": "la",
+      "forms": [
+        "variabilis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uario|la",
+      "word": "uario",
+      "lang": "la",
+      "forms": [
+        "vario"
+      ],
+      "count": 4
+    },
+    {
+      "key": "ubera|la",
+      "word": "ubera",
+      "lang": "la",
+      "forms": [
+        "ubera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ubi|la",
+      "word": "ubi",
+      "lang": "la",
+      "forms": [
+        "ubi"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uehementi|la",
+      "word": "uehementi",
+      "lang": "la",
+      "forms": [
+        "vehementi"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uelata|la",
+      "word": "uelata",
+      "lang": "la",
+      "forms": [
+        "velata"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uellent|la",
+      "word": "uellent",
+      "lang": "la",
+      "forms": [
+        "vellent"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uellet|la",
+      "word": "uellet",
+      "lang": "la",
+      "forms": [
+        "vellet"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uelox|la",
+      "word": "uelox",
+      "lang": "la",
+      "forms": [
+        "velox"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uelut|la",
+      "word": "uelut",
+      "lang": "la",
+      "forms": [
+        "velut"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ueluti|la",
+      "word": "ueluti",
+      "lang": "la",
+      "forms": [
+        "veluti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ueni|la",
+      "word": "ueni",
+      "lang": "la",
+      "forms": [
+        "veni"
+      ],
+      "count": 5
+    },
+    {
+      "key": "uenias|la",
+      "word": "uenias",
+      "lang": "la",
+      "forms": [
+        "venias"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uenti|la",
+      "word": "uenti",
+      "lang": "la",
+      "forms": [
+        "venti"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uenus|la",
+      "word": "uenus",
+      "lang": "la",
+      "forms": [
+        "venus"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uer|la",
+      "word": "uer",
+      "lang": "la",
+      "forms": [
+        "ver"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uere|la",
+      "word": "uere",
+      "lang": "la",
+      "forms": [
+        "vere"
+      ],
+      "count": 2
+    },
+    {
+      "key": "ueris|la",
+      "word": "ueris",
+      "lang": "la",
+      "forms": [
+        "veris"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uernali|la",
+      "word": "uernali",
+      "lang": "la",
+      "forms": [
+        "vernali"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uertice|la",
+      "word": "uertice",
+      "lang": "la",
+      "forms": [
+        "vertice"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uerum|la",
+      "word": "uerum",
+      "lang": "la",
+      "forms": [
+        "verum"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uesperam|la",
+      "word": "uesperam",
+      "lang": "la",
+      "forms": [
+        "vesperam"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ueste|la",
+      "word": "ueste",
+      "lang": "la",
+      "forms": [
+        "veste"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uestitu|la",
+      "word": "uestitu",
+      "lang": "la",
+      "forms": [
+        "vestitu"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uestiuntur|la",
+      "word": "uestiuntur",
+      "lang": "la",
+      "forms": [
+        "vestiuntur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uia|la",
+      "word": "uia",
+      "lang": "la",
+      "forms": [
+        "via"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uias|la",
+      "word": "uias",
+      "lang": "la",
+      "forms": [
+        "vias"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uicta|la",
+      "word": "uicta",
+      "lang": "la",
+      "forms": [
+        "victa"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uideo|la",
+      "word": "uideo",
+      "lang": "la",
+      "forms": [
+        "video"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uidetur|la",
+      "word": "uidetur",
+      "lang": "la",
+      "forms": [
+        "videtur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uincula|la",
+      "word": "uincula",
+      "lang": "la",
+      "forms": [
+        "vincula"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uini|la",
+      "word": "uini",
+      "lang": "la",
+      "forms": [
+        "vini"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uir|la",
+      "word": "uir",
+      "lang": "la",
+      "forms": [
+        "vir"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uirginali|la",
+      "word": "uirginali",
+      "lang": "la",
+      "forms": [
+        "virginali"
+      ],
+      "count": 4
+    },
+    {
+      "key": "uirginea|la",
+      "word": "uirginea",
+      "lang": "la",
+      "forms": [
+        "virginea"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uirgines|la",
+      "word": "uirgines",
+      "lang": "la",
+      "forms": [
+        "virgines"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uirginum|la",
+      "word": "uirginum",
+      "lang": "la",
+      "forms": [
+        "virginum"
+      ],
+      "count": 3
+    },
+    {
+      "key": "uirgo|la",
+      "word": "uirgo",
+      "lang": "la",
+      "forms": [
+        "virgo"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uiro|la",
+      "word": "uiro",
+      "lang": "la",
+      "forms": [
+        "viro"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uirtutis|la",
+      "word": "uirtutis",
+      "lang": "la",
+      "forms": [
+        "virtutis"
+      ],
+      "count": 3
+    },
+    {
+      "key": "uita|la",
+      "word": "uita",
+      "lang": "la",
+      "forms": [
+        "vita"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uite|la",
+      "word": "uite",
+      "lang": "la",
+      "forms": [
+        "vite"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uitiis|la",
+      "word": "uitiis",
+      "lang": "la",
+      "forms": [
+        "vitiis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uiuis|la",
+      "word": "uiuis",
+      "lang": "la",
+      "forms": [
+        "vivis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uiuit|la",
+      "word": "uiuit",
+      "lang": "la",
+      "forms": [
+        "vivit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uiuunt|la",
+      "word": "uiuunt",
+      "lang": "la",
+      "forms": [
+        "vivunt"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uiuus|la",
+      "word": "uiuus",
+      "lang": "la",
+      "forms": [
+        "vivus"
+      ],
+      "count": 1
+    },
+    {
+      "key": "undecies|la",
+      "word": "undecies",
+      "lang": "la",
+      "forms": [
+        "undecies"
+      ],
+      "count": 1
+    },
+    {
+      "key": "undique|la",
+      "word": "undique",
+      "lang": "la",
+      "forms": [
+        "undique"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uolat|la",
+      "word": "uolat",
+      "lang": "la",
+      "forms": [
+        "volat"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uolitare|la",
+      "word": "uolitare",
+      "lang": "la",
+      "forms": [
+        "volitare"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uolubilis|la",
+      "word": "uolubilis",
+      "lang": "la",
+      "forms": [
+        "volubilis"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uoluitur|la",
+      "word": "uoluitur",
+      "lang": "la",
+      "forms": [
+        "volvitur"
+      ],
+      "count": 2
+    },
+    {
+      "key": "uoluntas|la",
+      "word": "uoluntas",
+      "lang": "la",
+      "forms": [
+        "voluntas"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uoluptatis|la",
+      "word": "uoluptatis",
+      "lang": "la",
+      "forms": [
+        "voluptatis"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uos|la",
+      "word": "uos",
+      "lang": "la",
+      "forms": [
+        "vos"
+      ],
+      "count": 2
+    },
+    {
+      "key": "urit|la",
+      "word": "urit",
+      "lang": "la",
+      "forms": [
+        "urit"
+      ],
+      "count": 1
+    },
+    {
+      "key": "ustus|la",
+      "word": "ustus",
+      "lang": "la",
+      "forms": [
+        "ustus"
+      ],
+      "count": 4
+    },
+    {
+      "key": "ut|la",
+      "word": "ut",
+      "lang": "la",
+      "forms": [
+        "ut"
+      ],
+      "count": 6
+    },
+    {
+      "key": "utantur|la",
+      "word": "utantur",
+      "lang": "la",
+      "forms": [
+        "utantur"
+      ],
+      "count": 1
+    },
+    {
+      "key": "uulnera|la",
+      "word": "uulnera",
+      "lang": "la",
+      "forms": [
+        "vulnera"
+      ],
+      "count": 1
+    },
+    {
+      "key": "wafna|la",
+      "word": "wafna",
+      "lang": "la",
+      "forms": [
+        "wafna"
+      ],
+      "count": 2
+    },
+    {
+      "key": "zephyrus|la",
+      "word": "zephyrus",
+      "lang": "la",
+      "forms": [
+        "zephyrus"
+      ],
+      "count": 1
+    }
+  ]
+}

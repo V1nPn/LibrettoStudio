@@ -1,0 +1,616 @@
+{
+  "id": "mozart-figaro",
+  "titleUk": "Весілля Фігаро",
+  "titleOriginal": "Le nozze di Figaro",
+  "catalogNumber": "KV 492",
+  "composer": "В. А. Моцарт",
+  "composerOriginal": "Wolfgang Amadeus Mozart",
+  "language": "Італійська",
+  "languageOriginal": "Italiano",
+  "speechLang": "it-IT",
+  "audioLang": "it",
+  "librettist": "Лоренцо да Понте",
+  "librettistOriginal": "Lorenzo Da Ponte",
+  "premiere": "1 травня 1786, Відень",
+  "premiereOriginal": "1 maggio 1786, Vienna (Burgtheater)",
+  "roles": [
+    {
+      "id": "conte",
+      "name": "Il Conte di Almaviva",
+      "nameUk": "Граф Альмавіва",
+      "voice": "Баритон / Бас",
+      "voiceOriginal": "baritono / basso"
+    },
+    {
+      "id": "contessa",
+      "name": "La Contessa di Almaviva",
+      "nameUk": "Графиня Альмавіва",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano"
+    },
+    {
+      "id": "susanna",
+      "name": "Susanna",
+      "nameUk": "Сюзанна",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano"
+    },
+    {
+      "id": "figaro",
+      "name": "Figaro",
+      "nameUk": "Фігаро",
+      "voice": "Бас / Баритон",
+      "voiceOriginal": "basso / baritono"
+    },
+    {
+      "id": "cherubino",
+      "name": "Cherubino",
+      "nameUk": "Керубіно",
+      "voice": "Мецо-сопрано",
+      "voiceOriginal": "mezzosoprano"
+    },
+    {
+      "id": "marcellina",
+      "name": "Marcellina",
+      "nameUk": "Марцеліна",
+      "voice": "Мецо-сопрано",
+      "voiceOriginal": "mezzosoprano"
+    },
+    {
+      "id": "bartolo",
+      "name": "Bartolo",
+      "nameUk": "Бартоло",
+      "voice": "Бас",
+      "voiceOriginal": "basso"
+    },
+    {
+      "id": "basilio",
+      "name": "Basilio",
+      "nameUk": "Базіліо",
+      "voice": "Тенор",
+      "voiceOriginal": "tenore"
+    },
+    {
+      "id": "curzio",
+      "name": "Don Curzio",
+      "nameUk": "Дон Курціо",
+      "voice": "Тенор",
+      "voiceOriginal": "tenore"
+    },
+    {
+      "id": "barbarina",
+      "name": "Barbarina",
+      "nameUk": "Барбаріна",
+      "voice": "Сопрано",
+      "voiceOriginal": "soprano"
+    },
+    {
+      "id": "antonio",
+      "name": "Antonio",
+      "nameUk": "Антоніо",
+      "voice": "Бас",
+      "voiceOriginal": "basso"
+    },
+    {
+      "id": "coro",
+      "name": "Coro",
+      "nameUk": "Хор",
+      "voice": "Хор",
+      "voiceOriginal": "coro"
+    }
+  ],
+  "acts": [
+    {
+      "actIndex": 1,
+      "actTitle": "Дія I",
+      "actTitleOriginal": "Atto I",
+      "file": "./data/mozart-figaro/act1.json",
+      "scenes": [
+        {
+          "id": "mozart-figaro-act1-sc1",
+          "number": "Scena I",
+          "numberUk": "Сцена I",
+          "title": "N° 1 · Duettino · Recitativo · Recitativo · N° 2 · Duettino",
+          "titleUk": "N° 1 · Дуетіно · Recitativo · Речитатив · N° 2 · Дуетіно",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro con una misura in mano e Susanna allo specchio che si sta mettendo un capellino ornato di fiori",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro con una misura in mano e Susanna allo specchio che si sta mettendo un capellino ornato di fiori"
+        },
+        {
+          "id": "mozart-figaro-act1-sc2",
+          "number": "Scena II",
+          "numberUk": "Сцена II",
+          "title": "Recitativo · Recitativo · N° 3 · Cavatina",
+          "titleUk": "Recitativo · Речитатив · N° 3 · Каватина",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro solo",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro solo"
+        },
+        {
+          "id": "mozart-figaro-act1-sc3",
+          "number": "Scena III",
+          "numberUk": "Сцена III",
+          "title": "Recitativo · Recitativo · N° 4 · Aria",
+          "titleUk": "Recitativo · Речитатив · N° 4 · Арія",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Bartolo e Marcellina con un contratto in mano",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Bartolo e Marcellina con un contratto in mano"
+        },
+        {
+          "id": "mozart-figaro-act1-sc4",
+          "number": "Scena IV",
+          "numberUk": "Сцена IV",
+          "title": "Recitativo · Recitativo · N° 5 · Duettino",
+          "titleUk": "Recitativo · Речитатив · N° 5 · Дуетіно",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Marcellina, poi Susanna con cuffia da donna, un nastro e un abito da donna",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Marcellina, poi Susanna con cuffia da donna, un nastro e un abito da donna"
+        },
+        {
+          "id": "mozart-figaro-act1-sc5",
+          "number": "Scena V",
+          "numberUk": "Сцена V",
+          "title": "Recitativo · Recitativo · N° 6 · Aria",
+          "titleUk": "Recitativo · Речитатив · N° 6 · Арія",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Susanna e poi Cherubino",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Susanna e poi Cherubino"
+        },
+        {
+          "id": "mozart-figaro-act1-sc6",
+          "number": "Scena VI",
+          "numberUk": "Сцена VI",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Cherubino, Susanna e poi il Conte",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Cherubino, Susanna e poi il Conte"
+        },
+        {
+          "id": "mozart-figaro-act1-sc7",
+          "number": "Scena VII",
+          "numberUk": "Сцена VII",
+          "title": "Recitativo · Recitativo · N° 7 · Terzetto",
+          "titleUk": "Recitativo · Речитатив · N° 7 · Терцет",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo I suddetti e Basilio",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo I suddetti e Basilio"
+        },
+        {
+          "id": "mozart-figaro-act1-sc8",
+          "number": "Scena VIII",
+          "numberUk": "Сцена VIII",
+          "title": "N° 8 · Coro · Recitativo · Recitativo · N° 9 · Coro · N° 10 · Aria",
+          "titleUk": "N° 8 · Хор · Recitativo · Речитатив · N° 9 · Хор · N° 10 · Арія",
+          "tempoNote": "",
+          "setting": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro, contadine e contadini, i suddetti Figaro con bianca veste in mano. Coro di contadine e di contadini vestiti di bianco che spargono fiori, raccolti in piccioli panieri, davanti al Conte e cantano il seguente",
+          "settingOriginal": "Ouverture Camera non affatto ammobiliata, una sedia d'appoggio in mezzo Figaro, contadine e contadini, i suddetti Figaro con bianca veste in mano. Coro di contadine e di contadini vestiti di bianco che spargono fiori, raccolti in piccioli panieri, davanti al Conte e cantano il seguente"
+        }
+      ]
+    },
+    {
+      "actIndex": 2,
+      "actTitle": "Дія II",
+      "actTitleOriginal": "Atto II",
+      "file": "./data/mozart-figaro/act2.json",
+      "scenes": [
+        {
+          "id": "mozart-figaro-act2-sc1",
+          "number": "Scena I",
+          "numberUk": "Сцена I",
+          "title": "N° 11 · Cavatina · Recitativo · Recitativo",
+          "titleUk": "N° 11 · Каватина · Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte La Contessa sola: poi Susanna e poi Figaro",
+          "settingOriginal": "Camera ricca con alcova e tre porte La Contessa sola: poi Susanna e poi Figaro"
+        },
+        {
+          "id": "mozart-figaro-act2-sc2",
+          "number": "Scena II",
+          "numberUk": "Сцена II",
+          "title": "Recitativo · Recitativo · N° 12 · Arietta · N° 13 · Aria",
+          "titleUk": "Recitativo · Речитатив · N° 12 · Арієтта · N° 13 · Арія",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte La Contessa, Susanna, poi Cherubino",
+          "settingOriginal": "Camera ricca con alcova e tre porte La Contessa, Susanna, poi Cherubino"
+        },
+        {
+          "id": "mozart-figaro-act2-sc3",
+          "number": "Scena III",
+          "numberUk": "Сцена III",
+          "title": "Recitativo · Recitativo · N° 14 · Terzetto",
+          "titleUk": "Recitativo · Речитатив · N° 14 · Терцет",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte La Contessa ed il Conte da cacciatore",
+          "settingOriginal": "Camera ricca con alcova e tre porte La Contessa ed il Conte da cacciatore"
+        },
+        {
+          "id": "mozart-figaro-act2-sc4",
+          "number": "Scena IV",
+          "numberUk": "Сцена IV",
+          "title": "N° 15 · Duettino · Recitativo · Recitativo",
+          "titleUk": "N° 15 · Дуетіно · Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte Susanna e Cherubino",
+          "settingOriginal": "Camera ricca con alcova e tre porte Susanna e Cherubino"
+        },
+        {
+          "id": "mozart-figaro-act2-sc5",
+          "number": "Scena V",
+          "numberUk": "Сцена V",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte La Contessa, il Conte con martello e tenaglia in mano; al suo arrivo esamina tutte le porte.",
+          "settingOriginal": "Camera ricca con alcova e tre porte La Contessa, il Conte con martello e tenaglia in mano; al suo arrivo esamina tutte le porte."
+        },
+        {
+          "id": "mozart-figaro-act2-sc6",
+          "number": "Scena VI",
+          "numberUk": "Сцена VI",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte La Contessa ed il Conte",
+          "settingOriginal": "Camera ricca con alcova e tre porte La Contessa ed il Conte"
+        },
+        {
+          "id": "mozart-figaro-act2-sc7",
+          "number": "Scena VII",
+          "numberUk": "Сцена VII",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte I suddetti e Susanna Il Conte apre il gabinetto e Susanna esce sulla porta, ed ivi si ferma.",
+          "settingOriginal": "Camera ricca con alcova e tre porte I suddetti e Susanna Il Conte apre il gabinetto e Susanna esce sulla porta, ed ivi si ferma."
+        },
+        {
+          "id": "mozart-figaro-act2-sc8",
+          "number": "Scena VIII",
+          "numberUk": "Сцена VIII",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte Susanna, la Contessa e poi il Conte",
+          "settingOriginal": "Camera ricca con alcova e tre porte Susanna, la Contessa e poi il Conte"
+        },
+        {
+          "id": "mozart-figaro-act2-sc9",
+          "number": "Scena IX",
+          "numberUk": "Сцена IX",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte I suddetti e Figaro",
+          "settingOriginal": "Camera ricca con alcova e tre porte I suddetti e Figaro"
+        },
+        {
+          "id": "mozart-figaro-act2-sc10",
+          "number": "Scena X",
+          "numberUk": "Сцена X",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte I suddetti ed Antonio giardiniere con un vaso di garofani schiacciato",
+          "settingOriginal": "Camera ricca con alcova e tre porte I suddetti ed Antonio giardiniere con un vaso di garofani schiacciato"
+        },
+        {
+          "id": "mozart-figaro-act2-sc11",
+          "number": "Scena XI ED ULTIMA",
+          "numberUk": "Сцена XI ED ULTIMA",
+          "title": "N° 16 · Finale",
+          "titleUk": "N° 16 · Фінал",
+          "tempoNote": "",
+          "setting": "Camera ricca con alcova e tre porte I suddetti , Marcellina, Bartolo e Basilio",
+          "settingOriginal": "Camera ricca con alcova e tre porte I suddetti , Marcellina, Bartolo e Basilio"
+        }
+      ]
+    },
+    {
+      "actIndex": 3,
+      "actTitle": "Дія III",
+      "actTitleOriginal": "Atto III",
+      "file": "./data/mozart-figaro/act3.json",
+      "scenes": [
+        {
+          "id": "mozart-figaro-act3-sc1",
+          "number": "Scena I",
+          "numberUk": "Сцена I",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Il Conte solo",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Il Conte solo"
+        },
+        {
+          "id": "mozart-figaro-act3-sc2",
+          "number": "Scena II",
+          "numberUk": "Сцена II",
+          "title": "Recitativo · Recitativo · N° 17 · Duettino",
+          "titleUk": "Recitativo · Речитатив · N° 17 · Дуетіно",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Il suddetto, la Contessa e Susanna; s'arrestano in fondo alla scena, non vedute dal Conte",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Il suddetto, la Contessa e Susanna; s'arrestano in fondo alla scena, non vedute dal Conte"
+        },
+        {
+          "id": "mozart-figaro-act3-sc3",
+          "number": "Scena III",
+          "numberUk": "Сцена III",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Figaro, Susanna ed il Conte",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Figaro, Susanna ed il Conte"
+        },
+        {
+          "id": "mozart-figaro-act3-sc4",
+          "number": "Scena IV",
+          "numberUk": "Сцена IV",
+          "title": "N° 18 · Recitativo ed Aria",
+          "titleUk": "N° 18 · Арія",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Il Conte solo",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Il Conte solo"
+        },
+        {
+          "id": "mozart-figaro-act3-sc5",
+          "number": "Scena V",
+          "numberUk": "Сцена V",
+          "title": "Recitativo · Recitativo · N° 19 · Sestetto",
+          "titleUk": "Recitativo · Речитатив · N° 19 · Секстет",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Il Conte, Marcellina, Don Curzio, Figaro e Bartolo; poi Susanna",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Il Conte, Marcellina, Don Curzio, Figaro e Bartolo; poi Susanna"
+        },
+        {
+          "id": "mozart-figaro-act3-sc6",
+          "number": "Scena VI",
+          "numberUk": "Сцена VI",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Susanna, Marcellina, Figaro e Bartolo",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Susanna, Marcellina, Figaro e Bartolo"
+        },
+        {
+          "id": "mozart-figaro-act3-sc7",
+          "number": "Scena VII",
+          "numberUk": "Сцена VII",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Barbarina e Cherubino",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Barbarina e Cherubino"
+        },
+        {
+          "id": "mozart-figaro-act3-sc8",
+          "number": "Scena VIII",
+          "numberUk": "Сцена VIII",
+          "title": "N° 20 · Recitativo ed Aria",
+          "titleUk": "N° 20 · Арія",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale La Contessa sola",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale La Contessa sola"
+        },
+        {
+          "id": "mozart-figaro-act3-sc9",
+          "number": "Scena IX",
+          "numberUk": "Сцена IX",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Il Conte ed Antonio con cappello in mano",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Il Conte ed Antonio con cappello in mano"
+        },
+        {
+          "id": "mozart-figaro-act3-sc10",
+          "number": "Scena X",
+          "numberUk": "Сцена X",
+          "title": "Recitativo · Recitativo · N° 21 · Duettino",
+          "titleUk": "Recitativo · Речитатив · N° 21 · Дуетіно",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale La Contessa e Susanna",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale La Contessa e Susanna"
+        },
+        {
+          "id": "mozart-figaro-act3-sc11",
+          "number": "Scena XI",
+          "numberUk": "Сцена XI",
+          "title": "N° 22 · Coro · Recitativo · Recitativo",
+          "titleUk": "N° 22 · Хор · Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale Cherubino vestito da contadinella, Barbarina e alcune altre contadinelle vestite nel medesimo modo con mazzetti di fiori e i suddetti",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale Cherubino vestito da contadinella, Barbarina e alcune altre contadinelle vestite nel medesimo modo con mazzetti di fiori e i suddetti"
+        },
+        {
+          "id": "mozart-figaro-act3-sc12",
+          "number": "Scena XII",
+          "numberUk": "Сцена XII",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale I suddetti, il Conte ed Antonio Antonio ha il cappello di Cherubino: entra in scena pian piano, gli cava la cuffia di donna e gli mette in testa il cappello stesso.",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale I suddetti, il Conte ed Antonio Antonio ha il cappello di Cherubino: entra in scena pian piano, gli cava la cuffia di donna e gli mette in testa il cappello stesso."
+        },
+        {
+          "id": "mozart-figaro-act3-sc13",
+          "number": "Scena XIII",
+          "numberUk": "Сцена XIII",
+          "title": "Recitativo · Recitativo · N° 23 · Finale",
+          "titleUk": "Recitativo · Речитатив · N° 23 · Фінал",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale I suddetti e Figaro",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale I suddetti e Figaro"
+        },
+        {
+          "id": "mozart-figaro-act3-sc14",
+          "number": "Scena XIV",
+          "numberUk": "Сцена XIV",
+          "title": "N° 23 · Finale",
+          "titleUk": "N° 23 · Фінал",
+          "tempoNote": "",
+          "setting": "Sala ricca con due troni e preparata a festa nuziale I suddetti, Figaro, Susanna, Marcellina, Bartolo, Antonio, Barbarina, cacciatori, contadini e contadine. Due giovinette che portano il cappello verginale con piume bianche, due altre un bianco velo, due altre i guanti e il mazzetto di fiori. Figaro con Marcellina. Due altre giovinette che portano un simile cappello per Susanna ecc. Bartolo con Susanna. Due giovinette incominciano il coro che termina in ripieno. Bartolo conduce la Susanna al Conte e s'inginocchia per ricever da lui il cappello ecc. Figaro conduce Marcellina alla Contessa e fa la stessa funzione.",
+          "settingOriginal": "Sala ricca con due troni e preparata a festa nuziale I suddetti, Figaro, Susanna, Marcellina, Bartolo, Antonio, Barbarina, cacciatori, contadini e contadine. Due giovinette che portano il cappello verginale con piume bianche, due altre un bianco velo, due altre i guanti e il mazzetto di fiori. Figaro con Marcellina. Due altre giovinette che portano un simile cappello per Susanna ecc. Bartolo con Susanna. Due giovinette incominciano il coro che termina in ripieno. Bartolo conduce la Susanna al Conte e s'inginocchia per ricever da lui il cappello ecc. Figaro conduce Marcellina alla Contessa e fa la stessa funzione."
+        }
+      ]
+    },
+    {
+      "actIndex": 4,
+      "actTitle": "Дія IV",
+      "actTitleOriginal": "Atto IV",
+      "file": "./data/mozart-figaro/act4.json",
+      "scenes": [
+        {
+          "id": "mozart-figaro-act4-sc1",
+          "number": "Scena I",
+          "numberUk": "Сцена I",
+          "title": "N° 24 · Cavatina",
+          "titleUk": "N° 24 · Каватина",
+          "tempoNote": "",
+          "setting": "Gabinetto Barbarina sola",
+          "settingOriginal": "Gabinetto Barbarina sola"
+        },
+        {
+          "id": "mozart-figaro-act4-sc2",
+          "number": "Scena II",
+          "numberUk": "Сцена II",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Gabinetto Barbarina, Figaro e Marcellina",
+          "settingOriginal": "Gabinetto Barbarina, Figaro e Marcellina"
+        },
+        {
+          "id": "mozart-figaro-act4-sc3",
+          "number": "Scena III",
+          "numberUk": "Сцена III",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Gabinetto Marcellina e Figaro",
+          "settingOriginal": "Gabinetto Marcellina e Figaro"
+        },
+        {
+          "id": "mozart-figaro-act4-sc4",
+          "number": "Scena IV",
+          "numberUk": "Сцена IV",
+          "title": "Recitativo · Recitativo · N° 25 · Aria",
+          "titleUk": "Recitativo · Речитатив · N° 25 · Арія",
+          "tempoNote": "",
+          "setting": "Gabinetto Marcellina sola",
+          "settingOriginal": "Gabinetto Marcellina sola"
+        },
+        {
+          "id": "mozart-figaro-act4-sc5",
+          "number": "Scena V",
+          "numberUk": "Сцена V",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Gabinetto Folto giardino con due nicchie parallele praticabili. Barbarina sola con alcune frutta e ciambelle.",
+          "settingOriginal": "Gabinetto Folto giardino con due nicchie parallele praticabili. Barbarina sola con alcune frutta e ciambelle."
+        },
+        {
+          "id": "mozart-figaro-act4-sc6",
+          "number": "Scena VI",
+          "numberUk": "Сцена VI",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Gabinetto Figaro con mantello e lanternino notturno, poi Basilio, Bartolo e truppa di lavoratori",
+          "settingOriginal": "Gabinetto Figaro con mantello e lanternino notturno, poi Basilio, Bartolo e truppa di lavoratori"
+        },
+        {
+          "id": "mozart-figaro-act4-sc7",
+          "number": "Scena VII",
+          "numberUk": "Сцена VII",
+          "title": "Recitativo · Recitativo · N° 26 · Aria",
+          "titleUk": "Recitativo · Речитатив · N° 26 · Арія",
+          "tempoNote": "",
+          "setting": "Gabinetto Basilio e Bartolo",
+          "settingOriginal": "Gabinetto Basilio e Bartolo"
+        },
+        {
+          "id": "mozart-figaro-act4-sc8",
+          "number": "Scena VIII",
+          "numberUk": "Сцена VIII",
+          "title": "N° 27 · Recitativo ed Aria",
+          "titleUk": "N° 27 · Арія",
+          "tempoNote": "",
+          "setting": "Gabinetto Figaro solo",
+          "settingOriginal": "Gabinetto Figaro solo"
+        },
+        {
+          "id": "mozart-figaro-act4-sc9",
+          "number": "Scena IX",
+          "numberUk": "Сцена IX",
+          "title": "Recitativo · Recitativo",
+          "titleUk": "Recitativo · Речитатив",
+          "tempoNote": "",
+          "setting": "Gabinetto Susanna, la Contessa travestite; Marcellina",
+          "settingOriginal": "Gabinetto Susanna, la Contessa travestite; Marcellina"
+        },
+        {
+          "id": "mozart-figaro-act4-sc10",
+          "number": "Scena X",
+          "numberUk": "Сцена X",
+          "title": "Recitativo · Recitativo · N° 28 · Recitativo ed Aria",
+          "titleUk": "Recitativo · Речитатив · N° 28 · Арія",
+          "tempoNote": "",
+          "setting": "Gabinetto I suddetti, Figaro in disparte",
+          "settingOriginal": "Gabinetto I suddetti, Figaro in disparte"
+        },
+        {
+          "id": "mozart-figaro-act4-sc11",
+          "number": "Scena XI",
+          "numberUk": "Сцена XI",
+          "title": "Recitativo · Recitativo · N° 29 · Finale",
+          "titleUk": "Recitativo · Речитатив · N° 29 · Фінал",
+          "tempoNote": "",
+          "setting": "Gabinetto I suddetti e poi Cherubino",
+          "settingOriginal": "Gabinetto I suddetti e poi Cherubino"
+        },
+        {
+          "id": "mozart-figaro-act4-sc12",
+          "number": "Scena XII",
+          "numberUk": "Сцена XII",
+          "title": "N° 29 · Finale",
+          "titleUk": "N° 29 · Фінал",
+          "tempoNote": "",
+          "setting": "Gabinetto I suddetti ed il Conte",
+          "settingOriginal": "Gabinetto I suddetti ed il Conte"
+        },
+        {
+          "id": "mozart-figaro-act4-sc13",
+          "number": "Scena XIII",
+          "numberUk": "Сцена XIII",
+          "title": "N° 29 · Finale",
+          "titleUk": "N° 29 · Фінал",
+          "tempoNote": "",
+          "setting": "Gabinetto Figaro e Susanna",
+          "settingOriginal": "Gabinetto Figaro e Susanna"
+        },
+        {
+          "id": "mozart-figaro-act4-sc14",
+          "number": "Scena XIV",
+          "numberUk": "Сцена XIV",
+          "title": "N° 29 · Finale",
+          "titleUk": "N° 29 · Фінал",
+          "tempoNote": "",
+          "setting": "Gabinetto I suddetti e poi il Conte",
+          "settingOriginal": "Gabinetto I suddetti e poi il Conte"
+        },
+        {
+          "id": "mozart-figaro-act4-sc15",
+          "number": "Scena ultima",
+          "numberUk": "Сцена остання",
+          "title": "N° 29 · Finale",
+          "titleUk": "N° 29 · Фінал",
+          "tempoNote": "",
+          "setting": "Gabinetto I suddetti, Antonio, Basilio, servitori con fiaccole accese; poi Susanna, Marcellina, Cherubino, Barbarina; indi la Contessa",
+          "settingOriginal": "Gabinetto I suddetti, Antonio, Basilio, servitori con fiaccole accese; poi Susanna, Marcellina, Cherubino, Barbarina; indi la Contessa"
+        }
+      ]
+    }
+  ]
+}

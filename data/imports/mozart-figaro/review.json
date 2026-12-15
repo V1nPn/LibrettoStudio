@@ -1,0 +1,494 @@
+{
+  "operaId": "mozart-figaro",
+  "generatedAt": "2026-12-15T09:49:18",
+  "source": "https://www.impresario.ch/libretto/libmoznoz_i.htm",
+  "stats": {
+    "perAct": [
+      {
+        "actIndex": 1,
+        "actTitle": "Дія I",
+        "scenes": [
+          {
+            "id": "mozart-figaro-act1-sc1",
+            "number": "Scena I",
+            "title": "N° 1 · Duettino · Recitativo · Recitativo · N° 2 · Duettino",
+            "lines": 98,
+            "words": 443
+          },
+          {
+            "id": "mozart-figaro-act1-sc2",
+            "number": "Scena II",
+            "title": "Recitativo · Recitativo · N° 3 · Cavatina",
+            "lines": 28,
+            "words": 87
+          },
+          {
+            "id": "mozart-figaro-act1-sc3",
+            "number": "Scena III",
+            "title": "Recitativo · Recitativo · N° 4 · Aria",
+            "lines": 40,
+            "words": 162
+          },
+          {
+            "id": "mozart-figaro-act1-sc4",
+            "number": "Scena IV",
+            "title": "Recitativo · Recitativo · N° 5 · Duettino",
+            "lines": 38,
+            "words": 129
+          },
+          {
+            "id": "mozart-figaro-act1-sc5",
+            "number": "Scena V",
+            "title": "Recitativo · Recitativo · N° 6 · Aria",
+            "lines": 58,
+            "words": 286
+          },
+          {
+            "id": "mozart-figaro-act1-sc6",
+            "number": "Scena VI",
+            "title": "Recitativo · Recitativo",
+            "lines": 37,
+            "words": 166
+          },
+          {
+            "id": "mozart-figaro-act1-sc7",
+            "number": "Scena VII",
+            "title": "Recitativo · Recitativo · N° 7 · Terzetto",
+            "lines": 117,
+            "words": 519
+          },
+          {
+            "id": "mozart-figaro-act1-sc8",
+            "number": "Scena VIII",
+            "title": "N° 8 · Coro · Recitativo · Recitativo · N° 9 · Coro · N° 10 · Aria",
+            "lines": 100,
+            "words": 429
+          }
+        ],
+        "sceneCount": 8,
+        "lines": 516,
+        "words": 2221
+      },
+      {
+        "actIndex": 2,
+        "actTitle": "Дія II",
+        "scenes": [
+          {
+            "id": "mozart-figaro-act2-sc1",
+            "number": "Scena I",
+            "title": "N° 11 · Cavatina · Recitativo · Recitativo",
+            "lines": 93,
+            "words": 415
+          },
+          {
+            "id": "mozart-figaro-act2-sc2",
+            "number": "Scena II",
+            "title": "Recitativo · Recitativo · N° 12 · Arietta · N° 13 · Aria",
+            "lines": 168,
+            "words": 671
+          },
+          {
+            "id": "mozart-figaro-act2-sc3",
+            "number": "Scena III",
+            "title": "Recitativo · Recitativo · N° 14 · Terzetto",
+            "lines": 83,
+            "words": 330
+          },
+          {
+            "id": "mozart-figaro-act2-sc4",
+            "number": "Scena IV",
+            "title": "N° 15 · Duettino · Recitativo · Recitativo",
+            "lines": 31,
+            "words": 126
+          },
+          {
+            "id": "mozart-figaro-act2-sc5",
+            "number": "Scena V",
+            "title": "Recitativo · Recitativo",
+            "lines": 31,
+            "words": 123
+          },
+          {
+            "id": "mozart-figaro-act2-sc6",
+            "number": "Scena VI",
+            "title": "N° 16 · Finale",
+            "lines": 32,
+            "words": 124
+          },
+          {
+            "id": "mozart-figaro-act2-sc7",
+            "number": "Scena VII",
+            "title": "N° 16 · Finale",
+            "lines": 18,
+            "words": 50
+          },
+          {
+            "id": "mozart-figaro-act2-sc8",
+            "number": "Scena VIII",
+            "title": "N° 16 · Finale",
+            "lines": 70,
+            "words": 216
+          },
+          {
+            "id": "mozart-figaro-act2-sc9",
+            "number": "Scena IX",
+            "title": "N° 16 · Finale",
+            "lines": 49,
+            "words": 172
+          },
+          {
+            "id": "mozart-figaro-act2-sc10",
+            "number": "Scena X",
+            "title": "N° 16 · Finale",
+            "lines": 106,
+            "words": 436
+          },
+          {
+            "id": "mozart-figaro-act2-sc11",
+            "number": "Scena XI ED ULTIMA",
+            "title": "N° 16 · Finale",
+            "lines": 40,
+            "words": 166
+          }
+        ],
+        "sceneCount": 11,
+        "lines": 721,
+        "words": 2829
+      },
+      {
+        "actIndex": 3,
+        "actTitle": "Дія III",
+        "scenes": [
+          {
+            "id": "mozart-figaro-act3-sc1",
+            "number": "Scena I",
+            "title": "Recitativo · Recitativo",
+            "lines": 13,
+            "words": 69
+          },
+          {
+            "id": "mozart-figaro-act3-sc2",
+            "number": "Scena II",
+            "title": "Recitativo · Recitativo · N° 17 · Duettino",
+            "lines": 68,
+            "words": 281
+          },
+          {
+            "id": "mozart-figaro-act3-sc3",
+            "number": "Scena III",
+            "title": "Recitativo · Recitativo",
+            "lines": 4,
+            "words": 14
+          },
+          {
+            "id": "mozart-figaro-act3-sc4",
+            "number": "Scena IV",
+            "title": "N° 18 · Recitativo ed Aria",
+            "lines": 29,
+            "words": 141
+          },
+          {
+            "id": "mozart-figaro-act3-sc5",
+            "number": "Scena V",
+            "title": "Recitativo · Recitativo · N° 19 · Sestetto",
+            "lines": 101,
+            "words": 382
+          },
+          {
+            "id": "mozart-figaro-act3-sc6",
+            "number": "Scena VI",
+            "title": "Recitativo · Recitativo",
+            "lines": 17,
+            "words": 87
+          },
+          {
+            "id": "mozart-figaro-act3-sc7",
+            "number": "Scena VII",
+            "title": "Recitativo · Recitativo",
+            "lines": 13,
+            "words": 72
+          },
+          {
+            "id": "mozart-figaro-act3-sc8",
+            "number": "Scena VIII",
+            "title": "N° 20 · Recitativo ed Aria",
+            "lines": 26,
+            "words": 149
+          },
+          {
+            "id": "mozart-figaro-act3-sc9",
+            "number": "Scena IX",
+            "title": "Recitativo · Recitativo",
+            "lines": 10,
+            "words": 52
+          },
+          {
+            "id": "mozart-figaro-act3-sc10",
+            "number": "Scena X",
+            "title": "Recitativo · Recitativo · N° 21 · Duettino",
+            "lines": 31,
+            "words": 128
+          },
+          {
+            "id": "mozart-figaro-act3-sc11",
+            "number": "Scena XI",
+            "title": "N° 22 · Coro · Recitativo · Recitativo",
+            "lines": 24,
+            "words": 108
+          },
+          {
+            "id": "mozart-figaro-act3-sc12",
+            "number": "Scena XII",
+            "title": "Recitativo · Recitativo",
+            "lines": 30,
+            "words": 112
+          },
+          {
+            "id": "mozart-figaro-act3-sc13",
+            "number": "Scena XIII",
+            "title": "Recitativo · Recitativo · N° 23 · Finale",
+            "lines": 48,
+            "words": 193
+          },
+          {
+            "id": "mozart-figaro-act3-sc14",
+            "number": "Scena XIV",
+            "title": "N° 23 · Finale",
+            "lines": 34,
+            "words": 146
+          }
+        ],
+        "sceneCount": 14,
+        "lines": 448,
+        "words": 1934
+      },
+      {
+        "actIndex": 4,
+        "actTitle": "Дія IV",
+        "scenes": [
+          {
+            "id": "mozart-figaro-act4-sc1",
+            "number": "Scena I",
+            "title": "N° 24 · Cavatina",
+            "lines": 4,
+            "words": 20
+          },
+          {
+            "id": "mozart-figaro-act4-sc2",
+            "number": "Scena II",
+            "title": "Recitativo · Recitativo",
+            "lines": 34,
+            "words": 149
+          },
+          {
+            "id": "mozart-figaro-act4-sc3",
+            "number": "Scena III",
+            "title": "Recitativo · Recitativo",
+            "lines": 18,
+            "words": 88
+          },
+          {
+            "id": "mozart-figaro-act4-sc4",
+            "number": "Scena IV",
+            "title": "Recitativo · Recitativo · N° 25 · Aria",
+            "lines": 19,
+            "words": 92
+          },
+          {
+            "id": "mozart-figaro-act4-sc5",
+            "number": "Scena V",
+            "title": "Recitativo · Recitativo",
+            "lines": 10,
+            "words": 63
+          },
+          {
+            "id": "mozart-figaro-act4-sc6",
+            "number": "Scena VI",
+            "title": "Recitativo · Recitativo",
+            "lines": 19,
+            "words": 80
+          },
+          {
+            "id": "mozart-figaro-act4-sc7",
+            "number": "Scena VII",
+            "title": "Recitativo · Recitativo · N° 26 · Aria",
+            "lines": 58,
+            "words": 224
+          },
+          {
+            "id": "mozart-figaro-act4-sc8",
+            "number": "Scena VIII",
+            "title": "N° 27 · Recitativo ed Aria",
+            "lines": 44,
+            "words": 164
+          },
+          {
+            "id": "mozart-figaro-act4-sc9",
+            "number": "Scena IX",
+            "title": "Recitativo · Recitativo",
+            "lines": 8,
+            "words": 30
+          },
+          {
+            "id": "mozart-figaro-act4-sc10",
+            "number": "Scena X",
+            "title": "Recitativo · Recitativo · N° 28 · Recitativo ed Aria",
+            "lines": 30,
+            "words": 170
+          },
+          {
+            "id": "mozart-figaro-act4-sc11",
+            "number": "Scena XI",
+            "title": "Recitativo · Recitativo · N° 29 · Finale",
+            "lines": 22,
+            "words": 99
+          },
+          {
+            "id": "mozart-figaro-act4-sc12",
+            "number": "Scena XII",
+            "title": "N° 29 · Finale",
+            "lines": 68,
+            "words": 273
+          },
+          {
+            "id": "mozart-figaro-act4-sc13",
+            "number": "Scena XIII",
+            "title": "N° 29 · Finale",
+            "lines": 48,
+            "words": 195
+          },
+          {
+            "id": "mozart-figaro-act4-sc14",
+            "number": "Scena XIV",
+            "title": "N° 29 · Finale",
+            "lines": 24,
+            "words": 114
+          },
+          {
+            "id": "mozart-figaro-act4-sc15",
+            "number": "Scena ultima",
+            "title": "N° 29 · Finale",
+            "lines": 47,
+            "words": 162
+          }
+        ],
+        "sceneCount": 15,
+        "lines": 453,
+        "words": 1923
+      }
+    ],
+    "totalActs": 4,
+    "totalScenes": 48,
+    "totalLines": 2138,
+    "totalWords": 8907,
+    "duplicateIds": [],
+    "emptyScenes": []
+  },
+  "checks": [
+    {
+      "name": "actCount",
+      "ok": true,
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "name": "pieceCount",
+      "ok": true,
+      "expected": null,
+      "actual": 54
+    },
+    {
+      "name": "noDuplicateLineIds",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "missingPieceNumbers",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "duplicatePieceNumbers",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "noEmptySections",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "pieceNumbers": {
+    "seen": [
+      "N° 1",
+      "N° 0",
+      "N° 2",
+      "N° 0",
+      "N° 3",
+      "N° 0",
+      "N° 4",
+      "N° 0",
+      "N° 5",
+      "N° 0",
+      "N° 6",
+      "N° 0",
+      "N° 7",
+      "N° 0",
+      "N° 8",
+      "N° 0",
+      "N° 9",
+      "N° 0",
+      "N° 10",
+      "N° 11",
+      "N° 0",
+      "N° 12",
+      "N° 0",
+      "N° 13",
+      "N° 0",
+      "N° 14",
+      "N° 0",
+      "N° 15",
+      "N° 0",
+      "N° 16",
+      "N° 0",
+      "N° 17",
+      "N° 0",
+      "N° 18",
+      "N° 0",
+      "N° 19",
+      "N° 0",
+      "N° 20",
+      "N° 0",
+      "N° 21",
+      "N° 0",
+      "N° 22",
+      "N° 0",
+      "N° 23",
+      "N° 24",
+      "N° 0",
+      "N° 25",
+      "N° 0",
+      "N° 26",
+      "N° 27",
+      "N° 0",
+      "N° 28",
+      "N° 0",
+      "N° 29"
+    ],
+    "duplicates": [],
+    "missing": [],
+    "knownMissing": [],
+    "knownDuplicates": []
+  },
+  "questions": [],
+  "unknownLabels": {},
+  "notes": [],
+  "sourceAnalysis": {
+    "typoCandidates": []
+  },
+  "ok": true
+}

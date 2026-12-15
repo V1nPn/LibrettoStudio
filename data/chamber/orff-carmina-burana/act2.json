@@ -1,0 +1,5543 @@
+{
+  "workId": "orff-carmina-burana",
+  "actIndex": 2,
+  "actTitle": "II. In Taberna",
+  "actTitleOriginal": "II. In Taberna",
+  "scenes": [
+    {
+      "id": "carmina-11",
+      "number": "№ 11",
+      "numberUk": "№ 11",
+      "title": "Estuans interius",
+      "titleUk": "Палаючи зсередини",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "isInstrumental": false,
+      "defaultHidden": false,
+      "roles": [
+        "baritone"
+      ],
+      "lines": [
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Estuans interius",
+          "meaning": "Палаючи зсередини",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Estuans",
+              "ipa": "/estuans/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "interius",
+              "ipa": "/interius/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-01",
+          "num": 1,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "ira vehementi",
+          "meaning": "лютим гнівом",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ira",
+              "ipa": "/ira/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vehementi",
+              "ipa": "/weementi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-02",
+          "num": 2,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "in amaritudine",
+          "meaning": "у гіркоті",
+          "lang": "la",
+          "words": [
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "amaritudine",
+              "ipa": "/amaritudine/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-03",
+          "num": 3,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "loquor mee menti:",
+          "meaning": "говорю до свого духу:",
+          "lang": "la",
+          "words": [
+            {
+              "text": "loquor",
+              "ipa": "/lokwor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mee",
+              "ipa": "/mee/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "menti:",
+              "ipa": "/menti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-04",
+          "num": 4,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "factus de materia,",
+          "meaning": "створений з матерії,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "factus",
+              "ipa": "/faktus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "de",
+              "ipa": "/de/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "materia,",
+              "ipa": "/materia/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-05",
+          "num": 5,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "cinis elementi,",
+          "meaning": "попіл стихій,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "cinis",
+              "ipa": "/tʃinis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "elementi,",
+              "ipa": "/elementi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-06",
+          "num": 6,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "similis sum folio,",
+          "meaning": "я схожий на листок,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "similis",
+              "ipa": "/similis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sum",
+              "ipa": "/sum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "folio,",
+              "ipa": "/folio/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-07",
+          "num": 7,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "de quo ludunt venti.",
+          "meaning": "яким граються вітри.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "de",
+              "ipa": "/de/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quo",
+              "ipa": "/kwo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ludunt",
+              "ipa": "/ludunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "venti.",
+              "ipa": "/wenti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-08",
+          "num": 8,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Cum sit enim proprium",
+          "meaning": "Бо властиво мудрому",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Cum",
+              "ipa": "/kum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sit",
+              "ipa": "/sit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "enim",
+              "ipa": "/enim/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "proprium",
+              "ipa": "/proprium/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-09",
+          "num": 9,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "viro sapienti",
+          "meaning": "чоловікові",
+          "lang": "la",
+          "words": [
+            {
+              "text": "viro",
+              "ipa": "/wiro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sapienti",
+              "ipa": "/sapienti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-10",
+          "num": 10,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "supra petram ponere",
+          "meaning": "на камені ставити",
+          "lang": "la",
+          "words": [
+            {
+              "text": "supra",
+              "ipa": "/supra/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "petram",
+              "ipa": "/petram/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ponere",
+              "ipa": "/ponere/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-11",
+          "num": 11,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "sedem fundamenti,",
+          "meaning": "основу сидіння,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sedem",
+              "ipa": "/sedem/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fundamenti,",
+              "ipa": "/fundamenti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-12",
+          "num": 12,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "stultus ego comparor",
+          "meaning": "я ж, дурень, подібний",
+          "lang": "la",
+          "words": [
+            {
+              "text": "stultus",
+              "ipa": "/stultus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ego",
+              "ipa": "/ego/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "comparor",
+              "ipa": "/komparor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-13",
+          "num": 13,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "fluvio labenti,",
+          "meaning": "до плинної ріки,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "fluvio",
+              "ipa": "/fluwio/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "labenti,",
+              "ipa": "/labenti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-14",
+          "num": 14,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "sub eodem tramite",
+          "meaning": "що ніколи не йде",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sub",
+              "ipa": "/sub/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "eodem",
+              "ipa": "/eodem/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "tramite",
+              "ipa": "/tramite/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-15",
+          "num": 15,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "nunquam permanenti.",
+          "meaning": "одним і тим самим шляхом.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "nunquam",
+              "ipa": "/nunkwam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "permanenti.",
+              "ipa": "/permanenti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-16",
+          "num": 16,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Feror ego veluti",
+          "meaning": "Мене несе, мов",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Feror",
+              "ipa": "/feror/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ego",
+              "ipa": "/ego/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "veluti",
+              "ipa": "/weluti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-17",
+          "num": 17,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "sine nauta navis,",
+          "meaning": "корабель без стернового,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sine",
+              "ipa": "/sine/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nauta",
+              "ipa": "/nauta/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "navis,",
+              "ipa": "/nauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-18",
+          "num": 18,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "ut per vias aeris",
+          "meaning": "як повітрям",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ut",
+              "ipa": "/ut/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "per",
+              "ipa": "/per/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vias",
+              "ipa": "/wias/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "aeris",
+              "ipa": "/ɛris/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-19",
+          "num": 19,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "vaga fertur avis;",
+          "meaning": "летить блукаючий птах;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "vaga",
+              "ipa": "/waga/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fertur",
+              "ipa": "/fertur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "avis;",
+              "ipa": "/auis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-20",
+          "num": 20,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "non me tenent vincula,",
+          "meaning": "мене не тримають пута,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "non",
+              "ipa": "/non/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "me",
+              "ipa": "/me/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "tenent",
+              "ipa": "/tenent/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vincula,",
+              "ipa": "/winkula/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-21",
+          "num": 21,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "non me tenet clavis,",
+          "meaning": "мене не тримає ключ,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "non",
+              "ipa": "/non/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "me",
+              "ipa": "/me/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "tenet",
+              "ipa": "/tenet/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "clavis,",
+              "ipa": "/klauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-22",
+          "num": 22,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "quero mihi similes",
+          "meaning": "шукаю собі подібних",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quero",
+              "ipa": "/kwero/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mihi",
+              "ipa": "/miː/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "similes",
+              "ipa": "/similes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-23",
+          "num": 23,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "et adiungor pravis.",
+          "meaning": "і пристаю до лихих.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "adiungor",
+              "ipa": "/adiungor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pravis.",
+              "ipa": "/prauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-24",
+          "num": 24,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Mihi cordis gravitas",
+          "meaning": "Мені тяжкість серця",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Mihi",
+              "ipa": "/miː/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cordis",
+              "ipa": "/kordis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gravitas",
+              "ipa": "/grauitas/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-25",
+          "num": 25,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "res videtur gravis;",
+          "meaning": "здається справою тяжкою;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "res",
+              "ipa": "/res/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "videtur",
+              "ipa": "/widetur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gravis;",
+              "ipa": "/grauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-26",
+          "num": 26,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "iocus est amabilis",
+          "meaning": "жарт мені любий",
+          "lang": "la",
+          "words": [
+            {
+              "text": "iocus",
+              "ipa": "/jokus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "amabilis",
+              "ipa": "/amabilis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-27",
+          "num": 27,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "dulciorque favis;",
+          "meaning": "і солодший за мед;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "dulciorque",
+              "ipa": "/dultʃiorkwe/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "favis;",
+              "ipa": "/fauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-28",
+          "num": 28,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "quicquid Venus imperat,",
+          "meaning": "що наказує Венера,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quicquid",
+              "ipa": "/kwikkwid/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Venus",
+              "ipa": "/wenus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "imperat,",
+              "ipa": "/imperat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-29",
+          "num": 29,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "labor est suavis,",
+          "meaning": "те праця солодка,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "labor",
+              "ipa": "/labor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "suavis,",
+              "ipa": "/suauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-30",
+          "num": 30,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "que nunquam in cordibus",
+          "meaning": "бо вона ніколи в серцях",
+          "lang": "la",
+          "words": [
+            {
+              "text": "que",
+              "ipa": "/kwe/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nunquam",
+              "ipa": "/nunkwam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cordibus",
+              "ipa": "/kordibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-31",
+          "num": 31,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "habitat ignavis.",
+          "meaning": "лінивих не живе.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "habitat",
+              "ipa": "/abitat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ignavis.",
+              "ipa": "/iɲauis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-32",
+          "num": 32,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Via lata gradior",
+          "meaning": "Широким шляхом іду",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Via",
+              "ipa": "/wia/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "lata",
+              "ipa": "/lata/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gradior",
+              "ipa": "/gradior/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-33",
+          "num": 33,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "more iuventutis,",
+          "meaning": "за звичаєм юності,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "more",
+              "ipa": "/more/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "iuventutis,",
+              "ipa": "/juwentutis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-34",
+          "num": 34,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "implicor et vitiis",
+          "meaning": "вплутуюсь у вади",
+          "lang": "la",
+          "words": [
+            {
+              "text": "implicor",
+              "ipa": "/implikor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vitiis",
+              "ipa": "/witsiːs/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-35",
+          "num": 35,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "immemor virtutis,",
+          "meaning": "забувши про чесноту,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "immemor",
+              "ipa": "/immemor/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "virtutis,",
+              "ipa": "/wirtutis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-36",
+          "num": 36,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "voluptatis avidus",
+          "meaning": "жадібний до втіх",
+          "lang": "la",
+          "words": [
+            {
+              "text": "voluptatis",
+              "ipa": "/woluptatis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "avidus",
+              "ipa": "/auidus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-37",
+          "num": 37,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "magis quam salutis,",
+          "meaning": "більше, ніж до спасіння,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "magis",
+              "ipa": "/madʒis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quam",
+              "ipa": "/kwam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "salutis,",
+              "ipa": "/salutis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-38",
+          "num": 38,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "mortuus in anima",
+          "meaning": "мертвий душею —",
+          "lang": "la",
+          "words": [
+            {
+              "text": "mortuus",
+              "ipa": "/mortuːs/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "anima",
+              "ipa": "/anima/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-39",
+          "num": 39,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "curam gero cutis.",
+          "meaning": "дбаю лише про тіло.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "curam",
+              "ipa": "/kuram/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gero",
+              "ipa": "/dʒero/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cutis.",
+              "ipa": "/kutis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-11-40",
+          "num": 40,
+          "speakerLabel": ""
+        }
+      ]
+    },
+    {
+      "id": "carmina-12",
+      "number": "№ 12",
+      "numberUk": "№ 12",
+      "title": "Olim lacus colueram",
+      "titleUk": "Колись я жив на озерах",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "isInstrumental": false,
+      "defaultHidden": false,
+      "roles": [
+        "tenor",
+        "chorus-male"
+      ],
+      "lines": [
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "Cignus ustus cantat:",
+          "meaning": "Обсмажений лебідь співає:",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Cignus",
+              "ipa": "/tʃiɲus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ustus",
+              "ipa": "/ustus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cantat:",
+              "ipa": "/kantat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "stageDirection": "The roasted swan sings",
+          "id": "carmina-12-01",
+          "num": 1,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "Miser, miser!",
+          "meaning": "Горе, горе!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Miser,",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "miser!",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-02",
+          "num": 2,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "modo niger",
+          "meaning": "тепер чорний",
+          "lang": "la",
+          "words": [
+            {
+              "text": "modo",
+              "ipa": "/modo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "niger",
+              "ipa": "/nidʒer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-03",
+          "num": 3,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "et ustus fortiter!",
+          "meaning": "і сильно обсмажений!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ustus",
+              "ipa": "/ustus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fortiter!",
+              "ipa": "/fortiter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-04",
+          "num": 4,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Girat, regirat garcifer;",
+          "meaning": "Круть, верть, кухарю;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Girat,",
+              "ipa": "/dʒirat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "regirat",
+              "ipa": "/redʒirat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "garcifer;",
+              "ipa": "/gartʃifer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-05",
+          "num": 5,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "me rogus urit fortiter;",
+          "meaning": "вогонь мене сильно пече;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "me",
+              "ipa": "/me/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "rogus",
+              "ipa": "/rogus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "urit",
+              "ipa": "/urit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fortiter;",
+              "ipa": "/fortiter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-06",
+          "num": 6,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "propinat me nunc dapifer.",
+          "meaning": "тепер подає мене слуга.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "propinat",
+              "ipa": "/propinat/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "me",
+              "ipa": "/me/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nunc",
+              "ipa": "/nunk/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "dapifer.",
+              "ipa": "/dapifer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-07",
+          "num": 7,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "Miser, miser!",
+          "meaning": "Горе, горе!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Miser,",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "miser!",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-08",
+          "num": 8,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "modo niger",
+          "meaning": "тепер чорний",
+          "lang": "la",
+          "words": [
+            {
+              "text": "modo",
+              "ipa": "/modo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "niger",
+              "ipa": "/nidʒer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-09",
+          "num": 9,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "et ustus fortiter!",
+          "meaning": "і сильно обсмажений!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ustus",
+              "ipa": "/ustus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fortiter!",
+              "ipa": "/fortiter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-10",
+          "num": 10,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "Nunc in scutella iaceo,",
+          "meaning": "Тепер на тарелі лежу,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Nunc",
+              "ipa": "/nunk/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "scutella",
+              "ipa": "/skutella/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "iaceo,",
+              "ipa": "/jatʃeo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-11",
+          "num": 11,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "et volitare nequeo,",
+          "meaning": "і літати не можу,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "volitare",
+              "ipa": "/wolitare/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nequeo,",
+              "ipa": "/nekweo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-12",
+          "num": 12,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "dentes frendentes video:",
+          "meaning": "бачу скрегочучі зуби:",
+          "lang": "la",
+          "words": [
+            {
+              "text": "dentes",
+              "ipa": "/dentes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "frendentes",
+              "ipa": "/frendentes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "video:",
+              "ipa": "/wideo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-13",
+          "num": 13,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "Miser, miser!",
+          "meaning": "Горе, горе!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Miser,",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "miser!",
+              "ipa": "/miser/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-14",
+          "num": 14,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "modo niger",
+          "meaning": "тепер чорний",
+          "lang": "la",
+          "words": [
+            {
+              "text": "modo",
+              "ipa": "/modo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "niger",
+              "ipa": "/nidʒer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-15",
+          "num": 15,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "tenor"
+          ],
+          "sourceText": "et ustus fortiter!",
+          "meaning": "і сильно обсмажений!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ustus",
+              "ipa": "/ustus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fortiter!",
+              "ipa": "/fortiter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-12-16",
+          "num": 16,
+          "speakerLabel": ""
+        }
+      ]
+    },
+    {
+      "id": "carmina-13",
+      "number": "№ 13",
+      "numberUk": "№ 13",
+      "title": "Ego sum abbas",
+      "titleUk": "Я — абат",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "isInstrumental": false,
+      "defaultHidden": false,
+      "roles": [
+        "baritone",
+        "chorus-male"
+      ],
+      "lines": [
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Ego sum abbas Cucaniensis",
+          "meaning": "Я — абат Куконійський",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Ego",
+              "ipa": "/ego/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sum",
+              "ipa": "/sum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "abbas",
+              "ipa": "/abbas/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Cucaniensis",
+              "ipa": "/kukaniensis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-01",
+          "num": 1,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "et consilium meum est cum bibulis,",
+          "meaning": "і рада моя з пияками,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "consilium",
+              "ipa": "/konsilium/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "meum",
+              "ipa": "/meum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cum",
+              "ipa": "/kum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibulis,",
+              "ipa": "/bibulis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-02",
+          "num": 2,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "et in secta Decii voluntas mea est,",
+          "meaning": "і в секті Деція моя воля,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "secta",
+              "ipa": "/sekta/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Decii",
+              "ipa": "/detʃiː/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "voluntas",
+              "ipa": "/woluntas/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mea",
+              "ipa": "/mea/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est,",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-03",
+          "num": 3,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "et qui mane me quesierit in taberna,",
+          "meaning": "і хто вранці шукатиме мене в шинку,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "qui",
+              "ipa": "/kwi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mane",
+              "ipa": "/mane/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "me",
+              "ipa": "/me/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quesierit",
+              "ipa": "/kwesierit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "taberna,",
+              "ipa": "/taberna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-04",
+          "num": 4,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "post vesperam nudus egredietur,",
+          "meaning": "після вечора вийде голим,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "post",
+              "ipa": "/post/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vesperam",
+              "ipa": "/wesperam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nudus",
+              "ipa": "/nudus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "egredietur,",
+              "ipa": "/egredietur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-05",
+          "num": 5,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "et sic denudatus veste clamabit:",
+          "meaning": "і так, роздягнений, крикне:",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sic",
+              "ipa": "/sik/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "denudatus",
+              "ipa": "/denudatus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "veste",
+              "ipa": "/weste/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "clamabit:",
+              "ipa": "/klamabit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-06",
+          "num": 6,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Wafna! Wafna!",
+          "meaning": "Горе! Горе!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Wafna!",
+              "ipa": "/wafna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Wafna!",
+              "ipa": "/wafna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-07",
+          "num": 7,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quid fecisti sors turpissima?",
+          "meaning": "що ти зробила, доле найганебніша?",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quid",
+              "ipa": "/kwid/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fecisti",
+              "ipa": "/fetʃisti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sors",
+              "ipa": "/sors/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "turpissima?",
+              "ipa": "/turpissima/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-08",
+          "num": 8,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "nostre vite gaudia",
+          "meaning": "радощі нашого життя",
+          "lang": "la",
+          "words": [
+            {
+              "text": "nostre",
+              "ipa": "/nostre/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vite",
+              "ipa": "/wite/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gaudia",
+              "ipa": "/gaudia/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-09",
+          "num": 9,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "abstulisti omnia!",
+          "meaning": "ти забрала всі!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "abstulisti",
+              "ipa": "/abstulisti/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "omnia!",
+              "ipa": "/omnia/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-10",
+          "num": 10,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "baritone"
+          ],
+          "sourceText": "Ha ha!",
+          "meaning": "Ха-ха!",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Ha",
+              "ipa": "/a/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ha!",
+              "ipa": "/a/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-13-11",
+          "num": 11,
+          "speakerLabel": ""
+        }
+      ]
+    },
+    {
+      "id": "carmina-14",
+      "number": "№ 14",
+      "numberUk": "№ 14",
+      "title": "In taberna quando sumus",
+      "titleUk": "Коли ми в шинку",
+      "key": "",
+      "keyUk": "",
+      "tempoNote": "",
+      "duration": "",
+      "isInstrumental": false,
+      "defaultHidden": false,
+      "roles": [
+        "chorus-male"
+      ],
+      "lines": [
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "In taberna quando sumus,",
+          "meaning": "Коли ми в шинку,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "In",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "taberna",
+              "ipa": "/taberna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quando",
+              "ipa": "/kwando/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sumus,",
+              "ipa": "/sumus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-01",
+          "num": 1,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "non curamus quid sit humus,",
+          "meaning": "не дбаємо, що там земля,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "non",
+              "ipa": "/non/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "curamus",
+              "ipa": "/kuramus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quid",
+              "ipa": "/kwid/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sit",
+              "ipa": "/sit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "humus,",
+              "ipa": "/umus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-02",
+          "num": 2,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "sed ad ludum properamus,",
+          "meaning": "а поспішаємо до гри,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sed",
+              "ipa": "/sed/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ad",
+              "ipa": "/ad/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ludum",
+              "ipa": "/ludum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "properamus,",
+              "ipa": "/properamus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-03",
+          "num": 3,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "cui semper insudamus.",
+          "meaning": "якій завжди віддаємось.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "cui",
+              "ipa": "/kui/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "semper",
+              "ipa": "/semper/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "insudamus.",
+              "ipa": "/insudamus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-04",
+          "num": 4,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Quid agatur in taberna,",
+          "meaning": "Що діється в шинку,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Quid",
+              "ipa": "/kwid/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "agatur",
+              "ipa": "/agatur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "taberna,",
+              "ipa": "/taberna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-05",
+          "num": 5,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "ubi nummus est pincerna,",
+          "meaning": "де гріш — шинкар,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ubi",
+              "ipa": "/ubi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nummus",
+              "ipa": "/nummus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pincerna,",
+              "ipa": "/pintʃerna/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-06",
+          "num": 6,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "hoc est opus ut queratur,",
+          "meaning": "про те варто спитати,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "hoc",
+              "ipa": "/ok/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "est",
+              "ipa": "/est/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "opus",
+              "ipa": "/opus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ut",
+              "ipa": "/ut/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "queratur,",
+              "ipa": "/kweratur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-07",
+          "num": 7,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "si quid loquar, audiatur.",
+          "meaning": "якщо скажу — слухайте.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "si",
+              "ipa": "/si/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quid",
+              "ipa": "/kwid/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "loquar,",
+              "ipa": "/lokwar/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "audiatur.",
+              "ipa": "/audiatur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-08",
+          "num": 8,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Quidam ludunt, quidam bibunt,",
+          "meaning": "Одні грають, інші п'ють,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ludunt,",
+              "ipa": "/ludunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibunt,",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-09",
+          "num": 9,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quidam indiscrete vivunt.",
+          "meaning": "дехто живе без міри.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "indiscrete",
+              "ipa": "/indiskrete/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vivunt.",
+              "ipa": "/wiwunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-10",
+          "num": 10,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Sed in ludo qui morantur,",
+          "meaning": "Та з тих, хто в грі сидить,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Sed",
+              "ipa": "/sed/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "in",
+              "ipa": "/in/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ludo",
+              "ipa": "/ludo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "qui",
+              "ipa": "/kwi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "morantur,",
+              "ipa": "/morantur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-11",
+          "num": 11,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "ex his quidam denudantur,",
+          "meaning": "дехто лишається голим,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ex",
+              "ipa": "/eks/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "his",
+              "ipa": "/is/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "denudantur,",
+              "ipa": "/denudantur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-12",
+          "num": 12,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quidam ibi vestiuntur,",
+          "meaning": "дехто там одягається,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ibi",
+              "ipa": "/ibi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vestiuntur,",
+              "ipa": "/westiuntur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-13",
+          "num": 13,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quidam saccis induuntur;",
+          "meaning": "дехто в лахміття вбирається;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quidam",
+              "ipa": "/kwidam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "saccis",
+              "ipa": "/saktʃis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "induuntur;",
+              "ipa": "/induːntur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-14",
+          "num": 14,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "ibi nullus timet mortem,",
+          "meaning": "там ніхто не боїться смерті,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ibi",
+              "ipa": "/ibi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nullus",
+              "ipa": "/nullus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "timet",
+              "ipa": "/timet/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mortem,",
+              "ipa": "/mortem/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-15",
+          "num": 15,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "sed pro Baccho mittunt sortem:",
+          "meaning": "а за Бахуса кидають жереб:",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sed",
+              "ipa": "/sed/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Baccho",
+              "ipa": "/bakko/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mittunt",
+              "ipa": "/mittunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sortem:",
+              "ipa": "/sortem/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-16",
+          "num": 16,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Primo pro nummata vini;",
+          "meaning": "Перше — за чарку вина;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Primo",
+              "ipa": "/primo/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nummata",
+              "ipa": "/nummata/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vini;",
+              "ipa": "/wini/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-17",
+          "num": 17,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "ex hac bibunt libertini;",
+          "meaning": "з неї п'ють вільнодумці;",
+          "lang": "la",
+          "words": [
+            {
+              "text": "ex",
+              "ipa": "/eks/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "hac",
+              "ipa": "/ak/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "libertini;",
+              "ipa": "/libertini/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-18",
+          "num": 18,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "semel bibunt pro captivis,",
+          "meaning": "раз п'ють за бранців,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "semel",
+              "ipa": "/semel/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "captivis,",
+              "ipa": "/kaptsiwis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-19",
+          "num": 19,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "post hec bibunt ter pro vivis,",
+          "meaning": "потім тричі п'ють за живих,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "post",
+              "ipa": "/post/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "hec",
+              "ipa": "/ek/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ter",
+              "ipa": "/ter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vivis,",
+              "ipa": "/wiwis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-20",
+          "num": 20,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quater pro Christianis cunctis,",
+          "meaning": "чотири рази за всіх християн,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quater",
+              "ipa": "/kwater/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "Christianis",
+              "ipa": "/kristianis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cunctis,",
+              "ipa": "/kunktis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-21",
+          "num": 21,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "quinquies pro fidelibus defunctis,",
+          "meaning": "п'ять разів за вірних померлих,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "quinquies",
+              "ipa": "/kwinkwies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fidelibus",
+              "ipa": "/fidelibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "defunctis,",
+              "ipa": "/defunktis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-22",
+          "num": 22,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "sexies pro sororibus vanis,",
+          "meaning": "шість разів за легковажних сестер,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sexies",
+              "ipa": "/seksies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sororibus",
+              "ipa": "/sororibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vanis,",
+              "ipa": "/wanis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-23",
+          "num": 23,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "septies pro militibus silvanis.",
+          "meaning": "сім разів за лісових воїнів.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "septies",
+              "ipa": "/septsies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "militibus",
+              "ipa": "/militibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "silvanis.",
+              "ipa": "/siluanis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-24",
+          "num": 24,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Octies pro fratribus perversis,",
+          "meaning": "Вісім разів за блудних братів,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Octies",
+              "ipa": "/oktsies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "fratribus",
+              "ipa": "/fratribus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "perversis,",
+              "ipa": "/peruersis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-25",
+          "num": 25,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "nonies pro monachis dispersis,",
+          "meaning": "дев'ять — за розсіяних монахів,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "nonies",
+              "ipa": "/nonies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "monachis",
+              "ipa": "/monakis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "dispersis,",
+              "ipa": "/dispersis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-26",
+          "num": 26,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "decies pro navigantibus,",
+          "meaning": "десять — за мореплавців,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "decies",
+              "ipa": "/detʃies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "navigantibus,",
+              "ipa": "/nauigantibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-27",
+          "num": 27,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "undecies pro discordantibus,",
+          "meaning": "одинадцять — за тих, що в сварці,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "undecies",
+              "ipa": "/undetʃies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "discordantibus,",
+              "ipa": "/diʃordantibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-28",
+          "num": 28,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "duodecies pro penitentibus,",
+          "meaning": "дванадцять — за каянників,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "duodecies",
+              "ipa": "/duodetʃies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "penitentibus,",
+              "ipa": "/penitentibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-29",
+          "num": 29,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "tredecies pro iter agentibus.",
+          "meaning": "тринадцять — за подорожніх.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "tredecies",
+              "ipa": "/tredetʃies/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "iter",
+              "ipa": "/iter/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "agentibus.",
+              "ipa": "/adʒentibus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-30",
+          "num": 30,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Tam pro papa quam pro rege",
+          "meaning": "І за папу, і за короля",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Tam",
+              "ipa": "/tam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "papa",
+              "ipa": "/papa/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "quam",
+              "ipa": "/kwam/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pro",
+              "ipa": "/pro/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "rege",
+              "ipa": "/redʒe/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-31",
+          "num": 31,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibunt omnes sine lege.",
+          "meaning": "п'ють усі без міри.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "omnes",
+              "ipa": "/omnes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sine",
+              "ipa": "/sine/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "lege.",
+              "ipa": "/ledʒe/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-32",
+          "num": 32,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Bibit hera, bibit herus,",
+          "meaning": "П'є пані, п'є пан,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "hera,",
+              "ipa": "/era/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "herus,",
+              "ipa": "/erus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-33",
+          "num": 33,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit miles, bibit clerus,",
+          "meaning": "п'є воїн, п'є клірик,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "miles,",
+              "ipa": "/miles/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "clerus,",
+              "ipa": "/klerus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-34",
+          "num": 34,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit ille, bibit illa,",
+          "meaning": "п'є той, п'є та,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ille,",
+              "ipa": "/ille/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "illa,",
+              "ipa": "/illa/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-35",
+          "num": 35,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit servus cum ancilla,",
+          "meaning": "п'є слуга з служницею,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "servus",
+              "ipa": "/seruːs/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cum",
+              "ipa": "/kum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ancilla,",
+              "ipa": "/antʃilla/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-36",
+          "num": 36,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit velox, bibit piger,",
+          "meaning": "п'є швидкий, п'є лінивий,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "velox,",
+              "ipa": "/weloks/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "piger,",
+              "ipa": "/pidʒer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-37",
+          "num": 37,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit albus, bibit niger,",
+          "meaning": "п'є білий, п'є чорний,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "albus,",
+              "ipa": "/albus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "niger,",
+              "ipa": "/nidʒer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-38",
+          "num": 38,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit constans, bibit vagus,",
+          "meaning": "п'є сталий, п'є мандрівний,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "constans,",
+              "ipa": "/konstans/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "vagus,",
+              "ipa": "/wagus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-39",
+          "num": 39,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit rudis, bibit magus.",
+          "meaning": "п'є простак, п'є мудрець.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "rudis,",
+              "ipa": "/rudis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "magus.",
+              "ipa": "/magus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-40",
+          "num": 40,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Bibit pauper et egrotus,",
+          "meaning": "П'є бідний і хворий,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "pauper",
+              "ipa": "/pauper/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "egrotus,",
+              "ipa": "/egrotus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-41",
+          "num": 41,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit exul et ignotus,",
+          "meaning": "п'є вигнанець і незнайомець,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "exul",
+              "ipa": "/eksul/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ignotus,",
+              "ipa": "/iɲotus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-42",
+          "num": 42,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit puer, bibit canus,",
+          "meaning": "п'є хлопець, п'є сивий,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "puer,",
+              "ipa": "/puer/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "canus,",
+              "ipa": "/kanus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-43",
+          "num": 43,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit presul et decanus,",
+          "meaning": "п'є єпископ і декан,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "presul",
+              "ipa": "/presul/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "decanus,",
+              "ipa": "/dekanus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-44",
+          "num": 44,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit soror, bibit frater,",
+          "meaning": "п'є сестра, п'є брат,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "soror,",
+              "ipa": "/soror/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "frater,",
+              "ipa": "/frater/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-45",
+          "num": 45,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit anus, bibit mater,",
+          "meaning": "п'є баба, п'є мати,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "anus,",
+              "ipa": "/anus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mater,",
+              "ipa": "/mater/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-46",
+          "num": 46,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibit ista, bibit ille,",
+          "meaning": "п'є ця, п'є той,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ista,",
+              "ipa": "/ista/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibit",
+              "ipa": "/bibit/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "ille,",
+              "ipa": "/ille/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-47",
+          "num": 47,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibunt centum, bibunt mille.",
+          "meaning": "п'ють сотні, п'ють тисячі.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "centum,",
+              "ipa": "/tʃentum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mille.",
+              "ipa": "/mille/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-48",
+          "num": 48,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Parum sescente nummate",
+          "meaning": "Шість сотень монет замало,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Parum",
+              "ipa": "/parum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sescente",
+              "ipa": "/seʃente/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nummate",
+              "ipa": "/nummate/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-49",
+          "num": 49,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "durant, cum immoderate",
+          "meaning": "коли безмірно",
+          "lang": "la",
+          "words": [
+            {
+              "text": "durant,",
+              "ipa": "/durant/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cum",
+              "ipa": "/kum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "immoderate",
+              "ipa": "/immoderate/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-50",
+          "num": 50,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "bibunt omnes sine meta.",
+          "meaning": "п'ють усі без межі.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "bibunt",
+              "ipa": "/bibunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "omnes",
+              "ipa": "/omnes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sine",
+              "ipa": "/sine/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "meta.",
+              "ipa": "/meta/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-51",
+          "num": 51,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Quamvis bibant mente leta,",
+          "meaning": "Хоч п'ють вони з веселим духом,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Quamvis",
+              "ipa": "/kwamuis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "bibant",
+              "ipa": "/bibant/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "mente",
+              "ipa": "/mente/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "leta,",
+              "ipa": "/leta/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-52",
+          "num": 52,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "sic nos rodunt omnes gentes",
+          "meaning": "нас гризуть усі люди",
+          "lang": "la",
+          "words": [
+            {
+              "text": "sic",
+              "ipa": "/sik/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nos",
+              "ipa": "/nos/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "rodunt",
+              "ipa": "/rodunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "omnes",
+              "ipa": "/omnes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "gentes",
+              "ipa": "/dʒentes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-53",
+          "num": 53,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "et sic erimus egentes.",
+          "meaning": "і так ми будемо злидарями.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "sic",
+              "ipa": "/sik/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "erimus",
+              "ipa": "/erimus/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "egentes.",
+              "ipa": "/edʒentes/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-54",
+          "num": 54,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "Qui nos rodunt confundantur",
+          "meaning": "Хай посоромляться ті, хто нас гризе,",
+          "lang": "la",
+          "words": [
+            {
+              "text": "Qui",
+              "ipa": "/kwi/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "nos",
+              "ipa": "/nos/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "rodunt",
+              "ipa": "/rodunt/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "confundantur",
+              "ipa": "/konfundantur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-55",
+          "num": 55,
+          "speakerLabel": ""
+        },
+        {
+          "roles": [
+            "chorus-male"
+          ],
+          "sourceText": "et cum iustis non scribantur.",
+          "meaning": "і хай не будуть записані з праведними.",
+          "lang": "la",
+          "words": [
+            {
+              "text": "et",
+              "ipa": "/et/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "cum",
+              "ipa": "/kum/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "iustis",
+              "ipa": "/justis/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "non",
+              "ipa": "/non/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            },
+            {
+              "text": "scribantur.",
+              "ipa": "/skribantur/",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": "",
+              "ipaSource": "rule-la-ecclesiastical"
+            }
+          ],
+          "id": "carmina-14-56",
+          "num": 56,
+          "speakerLabel": ""
+        }
+      ]
+    }
+  ]
+}

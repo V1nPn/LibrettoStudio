@@ -419,7 +419,8 @@
     const CHAMBER_TYPES = [
       { id: 'cycle', label: 'Вокальний цикл', short: 'Цикл', one: 'номер', few: 'номери', many: 'номерів' },
       { id: 'romance', label: 'Романс', short: 'Романс', one: 'номер', few: 'номери', many: 'номерів' },
-      { id: 'aria', label: 'Арія', short: 'Арія', one: 'номер', few: 'номери', many: 'номерів' }
+      { id: 'aria', label: 'Арія', short: 'Арія', one: 'номер', few: 'номери', many: 'номерів' },
+      { id: 'scenic-cantata', label: 'Сценічна кантата', short: 'Кантата', one: 'номер', few: 'номери', many: 'номерів' }
     ];
 
     const THEMES = [
@@ -552,7 +553,7 @@
       readMode: savedUI.readMode === 'role' ? 'role' : 'all',
       sceneSort: savedUI.sceneSort === 'number' ? 'number' : 'scene',
       catalogSection: savedUI.catalogSection === 'chamber' ? 'chamber' : 'opera',
-      chamberTypeFilter: ['cycle', 'romance', 'aria'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
+      chamberTypeFilter: ['cycle', 'romance', 'aria', 'scenic-cantata'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
       chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
       chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
       operaPieceFilter: ['aria', 'recitative', 'ensemble'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
@@ -565,6 +566,7 @@
 
     // Тимчасовий стан розгорнутих прихованих блоків (не персистимо).
     const expandedHiddenBlocks = new Set();
+    const actExpandState = new Map();
 
     // Приховування номерів і добірка — це UI-стан, а не дані твору.
     const savedChamber = loadJSON(CHAMBER_STATE_KEY, {});
@@ -1056,43 +1058,26 @@
         };
       });
 
-      // У режимі «За номером» об'єднуємо сцени зі спільним музичним номером.
-      // Так N° 6–8 зі сцен II–IV потрапляє в один спільний блок,
-      // навіть якщо перші номери сцен різні.
+      // У режимі «За номером» показуємо кожен номер як окремий блок.
+      // Один номер = один блок; якщо номер іде через кілька сцен, вони збираються в цей блок.
+      // Якщо сцена містить кілька номерів, вона з'явиться у відповідному блоці кожного номера.
       // У режимі «За сценою» кожна сцена лишається окремою карткою
       // в тому порядку, у якому вона йде в лібрето.
       const grouped = new Map();
 
       if (state.sceneSort === 'number') {
-        const parent = entries.map((_, index) => index);
-        const find = index => {
-          let root = index;
-          while (parent[root] !== root) root = parent[root];
-          while (parent[index] !== index) {
-            const next = parent[index];
-            parent[index] = root;
-            index = next;
+        entries.forEach((entry) => {
+          if (entry.numbers.size) {
+            [...entry.numbers].sort((a,b)=>a-b).forEach(n => {
+              const key = String(n);
+              if (!grouped.has(key)) grouped.set(key, []);
+              if (!grouped.get(key).some(e => e.scene.id === entry.scene.id)) grouped.get(key).push(entry);
+            });
+          } else {
+            const key = `scene:${entry.index}`;
+            if (!grouped.has(key)) grouped.set(key, []);
+            grouped.get(key).push(entry);
           }
-          return root;
-        };
-        const union = (a, b) => {
-          const rootA = find(a);
-          const rootB = find(b);
-          if (rootA !== rootB) parent[rootB] = rootA;
-        };
-
-        const owner = new Map();
-        entries.forEach((entry, index) => {
-          for (const value of entry.numbers) {
-            if (owner.has(value)) union(index, owner.get(value));
-            else owner.set(value, index);
-          }
-        });
-
-        entries.forEach((entry, index) => {
-          const root = find(index);
-          if (!grouped.has(root)) grouped.set(root, []);
-          grouped.get(root).push(entry);
         });
       } else {
         entries.forEach(entry => grouped.set(entry.index, [entry]));
@@ -1221,20 +1206,34 @@
       `;
     }
 
+    function isActExpanded(opera, act, actIndexInList) {
+      const key = `${opera.id}:${act.actIndex}`;
+      if (actExpandState.has(key)) return Boolean(actExpandState.get(key));
+      const selected = String(state.selectedSceneId || '');
+      const hasSelected = (act.scenes || []).some(scene => scene.id === selected);
+      if (hasSelected) return true;
+      const anyHasSelected = (opera.acts || []).some(a => (a.scenes || []).some(scene => scene.id === selected));
+      if (!anyHasSelected && actIndexInList === 0) return true;
+      return false;
+    }
+
     function renderSceneBlockList(scenes, options = {}) {
       const variant = options.variant || 'desktop';
       const groups = buildSceneBlocks(scenes);
 
       return groups.map(block => {
-        const isGrouped = block.entries.length > 1 && Boolean(block.key);
+        const hasNumber = Boolean(block.key);
+        const isNumberMode = state.sceneSort === 'number';
+        const isGrouped = block.entries.length > 1 && hasNumber;
+        const showAsNumberBlock = isNumberMode && hasNumber;
         const cards = block.entries.map(entry => renderSceneCardButton(entry, {
           variant,
           activeSceneId: options.activeSceneId || '',
-          showPieceBadges: !isGrouped,
+          showPieceBadges: !(isGrouped || showAsNumberBlock),
           operaId: options.operaId || ''
         })).join('');
 
-        if (!isGrouped) return cards;
+        if (!isGrouped && !showAsNumberBlock) return cards;
 
         return `
           <div class="mb-1.5 rounded-xl border border-gold/30 bg-goldSoft/25 p-1.5">
@@ -1346,12 +1345,39 @@
       return (work && work.acts || []).flatMap(act => act.scenes || []);
     }
 
+    function getChamberDefaultHiddenIds(work) {
+      if (!work) return [];
+      return getChamberNumbers(work).filter(scene => scene && (scene.defaultHidden || scene.isInstrumental)).map(scene => scene.id);
+    }
+
+    function ensureChamberDefaultHiddenSeed(workId) {
+      const work = getWorkById(workId);
+      if (!work || !isChamberWork(work)) return false;
+      if (Object.prototype.hasOwnProperty.call(chamberState.hidden, workId)) return false;
+      const defaults = getChamberDefaultHiddenIds(work);
+      if (!defaults.length) return false;
+      chamberState.hidden[workId] = defaults;
+      persistChamberState();
+      return true;
+    }
+
     function getChamberHiddenIds(workId) {
+      const work = getWorkById(workId);
+      if (work && isChamberWork(work) && !Object.prototype.hasOwnProperty.call(chamberState.hidden, workId)) {
+        const defaults = getChamberDefaultHiddenIds(work);
+        if (defaults.length) return new Set(defaults);
+      }
       return new Set(chamberState.hidden[workId] || []);
     }
 
     function getChamberSelectionIds(workId) {
       return new Set(chamberState.selections[workId] || []);
+    }
+
+    function getChamberWorksWithSelections() {
+      return getChamberWorks()
+        .map(work => ({ work, count: getChamberSelectionIds(work.id).size }))
+        .filter(item => item.count > 0);
     }
 
     function setChamberBucket(bucket, workId, ids) {
@@ -1368,18 +1394,17 @@
 
     function getChamberSelectionNumbers(work) {
       const selection = getChamberSelectionIds(work.id);
-      // У режимі "Окремі" навігація йде по відібраних; приховані теж враховуємо лише якщо показані.
+      // У режимі "Окремі" показуємо/навігуємо лише відібрані; приховані враховуємо лише якщо показані.
       return getChamberVisibleNumbers(work).filter(scene => selection.has(scene.id));
     }
 
     function getChamberNavigation(work) {
-      // В обох вкладках навігація йде по видимих номерах (повний список),
-      // щоб "Окремі" працювало як той самий список з керуванням +/−.
+      if (getEffectiveChamberView() === 'selection') return getChamberSelectionNumbers(work);
       return getChamberVisibleNumbers(work);
     }
 
     function getChamberDisplayNumbers(work) {
-      // "Окремі" — режим керування: показуємо всі номери з можливістю додати/скинути.
+      if (getEffectiveChamberView() === 'selection') return getChamberSelectionNumbers(work);
       return getChamberVisibleNumbers(work);
     }
 
@@ -1466,16 +1491,81 @@
       return state.selectedRoleId !== 'all' && present.includes(state.selectedRoleId) ? state.selectedRoleId : 'all';
     }
 
+    function getOperaSceneNav(opera, sceneId) {
+      const flat = [];
+      (opera.acts || []).forEach(act => {
+        (act.scenes || []).forEach(sc => flat.push({ ...sc, actMeta: act }));
+      });
+      const idx = flat.findIndex(s => s.id === sceneId);
+      return {
+        prev: idx > 0 ? flat[idx - 1] : null,
+        next: idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null,
+        index: idx,
+        total: flat.length
+      };
+    }
+
+    function renderSceneNavButtons(opera, scene, variant = 'mobile') {
+      const nav = getOperaSceneNav(opera, scene?.id);
+      if (!nav.prev && !nav.next) return '';
+      const isDesktop = variant === 'desktop';
+      const btnBase = isDesktop
+        ? 'min-h-[44px] px-4 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center gap-2'
+        : 'min-h-[42px] px-3 py-2 rounded-xl border text-xs font-semibold transition flex items-center gap-2';
+      const labelFor = (sc) => {
+        const num = getSceneNumber(sc);
+        const title = getSceneTitleDisplay(sc);
+        return { num: num || 'Сцена', title: title || '' };
+      };
+      const prev = nav.prev ? labelFor(nav.prev) : null;
+      const next = nav.next ? labelFor(nav.next) : null;
+      return `
+        <div class="flex items-stretch justify-between gap-2 pt-3 mt-2 border-t border-borderline/60 ${isDesktop ? 'mt-4' : ''}">
+          ${nav.prev ? `
+            <button type="button" data-nav-scene="${escapeHTML(nav.prev.id)}" class="${btnBase} bg-card border-borderline text-ink hover:border-accent/40 hover:bg-elevated max-w-[48%]">
+              <span aria-hidden="true">←</span>
+              <span class="truncate text-left"><span class="block text-[10px] font-bold uppercase text-muted">Попередній номер</span><span class="block truncate">${escapeHTML(prev.num)}</span>${prev.title ? `<span class="block truncate text-[10px] text-muted font-normal">${escapeHTML(prev.title)}</span>` : ''}</span>
+            </button>
+          ` : '<span></span>'}
+          ${nav.next ? `
+            <button type="button" data-nav-scene="${escapeHTML(nav.next.id)}" class="${btnBase} bg-card border-borderline text-ink hover:border-accent/40 hover:bg-elevated ml-auto max-w-[48%] text-right">
+              <span class="truncate text-right"><span class="block text-[10px] font-bold uppercase text-muted">Наступний номер</span><span class="block truncate">${escapeHTML(next.num)}</span>${next.title ? `<span class="block truncate text-[10px] text-muted font-normal">${escapeHTML(next.title)}</span>` : ''}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode) {
+      const items = [];
+      const lines = (scene && scene.lines) || [];
+      lines.forEach(line => {
+        const lineRoles = line.roles || [];
+        const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+        if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine) return;
+        if (!isRoleMode && effectiveRoleId !== 'all' && !isMyLine && !state.dimOtherRoles) return;
+        items.push({ type: 'line', line, isHiddenRevealed: false, isMyLine });
+      });
+      return items;
+    }
+
     function getFlattenedSceneWords(scene) {
       const list = [];
       const opera = getSelectedOpera();
-      // Для опер застосовуємо той самий фільтр/розгортання, що й рендер.
       let lines;
       if (state.catalogSection === 'opera' && scene && Array.isArray(scene.lines)) {
         const effectiveRoleId = getEffectiveRoleId(scene);
         const isRoleMode = state.readMode === 'role';
         lines = [];
         buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).forEach(item => {
+          if (item.type === 'line') lines.push(item.line);
+        });
+      } else if (state.catalogSection === 'chamber' && scene && Array.isArray(scene.lines)) {
+        const effectiveRoleId = getEffectiveRoleId(scene);
+        const isRoleMode = state.readMode === 'role';
+        lines = [];
+        getChamberRenderItems(scene, opera, effectiveRoleId, isRoleMode).forEach(item => {
           if (item.type === 'line') lines.push(item.line);
         });
       } else {
@@ -2410,7 +2500,7 @@
                 <h1 class="text-lg font-bold tracking-tight text-ink">Libretto Studio</h1>
                 <span class="px-2.5 py-0.5 rounded-md bg-goldSoft border border-gold/25 text-gold text-xs font-semibold">Модульна база JSON</span>
               </div>
-              <p class="text-xs text-muted">Каталог опер із лінивим підвантаженням дій по кліку</p>
+              <p class="text-xs text-muted">Каталог опер і не тільки :) </p>
             </div>
           </div>
 
@@ -2582,7 +2672,7 @@
       const selected = options.selection ? options.selection.has(scene.id) : false;
       const active = scene.id === getActiveSceneId();
       const compact = options.variant === 'mobile';
-      const manageMode = options.mode === 'selection';
+      const selectionMode = options.mode === 'selection';
       const number = getSceneNumber(scene);
       const key = getChamberKey(scene);
 
@@ -2594,20 +2684,25 @@
                 <span class="text-[11px] font-semibold ${active ? 'text-accent' : 'text-muted'}">${escapeHTML(number)}</span>
                 <span class="flex items-center gap-1 flex-wrap justify-end">
                   ${hidden ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
-                  ${manageMode && selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
+                  ${selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
                 </span>
               </div>
               <div class="font-serif ${compact ? 'text-base' : 'text-sm'} font-semibold text-ink mt-1 leading-snug">${escapeHTML(getSceneTitleDisplay(scene))}</div>
               ${key ? `<div class="text-[10px] font-mono text-navy mt-1">${escapeHTML(key)}</div>` : ''}
             </button>
-            ${manageMode ? `
             <div class="flex flex-col justify-center gap-1 pr-0.5">
-              <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}" aria-label="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}"
-                class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accent text-white border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
+              ${selectionMode ? `
+                <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}" aria-label="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}"
+                  class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accent text-white border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
+              ` : (!selected ? `
+                <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="false" title="Додати до «Окремих»" aria-label="Додати до «Окремих»"
+                  class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">＋</button>
+              ` : `
+                <span class="w-8 h-8 rounded-lg border bg-accentSoft text-accent border-accent/20 text-xs font-bold flex items-center justify-center" title="У «Окремих»">✓</span>
+              `)}
               <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" title="${hidden ? 'Показати номер' : 'Приховати номер'}" aria-label="${hidden ? 'Показати номер' : 'Приховати номер'}"
                 class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">${hidden ? '↺' : '−'}</button>
             </div>
-            ` : ''}
           </div>
         </div>
       `;
@@ -2627,19 +2722,46 @@
     function renderChamberLines(work, scene, variant = 'desktop') {
       const desktop = variant === 'desktop';
       let runningWordIndex = 0;
+      const presentRoleIds = getPresentRoleIds(scene);
+      const effectiveRoleId = getEffectiveRoleId(scene);
+      const isRoleMode = state.readMode === 'role';
+
+      if (scene && scene.isInstrumental) {
+        return `
+          <div class="bg-card border border-dashed border-borderline rounded-2xl p-8 text-center space-y-2">
+            <div class="text-[11px] font-bold uppercase text-muted tracking-wide">Інструментальний номер</div>
+            <div class="font-serif text-lg text-ink">${escapeHTML(getSceneTitleDisplay(scene))}</div>
+            <p class="text-sm text-muted">Вокального тексту немає. Номер збережено для наскрізної нумерації партитури.</p>
+          </div>
+        `;
+      }
 
       if (!scene || !Array.isArray(scene.lines) || scene.lines.length === 0) {
         return `
           <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
-            У цьому номері ще немає заповнених рядків. Додайте їх у <code class="font-mono text-ink">data/chamber/${escapeHTML(work.id)}/act1.json</code>.
+            У цьому номері ще немає заповнених рядків. Додайте їх у <code class="font-mono text-ink">data/chamber/${escapeHTML(work.id)}/act*.json</code>.
+          </div>
+        `;
+      }
+
+      const items = getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode);
+      if (!items.length) {
+        return `
+          <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-2">
+            <div class="text-sm font-semibold text-ink">Для вибраної партії рядків немає</div>
+            <p class="text-sm text-muted">Змініть партію або режим «Усі репліки».</p>
           </div>
         `;
       }
 
       return `<div class="${desktop ? 'space-y-4 pb-20' : 'space-y-3'}">
-        ${scene.lines.map(line => {
+        ${items.map(item => {
+          const line = item.line;
+          const lineRoles = line.roles || [];
+          const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
           const lineStartFlatIdx = runningWordIndex;
           runningWordIndex += (line.words || []).length;
+          const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
           const section = getLineSection(line);
           const wordsHtml = (line.words || []).map((word, wIdx) => {
             const currentFlatIdx = lineStartFlatIdx + wIdx;
@@ -2655,12 +2777,19 @@
             `;
           }).join('');
 
+          const roleBadges = lineRoles.map(rId => {
+            const role = getRoleMeta(work, rId);
+            const isRoleActive = effectiveRoleId === rId;
+            return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+          }).join('');
+
           return `
-            <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border border-borderline rounded-2xl ${desktop ? 'p-6' : 'p-4'}">
+            <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55 shadow-xs' : 'border-borderline'} rounded-2xl ${desktop ? 'p-6' : 'p-4'} ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}">
               <div class="flex items-start gap-4">
                 <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center ${desktop ? '' : 'pt-1'}">${line.num}</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap ${desktop ? 'mb-2.5' : 'mb-2'}">
+                    ${roleBadges}
                     ${section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
                     ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
                   </div>
@@ -2677,6 +2806,49 @@
       </div>`;
     }
 
+    function formatIpaDisplay(wordData) {
+      const ipa = (wordData && wordData.ipa ? String(wordData.ipa).trim() : '');
+      if (!ipa) return '—';
+      if ((ipa.startsWith('/') && ipa.endsWith('/')) || (ipa.startsWith('[') && ipa.endsWith(']'))) return ipa;
+      return `/${ipa}/`;
+    }
+
+    function getIpaHint(wordData) {
+      const source = wordData && wordData.ipaSource;
+      if (source === 'rule-la-ecclesiastical') {
+        return 'Приблизна rule-based транскрипція для співу (італізована/церковна латина). Не вузький фонетичний запис.';
+      }
+      if (source === 'glossary-verified') {
+        return 'Транскрипція з перевіреного глосарію.';
+      }
+      return '';
+    }
+
+    function renderIpaBlock(wordData, variant = 'desktop') {
+      const hint = getIpaHint(wordData);
+      const id = `ipa-hint-${variant}-${Math.random().toString(36).slice(2, 8)}`;
+      const labelClass = variant === 'mobile' ? 'text-[10px] font-bold uppercase text-navy/85' : 'text-[11px] font-bold uppercase text-navy/85';
+      const valueClass = variant === 'mobile' ? 'font-mono text-xl font-bold text-navy mt-0.5' : 'font-mono text-2xl font-bold text-navy mt-1';
+      const wrapClass = variant === 'mobile' ? 'p-3.5 rounded-xl bg-navySoft border border-navy/20' : 'p-4 rounded-2xl bg-navySoft border border-navy/20';
+      const btnSize = variant === 'mobile' ? 'w-5 h-5 text-[10px]' : 'w-5 h-5 text-[11px]';
+      return `
+          <div class="${wrapClass}">
+            <div class="flex items-center gap-2">
+              <div class="${labelClass}">IPA${variant === 'mobile' ? '' : ' транскрипція'}</div>
+              ${hint ? `
+                <span class="relative inline-flex items-center" data-ipa-hint-root>
+                  <button type="button" data-ipa-hint-toggle="${id}" aria-label="Пояснення IPA" aria-expanded="false" aria-describedby="${id}" title="Пояснення IPA"
+                    class="${btnSize} inline-flex items-center justify-center rounded-full border border-navy/30 bg-white/70 text-navy font-bold leading-none hover:bg-white transition">!</button>
+                  <span id="${id}" role="tooltip" class="hidden absolute z-30 left-0 top-full mt-1 w-64 max-w-[min(16rem,70vw)] p-2 rounded-lg bg-paper border border-borderline shadow-sm text-[11px] leading-snug text-ink font-normal normal-case tracking-normal">
+                    ${escapeHTML(hint)}
+                  </span>
+                </span>
+              ` : ''}
+            </div>
+            <div class="${valueClass}">${escapeHTML(formatIpaDisplay(wordData))}</div>
+          </div>`;
+    }
+
     function renderChamberReader(work, scene, variant = 'desktop') {
       const desktop = variant === 'desktop';
       const numbers = getChamberNumbers(work);
@@ -2690,6 +2862,10 @@
       const number = scene ? getSceneNumber(scene) : '';
       const key = scene ? getChamberKey(scene) : '';
       const selectionMode = getEffectiveChamberView() === 'selection';
+      const presentRoleIds = getPresentRoleIds(scene);
+      const effectiveRoleId = getEffectiveRoleId(scene);
+      const isRoleMode = state.readMode === 'role';
+      const visibleLineCount = getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode).length;
 
       if (!numbers.length) {
         return renderChamberEmptyReader(work, 'У творі ще немає номерів');
@@ -2742,6 +2918,33 @@
               <span class="flex-1"></span>
               ${selectionMode ? `<button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ В окремих' : '＋ До окремих'}</button>` : ''}
             </div>
+
+            <div class="pt-3 border-t border-borderline space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${renderReadingModeSwitcher()}
+                  <span class="text-[11px] text-muted">${isRoleMode && effectiveRoleId !== 'all' ? `Партія «${escapeHTML(getRoleName(getRoleMeta(work, effectiveRoleId)))}»: ${visibleLineCount}` : `Рядків: ${visibleLineCount}`}</span>
+                </div>
+                ${!isRoleMode && effectiveRoleId !== 'all' ? `
+                  <button type="button" id="toggle-dim-roles" class="px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
+                    ${state.dimOtherRoles ? 'Інші партії: приглушені' : 'Інші партії: приховані'}
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-muted mr-1">${isRoleMode ? 'Партія:' : 'Фільтр партії:'}</span>
+                ${presentRoleIds.map(roleId => {
+                  const role = getRoleMeta(work, roleId);
+                  const isActive = effectiveRoleId === role.id;
+                  return `
+                    <button type="button" data-select-role="${escapeHTML(role.id)}" title="${escapeHTML(getRoleVoice(role) || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                      isActive ? 'bg-accent text-white border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+                    }">${escapeHTML(getRoleName(role))}</button>
+                  `;
+                }).join('')}
+                ${effectiveRoleId !== 'all' ? `<button type="button" data-chamber-select-role-to-picks="${escapeHTML(effectiveRoleId)}" class="ml-auto min-h-[32px] px-3 rounded-lg bg-navySoft border border-navy/20 text-navy text-[11px] font-semibold hover:opacity-90 transition">В окремі: ${escapeHTML(getRoleName(getRoleMeta(work, effectiveRoleId)))}</button>` : ''}
+              </div>
+            </div>
           </div>
 
           ${renderChamberLines(work, scene, variant)}
@@ -2784,6 +2987,24 @@
 
             <div class="space-y-2">
               <div class="text-[11px] font-bold uppercase text-muted px-1">Твори</div>
+              ${(() => {
+                const picked = getChamberWorksWithSelections();
+                if (!picked.length) return '';
+                return `
+                  <div class="mb-2 p-2 rounded-xl bg-accentSoft/40 border border-accent/15 space-y-1.5">
+                    <div class="text-[10px] font-bold uppercase text-accent px-1">Мають окремі</div>
+                    ${picked.map(({ work: pickedWork, count }) => `
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" data-open-chamber-work="${escapeHTML(pickedWork.id)}" data-open-chamber-view="selection" class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg bg-card border border-borderline hover:border-accent/40 transition">
+                          <div class="text-[11px] font-semibold text-ink truncate">${escapeHTML(getOperaTitle(pickedWork))}</div>
+                          <div class="text-[10px] text-muted">${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
+                        </button>
+                        <button type="button" data-chamber-reset-selection-work="${escapeHTML(pickedWork.id)}" class="shrink-0 min-h-[36px] px-2 rounded-lg bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink" title="Скинути окремі для твору">Скинути</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                `;
+              })()}
               ${works.length === 0 ? '<div class="px-2 py-1.5 text-xs text-muted italic">Немає творів цього типу</div>' : works.map(item => {
                 const isActive = item.id === work.id;
                 const count = getChamberNumbers(item).length;
@@ -2817,7 +3038,7 @@
               }">Номери</button>
               <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
                 state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-              }">Окремі</button>
+              }">Окремі (${selection.size})</button>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
@@ -2843,14 +3064,18 @@
                 </div>
               ` : list.length === 0 ? `
                 <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-                  <div class="text-sm font-semibold text-ink">Немає номерів</div>
+                  <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Окремі порожні' : 'Немає номерів'}</div>
+                  ${state.chamberView === 'selection' ? `
+                    <div class="text-xs text-muted">Додайте номери кнопкою «＋» у списку «Номери» або через «В окремі: {роль}».</div>
+                    <button type="button" data-chamber-view="numbers" class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>
+                  ` : ''}
                 </div>
               ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'desktop', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
             </div>
 
             ${state.chamberView === 'selection' ? `
               <div class="flex gap-1.5">
-                <button type="button" data-chamber-select-all class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Додати всі</button>
+                <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">До номерів</button>
                 <button type="button" data-chamber-reset-selection class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Скинути всі</button>
               </div>
             ` : ''}
@@ -2944,22 +3169,38 @@
               ${renderSceneSortSwitcher()}
             </div>
             <div class="px-1 text-[10px] text-muted">
-              ${state.sceneSort === 'number' ? 'Спільні музичні номери об’єднано в блоки' : 'Сцени в порядку лібрето'}
+              ${state.sceneSort === 'number' ? 'Кожен номер показано окремим блоком' : 'Сцени в порядку лібрето'}
             </div>
 
-            <div class="space-y-4">
-              ${(opera.acts || []).map(act => `
-                <div>
-                  <div class="text-[11px] font-bold uppercase text-navy px-1 mb-1.5">${escapeHTML(getActTitle(act))}</div>
-                  ${(act.scenes || []).length === 0 ? `
-                    <div class="px-2 py-1.5 text-xs text-muted italic">Поки немає доданих сцен</div>
-                  ` : renderSceneBlockList(act.scenes || [], {
-                    variant: 'desktop',
-                    operaId: opera.id,
-                    activeSceneId: scene.id
-                  })}
-                </div>
-              `).join('')}
+            <div class="space-y-2">
+              ${(opera.acts || []).map((act, actIndex) => {
+                const key = `${opera.id}:${act.actIndex}`;
+                const expanded = isActExpanded(opera, act, actIndex);
+                const sceneCount = (act.scenes || []).length;
+                return `
+                  <section class="bg-card border border-borderline rounded-xl overflow-hidden">
+                    <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
+                      class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-elevated/60 transition">
+                      <div class="min-w-0">
+                        <div class="text-[11px] font-bold uppercase text-navy leading-tight truncate">${escapeHTML(getActTitle(act))}</div>
+                        <div class="text-[10px] text-muted mt-0.5">${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                      </div>
+                      <span class="shrink-0 w-6 h-6 rounded-md bg-elevated border border-borderline text-muted flex items-center justify-center text-xs" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
+                    </button>
+                    ${expanded ? `
+                      <div class="px-2 pb-2 pt-1 border-t border-borderline/70 space-y-1.5">
+                        ${sceneCount === 0 ? `
+                          <div class="px-2 py-1.5 text-xs text-muted italic">Поки немає доданих сцен</div>
+                        ` : renderSceneBlockList(act.scenes || [], {
+                          variant: 'desktop',
+                          operaId: opera.id,
+                          activeSceneId: scene.id
+                        })}
+                      </div>
+                    ` : ''}
+                  </section>
+                `;
+              }).join('')}
             </div>
           </aside>
 
@@ -3021,73 +3262,104 @@
                   <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
                     У цій сцені або дії ще немає заповнених рядків. Додайте їх у відповідний файл <code class="font-mono text-ink">data/${escapeHTML(opera.id)}/act*.json</code>.
                   </div>
-                ` : buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).map(item => {
-                  if (item.type === 'hidden-block') {
+                ` : (() => {
+                  const renderOperaLineCard = (line, options = {}) => {
+                    const lineRoles = line.roles || [];
+                    const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+                    const lineStartFlatIdx = runningWordIndex;
+                    runningWordIndex += (line.words || []).length;
+                    const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
+                    const wordsHtml = (line.words || []).map((word, wIdx) => {
+                      const currentFlatIdx = lineStartFlatIdx + wIdx;
+                      const isSelected = state.activeWordFlatIndex === currentFlatIdx;
+                      const hasNote = Boolean(word.note && word.note.trim().length > 0);
+                      return `
+                        <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-3 py-2.5 rounded-xl border ${
+                          isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
+                        }">
+                          <span class="word-original font-serif text-[23px] text-ink font-medium ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                          ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug max-w-[220px]">${escapeHTML(word.literal)}</span>` : ''}
+                        </button>
+                      `;
+                    }).join('');
+
+                    const formBadgeText = getLineSection(line);
+                    const revealed = !!options.revealed;
+                    const sectionClass = revealed
+                      ? `bg-transparent p-5 transition-colors ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+                      : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
+
                     return `
-                      <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="${item.expanded ? 'true' : 'false'}"
-                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted hover:text-ink hover:border-gold/40 transition">
-                        <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
-                        <span class="text-[11px] font-semibold shrink-0">${item.expanded ? 'Сховати' : 'Відкрити'}</span>
-                      </button>
-                    `;
-                  }
-                  const line = item.line;
-                  const lineRoles = line.roles || [];
-                  const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
-                  const lineStartFlatIdx = runningWordIndex;
-                  runningWordIndex += (line.words || []).length;
-                  const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-                  const wordsHtml = (line.words || []).map((word, wIdx) => {
-                    const currentFlatIdx = lineStartFlatIdx + wIdx;
-                    const isSelected = state.activeWordFlatIndex === currentFlatIdx;
-                    const hasNote = Boolean(word.note && word.note.trim().length > 0);
-                    return `
-                      <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-3 py-2.5 rounded-xl border ${
-                        isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
-                      }">
-                        <span class="word-original font-serif text-[23px] text-ink font-medium ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
-                        ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug max-w-[220px]">${escapeHTML(word.literal)}</span>` : ''}
-                      </button>
-                    `;
-                  }).join('');
+                      <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
+                        <div class="flex items-center gap-4">
+                          <span class="text-sm font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-7 shrink-0 text-center">${line.num}</span>
 
-                  const formBadgeText = getLineSection(line);
+                          <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap mb-2.5">
+                              ${lineRoles.map(rId => {
+                                const role = getRoleMeta(opera, rId);
+                                const isRoleActive = effectiveRoleId === rId;
+                                return `
+                                  <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
+                                    isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
+                                  }">${escapeHTML(getRoleName(role))}</span>
+                                `;
+                              }).join(' ')}
+                              ${formBadgeText ? `
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">
+                                  ${escapeHTML(formBadgeText)}
+                                </span>
+                              ` : ''}
+                              ${renderStageDirection(line, 'text-xs')}
+                            </div>
 
-                  return `
-                    <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''} ${item.isHiddenRevealed ? 'ring-1 ring-gold/20' : ''}">
-                      <div class="flex items-center gap-4">
-                        <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center">${line.num}</span>
-
-                        <div class="flex-1 min-w-0">
-                          <div class="flex items-center gap-2 flex-wrap mb-2.5">
-                            ${lineRoles.map(rId => {
-                              const role = getRoleMeta(opera, rId);
-                              const isRoleActive = effectiveRoleId === rId;
-                              return `
-                                <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
-                                  isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
-                                }">${escapeHTML(getRoleName(role))}</span>
-                              `;
-                            }).join(' ')}
-                            ${formBadgeText ? `
-                              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">
-                                ${escapeHTML(formBadgeText)}
-                              </span>
-                            ` : ''}
-                            ${renderStageDirection(line, 'text-xs')}
+                            <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
+                            ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t ${revealed ? 'border-gold/20' : 'border-borderline/75'} flex items-start gap-2 text-[15px] text-muted italic">
+                              <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                              <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+                            </div>` : ''}
                           </div>
-
-                          <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
-                          ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 flex items-start gap-2 text-[15px] text-muted italic">
-                            <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                            <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
-                          </div>` : ''}
                         </div>
-                      </div>
-                    </section>
-                  `;
-                }).join('')}
+                      </section>
+                    `;
+                  };
+
+                  const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode);
+                  let out = '';
+                  for (let i = 0; i < items.length; i++) {
+                    const item = items[i];
+                    if (item.type === 'hidden-block') {
+                      if (!item.expanded) {
+                        out += `
+                          <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="false"
+                            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted hover:text-ink hover:border-gold/40 transition">
+                            <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                            <span class="text-[11px] font-semibold shrink-0">Відкрити</span>
+                          </button>
+                        `;
+                        continue;
+                      }
+                      out += `
+                        <div class="rounded-2xl border border-gold/35 bg-card shadow-xs overflow-hidden">
+                          <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="true"
+                            class="w-full flex items-center gap-3 px-4 py-3 bg-goldSoft/45 text-ink hover:bg-goldSoft/65 transition">
+                            <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                            <span class="text-[11px] font-semibold shrink-0 text-gold">Сховати</span>
+                          </button>
+                          <div class="border-t border-gold/20 bg-paper/25">`;
+                      while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
+                        out += renderOperaLineCard(items[i + 1].line, { revealed: true });
+                        i++;
+                      }
+                      out += `</div></div>`;
+                      continue;
+                    }
+                    out += renderOperaLineCard(item.line, { revealed: !!item.isHiddenRevealed });
+                  }
+                  return out;
+                })()}
               </div>
+              ${renderSceneNavButtons(opera, scene, 'desktop')}
             </div>
           </main>
 
@@ -3149,10 +3421,7 @@
               </button>
             </div>
           </div>
-          <div class="p-4 rounded-2xl bg-navySoft border border-navy/20">
-            <div class="text-[11px] font-bold uppercase text-navy/85">IPA транскрипція</div>
-            <div class="font-mono text-2xl font-bold text-navy mt-1">${escapeHTML(wordData.ipa || '—')}</div>
-          </div>
+${renderIpaBlock(wordData, 'desktop')}
           <div class="p-3.5 rounded-xl bg-paper border border-borderline">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
@@ -3277,6 +3546,17 @@
           render();
         });
       });
+      document.querySelectorAll('[data-toggle-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleAct || '';
+          if (!key) return;
+          const current = actExpandState.get(key);
+          const renderedExpanded = btn.getAttribute('aria-expanded') === 'true';
+          const next = current === undefined ? !renderedExpanded : !current;
+          actExpandState.set(key, next);
+          render();
+        });
+      });
       document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.toggleHiddenBlock || '';
@@ -3288,6 +3568,16 @@
       });
       document.querySelectorAll('[data-select-scene]').forEach(btn => {
         btn.addEventListener('click', () => openScene(btn.dataset.selectOpera, btn.dataset.selectScene));
+      });
+      document.querySelectorAll('[data-nav-scene]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.navScene;
+          if (!targetId) return;
+          await openScene(state.selectedOperaId, targetId);
+          const reader = document.getElementById('desktop-reader');
+          if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
       document.querySelectorAll('[data-select-role]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3328,6 +3618,26 @@
     }
 
     function bindChamberControls() {
+      document.querySelectorAll('[data-chamber-select-role-to-picks]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const roleId = btn.dataset.chamberSelectRoleToPicks;
+          const work = getSelectedOpera();
+          if (!work || !roleId) return;
+          const numbers = getChamberNumbers(work);
+          const matching = numbers.filter(scene => Array.isArray(scene.roles) ? scene.roles.includes(roleId) : false);
+          if (!matching.length) {
+            showToast('Для цієї партії номерів не знайдено.');
+            return;
+          }
+          const selection = getChamberSelectionIds(work.id);
+          matching.forEach(scene => selection.add(scene.id));
+          setChamberBucket('selections', work.id, Array.from(selection));
+          state.chamberView = 'selection';
+          persistUI();
+          showToast(`Додано до «Окремих»: ${matching.length} ${pluralUk(matching.length, 'номер', 'номери', 'номерів')}.`);
+          render();
+        });
+      });
       document.querySelectorAll('[data-open-chamber-catalog]').forEach(btn => {
         btn.addEventListener('click', openChamberCatalog);
       });
@@ -3352,8 +3662,22 @@
           render();
         });
       });
+      document.querySelectorAll('[data-chamber-reset-selection-work]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const workId = btn.dataset.chamberResetSelectionWork;
+          if (!workId) return;
+          setChamberBucket('selections', workId, []);
+          showToast('Добірку «Окремі» скинуто.');
+          render();
+        });
+      });
       document.querySelectorAll('[data-open-chamber-work]').forEach(btn => {
-        btn.addEventListener('click', () => openChamberWork(btn.dataset.openChamberWork));
+        btn.addEventListener('click', async () => {
+          const workId = btn.dataset.openChamberWork;
+          if (!workId) return;
+          if (btn.dataset.openChamberView === 'selection') state.chamberView = 'selection';
+          await openChamberWork(workId);
+        });
       });
       document.querySelectorAll('[data-chamber-view]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3550,6 +3874,24 @@
               `).join('')}
             </div>
           ` : ''}
+          ${(() => {
+            const picked = getChamberWorksWithSelections();
+            if (!picked.length) return '';
+            return `
+              <div class="p-3 rounded-2xl bg-accentSoft/40 border border-accent/15 space-y-2">
+                <div class="text-[10px] font-bold uppercase text-accent px-1">Мають окремі</div>
+                ${picked.map(({ work: pickedWork, count }) => `
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-open-chamber-work="${escapeHTML(pickedWork.id)}" data-open-chamber-view="selection" class="flex-1 min-w-0 text-left px-3 py-2 rounded-xl bg-card border border-borderline">
+                      <div class="text-xs font-semibold text-ink truncate">${escapeHTML(getOperaTitle(pickedWork))}</div>
+                      <div class="text-[10px] text-muted">${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
+                    </button>
+                    <button type="button" data-chamber-reset-selection-work="${escapeHTML(pickedWork.id)}" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Скинути</button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          })()}
           ${works.length === 0 ? `
             <div class="bg-card border border-borderline rounded-2xl p-5 text-center">
               <div class="text-sm font-semibold text-ink">Творів цього типу ще немає</div>
@@ -3607,7 +3949,7 @@
             }">Номери</button>
             <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold ${
               state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
-            }">Окремі</button>
+            }">Окремі (${selection.size})</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
@@ -3633,14 +3975,18 @@
               </div>
             ` : list.length === 0 ? `
               <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-                <div class="text-sm font-semibold text-ink">Немає номерів</div>
+                <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Окремі порожні' : 'Немає номерів'}</div>
+                ${state.chamberView === 'selection' ? `
+                  <div class="text-xs text-muted">Додайте номери кнопкою «＋» у «Номери» або через «В окремі: {роль}».</div>
+                  <button type="button" data-chamber-view="numbers" class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>
+                ` : ''}
               </div>
             ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'mobile', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
           </div>
 
           ${state.chamberView === 'selection' ? `
             <div class="flex gap-1.5">
-              <button type="button" data-chamber-select-all class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Додати всі</button>
+              <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">До номерів</button>
               <button type="button" data-chamber-reset-selection class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Скинути всі</button>
             </div>
           ` : ''}
@@ -3681,16 +4027,33 @@
           <div class="text-[10px] text-muted">
             ${state.sceneSort === 'number' ? 'Спільні музичні номери об’єднано в блоки' : 'Сцени в порядку лібрето'}
           </div>
-          ${(op.acts || []).map(a => `
-            <div>
-              <div class="font-bold text-navy text-sm mb-2">${escapeHTML(getActTitle(a))}</div>
-              ${(a.scenes || []).length === 0 ? `<div class="text-xs text-muted italic px-1">Поки немає доданих сцен</div>` : ''}
-              ${renderSceneBlockList(a.scenes || [], {
-                variant: 'mobile',
-                activeSceneId: state.selectedSceneId
-              })}
-            </div>
-          `).join('')}
+          <div class="space-y-2">
+            ${(op.acts || []).map((a, actIndex) => {
+              const key = `${op.id}:${a.actIndex}`;
+              const expanded = isActExpanded(op, a, actIndex);
+              const sceneCount = (a.scenes || []).length;
+              return `
+                <section class="bg-card border border-borderline rounded-2xl overflow-hidden">
+                  <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
+                    class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-elevated/60 transition">
+                    <div class="min-w-0">
+                      <div class="font-bold text-navy text-sm leading-tight">${escapeHTML(getActTitle(a))}</div>
+                      <div class="text-[11px] text-muted mt-0.5">${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                    </div>
+                    <span class="shrink-0 w-7 h-7 rounded-lg bg-elevated border border-borderline text-muted flex items-center justify-center text-sm" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
+                  </button>
+                  ${expanded ? `
+                    <div class="px-3 pb-3 pt-1 border-t border-borderline/70 space-y-1.5">
+                      ${sceneCount === 0 ? `<div class="text-xs text-muted italic px-1 py-2">Поки немає доданих сцен</div>` : renderSceneBlockList(a.scenes || [], {
+                        variant: 'mobile',
+                        activeSceneId: state.selectedSceneId
+                      })}
+                    </div>
+                  ` : ''}
+                </section>
+              `;
+            }).join('')}
+          </div>
         </div>
       </div>`;
     }
@@ -3702,6 +4065,18 @@
           if (state.sceneSort === next) return;
           state.sceneSort = next;
           persistUI();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-toggle-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleAct || '';
+          if (!key) return;
+          const current = actExpandState.get(key);
+          // If not set yet, compute current default by flipping based on rendered aria-expanded
+          const renderedExpanded = btn.getAttribute('aria-expanded') === 'true';
+          const next = current === undefined ? !renderedExpanded : !current;
+          actExpandState.set(key, next);
           render();
         });
       });
@@ -3773,59 +4148,90 @@
           </div>
 
           <div class="space-y-3">
-            ${buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).map(item => {
-              if (item.type === 'hidden-block') {
+            ${(() => {
+              const renderOperaLineCard = (line, options = {}) => {
+                const lineRoles = line.roles || [];
+                const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+                const lineStartFlatIdx = runningWordIndex;
+                runningWordIndex += (line.words || []).length;
+                const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
+                const section = getLineSection(line);
+                const revealed = !!options.revealed;
+                const sectionClass = revealed
+                  ? `bg-transparent p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+                  : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
+
                 return `
-                  <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="${item.expanded ? 'true' : 'false'}"
-                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted">
-                    <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
-                    <span class="text-[10px] font-semibold shrink-0">${item.expanded ? 'Сховати' : 'Відкрити'}</span>
-                  </button>
-                `;
-              }
-              const line = item.line;
-              const lineRoles = line.roles || [];
-              const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
-              const lineStartFlatIdx = runningWordIndex;
-              runningWordIndex += (line.words || []).length;
-              const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-              const section = getLineSection(line);
-              return `
-                <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''} ${item.isHiddenRevealed ? 'ring-1 ring-gold/20' : ''}">
-                  <div class="flex items-start gap-3">
-                    <span class="text-xs font-mono text-muted/75 w-6 shrink-0 text-center pt-1">${line.num}</span>
-                    <div class="flex-1 min-w-0 space-y-2">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        ${lineRoles.map(rId => {
-                          const role = getRoleMeta(opera, rId);
-                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
-                        }).join('')}
-                        ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                  <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
+                    <div class="flex items-start gap-3">
+                      <span class="text-xs font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-6 shrink-0 text-center pt-1">${line.num}</span>
+                      <div class="flex-1 min-w-0 space-y-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${lineRoles.map(rId => {
+                            const role = getRoleMeta(opera, rId);
+                            return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+                          }).join('')}
+                          ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                        </div>
+                        ${renderStageDirection(line, 'text-[11px]')}
+                        <div class="flex flex-wrap gap-1.5">
+                          ${(line.words || []).map((word, wi) => {
+                            const fIdx = lineStartFlatIdx + wi;
+                            const hasNote = Boolean(word.note && word.note.trim());
+                            return `
+                              <button type="button" data-flat-idx="${fIdx}" class="word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50'}">
+                                <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                                ${word.literal ? `<span class="word-translation text-[10px] text-muted mt-0.5 leading-snug">${escapeHTML(word.literal)}</span>` : ''}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
+                          <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                          <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+                        </div>` : ''}
                       </div>
-                      ${line.stageDirection ? `<div>${renderStageDirection(line, 'text-[11px]')}</div>` : ''}
-                      <div class="flex flex-wrap items-end gap-x-1.5 gap-y-2">
-                        ${(line.words || []).map((word, wIdx) => {
-                          const currentFlatIdx = lineStartFlatIdx + wIdx;
-                          const isSelected = state.activeWordFlatIndex === currentFlatIdx;
-                          const hasNote = Boolean(word.note && word.note.trim().length > 0);
-                          return `
-                            <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-2 py-1.5 rounded-lg border ${isSelected ? 'is-selected' : 'bg-transparent border-transparent active:bg-elevated'}">
-                              <span class="word-original font-serif text-[19px] font-medium text-ink ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
-                              ${word.literal ? `<span class="word-translation text-[10px] text-muted leading-snug max-w-[170px]">${escapeHTML(word.literal)}</span>` : ''}
-                            </button>
-                          `;
-                        }).join('')}
-                      </div>
-                      ${line.meaning ? `<div class="flex items-start gap-2 text-xs text-muted italic pt-2 border-t border-borderline/75">
-                        <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                        <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1 py-0.5 rounded text-[11px] not-italic text-muted/70 active:bg-elevated">⧉</button>
-                      </div>` : ''}
                     </div>
-                  </div>
-                </section>
-              `;
-            }).join('')}
+                  </section>
+                `;
+              };
+
+              const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode);
+              let out = '';
+              for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                if (item.type === 'hidden-block') {
+                  if (!item.expanded) {
+                    out += `
+                      <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="false"
+                        class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted">
+                        <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                        <span class="text-[10px] font-semibold shrink-0">Відкрити</span>
+                      </button>
+                    `;
+                    continue;
+                  }
+                  out += `
+                    <div class="rounded-2xl border border-gold/35 bg-card shadow-xs overflow-hidden">
+                      <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="true"
+                        class="w-full flex items-center gap-3 px-3 py-2.5 bg-goldSoft/45 text-ink">
+                        <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+                        <span class="text-[10px] font-semibold shrink-0 text-gold">Сховати</span>
+                      </button>
+                      <div class="border-t border-gold/20 bg-paper/25 divide-y divide-gold/15">`;
+                  while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
+                    out += renderOperaLineCard(items[i + 1].line, { revealed: true });
+                    i++;
+                  }
+                  out += `</div></div>`;
+                  continue;
+                }
+                out += renderOperaLineCard(item.line, { revealed: !!item.isHiddenRevealed });
+              }
+              return out;
+            })()}
           </div>
+          ${renderSceneNavButtons(opera, scene, 'mobile')}
         </div>
       </div>`;
     }
@@ -3888,6 +4294,16 @@
           playAria(aria, btn);
         });
       });
+      document.querySelectorAll('[data-nav-scene]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.navScene;
+          if (!targetId) return;
+          await openScene(state.selectedOperaId, targetId);
+          const reader = document.getElementById('desktop-reader');
+          if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
       bindWordChipEvents();
     }
 
@@ -3920,10 +4336,7 @@
               <span aria-hidden="true">🔊</span><span>Вимова</span>
             </button>
           </div>
-          <div class="p-3.5 rounded-xl bg-navySoft border border-navy/20">
-            <div class="text-[10px] font-bold uppercase text-navy/85">IPA</div>
-            <div class="font-mono text-xl font-bold text-navy mt-0.5">${escapeHTML(wordData.ipa || '—')}</div>
-          </div>
+${renderIpaBlock(wordData, 'mobile')}
           <div class="grid grid-cols-1 gap-2.5">
             <div class="p-3 rounded-xl bg-paper border border-borderline">
               <div class="flex items-start justify-between gap-2">
@@ -4198,8 +4611,77 @@
       event.preventDefault();
     });
 
+    function showIpaHintByButton(btn) {
+      if (!btn) return;
+      const id = btn.dataset.ipaHintToggle;
+      const panel = id ? document.getElementById(id) : null;
+      if (!panel) return;
+      panel.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function hideIpaHintByButton(btn) {
+      if (!btn) return;
+      const id = btn.dataset.ipaHintToggle;
+      const panel = id ? document.getElementById(id) : null;
+      if (panel) panel.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function hideAllIpaHints() {
+      document.querySelectorAll('[id^="ipa-hint-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[data-ipa-hint-toggle]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+    function supportsIpaHover() {
+      return window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+
+    document.addEventListener('mouseover', (event) => {
+      if (!supportsIpaHover()) return;
+      const root = event.target.closest ? event.target.closest('[data-ipa-hint-root]') : null;
+      if (!root) return;
+      const from = event.relatedTarget;
+      if (from && root.contains(from)) return;
+      const btn = root.querySelector('[data-ipa-hint-toggle]');
+      showIpaHintByButton(btn);
+    });
+    document.addEventListener('mouseout', (event) => {
+      if (!supportsIpaHover()) return;
+      const root = event.target.closest ? event.target.closest('[data-ipa-hint-root]') : null;
+      if (!root) return;
+      const to = event.relatedTarget;
+      if (to && root.contains(to)) return;
+      const btn = root.querySelector('[data-ipa-hint-toggle]');
+      if (document.activeElement === btn) return;
+      hideIpaHintByButton(btn);
+    });
+    document.addEventListener('focusin', (event) => {
+      const btn = event.target.closest ? event.target.closest('[data-ipa-hint-toggle]') : null;
+      if (btn) showIpaHintByButton(btn);
+    });
+    document.addEventListener('focusout', (event) => {
+      const btn = event.target.closest ? event.target.closest('[data-ipa-hint-toggle]') : null;
+      if (btn) hideIpaHintByButton(btn);
+    });
+
     // Окремі кнопки «⧉» копіюють переклад рядка або слова.
     document.addEventListener('click', (event) => {
+      const ipaHintBtn = event.target.closest ? event.target.closest('[data-ipa-hint-toggle]') : null;
+      if (ipaHintBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const id = ipaHintBtn.dataset.ipaHintToggle;
+        const panel = id ? document.getElementById(id) : null;
+        if (!panel) return;
+        const willShow = panel.classList.contains('hidden');
+        hideAllIpaHints();
+        if (willShow) {
+          panel.classList.remove('hidden');
+          ipaHintBtn.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+      if (!event.target.closest || !event.target.closest('[data-ipa-hint-root]')) {
+        hideAllIpaHints();
+      }
       const button = event.target.closest ? event.target.closest('[data-copy-value]') : null;
       if (!button) return;
       event.preventDefault();
@@ -4208,6 +4690,11 @@
     });
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
+      const openIpaHint = document.querySelector('[id^="ipa-hint-"]:not(.hidden)');
+      if (openIpaHint) {
+        hideAllIpaHints();
+        return;
+      }
       if (state.activeWordFlatIndex !== null) {
         clearSelectedWordOptimized();
         return;
