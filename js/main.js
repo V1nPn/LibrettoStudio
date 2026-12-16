@@ -8,6 +8,13 @@ import {
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
 } from './state.js';
+import { recordNavStep, getCurrentSnapshot, goBackNavStep } from './nav-history.js';
+
+// Кнопки «←» працюють так само, як жест назад: спершу — історія додатка.
+function backOr(fallback) {
+  if (goBackNavStep()) return;
+  fallback();
+}
 
 export async function loadCatalog() {
   try {
@@ -1529,7 +1536,7 @@ export function renderLabelModeSwitcher() {
   `;
 }
 
-export async function openOpera(operaId) {
+export async function openOpera(operaId, options = {}) {
   const opera = (DB.operas || []).find(op => op.id === operaId && !isChamberWork(op));
   if (!opera) return;
 
@@ -1554,9 +1561,10 @@ export async function openOpera(operaId) {
 
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
-export function openChamberCatalog() {
+export function openChamberCatalog(options = {}) {
   stopPronunciation();
   state.catalogSection = 'chamber';
   state.screen = 'catalog';
@@ -1566,9 +1574,10 @@ export function openChamberCatalog() {
   state.currentLoadedAct = null;
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
-export function openOperaCatalog() {
+export function openOperaCatalog(options = {}) {
   stopPronunciation();
   state.catalogSection = 'opera';
   state.screen = 'catalog';
@@ -1578,9 +1587,10 @@ export function openOperaCatalog() {
   state.currentLoadedAct = null;
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
-export async function openChamberWork(workId) {
+export async function openChamberWork(workId, options = {}) {
   const work = getWorkById(workId);
   if (!work || !isChamberWork(work)) return;
 
@@ -1603,9 +1613,10 @@ export async function openChamberWork(workId) {
 
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
-export async function openScene(operaId, sceneId) {
+export async function openScene(operaId, sceneId, options = {}) {
   stopPronunciation();
   loadAudioManifest();
   const work = getWorkById(operaId);
@@ -1631,6 +1642,7 @@ export async function openScene(operaId, sceneId) {
   }
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
 export function chamberNavigationIndex(work) {
@@ -1740,7 +1752,7 @@ export function fillChamberSelection(workId) {
   render();
 }
 
-export async function setChamberView(view) {
+export async function setChamberView(view, options = {}) {
   const work = getSelectedOpera();
   if (!work) return;
   const nextView = view === 'selection' ? 'selection' : 'numbers';
@@ -1759,6 +1771,7 @@ export async function setChamberView(view) {
   }
   persistUI();
   render();
+  recordNavStep(options.record);
 }
 
 
@@ -1768,7 +1781,7 @@ export async function setChamberView(view) {
  * 4. ТОЧКОВЕ ВИДІЛЕННЯ СЛОВА ТА ІНСПЕКТОР
  * =========================================================================
  */
-export function selectWordOptimized(flatIdx) {
+export function selectWordOptimized(flatIdx, options = {}) {
   const scene = getSelectedScene();
   const flatWords = getFlattenedSceneWords(scene);
   if (flatIdx < 0 || flatIdx >= flatWords.length) return;
@@ -1811,6 +1824,7 @@ export function selectWordOptimized(flatIdx) {
   } else {
     openMobileWordSheet(flatIdx);
   }
+  recordNavStep(options.record);
 }
 
 /**
@@ -1833,7 +1847,16 @@ export function bindWordChipEvents() {
   });
 }
 
-export function clearSelectedWordOptimized() {
+export function clearSelectedWordOptimized(options = {}) {
+  const mode = options.record || 'replace';
+  // Якщо картка слова — окремий крок історії, повертаємося до попереднього
+  // запису: popstate сам закриє картку без перебудови основного списку.
+  if (mode !== 'none') {
+    const snap = getCurrentSnapshot();
+    if (snap && snap.wordIndex !== null && snap.wordIndex !== undefined && goBackNavStep()) {
+      return;
+    }
+  }
   stopPronunciation();
   if (state.activeWordFlatIndex !== null) {
     const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
@@ -1854,6 +1877,7 @@ export function clearSelectedWordOptimized() {
   } else {
     closeMobileWordSheetAnimated();
   }
+  recordNavStep(mode);
 }
 
 /**
@@ -2906,11 +2930,11 @@ export function bindDesktopInspectorEvents() {
   const clearBtn = document.getElementById('desktop-clear-word');
   if (clearBtn) clearBtn.addEventListener('click', clearSelectedWordOptimized);
   const prevBtn = document.getElementById('desktop-prev-word');
-  if (prevBtn) prevBtn.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
+  if (prevBtn) prevBtn.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1, { record: 'replace' }); });
   const nextBtn = document.getElementById('desktop-next-word');
   if (nextBtn) nextBtn.addEventListener('click', () => {
     const total = getFlattenedSceneWords(getSelectedScene()).length;
-    if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < total - 1) selectWordOptimized(state.activeWordFlatIndex + 1);
+    if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < total - 1) selectWordOptimized(state.activeWordFlatIndex + 1, { record: 'replace' });
   });
   const pronounceBtn = document.querySelector('[data-pronounce-word]');
   if (pronounceBtn) pronounceBtn.addEventListener('click', () => playPronunciation(pronounceBtn.dataset.pronounceWord, pronounceBtn));
@@ -2967,12 +2991,12 @@ export function bindDesktopEvents() {
     btn.addEventListener('click', () => openOpera(btn.dataset.openOpera));
   });
   const backToCatalog = document.getElementById('desktop-back-to-catalog');
-  if (backToCatalog) backToCatalog.addEventListener('click', () => {
+  if (backToCatalog) backToCatalog.addEventListener('click', () => backOr(() => {
     state.screen = 'catalog';
     state.activeWordFlatIndex = null;
     persistUI();
     render();
-  });
+  }));
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
@@ -3097,10 +3121,10 @@ export function bindChamberControls() {
     btn.addEventListener('click', openChamberCatalog);
   });
   document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
-    btn.addEventListener('click', openOperaCatalog);
+    btn.addEventListener('click', () => backOr(() => openOperaCatalog({ record: 'none' })));
   });
   document.querySelectorAll('[data-chamber-back-catalog]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', () => backOr(() => {
       state.screen = 'catalog';
       state.searchQuery = '';
       state.activeWordFlatIndex = null;
@@ -3108,7 +3132,7 @@ export function bindChamberControls() {
       state.currentLoadedAct = null;
       persistUI();
       render();
-    });
+    }));
   });
   document.querySelectorAll('[data-chamber-type-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3288,6 +3312,7 @@ export function bindCatalogEvents() {
     state.screen = 'scenes';
     persistUI();
     render();
+    recordNavStep();
   }));
 }
 export function renderChamberCatalogScreen() {
@@ -3513,7 +3538,7 @@ export function renderScenesScreen() {
   </div>`;
 }
 export function bindScenesEvents() {
-  document.getElementById('back-to-catalog')?.addEventListener('click', () => { state.screen = 'catalog'; persistUI(); render(); });
+  document.getElementById('back-to-catalog')?.addEventListener('click', () => backOr(() => { state.screen = 'catalog'; persistUI(); render(); }));
   document.querySelectorAll('[data-scene-sort]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
@@ -3692,7 +3717,7 @@ export function renderReaderScreen() {
 }
 
 export function bindReaderEvents() {
-  document.getElementById('back-to-scenes')?.addEventListener('click', () => { state.screen = 'scenes'; persistUI(); render(); });
+  document.getElementById('back-to-scenes')?.addEventListener('click', () => backOr(() => { state.screen = 'scenes'; persistUI(); render(); }));
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
@@ -4002,9 +4027,9 @@ export function openMobileWordSheet(flatIdx) {
   }
 
   document.getElementById('mobile-close-word')?.addEventListener('click', clearSelectedWordOptimized);
-  document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1); });
+  document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1, { record: 'replace' }); });
   document.getElementById('mobile-next-word')?.addEventListener('click', () => {
-    if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < flatWords.length - 1) selectWordOptimized(state.activeWordFlatIndex + 1);
+    if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < flatWords.length - 1) selectWordOptimized(state.activeWordFlatIndex + 1, { record: 'replace' });
   });
   const pronounceBtn = panel.querySelector('[data-pronounce-word]');
   if (pronounceBtn) pronounceBtn.addEventListener('click', () => playPronunciation(pronounceBtn.dataset.pronounceWord, pronounceBtn));

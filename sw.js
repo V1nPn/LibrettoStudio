@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v2';
+const CACHE = 'libretto-studio-v3';
 const CORE = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const CORE = [
   './js/app.js',
   './js/main.js',
   './js/state.js',
-  './js/config.js'
+  './js/config.js',
+  './js/nav-history.js'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
