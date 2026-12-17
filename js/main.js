@@ -8,7 +8,7 @@ import {
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
 } from './state.js';
-import { recordNavStep, getCurrentSnapshot, goBackNavStep } from './nav-history.js';
+import { recordNavStep, recordFilterStep, getCurrentSnapshot, goBackNavStep } from './nav-history.js';
 
 // Кнопки «←» працюють так само, як жест назад: спершу — історія додатка.
 function backOr(fallback) {
@@ -3011,6 +3011,7 @@ export function bindDesktopEvents() {
       }
       persistUI();
       render();
+      recordFilterStep();
     });
   });
 
@@ -3023,6 +3024,7 @@ export function bindDesktopEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
+      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-toggle-act]').forEach(btn => {
@@ -3069,6 +3071,7 @@ export function bindDesktopEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
+      recordFilterStep();
     });
   });
   const dimBtn = document.getElementById('toggle-dim-roles');
@@ -3732,6 +3735,7 @@ export function bindReaderEvents() {
       }
       persistUI();
       render();
+      recordFilterStep();
     });
   });
 
@@ -3744,6 +3748,7 @@ export function bindReaderEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
+      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-select-role]').forEach(btn => {
@@ -3757,6 +3762,7 @@ export function bindReaderEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
+      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {

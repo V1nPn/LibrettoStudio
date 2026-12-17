@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v3';
+const CACHE = 'libretto-studio-v4';
 const CORE = [
   './',
   './index.html',

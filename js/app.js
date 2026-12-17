@@ -15,6 +15,11 @@ function restoreNavSnapshot(snap) {
   if (snap.chamberView === 'selection' || snap.chamberView === 'numbers') {
     state.chamberView = snap.chamberView;
   }
+  if (typeof snap.selectedRoleId === 'string') state.selectedRoleId = snap.selectedRoleId;
+  if (snap.readMode === 'role' || snap.readMode === 'all') state.readMode = snap.readMode;
+  if (['all', 'aria', 'recitative', 'ensemble'].includes(snap.operaPieceFilter)) {
+    state.operaPieceFilter = snap.operaPieceFilter;
+  }
 
   (async () => {
     M.clearSelectedWordOptimized(opts);
