@@ -15,9 +15,20 @@
 - `lines[].words[].text` — токени того самого рядка (іноді розділяємо вручну, наприклад `Bravo,signor` → `Bravo,` + `signor`, але `sourceText` лишається недоторканим);
 - для опер — імена учасників/ремарки/номери, які трапляються в джерелі.
 
-Джерело фіксується в `data/imports/<opera-id>/spec.json` і `data/imports/<opera-id>/review.md`
-(наприклад, `mozart-figaro` і `gounod-faust` — `impresario.ch`). Для камерних творів
-оригінальний текст лежить безпосередньо в `data/imports/<work-id>/spec.json`.
+Джерело фіксується в `data/imports/<opera-id>/spec.json` і `data/imports/<opera-id>/review.md`:
+для `mozart-figaro` це `www.librettidopera.it` (шапка видання: *LE NOZZE DI FIGARO,
+KV 492, Commedia per musica, testi di Lorenzo Da Ponte, musiche di Wolfgang Amadeus
+Mozart, prima esecuzione 1 maggio 1786, Vienna*), для `gounod-faust` — `impresario.ch`.
+Для камерних творів оригінальний текст лежить безпосередньо в
+`data/imports/<work-id>/spec.json`.
+
+Примітка про поточний стан репо: кеш `data/imports/mozart-figaro/source.html`
+має canonical `opera-guide.ch/.../libretto/it/` — тобто саме цю сторінку зараз
+запарсено в дані; у `spec.json`/`review.md` лишався старий `impresario.ch`.
+Посилання в метаданих приведено до `librettidopera.it`, яке автор проєкту
+вказує як вихідне джерело тексту (це публічний текст Да Понте, тому редакції
+різних сайтів можуть збігатися). Для повторного імпорту треба спершу оновити
+кеш (`fetch --force`), інакше парсер візьме стару сторінку з `source.html`.
 
 Імпортер (`tools/import_libretto.py`) створює рядок із **порожніми** полями
 `meaning`, `ipa`, `literal`, `base`, `pos`, `note` — жодного перекладу чи транскрипції

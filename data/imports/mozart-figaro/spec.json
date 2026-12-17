@@ -2,8 +2,9 @@
   "operaId": "mozart-figaro",
   "adapter": "impresario-v1",
   "source": {
-    "url": "https://www.impresario.ch/libretto/libmoznoz_i.htm",
+    "url": "https://librettidopera.it/nozzefig/nozzefig.html",
     "cacheFile": "source.html",
+    "sourceNote": "Початкове джерело тексту — www.librettidopera.it (KV 492, prima esecuzione 1 maggio 1786, Vienna). Поточний кеш source.html має canonical opera-guide.ch/operas/le+nozze+di+figaro/libretto/it/.",
     "encodingCandidates": [
       "utf-8",
       "cp1252",

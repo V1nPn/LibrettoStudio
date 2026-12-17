@@ -1,7 +1,8 @@
 {
   "operaId": "mozart-figaro",
   "generatedAt": "2026-12-15T09:49:18",
-  "source": "https://www.impresario.ch/libretto/libmoznoz_i.htm",
+  "source": "https://librettidopera.it/nozzefig/nozzefig.html",
+  "sourceNote": "Кеш source.html має canonical https://opera-guide.ch/operas/le+nozze+di+figaro/libretto/it/; текст парсено саме з нього. librettidopera.it вказано як вихідне джерело тексту.",
   "stats": {
     "perAct": [
       {

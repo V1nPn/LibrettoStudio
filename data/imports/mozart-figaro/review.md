@@ -1,6 +1,7 @@
 # Звіт імпорту: mozart-figaro
 
-- Джерело: https://www.impresario.ch/libretto/libmoznoz_i.htm
+- Джерело (за автором проєкту): https://librettidopera.it/nozzefig/nozzefig.html
+- Джерело поточного кешу (`source.html`, canonical): https://opera-guide.ch/operas/le+nozze+di+figaro/libretto/it/
 - Згенеровано: 2026-12-15T09:49:18
 - Статус: ✅ OK
 
