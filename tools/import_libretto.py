@@ -186,7 +186,7 @@ def load_source_text(spec: dict[str, Any], spec_path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# HTML-адаптер Impresario
+# HTML-адаптер лібрето
 # ---------------------------------------------------------------------------
 
 def extract_paragraphs(html: str) -> list[str]:
