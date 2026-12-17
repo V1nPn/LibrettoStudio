@@ -1,6 +1,5 @@
 {
   "operaId": "mozart-figaro",
-  "adapter": "impresario-v1",
   "source": {
     "url": "https://librettidopera.it/nozzefig/nozzefig.html",
     "cacheFile": "source.html",

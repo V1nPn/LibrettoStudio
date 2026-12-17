@@ -195,7 +195,7 @@ def extract_paragraphs(html: str) -> list[str]:
     if match:
         body = match.group(1)
     paras = re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)
-    # Деякі джерела (напр. impresario italian) не використовують <p>, а розділяють блоки <br><br>.
+    # Деякі архівні сторінки не використовують <p>, а розділяють блоки <br><br>.
     if len(paras) <= 2:
         # Нормалізуємо <hr> як роздільник блоку.
         body2 = re.sub(r"<hr[^>]*>", "<br><br>", body, flags=re.I)

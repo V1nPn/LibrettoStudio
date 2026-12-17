@@ -1,6 +1,7 @@
 # Звіт імпорту: gounod-faust
 
-- Джерело: http://www.impresario.ch/libretto/libgoufau_f.htm
+- Джерело: https://opera-guide.ch/operas/faust+(margarethe)/libretto/fr
+- Кеш: архівна сторінка KernKonzepte (`source.html`)
 - Згенеровано: 2026-12-11T01:47:04
 - Статус: ✅ OK
 

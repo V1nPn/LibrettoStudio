@@ -1,7 +1,8 @@
 {
   "operaId": "gounod-faust",
   "generatedAt": "2026-12-11T01:47:04",
-  "source": "http://www.impresario.ch/libretto/libgoufau_f.htm",
+  "source": "https://opera-guide.ch/operas/faust+(margarethe)/libretto/fr",
+  "sourceNote": "Кеш source.html — архівна сторінка KernKonzepte (попередник opera-guide.ch).",
   "stats": {
     "perAct": [
       {
