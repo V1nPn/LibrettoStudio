@@ -5757,10 +5757,18 @@
           "meaning": "Гаразд, господаре!",
           "words": [
             {
-              "text": "Bravo,signor",
-              "ipa": "[brˈavosiɲˈor]",
-              "literal": "Добре, містер.",
-              "base": "bravo + signore",
+              "text": "Bravo,",
+              "ipa": "[ˈbravo]",
+              "literal": "Браво",
+              "base": "bravo",
+              "pos": "вигук",
+              "note": ""
+            },
+            {
+              "text": "signor",
+              "ipa": "[siɲˈor]",
+              "literal": "Г-н",
+              "base": "signore",
               "pos": "іменник",
               "note": ""
             },

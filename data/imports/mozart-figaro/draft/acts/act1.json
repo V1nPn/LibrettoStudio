@@ -5757,7 +5757,15 @@
           "meaning": "",
           "words": [
             {
-              "text": "Bravo,signor",
+              "text": "Bravo,",
+              "ipa": "",
+              "literal": "",
+              "base": "",
+              "pos": "",
+              "note": ""
+            },
+            {
+              "text": "signor",
               "ipa": "",
               "literal": "",
               "base": "",
