@@ -114,13 +114,18 @@ python3 tools/scan_joined_words.py
 
 Для італійських перекладів є повний read-only аудит Figaro: всі act-файли
 і весь кеш перевіряються на артиклі як займенники, хибні дієслівні форми,
-росіянізми в рядках, `Contino`, `Signor`, `Se vuol ballare` тощо:
+росіянізми в рядках, глоси, що лишилися італійськими, і хибні сусідні мови
+(`foco` → «вогонь», `core` → «серце», `sposo` → «наречений»,
+`siviglia` → «Севілья», `nastro` → «стрічка» тощо):
 
 ```bash
 python3 tools/scan_translation_issues.py
 python3 tools/fix_translation_issues.py  # застосовує ті самі куровані виправлення
 ```
 
-Італійські службові слова мають власний курований словник (`CURATED_IT`
-у `tools/libretto_enrich/pipeline.py`) і куровані рядки в `CURATED_LINES`,
-тож `il` не успадковує французьке значення «він», а `or` — не «золото».
+Повний курований словник і рядки лежать у `tools/libretto_enrich/figaro_lexicon.py`
+(`FROM_SURFACE`, `FROM_LINE`). Both tools use it, тож перевірка й виправлення
+не розходяться. Італійські службові слова мають власний курований словник
+(`CURATED_IT` у `tools/libretto_enrich/pipeline.py`) і куровані рядки
+у `CURATED_LINES`, тож `il` не успадковує французьке значення «він»,
+а `or` — не «золото».

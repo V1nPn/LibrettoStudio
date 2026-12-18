@@ -53,7 +53,7 @@
             {
               "text": "qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -201,7 +201,7 @@
             {
               "text": "tesoro,",
               "ipa": "[tezˈɔro]",
-              "literal": "Мій кохань.",
+              "literal": "скарб / коханий",
               "base": "tesoro",
               "pos": "іменник",
               "note": ""
@@ -301,7 +301,7 @@
             {
               "text": "cara",
               "ipa": "[kˈaɾa]",
-              "literal": "Дорогій",
+              "literal": "дорога",
               "base": "caro",
               "pos": "дієслово",
               "note": ""
@@ -309,7 +309,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -423,7 +423,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -531,7 +531,7 @@
             {
               "text": "fa",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -631,7 +631,7 @@
             {
               "text": "egli",
               "ipa": "[ˈeʎɪ]",
-              "literal": "Він",
+              "literal": "він",
               "base": "egli",
               "pos": "займенник",
               "note": ""
@@ -841,7 +841,7 @@
             {
               "text": "voi?",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -1119,7 +1119,7 @@
             {
               "text": "Figaro",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -1243,7 +1243,7 @@
             {
               "text": "amico.",
               "ipa": "[amˈiko]",
-              "literal": "Приятель",
+              "literal": "друг",
               "base": "amico",
               "pos": "іменник",
               "note": ""
@@ -1319,7 +1319,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -1335,7 +1335,7 @@
             {
               "text": "tocca",
               "ipa": "[tˈokːa]",
-              "literal": "допивай",
+              "literal": "торкається / дотик",
               "base": "toccare",
               "pos": "дієслово",
               "note": ""
@@ -1365,7 +1365,7 @@
             {
               "text": "stare",
               "ipa": "[stˈare]",
-              "literal": "",
+              "literal": "бути / стояти",
               "base": "stare",
               "pos": "дієслово",
               "note": ""
@@ -1537,7 +1537,7 @@
             {
               "text": "mia,",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -1713,7 +1713,7 @@
             {
               "text": "cosa,",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -1865,7 +1865,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -2105,7 +2105,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -2130,7 +2130,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "consigliera segreta d'ambasciata.",
-          "meaning": "Секретний радник посольства.",
+          "meaning": "таємна радниця посольства.",
           "words": [
             {
               "text": "consigliera",
@@ -2205,7 +2205,7 @@
             {
               "text": "ognor",
               "ipa": "[oɲˈɔr]",
-              "literal": "Кожна людина",
+              "literal": "завжди",
               "base": "ognor",
               "pos": "іменник",
               "note": ""
@@ -2337,7 +2337,7 @@
             {
               "text": "Marcellina.",
               "ipa": "[martʃellˈina]",
-              "literal": "м'ясо",
+              "literal": "Марчелліна",
               "base": "marcellina",
               "pos": "іменник",
               "note": ""
@@ -2631,7 +2631,7 @@
             {
               "text": "Ecco",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -2685,7 +2685,7 @@
             {
               "text": "Basilio",
               "ipa": "[bazˈilio]",
-              "literal": "Базилий",
+              "literal": "Базіліо",
               "base": "basilio",
               "pos": "дієслово",
               "note": ""
@@ -2879,7 +2879,7 @@
             {
               "text": "ballo",
               "ipa": "[bˈallo]",
-              "literal": "",
+              "literal": "танець / бал",
               "base": "ballo",
               "pos": "іменник",
               "note": ""
@@ -2933,7 +2933,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -3087,7 +3087,7 @@
             {
               "text": "Ancora",
               "ipa": "[ankˈora]",
-              "literal": "ще раз",
+              "literal": "ще / знову",
               "base": "ancora",
               "pos": "прислівник",
               "note": ""
@@ -3125,7 +3125,7 @@
             {
               "text": "Così",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -3513,7 +3513,7 @@
             {
               "text": "qua",
               "ipa": "[kwˈa]",
-              "literal": "Ось",
+              "literal": "тут",
               "base": "qua",
               "pos": "прислівник",
               "note": ""
@@ -3591,7 +3591,7 @@
             {
               "text": "Così",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -3693,7 +3693,7 @@
             {
               "text": "alcun",
               "ipa": "[alkˈun]",
-              "literal": "жодних",
+              "literal": "жоден / якийсь",
               "base": "alcuno",
               "pos": "артикль",
               "note": ""
@@ -3795,7 +3795,7 @@
             {
               "text": "lei",
               "ipa": "[lˈɛi]",
-              "literal": "Ви",
+              "literal": "вона / Ви",
               "base": "lei",
               "pos": "займенник",
               "note": ""
@@ -3833,7 +3833,7 @@
             {
               "text": "fia,",
               "ipa": "[fˈia]",
-              "literal": "Фія",
+              "literal": "буде",
               "base": "fia",
               "pos": "іменник",
               "note": ""
@@ -3911,7 +3911,7 @@
             {
               "text": "ver,",
               "ipa": "[vˈer]",
-              "literal": "Вираження",
+              "literal": "весна / правда",
               "base": "ver",
               "pos": "дієслово",
               "note": ""
@@ -3989,7 +3989,7 @@
             {
               "text": "Marcellina.",
               "ipa": "[martʃellˈina]",
-              "literal": "м'ясо",
+              "literal": "Марчелліна",
               "base": "marcellina",
               "pos": "іменник",
               "note": ""
@@ -4189,7 +4189,7 @@
             {
               "text": "picciol",
               "ipa": "[pˈitʃːol]",
-              "literal": "хлопчик",
+              "literal": "маленький / хлопчик",
               "base": "picciol",
               "pos": "іменник",
               "note": ""
@@ -4197,7 +4197,7 @@
             {
               "text": "Cherubino",
               "ipa": "[kerʊbˈino]",
-              "literal": "херувим",
+              "literal": "Керубін / херувим",
               "base": "cherubare",
               "pos": "дієслово",
               "note": ""
@@ -4259,7 +4259,7 @@
             {
               "text": "ancora",
               "ipa": "[ankˈora]",
-              "literal": "ще раз",
+              "literal": "ще / знову",
               "base": "ancora",
               "pos": "прислівник",
               "note": ""
@@ -4292,7 +4292,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "da femmina vestito,",
-          "meaning": "Жінка в одязі,",
+          "meaning": "одягнений жінкою,",
           "words": [
             {
               "text": "da",
@@ -4453,7 +4453,7 @@
             {
               "text": "strada",
               "ipa": "[strˈada]",
-              "literal": "",
+              "literal": "дорога / вулиця",
               "base": "strada",
               "pos": "іменник",
               "note": ""
@@ -5013,7 +5013,7 @@
             {
               "text": "tosto",
               "ipa": "[tˈɔsto]",
-              "literal": "жорсткий",
+              "literal": "швидко / негайно",
               "base": "tosto",
               "pos": "іменник",
               "note": ""
@@ -5043,7 +5043,7 @@
             {
               "text": "Cherubino",
               "ipa": "[kerʊbˈino]",
-              "literal": "херувим",
+              "literal": "Керубін / херувим",
               "base": "cherubare",
               "pos": "дієслово",
               "note": ""
@@ -5083,7 +5083,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -5297,7 +5297,7 @@
             {
               "text": "Contino,",
               "ipa": "[kˈontino]",
-              "literal": "графеня",
+              "literal": "графеня (зм.-ласк. від conte)",
               "base": "contino",
               "pos": "іменник",
               "note": "зм.-ласк. від conte (граф)"
@@ -5335,7 +5335,7 @@
             {
               "text": "chitarrino",
               "ipa": "[kitarɾˈino]",
-              "literal": "гітарна",
+              "literal": "маленька гітара",
               "base": "chitarrino",
               "pos": "іменник",
               "note": ""
@@ -5431,7 +5431,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -5641,7 +5641,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -5903,7 +5903,7 @@
             {
               "text": "gente!",
               "ipa": "[dʒˈɛnte]",
-              "literal": "Люди",
+              "literal": "люди",
               "base": "gente",
               "pos": "іменник",
               "note": ""
@@ -5927,7 +5927,7 @@
             {
               "text": "avanti,",
               "ipa": "[avˈantɪ]",
-              "literal": "Продовжуйте",
+              "literal": "перед / раніше",
               "base": "avanti",
               "pos": "прислівник",
               "note": ""
@@ -5935,7 +5935,7 @@
             {
               "text": "avanti,",
               "ipa": "[avˈantɪ]",
-              "literal": "Продовжуйте",
+              "literal": "перед / раніше",
               "base": "avanti",
               "pos": "прислівник",
               "note": ""
@@ -6173,7 +6173,7 @@
             {
               "text": "comare",
               "ipa": "[komˈare]",
-              "literal": "їсти",
+              "literal": "кума",
               "base": "comare",
               "pos": "дієслово",
               "note": ""
@@ -6235,7 +6235,7 @@
             {
               "text": "bella!",
               "ipa": "[bˈɛlla]",
-              "literal": "Гарна",
+              "literal": "красива / гарна",
               "base": "bello",
               "pos": "прикметник",
               "note": ""
@@ -6365,7 +6365,7 @@
             {
               "text": "Via",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -6581,7 +6581,7 @@
             {
               "text": "egli",
               "ipa": "[ˈeʎɪ]",
-              "literal": "Він",
+              "literal": "він",
               "base": "egli",
               "pos": "займенник",
               "note": ""
@@ -6705,7 +6705,7 @@
             {
               "text": "mia",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -6945,7 +6945,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -6999,7 +6999,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -7107,7 +7107,7 @@
             {
               "text": "cor.",
               "ipa": "[kˈɔr]",
-              "literal": "кору",
+              "literal": "серце",
               "base": "core",
               "pos": "іменник",
               "note": ""
@@ -7245,7 +7245,7 @@
             {
               "text": "nuovo,",
               "ipa": "[nʊˈɔvo]",
-              "literal": "Новий",
+              "literal": "новий",
               "base": "nuovo",
               "pos": "прикметник",
               "note": ""
@@ -7429,7 +7429,7 @@
             {
               "text": "diletto,",
               "ipa": "[dilˈetːo]",
-              "literal": "Дилетка",
+              "literal": "коханий / насолода",
               "base": "diletto",
               "pos": "іменник",
               "note": ""
@@ -7713,7 +7713,7 @@
             {
               "text": "bene",
               "ipa": "[bˈɛne]",
-              "literal": "Ну, добре.",
+              "literal": "добре",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -7859,7 +7859,7 @@
             {
               "text": "cos'è.",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -8103,7 +8103,7 @@
             {
               "text": "notte",
               "ipa": "[nˈɔtːe]",
-              "literal": "Ночі",
+              "literal": "ніч",
               "base": "notte",
               "pos": "іменник",
               "note": ""
@@ -8157,7 +8157,7 @@
             {
               "text": "pur",
               "ipa": "[pˈur]",
-              "literal": "навіть",
+              "literal": "хай / навіть",
               "base": "pure",
               "pos": "прислівник",
               "note": ""
@@ -8211,7 +8211,7 @@
             {
               "text": "così.",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -8241,7 +8241,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -8295,7 +8295,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -8403,7 +8403,7 @@
             {
               "text": "cor.",
               "ipa": "[kˈɔr]",
-              "literal": "кору",
+              "literal": "серце",
               "base": "core",
               "pos": "іменник",
               "note": ""
@@ -8449,7 +8449,7 @@
             {
               "text": "bella",
               "ipa": "[bˈɛlla]",
-              "literal": "Гарна",
+              "literal": "красива / гарна",
               "base": "bello",
               "pos": "прикметник",
               "note": ""
@@ -8535,7 +8535,7 @@
             {
               "text": "bene.",
               "ipa": "[bˈɛne]",
-              "literal": "Ну, добре.",
+              "literal": "добре",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -8581,7 +8581,7 @@
             {
               "text": "verità",
               "ipa": "[veritˈa]",
-              "literal": "",
+              "literal": "правда",
               "base": "verità",
               "pos": "іменник",
               "note": ""
@@ -8611,7 +8611,7 @@
             {
               "text": "egli",
               "ipa": "[ˈeʎɪ]",
-              "literal": "Він",
+              "literal": "він",
               "base": "egli",
               "pos": "займенник",
               "note": ""
@@ -8619,7 +8619,7 @@
             {
               "text": "fa",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -8635,7 +8635,7 @@
             {
               "text": "ben",
               "ipa": "[bˈɛn]",
-              "literal": "Ну, добре.",
+              "literal": "добре / дуже",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -8659,7 +8659,7 @@
             {
               "text": "fa.",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -8751,7 +8751,7 @@
             {
               "text": "Figaro",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -9089,7 +9089,7 @@
             {
               "text": "Entri,",
               "ipa": "[ˈentrɪ]",
-              "literal": "Входьте.",
+              "literal": "вхід / увійди",
               "base": "entro",
               "pos": "прикметник",
               "note": ""
@@ -9289,7 +9289,7 @@
             {
               "text": "mia",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -9297,7 +9297,7 @@
             {
               "text": "cuffia",
               "ipa": "[kˈuffia]",
-              "literal": "ков'я",
+              "literal": "ковпак / чепець",
               "base": "cuffia",
               "pos": "іменник",
               "note": ""
@@ -9511,7 +9511,7 @@
             {
               "text": "gente!",
               "ipa": "[dʒˈɛnte]",
-              "literal": "Люди",
+              "literal": "люди",
               "base": "gente",
               "pos": "іменник",
               "note": ""
@@ -9565,7 +9565,7 @@
             {
               "text": "Basilio.",
               "ipa": "[bazˈilio]",
-              "literal": "Базилий",
+              "literal": "Базіліо",
               "base": "basilio",
               "pos": "дієслово",
               "note": ""
@@ -9595,7 +9595,7 @@
             {
               "text": "Dalla",
               "ipa": "[dˈalla]",
-              "literal": "",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -9803,7 +9803,7 @@
             {
               "text": "Ecco",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -9819,7 +9819,7 @@
             {
               "text": "cuffia.",
               "ipa": "[kˈuffia]",
-              "literal": "ков'я",
+              "literal": "ковпак / чепець",
               "base": "cuffia",
               "pos": "іменник",
               "note": ""
@@ -9865,7 +9865,7 @@
             {
               "text": "bene!",
               "ipa": "[bˈɛne]",
-              "literal": "Ну, добре.",
+              "literal": "добре",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -10003,7 +10003,7 @@
             {
               "text": "Restate",
               "ipa": "[restˈate]",
-              "literal": "Заїжджайте.",
+              "literal": "залишайтеся",
               "base": "restare",
               "pos": "дієслово",
               "note": ""
@@ -10049,7 +10049,7 @@
             {
               "text": "Pian",
               "ipa": "[pjˈan]",
-              "literal": "плано",
+              "literal": "тихо / повільно",
               "base": "pian",
               "pos": "власна назва",
               "note": ""
@@ -10073,7 +10073,7 @@
             {
               "text": "via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -10127,7 +10127,7 @@
             {
               "text": "ben",
               "ipa": "[bˈɛn]",
-              "literal": "Ну, добре.",
+              "literal": "добре / дуже",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -10135,7 +10135,7 @@
             {
               "text": "così.",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -10227,7 +10227,7 @@
             {
               "text": "quegli",
               "ipa": "[kwˈeʎɪ]",
-              "literal": "ті, які",
+              "literal": "ті",
               "base": "quello",
               "pos": "артикль",
               "note": ""
@@ -10235,7 +10235,7 @@
             {
               "text": "occhi",
               "ipa": "[ˈɔkːɪ]",
-              "literal": "Очі",
+              "literal": "очі",
               "base": "occhio",
               "pos": "іменник",
               "note": ""
@@ -10327,7 +10327,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -10373,7 +10373,7 @@
             {
               "text": "Restate",
               "ipa": "[restˈate]",
-              "literal": "Заїжджайте.",
+              "literal": "залишайтеся",
               "base": "restare",
               "pos": "дієслово",
               "note": ""
@@ -10397,7 +10397,7 @@
             {
               "text": "via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -10705,7 +10705,7 @@
             {
               "text": "quando",
               "ipa": "[kwˈando]",
-              "literal": "Коли",
+              "literal": "коли",
               "base": "quando",
               "pos": "сполучник",
               "note": ""
@@ -11162,7 +11162,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "io medesma gelosa; ehi, serpentello,",
-          "meaning": "Я сам ревнований; хей, змія,",
+          "meaning": "Я сама ревную; гей, маленька зміє,",
           "words": [
             {
               "text": "io",
@@ -11175,7 +11175,7 @@
             {
               "text": "medesma",
               "ipa": "[medˈezma]",
-              "literal": "Так само",
+              "literal": "та сама",
               "base": "medesma",
               "pos": "прислівник",
               "note": ""
@@ -11191,7 +11191,7 @@
             {
               "text": "ehi,",
               "ipa": "[ˈei]",
-              "literal": "",
+              "literal": "гей",
               "base": "ehi",
               "pos": "іменник",
               "note": ""
@@ -11229,7 +11229,7 @@
             {
               "text": "volete",
               "ipa": "[volˈete]",
-              "literal": "Ви хочете",
+              "literal": "хочете",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -11469,7 +11469,7 @@
             {
               "text": "l'abito",
               "ipa": "[lˈabito]",
-              "literal": "одяг",
+              "literal": "одяг / сукня",
               "base": "le / la + abito",
               "pos": "іменник",
               "note": "Елізія «l» перед голосним."
@@ -11523,7 +11523,7 @@
             {
               "text": "Ecco.",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -11591,7 +11591,7 @@
             {
               "text": "Così.",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -11629,7 +11629,7 @@
             {
               "text": "nastro",
               "ipa": "[nˈastro]",
-              "literal": "Калькулятор",
+              "literal": "стрічка",
               "base": "nastro",
               "pos": "іменник",
               "note": ""
@@ -11745,7 +11745,7 @@
             {
               "text": "sangue?",
               "ipa": "[sˈaŋɡwe]",
-              "literal": "",
+              "literal": "кров",
               "base": "sangue",
               "pos": "іменник",
               "note": ""
@@ -11783,7 +11783,7 @@
             {
               "text": "sangue",
               "ipa": "[sˈaŋɡwe]",
-              "literal": "",
+              "literal": "кров",
               "base": "sangue",
               "pos": "іменник",
               "note": ""
@@ -11853,7 +11853,7 @@
             {
               "text": "pria",
               "ipa": "[prˈia]",
-              "literal": "",
+              "literal": "перед / раніше",
               "base": "prio",
               "pos": "прикметник",
               "note": ""
@@ -12009,7 +12009,7 @@
             {
               "text": "nastro",
               "ipa": "[nˈastro]",
-              "literal": "Калькулятор",
+              "literal": "стрічка",
               "base": "nastro",
               "pos": "іменник",
               "note": ""
@@ -12181,7 +12181,7 @@
             {
               "text": "Qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -12189,7 +12189,7 @@
             {
               "text": "ragazza...",
               "ipa": "[raɡˈatsːa]",
-              "literal": "",
+              "literal": "дівчина",
               "base": "ragazzo",
               "pos": "іменник",
               "note": ""
@@ -12461,7 +12461,7 @@
             {
               "text": "nastro...",
               "ipa": "[nˈastro]",
-              "literal": "Калькулятор",
+              "literal": "стрічка",
               "base": "nastro",
               "pos": "іменник",
               "note": ""
@@ -12685,7 +12685,7 @@
             {
               "text": "nastro",
               "ipa": "[nˈastro]",
-              "literal": "Калькулятор",
+              "literal": "стрічка",
               "base": "nastro",
               "pos": "іменник",
               "note": ""
@@ -12925,7 +12925,7 @@
             {
               "text": "nastro...",
               "ipa": "[nˈastro]",
-              "literal": "Калькулятор",
+              "literal": "стрічка",
               "base": "nastro",
               "pos": "іменник",
               "note": ""
@@ -12971,7 +12971,7 @@
             {
               "text": "chioma...",
               "ipa": "[kjˈɔma]",
-              "literal": "",
+              "literal": "волосся",
               "base": "chioma",
               "pos": "дієслово",
               "note": ""
@@ -13149,7 +13149,7 @@
             {
               "text": "vero?",
               "ipa": "[vˈero]",
-              "literal": "Це правда.",
+              "literal": "справжній / правда",
               "base": "vero",
               "pos": "прикметник",
               "note": ""
@@ -13627,7 +13627,7 @@
             {
               "text": "cos'è",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -13697,7 +13697,7 @@
             {
               "text": "mia",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -13776,7 +13776,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Il mio sposo, oh Dei! Son morta!",
-          "meaning": "Мій чоловік, о Боже, я помер!",
+          "meaning": "Мій наречений, о боги! Я мертва!",
           "words": [
             {
               "text": "Il",
@@ -13797,7 +13797,7 @@
             {
               "text": "sposo,",
               "ipa": "[spˈozo]",
-              "literal": "подружжжя",
+              "literal": "наречений / чоловік",
               "base": "sposo",
               "pos": "прикметник",
               "note": ""
@@ -13813,7 +13813,7 @@
             {
               "text": "Dei!",
               "ipa": "[dˈeɪ]",
-              "literal": "(прийм. + арт.)",
+              "literal": "богів / (прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -13859,7 +13859,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -13867,7 +13867,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -14037,7 +14037,7 @@
             {
               "text": "Cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -14091,7 +14091,7 @@
             {
               "text": "anzi",
               "ipa": "[ˈantsɪ]",
-              "literal": "Натомість,",
+              "literal": "навпаки / скоріше",
               "base": "anzi",
               "pos": "прислівник",
               "note": ""
@@ -14199,7 +14199,7 @@
             {
               "text": "voi...",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -14223,7 +14223,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -14425,7 +14425,7 @@
             {
               "text": "cielo",
               "ipa": "[tʃˈɛlo]",
-              "literal": "Боже мій!",
+              "literal": "небо",
               "base": "cielo",
               "pos": "іменник",
               "note": ""
@@ -14523,7 +14523,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -14593,7 +14593,7 @@
             {
               "text": "stanza!",
               "ipa": "[stˈantsa]",
-              "literal": "кімната",
+              "literal": "кімната / stanza",
               "base": "stanza",
               "pos": "іменник",
               "note": ""
@@ -14631,7 +14631,7 @@
             {
               "text": "ver;",
               "ipa": "[vˈer]",
-              "literal": "Вираження",
+              "literal": "весна / правда",
               "base": "ver",
               "pos": "дієслово",
               "note": ""
@@ -14693,7 +14693,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -14731,7 +14731,7 @@
             {
               "text": "Via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -14793,7 +14793,7 @@
             {
               "text": "meco",
               "ipa": "[mˈeko]",
-              "literal": "Мій хлопчик.",
+              "literal": "з собою / зі мною",
               "base": "meco",
               "pos": "власна назва",
               "note": ""
@@ -14809,7 +14809,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -14955,7 +14955,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -14971,7 +14971,7 @@
             {
               "text": "siete",
               "ipa": "[sjˈete]",
-              "literal": "Ви",
+              "literal": "ви є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -15117,7 +15117,7 @@
             {
               "text": "Figaro",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -15163,7 +15163,7 @@
             {
               "text": "Cos'è",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -15247,7 +15247,7 @@
             {
               "text": "qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -15255,7 +15255,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -15533,7 +15533,7 @@
             {
               "text": "volete",
               "ipa": "[volˈete]",
-              "literal": "Ви хочете",
+              "literal": "хочете",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -15603,7 +15603,7 @@
             {
               "text": "voi.",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -15711,7 +15711,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -15797,7 +15797,7 @@
             {
               "text": "stanza!",
               "ipa": "[stˈantsa]",
-              "literal": "кімната",
+              "literal": "кімната / stanza",
               "base": "stanza",
               "pos": "іменник",
               "note": ""
@@ -15843,7 +15843,7 @@
             {
               "text": "stanza,",
               "ipa": "[stˈantsa]",
-              "literal": "кімната",
+              "literal": "кімната / stanza",
               "base": "stanza",
               "pos": "іменник",
               "note": ""
@@ -15859,7 +15859,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -15883,7 +15883,7 @@
             {
               "text": "bene...",
               "ipa": "[bˈɛne]",
-              "literal": "Ну, добре.",
+              "literal": "добре",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -15913,7 +15913,7 @@
             {
               "text": "Susanna!",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -15975,7 +15975,7 @@
             {
               "text": "siete",
               "ipa": "[sjˈete]",
-              "literal": "Ви",
+              "literal": "ви є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -16037,7 +16037,7 @@
             {
               "text": "mia",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -16099,7 +16099,7 @@
             {
               "text": "nulla;",
               "ipa": "[nˈulla]",
-              "literal": "Нічого.",
+              "literal": "нічого",
               "base": "nulla",
               "pos": "займенник",
               "note": ""
@@ -16269,7 +16269,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -16315,7 +16315,7 @@
             {
               "text": "vero,",
               "ipa": "[vˈero]",
-              "literal": "Це правда.",
+              "literal": "справжній / правда",
               "base": "vero",
               "pos": "прикметник",
               "note": ""
@@ -16331,7 +16331,7 @@
             {
               "text": "vero,",
               "ipa": "[vˈero]",
-              "literal": "Це правда.",
+              "literal": "справжній / правда",
               "base": "vero",
               "pos": "прикметник",
               "note": ""
@@ -16393,7 +16393,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -16409,7 +16409,7 @@
             {
               "text": "via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -16463,7 +16463,7 @@
             {
               "text": "così",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -16547,7 +16547,7 @@
             {
               "text": "ella",
               "ipa": "[ˈɛlla]",
-              "literal": "вона",
+              "literal": "вона / Ви",
               "base": "ello",
               "pos": "займенник",
               "note": ""
@@ -16593,7 +16593,7 @@
             {
               "text": "Cos'è",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -16601,7 +16601,7 @@
             {
               "text": "codesta",
               "ipa": "[kodˈɛsta]",
-              "literal": "",
+              "literal": "цей / ця",
               "base": "codesta",
               "pos": "прикметник",
               "note": ""
@@ -16647,7 +16647,7 @@
             {
               "text": "paggio",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -16809,7 +16809,7 @@
             {
               "text": "abito",
               "ipa": "[ˈabito]",
-              "literal": "",
+              "literal": "одяг / сукня",
               "base": "abito",
               "pos": "іменник",
               "note": ""
@@ -16863,7 +16863,7 @@
             {
               "text": "ella",
               "ipa": "[ˈɛlla]",
-              "literal": "вона",
+              "literal": "вона / Ви",
               "base": "ello",
               "pos": "займенник",
               "note": ""
@@ -16933,7 +16933,7 @@
             {
               "text": "cosa:",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -16971,7 +16971,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -17033,7 +17033,7 @@
             {
               "text": "cosa,",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -17079,7 +17079,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -17125,7 +17125,7 @@
             {
               "text": "qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -17133,7 +17133,7 @@
             {
               "text": "cosa,",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -17209,7 +17209,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -17255,7 +17255,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -17271,7 +17271,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -17279,7 +17279,7 @@
             {
               "text": "siete...",
               "ipa": "[sjˈete]",
-              "literal": "Ви",
+              "literal": "ви є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -17401,7 +17401,7 @@
             {
               "text": "Consorte",
               "ipa": "[konsˈɔrte]",
-              "literal": "подружжжя",
+              "literal": "подружжя / чоловік / дружина",
               "base": "consorta",
               "pos": "прикметник",
               "note": ""
@@ -17409,7 +17409,7 @@
             {
               "text": "mia,",
               "ipa": "[mˈia]",
-              "literal": "мій",
+              "literal": "моя",
               "base": "mio",
               "pos": "артикль",
               "note": ""
@@ -17417,7 +17417,7 @@
             {
               "text": "giudizio,",
               "ipa": "[dʒʊdˈitsio]",
-              "literal": "Суд",
+              "literal": "розум / судження",
               "base": "giudizio",
               "pos": "іменник",
               "note": ""
@@ -17555,7 +17555,7 @@
             {
               "text": "cielo,",
               "ipa": "[tʃˈɛlo]",
-              "literal": "Боже мій!",
+              "literal": "небо",
               "base": "cielo",
               "pos": "іменник",
               "note": ""
@@ -17655,7 +17655,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -17701,7 +17701,7 @@
             {
               "text": "Consorte",
               "ipa": "[konsˈɔrte]",
-              "literal": "подружжжя",
+              "literal": "подружжя / чоловік / дружина",
               "base": "consorta",
               "pos": "прикметник",
               "note": ""
@@ -17717,7 +17717,7 @@
             {
               "text": "giudizio,",
               "ipa": "[dʒʊdˈitsio]",
-              "literal": "Суд",
+              "literal": "розум / судження",
               "base": "giudizio",
               "pos": "іменник",
               "note": ""
@@ -17847,7 +17847,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -17855,7 +17855,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -18001,7 +18001,7 @@
             {
               "text": "Ebben,",
               "ipa": "[ˈebːen]",
-              "literal": "екзен",
+              "literal": "ну / добре",
               "base": "ebbene",
               "pos": "дієслово",
               "note": ""
@@ -18063,7 +18063,7 @@
             {
               "text": "Ehi,",
               "ipa": "[ˈei]",
-              "literal": "",
+              "literal": "гей",
               "base": "ehi",
               "pos": "іменник",
               "note": ""
@@ -18071,7 +18071,7 @@
             {
               "text": "gente!",
               "ipa": "[dʒˈɛnte]",
-              "literal": "Люди",
+              "literal": "люди",
               "base": "gente",
               "pos": "іменник",
               "note": ""
@@ -18185,7 +18185,7 @@
             {
               "text": "dama",
               "ipa": "[dˈama]",
-              "literal": "Дама",
+              "literal": "дама / пані",
               "base": "dama",
               "pos": "числівник",
               "note": ""
@@ -18231,7 +18231,7 @@
             {
               "text": "vero,",
               "ipa": "[vˈero]",
-              "literal": "Це правда.",
+              "literal": "справжній / правда",
               "base": "vero",
               "pos": "прикметник",
               "note": ""
@@ -18339,7 +18339,7 @@
             {
               "text": "alcun",
               "ipa": "[alkˈun]",
-              "literal": "жодних",
+              "literal": "жоден / якийсь",
               "base": "alcuno",
               "pos": "артикль",
               "note": ""
@@ -18363,7 +18363,7 @@
             {
               "text": "gente",
               "ipa": "[dʒˈɛnte]",
-              "literal": "Люди",
+              "literal": "люди",
               "base": "gente",
               "pos": "іменник",
               "note": ""
@@ -18471,7 +18471,7 @@
             {
               "text": "pur",
               "ipa": "[pˈur]",
-              "literal": "навіть",
+              "literal": "хай / навіть",
               "base": "pure",
               "pos": "прислівник",
               "note": ""
@@ -18479,7 +18479,7 @@
             {
               "text": "qui,",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -18635,7 +18635,7 @@
             {
               "text": "prima",
               "ipa": "[prˈima]",
-              "literal": "Раніше",
+              "literal": "спочатку / раніше",
               "base": "prima",
               "pos": "прислівник",
               "note": ""
@@ -18711,7 +18711,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -18773,7 +18773,7 @@
             {
               "text": "meco",
               "ipa": "[mˈeko]",
-              "literal": "Мій хлопчик.",
+              "literal": "з собою / зі мною",
               "base": "meco",
               "pos": "власна назва",
               "note": ""
@@ -18903,7 +18903,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -18919,7 +18919,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -19047,7 +19047,7 @@
             {
               "text": "Susanna.",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -19085,7 +19085,7 @@
             {
               "text": "via",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -19123,7 +19123,7 @@
             {
               "text": "andate",
               "ipa": "[andˈate]",
-              "literal": "йдіть",
+              "literal": "йдіть / пішли",
               "base": "andare",
               "pos": "дієслово",
               "note": ""
@@ -19131,7 +19131,7 @@
             {
               "text": "via",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -19147,7 +19147,7 @@
             {
               "text": "qua.",
               "ipa": "[kwˈa]",
-              "literal": "Ось",
+              "literal": "тут",
               "base": "qua",
               "pos": "прислівник",
               "note": ""
@@ -19331,7 +19331,7 @@
             {
               "text": "qua,",
               "ipa": "[kwˈa]",
-              "literal": "Ось",
+              "literal": "тут",
               "base": "qua",
               "pos": "прислівник",
               "note": ""
@@ -19441,7 +19441,7 @@
             {
               "text": "mai,",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -19457,7 +19457,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -19495,7 +19495,7 @@
             {
               "text": "Qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -19627,7 +19627,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -19727,7 +19727,7 @@
             {
               "text": "Cherubino!",
               "ipa": "[kerʊbˈino]",
-              "literal": "херувим",
+              "literal": "Керубін / херувим",
               "base": "cherubare",
               "pos": "дієслово",
               "note": ""
@@ -20035,7 +20035,7 @@
             {
               "text": "pria",
               "ipa": "[prˈia]",
-              "literal": "",
+              "literal": "перед / раніше",
               "base": "prio",
               "pos": "прикметник",
               "note": ""
@@ -20089,7 +20089,7 @@
             {
               "text": "fuoco",
               "ipa": "[fʊˈɔko]",
-              "literal": "",
+              "literal": "вогонь",
               "base": "fuoco",
               "pos": "іменник",
               "note": ""
@@ -20151,7 +20151,7 @@
             {
               "text": "lei",
               "ipa": "[lˈɛi]",
-              "literal": "Ви",
+              "literal": "вона / Ви",
               "base": "lei",
               "pos": "займенник",
               "note": ""
@@ -20189,7 +20189,7 @@
             {
               "text": "così",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -20205,7 +20205,7 @@
             {
               "text": "fa.",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -20275,7 +20275,7 @@
             {
               "text": "Dei!",
               "ipa": "[dˈeɪ]",
-              "literal": "(прийм. + арт.)",
+              "literal": "богів / (прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -20631,7 +20631,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -20721,7 +20721,7 @@
             {
               "text": "volete",
               "ipa": "[volˈete]",
-              "literal": "Ви хочете",
+              "literal": "хочете",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20729,7 +20729,7 @@
             {
               "text": "dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -20767,7 +20767,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -21267,7 +21267,7 @@
             {
               "text": "dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -21275,7 +21275,7 @@
             {
               "text": "Susanna!",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -21321,7 +21321,7 @@
             {
               "text": "invece",
               "ipa": "[invˈetʃe]",
-              "literal": "",
+              "literal": "натомість",
               "base": "invece",
               "pos": "прислівник",
               "note": ""
@@ -21701,7 +21701,7 @@
             {
               "text": "dunque!",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -21823,7 +21823,7 @@
             {
               "text": "cor!",
               "ipa": "[kˈɔr]",
-              "literal": "кору",
+              "literal": "серце",
               "base": "core",
               "pos": "іменник",
               "note": ""
@@ -21899,7 +21899,7 @@
             {
               "text": "fanciullo...",
               "ipa": "[fantʃˈullo]",
-              "literal": "Дитина",
+              "literal": "дитина / хлопчик",
               "base": "fanciullo",
               "pos": "іменник",
               "note": ""
@@ -21975,7 +21975,7 @@
             {
               "text": "Cherubino",
               "ipa": "[kerʊbˈino]",
-              "literal": "херувим",
+              "literal": "Керубін / херувим",
               "base": "cherubare",
               "pos": "дієслово",
               "note": ""
@@ -22083,7 +22083,7 @@
             {
               "text": "paggio",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -22199,7 +22199,7 @@
             {
               "text": "Ecco",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -22231,7 +22231,7 @@
             {
               "text": "ecco",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -22269,7 +22269,7 @@
             {
               "text": "ecco",
               "ipa": "[ˈɛkːo]",
-              "literal": "Ось так.",
+              "literal": "ось",
               "base": "ecco",
               "pos": "прислівник",
               "note": ""
@@ -22359,7 +22359,7 @@
             {
               "text": "Esci",
               "ipa": "[ˈeʃɪ]",
-              "literal": "Вийди.",
+              "literal": "виходь",
               "base": "esce",
               "pos": "іменник",
               "note": ""
@@ -22467,7 +22467,7 @@
             {
               "text": "signore,",
               "ipa": "[siɲˈore]",
-              "literal": "",
+              "literal": "пане / пані",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -22545,7 +22545,7 @@
             {
               "text": "cor",
               "ipa": "[kˈɔr]",
-              "literal": "кору",
+              "literal": "серце",
               "base": "core",
               "pos": "іменник",
               "note": ""
@@ -22675,7 +22675,7 @@
             {
               "text": "Via",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -23147,7 +23147,7 @@
             {
               "text": "tosto",
               "ipa": "[tˈɔsto]",
-              "literal": "жорсткий",
+              "literal": "швидко / негайно",
               "base": "tosto",
               "pos": "іменник",
               "note": ""
@@ -23193,7 +23193,7 @@
             {
               "text": "fa",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -23293,7 +23293,7 @@
             {
               "text": "Qua",
               "ipa": "[kwˈa]",
-              "literal": "Ось",
+              "literal": "тут",
               "base": "qua",
               "pos": "прислівник",
               "note": ""
@@ -23309,7 +23309,7 @@
             {
               "text": "chiave!",
               "ipa": "[kjˈave]",
-              "literal": "",
+              "literal": "ключ",
               "base": "chiave",
               "pos": "іменник",
               "note": ""
@@ -23339,7 +23339,7 @@
             {
               "text": "Egli",
               "ipa": "[ˈeʎɪ]",
-              "literal": "Він",
+              "literal": "він",
               "base": "egli",
               "pos": "займенник",
               "note": ""
@@ -23385,7 +23385,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -23993,7 +23993,7 @@
             {
               "text": "qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -24017,7 +24017,7 @@
             {
               "text": "fa",
               "ipa": "[fˈa]",
-              "literal": "Він робить",
+              "literal": "робить",
               "base": "fare",
               "pos": "дієслово",
               "note": ""
@@ -24067,7 +24067,7 @@
             {
               "text": "Susanna!",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -24097,7 +24097,7 @@
             {
               "text": "Susanna!",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -24127,7 +24127,7 @@
             {
               "text": "Signore,",
               "ipa": "[siɲˈore]",
-              "literal": "",
+              "literal": "пане / пані",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -24157,7 +24157,7 @@
             {
               "text": "cos'è",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -24257,7 +24257,7 @@
             {
               "text": "paggio",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -24303,7 +24303,7 @@
             {
               "text": "paggio",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -24349,7 +24349,7 @@
             {
               "text": "qua.",
               "ipa": "[kwˈa]",
-              "literal": "Ось",
+              "literal": "тут",
               "base": "qua",
               "pos": "прислівник",
               "note": ""
@@ -24503,7 +24503,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -24541,7 +24541,7 @@
             {
               "text": "Susanna",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -24763,7 +24763,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -24817,7 +24817,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -24875,7 +24875,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -25107,7 +25107,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -25245,7 +25245,7 @@
             {
               "text": "perdono",
               "ipa": "[perdˈono]",
-              "literal": "Вибачте.",
+              "literal": "прощення / вибачте",
               "base": "perdere",
               "pos": "дієслово",
               "note": ""
@@ -25729,7 +25729,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -25805,7 +25805,7 @@
             {
               "text": "Così",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -25913,7 +25913,7 @@
             {
               "text": "fede",
               "ipa": "[fˈede]",
-              "literal": "",
+              "literal": "віра / вірність",
               "base": "fede",
               "pos": "іменник",
               "note": ""
@@ -26125,7 +26125,7 @@
             {
               "text": "Crudele!",
               "ipa": "[krʊdˈɛle]",
-              "literal": "",
+              "literal": "жорстокий",
               "base": "crudele",
               "pos": "власна назва",
               "note": ""
@@ -26271,7 +26271,7 @@
             {
               "text": "vostro",
               "ipa": "[vˈɔstro]",
-              "literal": "Вашого",
+              "literal": "ваш",
               "base": "vostro",
               "pos": "артикль",
               "note": ""
@@ -26325,7 +26325,7 @@
             {
               "text": "diletto",
               "ipa": "[dilˈetːo]",
-              "literal": "Дилетка",
+              "literal": "коханий / насолода",
               "base": "diletto",
               "pos": "іменник",
               "note": ""
@@ -26396,7 +26396,7 @@
           "sectionOriginal": "N° 16 · Finale",
           "isSectionStart": false,
           "sourceText": "Confuso, pentito,",
-          "meaning": "Здивований, розчарований,",
+          "meaning": "Збентежений, розкаяний,",
           "words": [
             {
               "text": "Confuso,",
@@ -26518,7 +26518,7 @@
           "sectionOriginal": "N° 16 · Finale",
           "isSectionStart": false,
           "sourceText": "Confuso, pentito,",
-          "meaning": "Здивований, розчарований,",
+          "meaning": "Збентежений, розкаяний,",
           "words": [
             {
               "text": "Confuso,",
@@ -26761,7 +26761,7 @@
             {
               "text": "paggio",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -27040,7 +27040,7 @@
             {
               "text": "Figaro",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -27111,7 +27111,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -27127,7 +27127,7 @@
             {
               "text": "Basilio.",
               "ipa": "[bazˈilio]",
-              "literal": "Базилий",
+              "literal": "Базіліо",
               "base": "basilio",
               "pos": "дієслово",
               "note": ""
@@ -27212,7 +27212,7 @@
             {
               "text": "Perdono",
               "ipa": "[perdˈono]",
-              "literal": "Вибачте.",
+              "literal": "прощення / вибачте",
               "base": "perdere",
               "pos": "дієслово",
               "note": ""
@@ -27321,7 +27321,7 @@
             {
               "text": "Ebben,",
               "ipa": "[ˈebːen]",
-              "literal": "екзен",
+              "literal": "ну / добре",
               "base": "ebbene",
               "pos": "дієслово",
               "note": ""
@@ -27537,7 +27537,7 @@
             {
               "text": "Susanna,",
               "ipa": "[sʊzˈanna]",
-              "literal": "Сусанна",
+              "literal": "Сузанна",
               "base": "susanna",
               "pos": "власна назва",
               "note": ""
@@ -27562,7 +27562,7 @@
           "sectionOriginal": "N° 16 · Finale",
           "isSectionStart": false,
           "sourceText": "son dolce di core!",
-          "meaning": "Я солодкий з серця!",
+          "meaning": "Я лагідний серцем!",
           "words": [
             {
               "text": "son",
@@ -27591,7 +27591,7 @@
             {
               "text": "core!",
               "ipa": "[kˈɔre]",
-              "literal": "Ядро",
+              "literal": "серце",
               "base": "core",
               "pos": "іменник",
               "note": ""
@@ -28529,7 +28529,7 @@
             {
               "text": "Pian",
               "ipa": "[pjˈan]",
-              "literal": "плано",
+              "literal": "тихо / повільно",
               "base": "pian",
               "pos": "власна назва",
               "note": ""
@@ -28545,7 +28545,7 @@
             {
               "text": "men",
               "ipa": "[mˈen]",
-              "literal": "Чоловіки",
+              "literal": "менше / мені",
               "base": "men",
               "pos": "прислівник",
               "note": ""
@@ -28683,7 +28683,7 @@
             {
               "text": "pria",
               "ipa": "[prˈia]",
-              "literal": "",
+              "literal": "перед / раніше",
               "base": "prio",
               "pos": "прикметник",
               "note": ""
@@ -28739,7 +28739,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -28895,7 +28895,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -28949,7 +28949,7 @@
             {
               "text": "Figaro,",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -29197,7 +29197,7 @@
             {
               "text": "Basilio...",
               "ipa": "[bazˈilio]",
-              "literal": "Базилий",
+              "literal": "Базіліо",
               "base": "basilio",
               "pos": "дієслово",
               "note": ""
@@ -29373,7 +29373,7 @@
             {
               "text": "damerino...",
               "ipa": "[damerˈino]",
-              "literal": "дамерин",
+              "literal": "кавалер / франт",
               "base": "damerino",
               "pos": "іменник",
               "note": ""
@@ -29581,7 +29581,7 @@
             {
               "text": "scusa",
               "ipa": "[skˈuza]",
-              "literal": "Вибачте.",
+              "literal": "вибачте / вибачення",
               "base": "scusare",
               "pos": "іменник",
               "note": ""
@@ -29681,7 +29681,7 @@
             {
               "text": "ben",
               "ipa": "[bˈɛn]",
-              "literal": "Ну, добре.",
+              "literal": "добре / дуже",
               "base": "bene",
               "pos": "прислівник",
               "note": ""
@@ -29932,7 +29932,7 @@
             {
               "text": "nulla",
               "ipa": "[nˈulla]",
-              "literal": "Нічого.",
+              "literal": "нічого",
               "base": "nulla",
               "pos": "займенник",
               "note": ""
@@ -30054,7 +30054,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -30131,7 +30131,7 @@
             {
               "text": "Eh",
               "ipa": "[ˈe]",
-              "literal": "ей",
+              "literal": "гей / е",
               "base": "eh",
               "pos": "слово",
               "note": ""
@@ -30139,7 +30139,7 @@
             {
               "text": "via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -30544,7 +30544,7 @@
             {
               "text": "(Marcellina,",
               "ipa": "[martʃellˈina]",
-              "literal": "м'ясо",
+              "literal": "Марчелліна",
               "base": "marcellina",
               "pos": "іменник",
               "note": ""
@@ -30552,7 +30552,7 @@
             {
               "text": "Marcellina!",
               "ipa": "[martʃellˈina]",
-              "literal": "м'ясо",
+              "literal": "Марчелліна",
               "base": "marcellina",
               "pos": "іменник",
               "note": ""
@@ -30694,7 +30694,7 @@
             {
               "text": "Cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -30813,7 +30813,7 @@
             {
               "text": "Cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -30837,7 +30837,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -30916,7 +30916,7 @@
             {
               "text": "Via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -30940,7 +30940,7 @@
             {
               "text": "su.",
               "ipa": "[sˈu]",
-              "literal": "на",
+              "literal": "на / вгору",
               "base": "su",
               "pos": "прийменник",
               "note": ""
@@ -30970,7 +30970,7 @@
             {
               "text": "Dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -31040,7 +31040,7 @@
             {
               "text": "mille",
               "ipa": "[mˈille]",
-              "literal": "",
+              "literal": "тисяча",
               "base": "mille",
               "pos": "числівник",
               "note": ""
@@ -31258,7 +31258,7 @@
             {
               "text": "Dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -31411,7 +31411,7 @@
             {
               "text": "Figaro,",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -31449,7 +31449,7 @@
             {
               "text": "Cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -31489,7 +31489,7 @@
             {
               "text": "Costui",
               "ipa": "[kostˈui]",
-              "literal": "цей",
+              "literal": "цей / цей чоловік",
               "base": "costui",
               "pos": "займенник",
               "note": ""
@@ -31577,7 +31577,7 @@
             {
               "text": "qui?",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -31607,7 +31607,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -31857,7 +31857,7 @@
             {
               "text": "paggio...",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -32025,7 +32025,7 @@
             {
               "text": "Cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -32087,7 +32087,7 @@
             {
               "text": "dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -32173,7 +32173,7 @@
             {
               "text": "dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -32211,7 +32211,7 @@
             {
               "text": "Dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -32335,7 +32335,7 @@
             {
               "text": "signore,",
               "ipa": "[siɲˈore]",
-              "literal": "",
+              "literal": "пане / пані",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -32383,7 +32383,7 @@
             {
               "text": "vino!",
               "ipa": "[vˈino]",
-              "literal": "",
+              "literal": "вино",
               "base": "vino",
               "pos": "іменник",
               "note": ""
@@ -32546,7 +32546,7 @@
             {
               "text": "Figaro,",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -32584,7 +32584,7 @@
             {
               "text": "Via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -32880,7 +32880,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -33019,7 +33019,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -33119,7 +33119,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -33213,7 +33213,7 @@
             {
               "text": "così.",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -33275,7 +33275,7 @@
             {
               "text": "così.",
               "ipa": "[kozˈi]",
-              "literal": "так",
+              "literal": "так / таким чином",
               "base": "così",
               "pos": "прислівник",
               "note": ""
@@ -33476,7 +33476,7 @@
             {
               "text": "ragazzo.",
               "ipa": "[raɡˈatsːo]",
-              "literal": "",
+              "literal": "хлопець",
               "base": "ragazzo",
               "pos": "іменник",
               "note": ""
@@ -33506,7 +33506,7 @@
             {
               "text": "Cherubin!",
               "ipa": "[kerˈubin]",
-              "literal": "Керубін",
+              "literal": "херувим",
               "base": "cherubinre",
               "pos": "дієслово",
               "note": ""
@@ -33613,7 +33613,7 @@
             {
               "text": "Siviglia",
               "ipa": "[sivˈiʎa]",
-              "literal": "Будьте блізькі.",
+              "literal": "Севілья",
               "base": "siviglia",
               "pos": "іменник",
               "note": ""
@@ -33637,7 +33637,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -33683,7 +33683,7 @@
             {
               "text": "Siviglia",
               "ipa": "[sivˈiʎa]",
-              "literal": "Будьте блізькі.",
+              "literal": "Севілья",
               "base": "siviglia",
               "pos": "іменник",
               "note": ""
@@ -33893,7 +33893,7 @@
             {
               "text": "pazienza!",
               "ipa": "[patsjˈɛntsa]",
-              "literal": "",
+              "literal": "терпіння",
               "base": "pazienza",
               "pos": "іменник",
               "note": ""
@@ -33917,7 +33917,7 @@
             {
               "text": "ballo!",
               "ipa": "[bˈallo]",
-              "literal": "",
+              "literal": "танець / бал",
               "base": "ballo",
               "pos": "іменник",
               "note": ""
@@ -33956,7 +33956,7 @@
             {
               "text": "mai,",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -33964,7 +33964,7 @@
             {
               "text": "giusto",
               "ipa": "[dʒˈusto]",
-              "literal": "",
+              "literal": "справедливий",
               "base": "giusto",
               "pos": "прикметник",
               "note": ""
@@ -34010,7 +34010,7 @@
             {
               "text": "Dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -34324,7 +34324,7 @@
             {
               "text": "fuor",
               "ipa": "[fʊˈɔr]",
-              "literal": "за межами",
+              "literal": "поза / зовні",
               "base": "fuor",
               "pos": "іменник",
               "note": ""
@@ -34362,7 +34362,7 @@
             {
               "text": "voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -34440,7 +34440,7 @@
             {
               "text": "dal",
               "ipa": "[dˈal]",
-              "literal": "від",
+              "literal": "від (арт.)",
               "base": "da il",
               "pos": "прийменник",
               "note": ""
@@ -34572,7 +34572,7 @@
             {
               "text": "dunque",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -34765,7 +34765,7 @@
             {
               "text": "Figaro,",
               "ipa": "[fˈiɡaro]",
-              "literal": "Фігур",
+              "literal": "Фігаро",
               "base": "figaro",
               "pos": "власна назва",
               "note": ""
@@ -34843,7 +34843,7 @@
             {
               "text": "cos'è?",
               "ipa": "[kozˈɛ]",
-              "literal": "Що це таке?",
+              "literal": "що це",
               "base": "cos' + essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -34873,7 +34873,7 @@
             {
               "text": "Tosto,",
               "ipa": "[tˈɔsto]",
-              "literal": "жорсткий",
+              "literal": "швидко / негайно",
               "base": "tosto",
               "pos": "іменник",
               "note": ""
@@ -34881,7 +34881,7 @@
             {
               "text": "tosto",
               "ipa": "[tˈɔsto]",
-              "literal": "жорсткий",
+              "literal": "швидко / негайно",
               "base": "tosto",
               "pos": "іменник",
               "note": ""
@@ -35355,7 +35355,7 @@
             {
               "text": "Dunque...",
               "ipa": "[dˈunkwe]",
-              "literal": "Отже,",
+              "literal": "отже / тож",
               "base": "dunque",
               "pos": "прислівник",
               "note": ""
@@ -35425,7 +35425,7 @@
             {
               "text": "paggio!",
               "ipa": "[pˈadʒːo]",
-              "literal": "платіж",
+              "literal": "паж",
               "base": "paggio",
               "pos": "іменник",
               "note": ""
@@ -35463,7 +35463,7 @@
             {
               "text": "Dei,",
               "ipa": "[dˈeɪ]",
-              "literal": "(прийм. + арт.)",
+              "literal": "богів / (прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -35641,7 +35641,7 @@
             {
               "text": "fanciullo",
               "ipa": "[fantʃˈullo]",
-              "literal": "Дитина",
+              "literal": "дитина / хлопчик",
               "base": "fanciullo",
               "pos": "іменник",
               "note": ""
@@ -35953,7 +35953,7 @@
             {
               "text": "Su",
               "ipa": "[sˈu]",
-              "literal": "на",
+              "literal": "на / вгору",
               "base": "su",
               "pos": "прийменник",
               "note": ""
@@ -35961,7 +35961,7 @@
             {
               "text": "via,",
               "ipa": "[vˈia]",
-              "literal": "Увійти",
+              "literal": "геть / шлях",
               "base": "via",
               "pos": "прислівник",
               "note": ""
@@ -36085,7 +36085,7 @@
             {
               "text": "birbo",
               "ipa": "[bˈirbo]",
-              "literal": "Бірбо",
+              "literal": "шахрай",
               "base": "birbo",
               "pos": "прикметник",
               "note": ""
@@ -36437,7 +36437,7 @@
             {
               "text": "poverino",
               "ipa": "[poverˈino]",
-              "literal": "Бідний",
+              "literal": "бідняжка",
               "base": "poverare",
               "pos": "дієслово",
               "note": ""
@@ -36461,7 +36461,7 @@
             {
               "text": "men",
               "ipa": "[mˈen]",
-              "literal": "Чоловіки",
+              "literal": "менше / мені",
               "base": "men",
               "pos": "прислівник",
               "note": ""
@@ -36521,7 +36521,7 @@
             {
               "text": "Voi",
               "ipa": "[vˈoi]",
-              "literal": "Ви",
+              "literal": "ви",
               "base": "voi",
               "pos": "займенник",
               "note": ""
@@ -36545,7 +36545,7 @@
             {
               "text": "giusto",
               "ipa": "[dʒˈusto]",
-              "literal": "",
+              "literal": "справедливий",
               "base": "giusto",
               "pos": "прикметник",
               "note": ""
@@ -36553,7 +36553,7 @@
             {
               "text": "siete",
               "ipa": "[sjˈete]",
-              "literal": "Ви",
+              "literal": "ви є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -36913,7 +36913,7 @@
             {
               "text": "cosa",
               "ipa": "[kˈɔza]",
-              "literal": "що",
+              "literal": "що / річ",
               "base": "cosa",
               "pos": "займенник",
               "note": ""
@@ -36921,7 +36921,7 @@
             {
               "text": "mai",
               "ipa": "[mˈaj]",
-              "literal": "Ніколи",
+              "literal": "ніколи",
               "base": "mai",
               "pos": "прислівник",
               "note": ""
@@ -36975,7 +36975,7 @@
             {
               "text": "Pian",
               "ipa": "[pjˈan]",
-              "literal": "плано",
+              "literal": "тихо / повільно",
               "base": "pian",
               "pos": "власна назва",
               "note": ""
@@ -36983,7 +36983,7 @@
             {
               "text": "pianin,",
               "ipa": "[pjˈanin]",
-              "literal": "плані",
+              "literal": "тихіше",
               "base": "pianin",
               "pos": "дієслово",
               "note": ""
@@ -37037,7 +37037,7 @@
             {
               "text": "ognun",
               "ipa": "[ˈoɲʊn]",
-              "literal": "Кожен з них",
+              "literal": "кожен",
               "base": "ognun",
               "pos": "дієслово",
               "note": ""
@@ -37153,7 +37153,7 @@
             {
               "text": "costui",
               "ipa": "[kostˈui]",
-              "literal": "цей",
+              "literal": "цей / цей чоловік",
               "base": "costui",
               "pos": "займенник",
               "note": ""
@@ -37277,7 +37277,7 @@
             {
               "text": "meco",
               "ipa": "[mˈeko]",
-              "literal": "Мій хлопчик.",
+              "literal": "з собою / зі мною",
               "base": "meco",
               "pos": "власна назва",
               "note": ""
@@ -37409,7 +37409,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -37471,7 +37471,7 @@
             {
               "text": "lei",
               "ipa": "[lˈɛi]",
-              "literal": "Ви",
+              "literal": "вона / Ви",
               "base": "lei",
               "pos": "займенник",
               "note": ""
@@ -37641,7 +37641,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -37797,7 +37797,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -37913,7 +37913,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -38423,7 +38423,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""
@@ -38431,7 +38431,7 @@
             {
               "text": "li",
               "ipa": "[lˈi]",
-              "literal": "",
+              "literal": "їх / там",
               "base": "li",
               "pos": "займенник",
               "note": ""
@@ -38634,7 +38634,7 @@
             {
               "text": "qualche",
               "ipa": "[kwˈalke]",
-              "literal": "деякі",
+              "literal": "деякі / якийсь",
               "base": "qualche",
               "pos": "артикль",
               "note": ""
@@ -38699,7 +38699,7 @@
             {
               "text": "qui",
               "ipa": "[kwˈi]",
-              "literal": "хто / який",
+              "literal": "тут",
               "base": "qui",
               "pos": "прислівник",
               "note": ""

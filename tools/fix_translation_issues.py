@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Застосовує куровані виправлення перекладів Figaro.
 
-Використовує ті самі таблиці, що й `scan_translation_issues.py`; `sourceText`
+Джерела виправлень: `figaro_lexicon.py` (повний словник і рядки) та
+`scan_translation_issues.py` (більш ранні точечні таблиці). `sourceText`
 і токени оригіналу не змінює. Повторний запуск ідемпотентний.
 """
 
@@ -12,18 +13,19 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "libretto_enrich"))
 
 from scan_translation_issues import (  # noqa: E402
     ACTS,
-    BAD,
     CACHE,
     CACHE_EXACT,
-    FIX,
     LINE_EXACT,
     LINE_TOKENS,
     surface,
 )
+from figaro_lexicon import FROM_LINE, FROM_SURFACE  # noqa: E402
 
 
 def write_json(path: str, data: object) -> None:
@@ -38,6 +40,10 @@ def fix_meaning(meaning: str) -> str:
     return meaning
 
 
+def word_fix(key: str, literal: str) -> str:
+    return FROM_SURFACE.get(key, literal)
+
+
 for path in ACTS:
     data = json.load(open(path, encoding="utf-8"))
     changed = 0
@@ -46,16 +52,17 @@ for path in ACTS:
             src = str(line.get("sourceText") or "").strip()
             meaning = str(line.get("meaning") or "")
             next_meaning = fix_meaning(meaning)
-            if src in LINE_EXACT:
-                next_meaning = LINE_EXACT[src]
+            if src in LINE_EXACT or src in FROM_LINE:
+                next_meaning = FROM_LINE.get(src, LINE_EXACT.get(src, next_meaning))
             if next_meaning != meaning:
                 line["meaning"] = next_meaning
                 changed += 1
             for word in line.get("words", []):
                 key = surface(word.get("text"))
                 literal = str(word.get("literal") or "")
-                if literal in BAD.get(key, set()) and key in FIX:
-                    word["literal"] = FIX[key]
+                next_literal = word_fix(key, literal)
+                if next_literal != literal:
+                    word["literal"] = next_literal
                     changed += 1
                     if key == "contino":
                         word["note"] = "зм.-ласк. від conte (граф)"
@@ -74,14 +81,15 @@ for key, value in list(cache.items()):
         continue
     if key.startswith("word:"):
         word_key = surface(key[5:])
-        if value in BAD.get(word_key, set()) and word_key in FIX:
-            cache[key] = FIX[word_key]
+        next_value = word_fix(word_key, value)
+        if next_value != value:
+            cache[key] = next_value
             changed += 1
     elif key.startswith("line:"):
         src = key[5:]
         next_value = fix_meaning(value)
-        if src in LINE_EXACT:
-            next_value = LINE_EXACT[src]
+        if src in LINE_EXACT or src in FROM_LINE:
+            next_value = FROM_LINE.get(src, LINE_EXACT.get(src, next_value))
         if next_value != value:
             cache[key] = next_value
             changed += 1

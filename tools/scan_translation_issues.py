@@ -11,6 +11,11 @@ from __future__ import annotations
 import glob
 import json
 import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "libretto_enrich"))
+from figaro_lexicon import FROM_LINE, FROM_SURFACE  # noqa: E402
 
 ACTS = sorted(glob.glob("data/mozart-figaro/act*.json"))
 CACHE = "data/cache/enrich/mozart-figaro/translations-it-uk.json"
@@ -202,7 +207,7 @@ def scan_acts() -> None:
                 where = f"{path}:{line.get('id', '?')}"
                 meaning = str(line.get("meaning") or "")
                 src = str(line.get("sourceText") or "").strip()
-                expected = LINE_EXACT.get(src)
+                expected = FROM_LINE.get(src, LINE_EXACT.get(src, ""))
                 if expected and meaning != expected:
                     note("line-exact", where, f"{src!r} -> {meaning!r}")
                 for token in line_tokens(meaning):
@@ -210,7 +215,10 @@ def scan_acts() -> None:
                 for word in line.get("words", []):
                     key = surface(word.get("text"))
                     literal = str(word.get("literal") or "")
-                    if literal in BAD.get(key, set()):
+                    expected_word = FROM_SURFACE.get(key, "")
+                    if expected_word and literal != expected_word:
+                        note("word-literal", where, f"{key}: {literal!r} -> {expected_word!r}")
+                    elif literal in BAD.get(key, set()):
                         note("word-literal", where, f"{key}: {literal!r} -> {FIX.get(key, literal)!r}")
 
 
@@ -219,8 +227,10 @@ def scan_cache() -> None:
     for key, value in cache.items():
         value = str(value or "")
         expected = CACHE_EXACT.get(key)
+        if key.startswith("word:") and not expected:
+            expected = FROM_SURFACE.get(surface(key[5:]), "")
         if key.startswith("line:") and not expected:
-            expected = LINE_EXACT.get(key[5:])
+            expected = FROM_LINE.get(key[5:], LINE_EXACT.get(key[5:], ""))
         if expected and value != expected:
             note("cache-exact", CACHE, f"{key}: {value!r} -> {expected!r}")
             continue
