@@ -43,7 +43,6 @@ export const DESKTOP_BREAKPOINT = 960;
 export const CHAMBER_TYPES = [
   { id: 'cycle', label: 'Вокальний цикл', short: 'Цикл', one: 'номер', few: 'номери', many: 'номерів' },
   { id: 'romance', label: 'Романс', short: 'Романс', one: 'номер', few: 'номери', many: 'номерів' },
-  { id: 'aria', label: 'Арія', short: 'Арія', one: 'номер', few: 'номери', many: 'номерів' },
   { id: 'scenic-cantata', label: 'Сценічна кантата', short: 'Кантата', one: 'номер', few: 'номери', many: 'номерів' }
 ];
 

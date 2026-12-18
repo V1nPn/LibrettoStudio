@@ -1549,6 +1549,7 @@ export async function openOpera(operaId, options = {}) {
   state.selectedOperaId = opera.id;
   state.screen = 'scenes';
   state.activeWordFlatIndex = null;
+  state.returnToArias = false;
   if (!currentSceneBelongs) {
     state.selectedSceneId = allScenes[0] ? allScenes[0].id : '';
   }
@@ -1583,8 +1584,100 @@ export function openOperaCatalog(options = {}) {
   state.activeWordFlatIndex = null;
   state.showHidden = false;
   state.currentLoadedAct = null;
+  state.returnToArias = false;
   persistUI();
   render();
+}
+
+let ariasLoading = false;
+
+async function loadOperaActsForArias() {
+  const requests = [];
+  for (const opera of getOperas()) {
+    for (const act of (opera.acts || [])) {
+      requests.push(ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || ''));
+    }
+  }
+  await Promise.all(requests);
+}
+
+/** Арії збираються з тих самих ознак, що й фільтр «Тільки арії». */
+export function collectAriaEntries() {
+  const entries = [];
+  for (const opera of getOperas()) {
+    for (const act of (opera.acts || [])) {
+      const actData = loadedActsCache.get(act.file);
+      if (!actData) continue;
+      const sceneMeta = new Map((act.scenes || []).map(scene => [scene.id, scene]));
+      for (const scene of (actData.scenes || [])) {
+        const groups = new Map();
+        (scene.lines || []).forEach(line => {
+          if (getLinePieceKind(line) !== 'aria') return;
+          const key = `${scene.id}|${getLinePieceBlockKey(line)}`;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(line);
+        });
+        groups.forEach((lines, key) => {
+          const first = lines[0] || {};
+          const meta = sceneMeta.get(scene.id) || {};
+          const roles = Array.from(new Set(lines.flatMap(line => line.roles || [])))
+            .map(roleId => getRoleName(getRoleMeta(opera, roleId)))
+            .filter(Boolean);
+          entries.push({
+            id: key,
+            operaId: opera.id,
+            sceneId: scene.id,
+            firstLineId: first.id || '',
+            pieceId: first.pieceId || first.piece || '',
+            operaTitle: getOperaTitle(opera),
+            composer: getOperaComposer(opera),
+            actTitle: act.actTitle || `Дія ${act.actIndex}`,
+            sceneTitle: pickLabel(meta, 'titleUk', 'title'),
+            title: pickLabel(first, 'pieceTitleUk', 'pieceTitle') || pickLabel(first, 'form', 'formOriginal') || pickLabel(meta, 'titleUk', 'title') || 'Арія',
+            original: pickLabel(first, 'pieceTitle', 'pieceTitleUk') || pickLabel(first, 'formOriginal', 'form'),
+            badge: pickLabel(first, 'section', 'sectionOriginal') || pickLabel(first, 'form', 'formOriginal') || 'Арія',
+            roles
+          });
+        });
+      }
+    }
+  }
+  return entries;
+}
+
+export async function openAriasCatalog() {
+  stopPronunciation();
+  state.catalogSection = 'arias';
+  state.screen = 'catalog';
+  state.searchQuery = '';
+  state.activeWordFlatIndex = null;
+  state.showHidden = false;
+  state.currentLoadedAct = null;
+  state.returnToArias = false;
+  persistUI();
+
+  const needLoad = getOperas().some(opera => (opera.acts || []).some(act => !loadedActsCache.has(act.file)));
+  if (needLoad) {
+    ariasLoading = true;
+    render();
+    try {
+      await loadOperaActsForArias();
+    } catch (e) {
+      // Порожній список покажемо звичайним порожнім станом.
+    } finally {
+      ariasLoading = false;
+    }
+  }
+  render();
+}
+
+export async function openOperaAria(index) {
+  const entry = collectAriaEntries()[Number(index)];
+  if (!entry) return;
+  state.operaPieceFilter = 'aria';
+  state.pendingHighlightLineId = entry.firstLineId;
+  state.screen = isDesktopViewport() ? 'scenes' : 'reader';
+  await openScene(entry.operaId, entry.sceneId, { fromArias: true });
 }
 
 export async function openChamberWork(workId, options = {}) {
@@ -1627,6 +1720,7 @@ export async function openScene(operaId, sceneId, options = {}) {
     state.selectedSceneId = sceneId;
   }
   state.activeWordFlatIndex = null;
+  state.returnToArias = !!(options && options.fromArias);
   expandedHiddenBlocks.clear();
 
   const opera = getSelectedOpera();
@@ -1906,7 +2000,9 @@ export function render() {
     bindDesktopInspectorEvents();
   } else {
     if (state.screen === 'catalog') {
-      app.innerHTML = chamber ? renderChamberCatalogScreen() : renderCatalogScreen();
+      app.innerHTML = chamber
+        ? renderChamberCatalogScreen()
+        : state.catalogSection === 'arias' ? renderAriasCatalogScreen() : renderCatalogScreen();
       bindCatalogEvents();
     } else if (state.screen === 'scenes') {
       app.innerHTML = chamber ? renderChamberScenesScreen() : renderScenesScreen();
@@ -1926,10 +2022,20 @@ export function render() {
 export function renderChamberEntryButton() {
   const active = state.catalogSection === 'chamber';
   return `
-    <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси, арії та вокальні цикли"
+    <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси та вокальні цикли"
       class="min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition whitespace-nowrap ${
         active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
       }">Камерний вокал</button>
+  `;
+}
+
+export function renderAriasEntryButton() {
+  const active = state.catalogSection === 'arias';
+  return `
+    <button type="button" data-open-arias-catalog aria-pressed="${active}" title="Арії з опер за фільтром «Тільки арії»"
+      class="min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition whitespace-nowrap ${
+        active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+      }">Арії</button>
   `;
 }
 
@@ -1969,6 +2075,7 @@ export function renderDesktopHeader() {
 
       <div class="flex items-center gap-3 flex-wrap justify-end">
         ${renderChamberEntryButton()}
+        ${renderAriasEntryButton()}
         ${renderLabelModeSwitcher()}
         ${renderThemeSwitcher()}
       </div>
@@ -2086,7 +2193,7 @@ export function renderDesktopChamberCatalog() {
         <div class="text-center max-w-2xl mx-auto space-y-3">
           <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Камерний вокал</span>
           <h2 class="font-serif text-4xl font-semibold text-ink">Оберіть твір</h2>
-          <p class="text-sm text-muted leading-relaxed">Романси, арії та вокальні цикли. У циклі можна приховати зайві номери й зібрати власну добірку для роботи.</p>
+          <p class="text-sm text-muted leading-relaxed">Романси та вокальні цикли. У циклі можна приховати зайві номери й зібрати власну добірку для роботи.</p>
           ${renderDesktopSearchBox()}
           <div class="flex justify-center">${renderChamberTypeFilter('desktop')}</div>
         </div>
@@ -2863,7 +2970,9 @@ export function renderDesktopStudio() {
 
 export function renderDesktopWorkspace() {
   if (state.screen === 'catalog') {
-    return state.catalogSection === 'chamber' ? renderDesktopChamberCatalog() : renderDesktopCatalog();
+    if (state.catalogSection === 'chamber') return renderDesktopChamberCatalog();
+    if (state.catalogSection === 'arias') return renderDesktopAriasCatalog();
+    return renderDesktopCatalog();
   }
   return state.catalogSection === 'chamber' ? renderDesktopChamberStudio() : renderDesktopStudio();
 }
@@ -3124,6 +3233,12 @@ export function bindChamberControls() {
   document.querySelectorAll('[data-open-chamber-catalog]').forEach(btn => {
     btn.addEventListener('click', openChamberCatalog);
   });
+  document.querySelectorAll('[data-open-arias-catalog]').forEach(btn => {
+    btn.addEventListener('click', openAriasCatalog);
+  });
+  document.querySelectorAll('[data-aria-index]').forEach(btn => {
+    btn.addEventListener('click', () => openOperaAria(btn.dataset.ariaIndex));
+  });
   document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
     btn.addEventListener('click', backOr);
   });
@@ -3226,6 +3341,7 @@ export function renderMobileTopBar() {
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
         ${renderChamberEntryButton()}
+        ${renderAriasEntryButton()}
         ${renderLabelModeSwitcher()}
       </div>
     </div>
@@ -3321,7 +3437,7 @@ export function renderChamberCatalogScreen() {
       <div class="px-1">
         <div class="text-[11px] font-bold uppercase text-accent">Окремий розділ</div>
         <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Камерний вокал</h1>
-        <p class="text-xs text-muted mt-1 leading-relaxed">Романси, арії та вокальні цикли. Приховуйте номери й збирайте власну добірку.</p>
+        <p class="text-xs text-muted mt-1 leading-relaxed">Романси та вокальні цикли. Приховуйте номери й збирайте власну добірку.</p>
       </div>
       <div class="relative">
         <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук твору, номера, рядка, слова..."
@@ -3388,6 +3504,85 @@ export function renderChamberCatalogScreen() {
         `;
       }).join('')}
     </div>
+  </div>`;
+}
+
+function renderAriaGroups(entries, variant) {
+  if (ariasLoading) {
+    return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center text-sm text-muted">Завантаження арій…</div>`;
+  }
+  if (!entries.length) {
+    return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
+      <div class="text-sm font-semibold text-ink">Арій поки не знайдено</div>
+      <div class="text-xs text-muted">Список складається з оперних номерів, які потрапляють під фільтр «Тільки арії».</div>
+    </div>`;
+  }
+  const groups = new Map();
+  entries.forEach((entry, index) => {
+    if (!groups.has(entry.operaId)) groups.set(entry.operaId, []);
+    groups.get(entry.operaId).push({ ...entry, index });
+  });
+  const desktop = variant === 'desktop';
+  const buttonClass = desktop
+    ? 'w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-xl px-4 py-3.5 transition'
+    : 'w-full text-left bg-card border border-borderline rounded-xl px-3.5 py-3';
+  return `<div class="${desktop ? 'space-y-6' : 'space-y-4'}">
+    ${Array.from(groups, ([operaId, list]) => `
+      <section class="space-y-2">
+        <div class="flex items-baseline justify-between gap-3 px-1">
+          <h3 class="font-serif text-lg font-semibold text-ink">${escapeHTML(list[0].operaTitle)}</h3>
+          <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(list[0].composer)}</span>
+        </div>
+        <div class="space-y-1.5">
+          ${list.map(entry => `
+            <button type="button" data-aria-index="${entry.index}" class="${buttonClass}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-ink truncate">${escapeHTML(entry.title)}</div>
+                  <div class="text-[11px] text-muted mt-1">${escapeHTML(entry.badge)}${entry.original && entry.original !== entry.title ? ` · ${escapeHTML(entry.original)}` : ''}</div>
+                  <div class="text-[11px] text-muted mt-1">${escapeHTML(entry.actTitle)}${entry.sceneTitle ? ` · ${escapeHTML(entry.sceneTitle)}` : ''}</div>
+                </div>
+                ${entry.roles.length ? `<span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold shrink-0">${escapeHTML(entry.roles.slice(0, 2).join(', '))}${entry.roles.length > 2 ? '…' : ''}</span>` : ''}
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    `).join('')}
+  </div>`;
+}
+
+export function renderAriasCatalogScreen() {
+  return `<div class="min-h-screen">
+    ${renderMobileTopBar()}
+    <div class="p-4 space-y-3">
+      <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+      <div class="px-1">
+        <div class="text-[11px] font-bold uppercase text-accent">Арії з опер</div>
+        <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Окремі арії</h1>
+        <p class="text-xs text-muted mt-1 leading-relaxed">Ті самі номери, що й під фільтром «Тільки арії» — зібрані з усіх опер.</p>
+      </div>
+      ${renderAriaGroups(collectAriaEntries(), 'mobile')}
+    </div>
+  </div>`;
+}
+
+export function renderDesktopAriasCatalog() {
+  return `<div class="min-h-screen">
+    ${renderDesktopHeader()}
+    <main class="px-7 py-10 flex justify-center">
+      <div class="w-full max-w-[1080px] space-y-7">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
+          <span class="inline-flex px-2.5 py-0.5 rounded-md bg-goldSoft text-gold border border-gold/25 text-[11px] font-bold uppercase tracking-wide">Арії з опер</span>
+        </div>
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <h2 class="font-serif text-4xl font-semibold text-ink">Окремі арії</h2>
+          <p class="text-sm text-muted leading-relaxed">Номери з фільтру «Тільки арії» у всіх операх. Клік відкриє сцену з цим фільтром.</p>
+        </div>
+        ${renderAriaGroups(collectAriaEntries(), 'desktop')}
+      </div>
+    </main>
   </div>`;
 }
 

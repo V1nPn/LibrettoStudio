@@ -39,14 +39,15 @@ export const state = {
   labelMode: savedUI.labelMode === 'original' ? 'original' : 'uk',
   readMode: savedUI.readMode === 'role' ? 'role' : 'all',
   sceneSort: savedUI.sceneSort === 'number' ? 'number' : 'scene',
-  catalogSection: savedUI.catalogSection === 'chamber' ? 'chamber' : 'opera',
-  chamberTypeFilter: ['cycle', 'romance', 'aria', 'scenic-cantata'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
+  catalogSection: ['chamber', 'arias'].includes(savedUI.catalogSection) ? savedUI.catalogSection : 'opera',
+  chamberTypeFilter: ['cycle', 'romance', 'scenic-cantata'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
   chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
   chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
   operaPieceFilter: ['aria', 'recitative', 'ensemble'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
   showHidden: false,
   pendingHighlightLineId: null,
   activeWordFlatIndex: null,
+  returnToArias: false, // тимчасово: reader відкрито з розділу «Арії»
   currentLoadedAct: null,
   progress: loadJSON(STORAGE_KEY, {})
 };

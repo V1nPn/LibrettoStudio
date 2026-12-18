@@ -9,17 +9,32 @@ M.applyTheme(state.theme);
 // Фільтри не знімаємо: вони зберігаються в persistUI() і повертаються разом зі сценою.
 function getScrollTop() {
   const reader = document.getElementById('desktop-reader');
-  const readerTop = reader ? (reader.scrollTop || 0) : 0;
-  const winTop = window.scrollY || document.documentElement.scrollTop || 0;
-  return Math.max(readerTop, winTop);
+  const nodes = [
+    reader,
+    document.scrollingElement,
+    document.documentElement,
+    document.body
+  ];
+  let top = window.scrollY || window.pageYOffset || 0;
+  for (const node of nodes) {
+    if (node && typeof node.scrollTop === 'number') top = Math.max(top, node.scrollTop || 0);
+  }
+  return top;
 }
 
 function scrollToTop() {
+  const opts = { top: 0, behavior: 'smooth' };
   const reader = document.getElementById('desktop-reader');
-  if (reader && reader.scrollTop > 0) reader.scrollTo({ top: 0, behavior: 'smooth' });
-  if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (reader && reader.scrollTop > 0 && typeof reader.scrollTo === 'function') reader.scrollTo(opts);
+  const doc = document.scrollingElement;
+  if (doc && doc.scrollTop > 0 && typeof doc.scrollTo === 'function') doc.scrollTo(opts);
+  if (document.documentElement && document.documentElement.scrollTop > 0 && typeof document.documentElement.scrollTo === 'function') {
+    document.documentElement.scrollTo(opts);
   }
+  if (document.body && document.body.scrollTop > 0 && typeof document.body.scrollTo === 'function') {
+    document.body.scrollTo(opts);
+  }
+  if ((window.scrollY || window.pageYOffset || 0) > 0) window.scrollTo(opts);
 }
 
 async function handleBack() {
@@ -30,6 +45,16 @@ async function handleBack() {
 
   if (getScrollTop() > 80) {
     scrollToTop();
+    return true;
+  }
+
+  if (state.catalogSection === 'arias') {
+    M.openOperaCatalog();
+    return true;
+  }
+
+  if (state.returnToArias && state.catalogSection === 'opera' && state.screen !== 'catalog') {
+    await M.openAriasCatalog();
     return true;
   }
 
@@ -78,6 +103,11 @@ window.addEventListener('DOMContentLoaded', async () => {
   if (state.catalogSection === 'chamber' && M.getChamberWorks().length === 0) {
     state.catalogSection = 'opera';
     state.screen = 'catalog';
+  }
+
+  if (state.catalogSection === 'arias') {
+    await M.openAriasCatalog();
+    return;
   }
 
   if (state.catalogSection === 'chamber') {
