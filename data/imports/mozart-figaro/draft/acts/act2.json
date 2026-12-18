@@ -14775,11 +14775,19 @@
               "note": ""
             },
             {
-              "text": "robe...era",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "robe...",
+              "ipa": "[rˈobe]",
+              "literal": "речі...",
+              "base": "roba",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "era",
+              "ipa": "[ˈɛra]",
+              "literal": "була",
+              "base": "essere",
+              "pos": "дієслово",
               "note": ""
             },
             {
@@ -30646,11 +30654,19 @@
               "note": ""
             },
             {
-              "text": "signor...signor...",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "signor...",
+              "ipa": "[siɲˈor]",
+              "literal": "пане...",
+              "base": "signore",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "signor...",
+              "ipa": "[siɲˈor]",
+              "literal": "пане...",
+              "base": "signore",
+              "pos": "іменник",
               "note": ""
             }
           ]
@@ -34352,11 +34368,19 @@
               "note": ""
             },
             {
-              "text": "gridaste...lo",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "gridaste...",
+              "ipa": "[ɡrˈidaste]",
+              "literal": "ви гукали...",
+              "base": "gridare",
+              "pos": "дієслово",
+              "note": ""
+            },
+            {
+              "text": "lo",
+              "ipa": "[lˈo]",
+              "literal": "цей",
+              "base": "quel",
+              "pos": "займенник",
               "note": ""
             },
             {

@@ -8,12 +8,12 @@ import {
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
 } from './state.js';
-import { recordNavStep, recordFilterStep, getCurrentSnapshot, goBackNavStep } from './nav-history.js';
+import { requestBack } from './nav-history.js';
+import { collectPhraseItems } from './phrase-cards.js';
 
 // Кнопки «←» працюють так само, як жест назад: спершу — історія додатка.
-function backOr(fallback) {
-  if (goBackNavStep()) return;
-  fallback();
+function backOr() {
+  requestBack();
 }
 
 export async function loadCatalog() {
@@ -1561,7 +1561,6 @@ export async function openOpera(operaId, options = {}) {
 
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 export function openChamberCatalog(options = {}) {
@@ -1574,7 +1573,6 @@ export function openChamberCatalog(options = {}) {
   state.currentLoadedAct = null;
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 export function openOperaCatalog(options = {}) {
@@ -1587,7 +1585,6 @@ export function openOperaCatalog(options = {}) {
   state.currentLoadedAct = null;
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 export async function openChamberWork(workId, options = {}) {
@@ -1613,7 +1610,6 @@ export async function openChamberWork(workId, options = {}) {
 
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 export async function openScene(operaId, sceneId, options = {}) {
@@ -1642,7 +1638,6 @@ export async function openScene(operaId, sceneId, options = {}) {
   }
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 export function chamberNavigationIndex(work) {
@@ -1771,7 +1766,6 @@ export async function setChamberView(view, options = {}) {
   }
   persistUI();
   render();
-  recordNavStep(options.record);
 }
 
 
@@ -1824,7 +1818,6 @@ export function selectWordOptimized(flatIdx, options = {}) {
   } else {
     openMobileWordSheet(flatIdx);
   }
-  recordNavStep(options.record);
 }
 
 /**
@@ -1847,16 +1840,8 @@ export function bindWordChipEvents() {
   });
 }
 
-export function clearSelectedWordOptimized(options = {}) {
-  const mode = options.record || 'replace';
-  // Якщо картка слова — окремий крок історії, повертаємося до попереднього
-  // запису: popstate сам закриє картку без перебудови основного списку.
-  if (mode !== 'none') {
-    const snap = getCurrentSnapshot();
-    if (snap && snap.wordIndex !== null && snap.wordIndex !== undefined && goBackNavStep()) {
-      return;
-    }
-  }
+export function clearSelectedWordOptimized() {
+  // Картка слова закривається детермінованим back-обробником (див. app.js).
   stopPronunciation();
   if (state.activeWordFlatIndex !== null) {
     const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
@@ -1877,7 +1862,6 @@ export function clearSelectedWordOptimized(options = {}) {
   } else {
     closeMobileWordSheetAnimated();
   }
-  recordNavStep(mode);
 }
 
 /**
@@ -2233,8 +2217,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
     `;
   }
 
-  return `<div class="${desktop ? 'space-y-4 pb-20' : 'space-y-3'}">
-    ${items.map(item => {
+  const renderChamberLineCard = (item, options = {}) => {
       const line = item.line;
       const lineRoles = line.roles || [];
       const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
@@ -2256,20 +2239,24 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
         `;
       }).join('');
 
+      const showMeta = !options.inPhrase || options.phraseFirst;
       const roleBadges = lineRoles.map(rId => {
         const role = getRoleMeta(work, rId);
         const isRoleActive = effectiveRoleId === rId;
         return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
       }).join('');
 
+      const cardClass = options.inPhrase
+        ? `bg-transparent border-b border-borderline/60 last:border-b-0 ${desktop ? 'p-5' : 'p-4'}`
+        : `bg-card border ${highlightLine ? 'border-accent/55 shadow-xs' : 'border-borderline'} rounded-2xl ${desktop ? 'p-6' : 'p-4'}`;
       return `
-        <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="bg-card border ${highlightLine ? 'border-accent/55 shadow-xs' : 'border-borderline'} rounded-2xl ${desktop ? 'p-6' : 'p-4'} ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}">
+        <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${cardClass} ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}">
           <div class="flex items-start gap-4">
             <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center ${desktop ? '' : 'pt-1'}">${line.num}</span>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap ${desktop ? 'mb-2.5' : 'mb-2'}">
-                ${roleBadges}
-                ${section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                ${showMeta ? roleBadges : ''}
+                ${showMeta && section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
                 ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
               </div>
               <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
@@ -2281,8 +2268,19 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
           </div>
         </section>
       `;
-    }).join('')}
-  </div>`;
+  };
+
+  let out = '';
+  for (let i = 0; i < items.length; i++) {
+    const phrase = collectPhraseItems(items, i, it => it.line, it => !!it.line);
+    i += phrase.length - 1;
+    if (phrase.length === 1) {
+      out += renderChamberLineCard(phrase[0]);
+    } else {
+      out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderChamberLineCard(it, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+    }
+  }
+  return `<div class="${desktop ? 'space-y-4 pb-20' : 'space-y-3'}">${out}</div>`;
 }
 
 export function formatIpaDisplay(wordData) {
@@ -2763,10 +2761,13 @@ export function renderDesktopStudio() {
                 }).join('');
 
                 const formBadgeText = getLineSection(line);
+                const showMeta = !options.inPhrase || options.phraseFirst;
                 const revealed = !!options.revealed;
-                const sectionClass = revealed
-                  ? `bg-transparent p-5 transition-colors ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
-                  : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
+                const sectionClass = options.inPhrase
+                  ? `bg-transparent border-b border-borderline/60 last:border-b-0 p-5 transition-colors ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+                  : revealed
+                    ? `bg-transparent p-5 transition-colors ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+                    : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
 
                 return `
                   <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
@@ -2775,19 +2776,21 @@ export function renderDesktopStudio() {
 
                       <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 flex-wrap mb-2.5">
-                          ${lineRoles.map(rId => {
-                            const role = getRoleMeta(opera, rId);
-                            const isRoleActive = effectiveRoleId === rId;
-                            return `
-                              <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
-                                isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
-                              }">${escapeHTML(getRoleName(role))}</span>
-                            `;
-                          }).join(' ')}
-                          ${formBadgeText ? `
-                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">
-                              ${escapeHTML(formBadgeText)}
-                            </span>
+                          ${showMeta ? `
+                            ${lineRoles.map(rId => {
+                              const role = getRoleMeta(opera, rId);
+                              const isRoleActive = effectiveRoleId === rId;
+                              return `
+                                <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
+                                  isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
+                                }">${escapeHTML(getRoleName(role))}</span>
+                              `;
+                            }).join(' ')}
+                            ${formBadgeText ? `
+                              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">
+                                ${escapeHTML(formBadgeText)}
+                              </span>
+                            ` : ''}
                           ` : ''}
                           ${renderStageDirection(line, 'text-xs')}
                         </div>
@@ -2833,7 +2836,13 @@ export function renderDesktopStudio() {
                   out += `</div></div>`;
                   continue;
                 }
-                out += renderOperaLineCard(item.line, { revealed: !!item.isHiddenRevealed });
+                const phrase = collectPhraseItems(items, i);
+                i += phrase.length - 1;
+                if (phrase.length === 1) {
+                  out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
+                } else {
+                  out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+                }
               }
               return out;
             })()}
@@ -2991,12 +3000,7 @@ export function bindDesktopEvents() {
     btn.addEventListener('click', () => openOpera(btn.dataset.openOpera));
   });
   const backToCatalog = document.getElementById('desktop-back-to-catalog');
-  if (backToCatalog) backToCatalog.addEventListener('click', () => backOr(() => {
-    state.screen = 'catalog';
-    state.activeWordFlatIndex = null;
-    persistUI();
-    render();
-  }));
+  if (backToCatalog) backToCatalog.addEventListener('click', backOr);
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
@@ -3011,7 +3015,6 @@ export function bindDesktopEvents() {
       }
       persistUI();
       render();
-      recordFilterStep();
     });
   });
 
@@ -3024,7 +3027,6 @@ export function bindDesktopEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
-      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-toggle-act]').forEach(btn => {
@@ -3071,7 +3073,6 @@ export function bindDesktopEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
-      recordFilterStep();
     });
   });
   const dimBtn = document.getElementById('toggle-dim-roles');
@@ -3124,18 +3125,10 @@ export function bindChamberControls() {
     btn.addEventListener('click', openChamberCatalog);
   });
   document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
-    btn.addEventListener('click', () => backOr(() => openOperaCatalog({ record: 'none' })));
+    btn.addEventListener('click', backOr);
   });
   document.querySelectorAll('[data-chamber-back-catalog]').forEach(btn => {
-    btn.addEventListener('click', () => backOr(() => {
-      state.screen = 'catalog';
-      state.searchQuery = '';
-      state.activeWordFlatIndex = null;
-      state.showHidden = false;
-      state.currentLoadedAct = null;
-      persistUI();
-      render();
-    }));
+    btn.addEventListener('click', backOr);
   });
   document.querySelectorAll('[data-chamber-type-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3315,7 +3308,6 @@ export function bindCatalogEvents() {
     state.screen = 'scenes';
     persistUI();
     render();
-    recordNavStep();
   }));
 }
 export function renderChamberCatalogScreen() {
@@ -3541,7 +3533,7 @@ export function renderScenesScreen() {
   </div>`;
 }
 export function bindScenesEvents() {
-  document.getElementById('back-to-catalog')?.addEventListener('click', () => backOr(() => { state.screen = 'catalog'; persistUI(); render(); }));
+  document.getElementById('back-to-catalog')?.addEventListener('click', backOr);
   document.querySelectorAll('[data-scene-sort]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
@@ -3639,10 +3631,13 @@ export function renderReaderScreen() {
             runningWordIndex += (line.words || []).length;
             const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
             const section = getLineSection(line);
+            const showMeta = !options.inPhrase || options.phraseFirst;
             const revealed = !!options.revealed;
-            const sectionClass = revealed
-              ? `bg-transparent p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
-              : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
+            const sectionClass = options.inPhrase
+              ? `bg-transparent border-b border-borderline/60 last:border-b-0 p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+              : revealed
+                ? `bg-transparent p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+                : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
 
             return `
               <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
@@ -3650,11 +3645,13 @@ export function renderReaderScreen() {
                   <span class="text-xs font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-6 shrink-0 text-center pt-1">${line.num}</span>
                   <div class="flex-1 min-w-0 space-y-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      ${lineRoles.map(rId => {
-                        const role = getRoleMeta(opera, rId);
-                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
-                      }).join('')}
-                      ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                      ${showMeta ? `
+                        ${lineRoles.map(rId => {
+                          const role = getRoleMeta(opera, rId);
+                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+                        }).join('')}
+                        ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                      ` : ''}
                     </div>
                     ${renderStageDirection(line, 'text-[11px]')}
                     <div class="flex flex-wrap gap-1.5">
@@ -3709,7 +3706,13 @@ export function renderReaderScreen() {
               out += `</div></div>`;
               continue;
             }
-            out += renderOperaLineCard(item.line, { revealed: !!item.isHiddenRevealed });
+            const phrase = collectPhraseItems(items, i);
+            i += phrase.length - 1;
+            if (phrase.length === 1) {
+              out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
+            } else {
+              out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+            }
           }
           return out;
         })()}
@@ -3720,7 +3723,7 @@ export function renderReaderScreen() {
 }
 
 export function bindReaderEvents() {
-  document.getElementById('back-to-scenes')?.addEventListener('click', () => backOr(() => { state.screen = 'scenes'; persistUI(); render(); }));
+  document.getElementById('back-to-scenes')?.addEventListener('click', backOr);
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
@@ -3735,7 +3738,6 @@ export function bindReaderEvents() {
       }
       persistUI();
       render();
-      recordFilterStep();
     });
   });
 
@@ -3748,7 +3750,6 @@ export function bindReaderEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
-      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-select-role]').forEach(btn => {
@@ -3762,7 +3763,6 @@ export function bindReaderEvents() {
       state.activeWordFlatIndex = null;
       persistUI();
       render();
-      recordFilterStep();
     });
   });
   document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {

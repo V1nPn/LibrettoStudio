@@ -307,11 +307,19 @@
               "note": ""
             },
             {
-              "text": "giardino...un",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "giardino...",
+              "ipa": "[dʒardˈino]",
+              "literal": "сад...",
+              "base": "giardino",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "un",
+              "ipa": "[ˈun]",
+              "literal": "один",
+              "base": "uno",
+              "pos": "артикль",
               "note": ""
             },
             {
@@ -509,11 +517,19 @@
               "note": ""
             },
             {
-              "text": "vassalli...a",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "vassalli...",
+              "ipa": "[vassˈallɪ]",
+              "literal": "васали...",
+              "base": "vassallo",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "a",
+              "ipa": "[a]",
+              "literal": "до",
+              "base": "a",
+              "pos": "прийменник",
               "note": ""
             },
             {
@@ -9765,11 +9781,19 @@
           "meaning": "",
           "words": [
             {
-              "text": "Alto,alto,",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "Alto,",
+              "ipa": "[ˈalto]",
+              "literal": "Годі",
+              "base": "alto",
+              "pos": "вигук",
+              "note": ""
+            },
+            {
+              "text": "alto,",
+              "ipa": "[ˈalto]",
+              "literal": "годі",
+              "base": "alto",
+              "pos": "вигук",
               "note": ""
             },
             {
@@ -17426,11 +17450,19 @@
               "note": ""
             },
             {
-              "text": "pini...del",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "pini...",
+              "ipa": "[pˈinɪ]",
+              "literal": "сосни...",
+              "base": "pino",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "del",
+              "ipa": "[dˈel]",
+              "literal": "з",
+              "base": "di il",
+              "pos": "прийменник",
               "note": ""
             },
             {
@@ -17744,11 +17776,19 @@
               "note": ""
             },
             {
-              "text": "Attendi...scrivi",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "Attendi...",
+              "ipa": "[attˈɛndi]",
+              "literal": "Зачекай...",
+              "base": "attendere",
+              "pos": "дієслово",
+              "note": ""
+            },
+            {
+              "text": "scrivi",
+              "ipa": "[skrˈivɪ]",
+              "literal": "пиши",
+              "base": "scrivere",
+              "pos": "дієслово",
               "note": ""
             }
           ]

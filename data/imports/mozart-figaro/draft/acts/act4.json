@@ -2469,11 +2469,19 @@
               "note": ""
             },
             {
-              "text": "flemma!Il",
-              "ipa": "",
-              "literal": "",
-              "base": "",
-              "pos": "",
+              "text": "flemma!",
+              "ipa": "[flˈɛmma]",
+              "literal": "Спокій!",
+              "base": "flemma",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "Il",
+              "ipa": "[ˈiːl]",
+              "literal": "Це",
+              "base": "il",
+              "pos": "артикль",
               "note": ""
             },
             {

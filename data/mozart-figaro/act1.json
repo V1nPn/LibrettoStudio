@@ -67,11 +67,19 @@
               "note": ""
             },
             {
-              "text": "trentasei...quarantatre",
+              "text": "trentasei...",
               "ipa": "[trentasˈɛj]",
-              "literal": "Тридцять шість, сорок три.",
-              "base": "trentasei + quarantatro",
-              "pos": "іменник",
+              "literal": "тридцять шість",
+              "base": "trentasei",
+              "pos": "числівник",
+              "note": ""
+            },
+            {
+              "text": "quarantatre",
+              "ipa": "[kwarantaˈtre]",
+              "literal": "сорок три",
+              "base": "quarantatre",
+              "pos": "числівник",
               "note": ""
             }
           ],
@@ -5754,7 +5762,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Bravo,signor padrone! Ora incomincio",
-          "meaning": "Гаразд, господаре!",
+          "meaning": "Браво, пане господаре! Тепер я починаю...",
           "words": [
             {
               "text": "Bravo,",
@@ -5767,7 +5775,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -5775,7 +5783,7 @@
             {
               "text": "padrone!",
               "ipa": "[padrˈone]",
-              "literal": "майстер",
+              "literal": "господаре",
               "base": "padrone",
               "pos": "іменник",
               "note": ""
@@ -5791,9 +5799,9 @@
             {
               "text": "incomincio",
               "ipa": "[inkomˈintʃo]",
-              "literal": "Початок",
-              "base": "incomincio",
-              "pos": "іменник",
+              "literal": "починаю",
+              "base": "incominciare",
+              "pos": "дієслово",
               "note": ""
             }
           ]
@@ -7631,11 +7639,27 @@
               "note": ""
             },
             {
-              "text": "io...basta...convien",
+              "text": "io...",
               "ipa": "[ˈio]",
-              "literal": "Я... досить... пригоджуюся.",
-              "base": "io + convien",
-              "pos": "прикметник",
+              "literal": "я...",
+              "base": "io",
+              "pos": "займенник",
+              "note": ""
+            },
+            {
+              "text": "basta...",
+              "ipa": "[bˈasta]",
+              "literal": "досить...",
+              "base": "bastare",
+              "pos": "дієслово",
+              "note": ""
+            },
+            {
+              "text": "convien",
+              "ipa": "[konvˈien]",
+              "literal": "випадає",
+              "base": "convenire",
+              "pos": "дієслово",
               "note": ""
             }
           ]
@@ -8569,10 +8593,18 @@
               "note": ""
             },
             {
-              "text": "l'astuzia...coll'arguzia...",
+              "text": "l'astuzia...",
               "ipa": "[lastˈutsia]",
-              "literal": "З хитростію... з остротою.",
-              "base": "le / la + arguzia",
+              "literal": "хитрістю...",
+              "base": "astuzia",
+              "pos": "іменник",
+              "note": "Елізія «l» перед голосним."
+            },
+            {
+              "text": "coll'arguzia...",
+              "ipa": "[kollˈarɡutsia]",
+              "literal": "остротою...",
+              "base": "con l'arguzia",
               "pos": "іменник",
               "note": "Елізія «l» перед голосним."
             }
@@ -8607,10 +8639,18 @@
               "note": ""
             },
             {
-              "text": "giudizio...col",
+              "text": "giudizio...",
               "ipa": "[dʒʊdˈitsio]",
-              "literal": "Вираження... з",
-              "base": "giudizio + con il",
+              "literal": "судження...",
+              "base": "giudizio",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "col",
+              "ipa": "[kˈɔl]",
+              "literal": "з",
+              "base": "con il",
               "pos": "прийменник",
               "note": ""
             },
@@ -8653,10 +8693,18 @@
               "note": ""
             },
             {
-              "text": "potrebbe...il",
-              "ipa": "[potrˈɛbːe]",
-              "literal": "Можливо, він...",
-              "base": "potrebbe + il",
+              "text": "potrebbe...",
+              "ipa": "[potrˈɛbbe]",
+              "literal": "міг би...",
+              "base": "potere",
+              "pos": "дієслово",
+              "note": ""
+            },
+            {
+              "text": "il",
+              "ipa": "[ˈiːl]",
+              "literal": "це",
+              "base": "il",
               "pos": "артикль",
               "note": ""
             },
@@ -11185,18 +11233,34 @@
               "note": ""
             },
             {
-              "text": "pedante,dottoressa",
-              "ipa": "[pedˈantedotːorˈessa]",
-              "literal": "Педагог, доктор",
-              "base": "pedante + dottoressare",
-              "pos": "дієслово",
+              "text": "pedante,",
+              "ipa": "[pedˈante]",
+              "literal": "педанте,",
+              "base": "pedante",
+              "pos": "іменник",
               "note": ""
             },
             {
-              "text": "arrogante,perché",
-              "ipa": "[arɾoɡˈanteperkˈe]",
-              "literal": "Арогантна, тому що",
-              "base": "arrogante + perché",
+              "text": "dottoressa",
+              "ipa": "[dotːorˈessa]",
+              "literal": "докторко",
+              "base": "dottoressa",
+              "pos": "іменник",
+              "note": ""
+            },
+            {
+              "text": "arrogante,",
+              "ipa": "[aroɡˈante]",
+              "literal": "пихата,",
+              "base": "arrogante",
+              "pos": "прикметник",
+              "note": ""
+            },
+            {
+              "text": "perché",
+              "ipa": "[perkˈe]",
+              "literal": "бо",
+              "base": "perché",
               "pos": "сполучник",
               "note": ""
             },
@@ -19026,11 +19090,19 @@
               "note": ""
             },
             {
-              "text": "meglio;egli",
-              "ipa": "[mˈɛʎoˈeʎɪ]",
-              "literal": "краще; він",
-              "base": "meglio;egli",
-              "pos": "іменник",
+              "text": "meglio;",
+              "ipa": "[mˈɛʎo]",
+              "literal": "краще;",
+              "base": "meglio",
+              "pos": "прислівник",
+              "note": ""
+            },
+            {
+              "text": "egli",
+              "ipa": "[ˈeʎɪ]",
+              "literal": "він",
+              "base": "egli",
+              "pos": "займенник",
               "note": ""
             },
             {

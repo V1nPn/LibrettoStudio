@@ -5,52 +5,66 @@ import { initNavHistory } from './nav-history.js';
 // Apply saved theme as soon as modules are ready (main.js exports applyTheme).
 M.applyTheme(state.theme);
 
-// Жест «назад» (і кнопка Back у браузері) повертає попередній крок додатка.
-// Відновлення йде через ті самі дії, що й звичайна навігація, без нового запису в історії.
-function restoreNavSnapshot(snap) {
-  if (!snap) return;
-  const opts = { record: 'none' };
-  const chamber = snap.catalogSection === 'chamber';
-
-  if (snap.chamberView === 'selection' || snap.chamberView === 'numbers') {
-    state.chamberView = snap.chamberView;
-  }
-  if (typeof snap.selectedRoleId === 'string') state.selectedRoleId = snap.selectedRoleId;
-  if (snap.readMode === 'role' || snap.readMode === 'all') state.readMode = snap.readMode;
-  if (['all', 'aria', 'recitative', 'ensemble'].includes(snap.operaPieceFilter)) {
-    state.operaPieceFilter = snap.operaPieceFilter;
-  }
-
-  (async () => {
-    M.clearSelectedWordOptimized(opts);
-
-    if (snap.screen === 'catalog') {
-      if (chamber) M.openChamberCatalog(opts);
-      else M.openOperaCatalog(opts);
-      return;
-    }
-
-    if (snap.screen === 'scenes') {
-      const workId = chamber ? (snap.selectedChamberId || M.getChamberWorks()[0]?.id) : (snap.selectedOperaId || M.getOperas()[0]?.id);
-      if (!workId) return;
-      if (chamber) await M.openChamberWork(workId, opts);
-      else await M.openOpera(workId, opts);
-      return;
-    }
-
-    const workId = chamber ? (snap.selectedChamberId || M.getChamberWorks()[0]?.id) : (snap.selectedOperaId || M.getOperas()[0]?.id);
-    const sceneId = chamber ? snap.selectedChamberSceneId : snap.selectedSceneId;
-    if (!workId) return;
-    if (sceneId) await M.openScene(workId, sceneId, opts);
-    else if (chamber) await M.openChamberWork(workId, opts);
-    else await M.openOpera(workId, opts);
-
-    const wordIndex = Number.isInteger(snap.wordIndex) ? snap.wordIndex : null;
-    if (wordIndex !== null) M.selectWordOptimized(wordIndex, opts);
-  })().catch(() => {});
+// Back завжди означає конкретну дію залежно від того, де користувач зараз.
+// Фільтри не знімаємо: вони зберігаються в persistUI() і повертаються разом зі сценою.
+function getScrollTop() {
+  const reader = document.getElementById('desktop-reader');
+  const readerTop = reader ? (reader.scrollTop || 0) : 0;
+  const winTop = window.scrollY || document.documentElement.scrollTop || 0;
+  return Math.max(readerTop, winTop);
 }
 
-initNavHistory(restoreNavSnapshot);
+function scrollToTop() {
+  const reader = document.getElementById('desktop-reader');
+  if (reader && reader.scrollTop > 0) reader.scrollTo({ top: 0, behavior: 'smooth' });
+  if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+async function handleBack() {
+  if (state.activeWordFlatIndex !== null) {
+    M.clearSelectedWordOptimized({ record: 'none' });
+    return true;
+  }
+
+  if (getScrollTop() > 80) {
+    scrollToTop();
+    return true;
+  }
+
+  const chamber = state.catalogSection === 'chamber';
+  const activeScene = chamber ? state.selectedChamberSceneId : state.selectedSceneId;
+  const desktop = M.isDesktopViewport();
+
+  if (state.screen !== 'catalog' && activeScene && (desktop || state.screen === 'reader')) {
+    if (desktop) {
+      // На desktop сцени завжди видно в сайдбарі — одразу до каталогу.
+      if (chamber) M.openChamberCatalog();
+      else M.openOperaCatalog();
+    } else if (chamber) {
+      await M.openChamberWork(state.selectedChamberId);
+    } else {
+      await M.openOpera(state.selectedOperaId);
+    }
+    return true;
+  }
+
+  if (state.screen === 'scenes') {
+    if (chamber) M.openChamberCatalog();
+    else M.openOperaCatalog();
+    return true;
+  }
+
+  if (chamber) {
+    M.openOperaCatalog();
+    return true;
+  }
+
+  return false; // каталог опер — далі вихід із додатка
+}
+
+initNavHistory(handleBack);
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) M.stopPronunciation();
