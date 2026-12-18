@@ -274,9 +274,7 @@ export function normalizePieceText(value) {
     .trim();
 }
 
-export function getLinePieceKind(line) {
-  const fields = [line.form, line.formOriginal, line.section, line.sectionOriginal, line.pieceTitle, line.pieceTitleUk, line.piece];
-  const text = normalizePieceText(fields.filter(Boolean).join(' '));
+function classifyPieceText(text) {
   if (!text) return 'other';
   const isRecit = /\b(recitativ(?:o|e)?|recitatif|recit)\b/.test(text);
   const isAria = /\b(aria|arietta|air|cavatina|cavatine|canzone|canzonetta|romanza|romance|cabaletta|couplets|ballade?|ballata|serenade|serenata|strophes?|strofe|chanson|ronde)\b/.test(text);
@@ -284,6 +282,17 @@ export function getLinePieceKind(line) {
   const kinds = [isRecit && 'recitative', isAria && 'aria', isEnsemble && 'ensemble'].filter(Boolean);
   if (kinds.length > 1) return 'mixed';
   return kinds[0] || 'other';
+}
+
+export function getLinePieceKind(line) {
+  // Явна форма рядка важливіша за складну назву номера:
+  // «Recitativo ed Aria» з formOriginal: "Aria" — це арія, а не mixed.
+  const primary = normalizePieceText([line.formOriginal, line.form].filter(Boolean).join(' '));
+  const primaryKind = classifyPieceText(primary);
+  if (primaryKind !== 'other') return primaryKind;
+
+  const fields = [line.form, line.formOriginal, line.section, line.sectionOriginal, line.pieceTitle, line.pieceTitleUk, line.piece];
+  return classifyPieceText(normalizePieceText(fields.filter(Boolean).join(' ')));
 }
 
 export function getLinePieceBlockKey(line) {

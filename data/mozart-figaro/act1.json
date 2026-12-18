@@ -132,7 +132,7 @@
             {
               "text": "son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -388,7 +388,7 @@
             {
               "text": "or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -396,7 +396,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -584,7 +584,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -750,7 +750,7 @@
             {
               "text": "fe'.",
               "ipa": "[fˈe]",
-              "literal": "Фей",
+              "literal": "віра",
               "base": "fere",
               "pos": "прийменник",
               "note": ""
@@ -950,7 +950,7 @@
             {
               "text": "ci",
               "ipa": "[tʃˈi]",
-              "literal": "на",
+              "literal": "нас / нам / тут",
               "base": "ci",
               "pos": "займенник",
               "note": ""
@@ -1423,7 +1423,7 @@
             {
               "text": "puoi",
               "ipa": "[pʊˈɔi]",
-              "literal": "Ви можете.",
+              "literal": "можеш",
               "base": "potere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -1639,7 +1639,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -1701,7 +1701,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -1817,7 +1817,7 @@
             {
               "text": "son",
               "ipa": "[son]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "sono",
               "pos": "усічення",
               "note": "Troncamento від «sono»."
@@ -1911,7 +1911,7 @@
             {
               "text": "tanti",
               "ipa": "[tˈantɪ]",
-              "literal": "Багато хто",
+              "literal": "багато",
               "base": "tanto",
               "pos": "займенник",
               "note": ""
@@ -2121,7 +2121,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -2229,7 +2229,7 @@
             {
               "text": "quella",
               "ipa": "[kwˈella]",
-              "literal": "Це... це...",
+              "literal": "та / те",
               "base": "quello",
               "pos": "займенник",
               "note": ""
@@ -2237,7 +2237,7 @@
             {
               "text": "puoi",
               "ipa": "[pʊˈɔi]",
-              "literal": "Ви можете.",
+              "literal": "можеш",
               "base": "potere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -2437,7 +2437,7 @@
             {
               "text": "lo",
               "ipa": "[lˈo]",
-              "literal": "Ви знаєте,",
+              "literal": "його / це (арт.)",
               "base": "il",
               "pos": "займенник",
               "note": ""
@@ -2615,7 +2615,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -2777,7 +2777,7 @@
             {
               "text": "lo",
               "ipa": "[lˈo]",
-              "literal": "Ви знаєте,",
+              "literal": "його / це (арт.)",
               "base": "il",
               "pos": "займенник",
               "note": ""
@@ -2810,7 +2810,7 @@
           "sectionOriginal": "N° 2 · Duettino",
           "isSectionStart": false,
           "sourceText": "ed ecco in tre salti ...",
-          "meaning": "і ось він уже в три стрибки...",
+          "meaning": "і ось він вже в три стрибки...",
           "words": [
             {
               "text": "ed",
@@ -3061,7 +3061,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -3207,7 +3207,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -3223,7 +3223,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -3307,7 +3307,7 @@
             {
               "text": "Or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -3586,7 +3586,7 @@
             {
               "text": "vuole",
               "ipa": "[vʊˈɔle]",
-              "literal": "Він хоче",
+              "literal": "хоче",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -3780,7 +3780,7 @@
             {
               "text": "gli",
               "ipa": "[ʎˈɪ]",
-              "literal": "їх",
+              "literal": "йому / їм (арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -3788,7 +3788,7 @@
             {
               "text": "viene",
               "ipa": "[vjˈɛne]",
-              "literal": "Він приїжджає",
+              "literal": "приходить",
               "base": "venire",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -3872,7 +3872,7 @@
             {
               "text": "Della",
               "ipa": "[dˈella]",
-              "literal": "З цієї точки зору:",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -4097,7 +4097,7 @@
             {
               "text": "sia",
               "ipa": "[sˈia]",
-              "literal": "або",
+              "literal": "є / буде",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -4213,7 +4213,7 @@
             {
               "text": "son,",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -4299,7 +4299,7 @@
             {
               "text": "della",
               "ipa": "[dˈella]",
-              "literal": "З цієї точки зору:",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -4315,7 +4315,7 @@
             {
               "text": "sposa.",
               "ipa": "[spˈoza]",
-              "literal": "невеста",
+              "literal": "наречена",
               "base": "sposo",
               "pos": "іменник",
               "note": ""
@@ -4431,7 +4431,7 @@
             {
               "text": "or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -4439,7 +4439,7 @@
             {
               "text": "viene",
               "ipa": "[vjˈɛne]",
-              "literal": "Він приїжджає",
+              "literal": "приходить",
               "base": "venire",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -4973,7 +4973,7 @@
             {
               "text": "Ei",
               "ipa": "[ˈɛi]",
-              "literal": "і",
+              "literal": "він / вони",
               "base": "ei",
               "pos": "займенник",
               "note": ""
@@ -5275,7 +5275,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -5491,7 +5491,7 @@
             {
               "text": "Ci",
               "ipa": "[tʃˈi]",
-              "literal": "на",
+              "literal": "нас / нам / тут",
               "base": "ci",
               "pos": "займенник",
               "note": ""
@@ -5963,7 +5963,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -6125,7 +6125,7 @@
             {
               "text": "sarà,",
               "ipa": "[saɾˈa]",
-              "literal": "Це буде",
+              "literal": "буде",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -6141,7 +6141,7 @@
             {
               "text": "sarà.",
               "ipa": "[saɾˈa]",
-              "literal": "Це буде",
+              "literal": "буде",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -6531,7 +6531,7 @@
             {
               "text": "ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -8393,7 +8393,7 @@
             {
               "text": "È",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -8425,7 +8425,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -8487,7 +8487,7 @@
             {
               "text": "gli",
               "ipa": "[ʎˈɪ]",
-              "literal": "їх",
+              "literal": "йому / їм (арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -8525,7 +8525,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -8541,7 +8541,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -8719,7 +8719,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -8757,7 +8757,7 @@
             {
               "text": "ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -9285,7 +9285,7 @@
             {
               "text": "sarà.",
               "ipa": "[saɾˈa]",
-              "literal": "Це буде",
+              "literal": "буде",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -9351,7 +9351,7 @@
             {
               "text": "ho",
               "ipa": "[ˈɔ]",
-              "literal": "Я маю",
+              "literal": "маю",
               "base": "avere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -9443,7 +9443,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -9505,7 +9505,7 @@
             {
               "text": "vo'",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -9605,7 +9605,7 @@
             {
               "text": "quella",
               "ipa": "[kwˈella]",
-              "literal": "Це... це...",
+              "literal": "та / те",
               "base": "quello",
               "pos": "займенник",
               "note": ""
@@ -9659,7 +9659,7 @@
             {
               "text": "vorrebbe",
               "ipa": "[vorɾˈɛbːe]",
-              "literal": "Він хотів би",
+              "literal": "хотів би",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -9744,7 +9744,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -10000,7 +10000,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -10361,7 +10361,7 @@
             {
               "text": "sono",
               "ipa": "[sˈono]",
-              "literal": "Вони",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -10586,7 +10586,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -11429,7 +11429,7 @@
             {
               "text": "Son",
               "ipa": "[son]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "sono",
               "pos": "усічення",
               "note": "Troncamento від «sono»."
@@ -11756,7 +11756,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "e se la Contessina,",
-          "meaning": "і якщо Контесіні,",
+          "meaning": "і якщо графинечко,",
           "words": [
             {
               "text": "e",
@@ -11785,7 +11785,7 @@
             {
               "text": "Contessina,",
               "ipa": "[kontessˈina]",
-              "literal": "Контенціна",
+              "literal": "графинечка",
               "base": "contessinare",
               "pos": "іменник",
               "note": ""
@@ -11955,7 +11955,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -12057,7 +12057,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -12313,7 +12313,7 @@
             {
               "text": "puoi",
               "ipa": "[pʊˈɔi]",
-              "literal": "Ви можете.",
+              "literal": "можеш",
               "base": "potere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -12359,7 +12359,7 @@
             {
               "text": "vuoi,",
               "ipa": "[vʊˈɔi]",
-              "literal": "Ви хочете?",
+              "literal": "хочеш",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -12537,7 +12537,7 @@
             {
               "text": "gli",
               "ipa": "[ʎˈɪ]",
-              "literal": "їх",
+              "literal": "йому / їм (арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -12553,7 +12553,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -12747,7 +12747,7 @@
             {
               "text": "della",
               "ipa": "[dˈella]",
-              "literal": "З цієї точки зору:",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -12847,7 +12847,7 @@
             {
               "text": "Deh,",
               "ipa": "[dˈɛ]",
-              "literal": "Дех",
+              "literal": "ну / о",
               "base": "deh",
               "pos": "прийменник",
               "note": ""
@@ -13313,7 +13313,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -13321,7 +13321,7 @@
             {
               "text": "vo'",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -13375,7 +13375,7 @@
             {
               "text": "ne",
               "ipa": "[ne]",
-              "literal": "не",
+              "literal": "про це / цього",
               "base": "ne",
               "pos": "слово",
               "note": ""
@@ -13584,7 +13584,7 @@
             {
               "text": "ad",
               "ipa": "[ˈad]",
-              "literal": "а",
+              "literal": "до / у",
               "base": "a",
               "pos": "прийменник",
               "note": ""
@@ -13740,7 +13740,7 @@
             {
               "text": "son,",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -13786,7 +13786,7 @@
             {
               "text": "or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -13818,7 +13818,7 @@
             {
               "text": "sono",
               "ipa": "[sˈono]",
-              "literal": "Вони",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -13996,7 +13996,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -14238,7 +14238,7 @@
             {
               "text": "posso",
               "ipa": "[pˈɔsso]",
-              "literal": "Я можу.",
+              "literal": "можу",
               "base": "potere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -14384,7 +14384,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -14422,7 +14422,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -14446,7 +14446,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -14500,7 +14500,7 @@
             {
               "text": "ai",
               "ipa": "[ˈaj]",
-              "literal": "маю",
+              "literal": "(прийм. + арт.)",
               "base": "a il",
               "pos": "прийменник",
               "note": ""
@@ -14632,7 +14632,7 @@
             {
               "text": "sé.",
               "ipa": "[sˈe]",
-              "literal": "Я сам",
+              "literal": "себе",
               "base": "sé",
               "pos": "займенник",
               "note": ""
@@ -14686,7 +14686,7 @@
             {
               "text": "ho",
               "ipa": "[ˈɔ]",
-              "literal": "Я маю",
+              "literal": "маю",
               "base": "avere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -14814,7 +14814,7 @@
             {
               "text": "son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -15068,7 +15068,7 @@
             {
               "text": "ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -15200,7 +15200,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -15791,7 +15791,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Lasciatemi signor; dritti non prendo,",
-          "meaning": "Позвольте мені, сэр; прямо я не приймаю,",
+          "meaning": "Позвольте мені, пане; прямо я не приймаю,",
           "words": [
             {
               "text": "Lasciatemi",
@@ -15866,7 +15866,7 @@
             {
               "text": "ne",
               "ipa": "[nˈe]",
-              "literal": "не",
+              "literal": "про це / цього",
               "base": "ne",
               "pos": "займенник",
               "note": ""
@@ -15874,7 +15874,7 @@
             {
               "text": "vo',",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -15912,7 +15912,7 @@
             {
               "text": "ne",
               "ipa": "[nˈe]",
-              "literal": "не",
+              "literal": "про це / цього",
               "base": "ne",
               "pos": "займенник",
               "note": ""
@@ -16006,7 +16006,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -16014,7 +16014,7 @@
             {
               "text": "vo'",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -16178,7 +16178,7 @@
             {
               "text": "Or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -17301,7 +17301,7 @@
             {
               "text": "Ei",
               "ipa": "[ˈɛi]",
-              "literal": "і",
+              "literal": "він / вони",
               "base": "ei",
               "pos": "займенник",
               "note": ""
@@ -17347,7 +17347,7 @@
             {
               "text": "dopo",
               "ipa": "[dˈopo]",
-              "literal": "Після цього",
+              "literal": "після",
               "base": "dopo",
               "pos": "прийменник",
               "note": ""
@@ -17472,7 +17472,7 @@
             {
               "text": "ho",
               "ipa": "[ˈɔ]",
-              "literal": "Я маю",
+              "literal": "маю",
               "base": "avere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -17760,7 +17760,7 @@
             {
               "text": "ho",
               "ipa": "[ˈɔ]",
-              "literal": "Я маю",
+              "literal": "маю",
               "base": "avere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -17798,7 +17798,7 @@
             {
               "text": "della",
               "ipa": "[dˈella]",
-              "literal": "З цієї точки зору:",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -17976,7 +17976,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -18549,7 +18549,7 @@
             {
               "text": "Uom",
               "ipa": "[wˈɔm]",
-              "literal": "Уооо",
+              "literal": "людина",
               "base": "uom",
               "pos": "артикль",
               "note": ""
@@ -18603,7 +18603,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -18641,7 +18641,7 @@
             {
               "text": "È",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -18697,7 +18697,7 @@
             {
               "text": "gli",
               "ipa": "[ʎˈɪ]",
-              "literal": "їх",
+              "literal": "йому / їм (арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -18759,7 +18759,7 @@
             {
               "text": "quella",
               "ipa": "[kwˈella]",
-              "literal": "Це... це...",
+              "literal": "та / те",
               "base": "quello",
               "pos": "займенник",
               "note": ""
@@ -18829,7 +18829,7 @@
             {
               "text": "sono",
               "ipa": "[sˈono]",
-              "literal": "Вони",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -18921,7 +18921,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -19364,7 +19364,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -19372,7 +19372,7 @@
             {
               "text": "una",
               "ipa": "[ˈuna]",
-              "literal": "Один",
+              "literal": "(арт.) / одна",
               "base": "uno",
               "pos": "артикль",
               "note": ""
@@ -19494,7 +19494,7 @@
             {
               "text": "tai",
               "ipa": "[tˈaj]",
-              "literal": "таї",
+              "literal": "такі",
               "base": "tai",
               "pos": "артикль",
               "note": ""
@@ -20013,7 +20013,7 @@
             {
               "text": "son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20167,7 +20167,7 @@
             {
               "text": "son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20434,7 +20434,7 @@
             {
               "text": "sono!",
               "ipa": "[sˈono]",
-              "literal": "Вони",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20610,7 +20610,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20828,7 +20828,7 @@
             {
               "text": "ho",
               "ipa": "[ˈɔ]",
-              "literal": "Я маю",
+              "literal": "маю",
               "base": "avere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20866,7 +20866,7 @@
             {
               "text": "era",
               "ipa": "[ˈɛra]",
-              "literal": "Це було",
+              "literal": "був / була",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20928,7 +20928,7 @@
             {
               "text": "È",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -20944,7 +20944,7 @@
             {
               "text": "una",
               "ipa": "[ˈuna]",
-              "literal": "Один",
+              "literal": "(арт.) / одна",
               "base": "uno",
               "pos": "артикль",
               "note": ""
@@ -21143,7 +21143,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -21854,7 +21854,7 @@
             {
               "text": "signora!",
               "ipa": "[siɲˈora]",
-              "literal": "г-жа",
+              "literal": "пані",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -21884,7 +21884,7 @@
             {
               "text": "Or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -22008,7 +22008,7 @@
             {
               "text": "Dei!",
               "ipa": "[dˈeɪ]",
-              "literal": "Богові",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -22032,7 +22032,7 @@
             {
               "text": "sarà!",
               "ipa": "[saɾˈa]",
-              "literal": "Це буде",
+              "literal": "буде",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -22286,7 +22286,7 @@
             {
               "text": "vo'",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -22294,7 +22294,7 @@
             {
               "text": "ch'ei",
               "ipa": "[tʃˌiˈakːaˈɛi]",
-              "literal": "що ви",
+              "literal": "що він / що вона",
               "base": "ch' + ei",
               "pos": "займенник",
               "note": ""
@@ -22489,7 +22489,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -22597,7 +22597,7 @@
             {
               "text": "Ma",
               "ipa": "[ma]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -22659,7 +22659,7 @@
             {
               "text": "era",
               "ipa": "[ˈɛra]",
-              "literal": "Це було",
+              "literal": "був / була",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -22907,7 +22907,7 @@
             {
               "text": "lo",
               "ipa": "[lˈo]",
-              "literal": "Ви знаєте,",
+              "literal": "його / це (арт.)",
               "base": "il",
               "pos": "займенник",
               "note": ""
@@ -23023,7 +23023,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -23031,7 +23031,7 @@
             {
               "text": "s'io",
               "ipa": "[sˈio]",
-              "literal": "Я знаю.",
+              "literal": "якщо я",
               "base": "se + io",
               "pos": "займенник",
               "note": "Елізія «s» перед голосним."
@@ -23436,7 +23436,7 @@
             {
               "text": "quello",
               "ipa": "[kwˈello]",
-              "literal": "Це... це...",
+              "literal": "той / те",
               "base": "quello",
               "pos": "займенник",
               "note": ""
@@ -23452,7 +23452,7 @@
             {
               "text": "ti",
               "ipa": "[tˈi]",
-              "literal": "ти",
+              "literal": "тебе / тобі",
               "base": "ti",
               "pos": "займенник",
               "note": ""
@@ -23773,7 +23773,7 @@
             {
               "text": "spargete",
               "ipa": "[spardʒˈete]",
-              "literal": "розпайте",
+              "literal": "розсипте",
               "base": "spargere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -23941,7 +23941,7 @@
             {
               "text": "vi",
               "ipa": "[vˈi]",
-              "literal": "Ви",
+              "literal": "вас / вам",
               "base": "vi",
               "pos": "займенник",
               "note": ""
@@ -24389,7 +24389,7 @@
             {
               "text": "or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -24537,7 +24537,7 @@
             {
               "text": "or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -24615,7 +24615,7 @@
             {
               "text": "Della",
               "ipa": "[dˈella]",
-              "literal": "З цієї точки зору:",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -24763,7 +24763,7 @@
             {
               "text": "son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -24787,7 +24787,7 @@
             {
               "text": "Or",
               "ipa": "[ˈɔr]",
-              "literal": "золото",
+              "literal": "зараз / тепер",
               "base": "or",
               "pos": "займенник",
               "note": ""
@@ -25057,7 +25057,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -25103,7 +25103,7 @@
             {
               "text": "Son",
               "ipa": "[sˈon]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "son",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -25149,7 +25149,7 @@
             {
               "text": "ad",
               "ipa": "[ˈad]",
-              "literal": "а",
+              "literal": "до / у",
               "base": "a",
               "pos": "прийменник",
               "note": ""
@@ -25211,7 +25211,7 @@
             {
               "text": "Ma",
               "ipa": "[mˈa]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -26050,7 +26050,7 @@
             {
               "text": "spargete",
               "ipa": "[spardʒˈete]",
-              "literal": "розпайте",
+              "literal": "розсипте",
               "base": "spargere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -26218,7 +26218,7 @@
             {
               "text": "vi",
               "ipa": "[vˈi]",
-              "literal": "Ви",
+              "literal": "вас / вам",
               "base": "vi",
               "pos": "займенник",
               "note": ""
@@ -26442,7 +26442,7 @@
             {
               "text": "È",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -26512,7 +26512,7 @@
             {
               "text": "lo",
               "ipa": "[lˈo]",
-              "literal": "Ви знаєте,",
+              "literal": "його / це (арт.)",
               "base": "il",
               "pos": "займенник",
               "note": ""
@@ -26978,7 +26978,7 @@
             {
               "text": "ma",
               "ipa": "[ma]",
-              "literal": "моя",
+              "literal": "але",
               "base": "ma",
               "pos": "сполучник",
               "note": ""
@@ -27064,7 +27064,7 @@
             {
               "text": "vi",
               "ipa": "[vˈi]",
-              "literal": "Ви",
+              "literal": "вас / вам",
               "base": "vi",
               "pos": "займенник",
               "note": ""
@@ -27142,7 +27142,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -27438,7 +27438,7 @@
             {
               "text": "son",
               "ipa": "[son]",
-              "literal": "його / її",
+              "literal": "є",
               "base": "sono",
               "pos": "усічення",
               "note": "Troncamento від «sono»."
@@ -27593,7 +27593,7 @@
             {
               "text": "è",
               "ipa": "[ˈɛː]",
-              "literal": "Це",
+              "literal": "є",
               "base": "essere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -27747,7 +27747,7 @@
             {
               "text": "vo'",
               "ipa": "[vˈo]",
-              "literal": "Я хочу",
+              "literal": "хочу",
               "base": "vo",
               "pos": "займенник",
               "note": ""
@@ -28095,7 +28095,7 @@
             {
               "text": "delle",
               "ipa": "[dˈelle]",
-              "literal": "Деякі з них",
+              "literal": "(прийм. + арт.)",
               "base": "di il",
               "pos": "прийменник",
               "note": ""
@@ -28335,7 +28335,7 @@
             {
               "text": "quella",
               "ipa": "[kwˈella]",
-              "literal": "Це... це...",
+              "literal": "та / те",
               "base": "quello",
               "pos": "займенник",
               "note": ""
@@ -28856,12 +28856,12 @@
           "sectionOriginal": "N° 10 · Aria",
           "isSectionStart": false,
           "sourceText": "una marcia per il fango.",
-          "meaning": "Марш за грязь.",
+          "meaning": "Марш за бруд.",
           "words": [
             {
               "text": "una",
               "ipa": "[ˈuna]",
-              "literal": "Один",
+              "literal": "(арт.) / одна",
               "base": "uno",
               "pos": "артикль",
               "note": ""
@@ -28893,7 +28893,7 @@
             {
               "text": "fango.",
               "ipa": "[fˈaŋɡo]",
-              "literal": "грязь",
+              "literal": "бруд",
               "base": "fanere",
               "pos": "прийменник",
               "note": ""
@@ -29009,7 +29009,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -29195,7 +29195,7 @@
             {
               "text": "i",
               "ipa": "[ˈi]",
-              "literal": "І",
+              "literal": "(арт. мн.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
