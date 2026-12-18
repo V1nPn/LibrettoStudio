@@ -185,7 +185,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -477,7 +477,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -485,7 +485,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -709,7 +709,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -1111,7 +1111,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -1451,7 +1451,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -1475,7 +1475,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -1643,7 +1643,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -1857,7 +1857,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -1873,7 +1873,7 @@
             {
               "text": "vuol",
               "ipa": "[vʊˈɔl]",
-              "literal": "Він хоче",
+              "literal": "хоче",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -2019,7 +2019,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -2243,7 +2243,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -2639,7 +2639,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -3529,7 +3529,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -4181,7 +4181,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -4601,7 +4601,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -4825,7 +4825,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -4879,7 +4879,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -5238,12 +5238,12 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Se vuol ballare",
-          "meaning": "Якщо вона хоче танцювати",
+          "meaning": "Якщо він хоче потанцювати",
           "words": [
             {
               "text": "Se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -5251,7 +5251,7 @@
             {
               "text": "vuol",
               "ipa": "[vʊˈɔl]",
-              "literal": "Він хоче",
+              "literal": "хоче",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -5284,12 +5284,12 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "signor Contino,",
-          "meaning": "Г-н Контіно,",
+          "meaning": "Пане графеня,",
           "words": [
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -5297,10 +5297,10 @@
             {
               "text": "Contino,",
               "ipa": "[kˈontino]",
-              "literal": "Контингент",
+              "literal": "графеня",
               "base": "contino",
               "pos": "іменник",
-              "note": ""
+              "note": "зм.-ласк. від conte (граф)"
             }
           ]
         },
@@ -5327,7 +5327,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -5965,7 +5965,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -6821,7 +6821,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -6899,7 +6899,7 @@
             {
               "text": "vuol.",
               "ipa": "[vʊˈɔl]",
-              "literal": "Він хоче",
+              "literal": "хоче",
               "base": "volere",
               "pos": "допоміжне дієслово",
               "note": ""
@@ -9043,7 +9043,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -9627,7 +9627,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -9665,7 +9665,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -9911,7 +9911,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -9919,7 +9919,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -10613,7 +10613,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -10667,7 +10667,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -10767,7 +10767,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -10959,7 +10959,7 @@
             {
               "text": "Se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -11029,7 +11029,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -11121,7 +11121,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -11369,7 +11369,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -11485,7 +11485,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -12111,7 +12111,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -12485,7 +12485,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -12631,7 +12631,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -13781,7 +13781,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -14293,7 +14293,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -14417,7 +14417,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -15071,7 +15071,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -16639,7 +16639,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -16871,7 +16871,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -17263,7 +17263,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -18549,7 +18549,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -18827,7 +18827,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -19557,7 +19557,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -20197,7 +20197,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -20375,7 +20375,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -20705,7 +20705,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -21569,7 +21569,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -22029,7 +22029,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22277,7 +22277,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22309,7 +22309,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22537,7 +22537,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22815,7 +22815,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22861,7 +22861,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22885,7 +22885,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22931,7 +22931,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -22977,7 +22977,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -24122,7 +24122,7 @@
           "sectionOriginal": "N° 16 · Finale",
           "isSectionStart": false,
           "sourceText": "Signore,",
-          "meaning": "Сэр,",
+          "meaning": "Пане,",
           "words": [
             {
               "text": "Signore,",
@@ -24203,7 +24203,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -24249,7 +24249,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -24921,7 +24921,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -25191,7 +25191,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -25813,7 +25813,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -26217,7 +26217,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -26753,7 +26753,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -27056,7 +27056,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -27329,7 +27329,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -27843,7 +27843,7 @@
             {
               "text": "si",
               "ipa": "[sˈi]",
-              "literal": "якщо / так",
+              "literal": "ся / себе",
               "base": "si",
               "pos": "займенник",
               "note": ""
@@ -28941,7 +28941,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -29611,7 +29611,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -29743,7 +29743,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -29814,7 +29814,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -30429,7 +30429,7 @@
           "sectionOriginal": "N° 16 · Finale",
           "isSectionStart": false,
           "sourceText": "Deh signor, nol contrastate,",
-          "meaning": "Г-н, не протистоюйте,",
+          "meaning": "Пане, не протистоюйте,",
           "words": [
             {
               "text": "Deh",
@@ -30442,7 +30442,7 @@
             {
               "text": "signor,",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -30656,7 +30656,7 @@
             {
               "text": "signor...",
               "ipa": "[siɲˈor]",
-              "literal": "пане...",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -30664,7 +30664,7 @@
             {
               "text": "signor...",
               "ipa": "[siɲˈor]",
-              "literal": "пане...",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -31204,7 +31204,7 @@
             {
               "text": "signor",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -31701,7 +31701,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -31849,7 +31849,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -32343,7 +32343,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -32375,7 +32375,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -32453,7 +32453,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -32732,7 +32732,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -33181,7 +33181,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -33468,7 +33468,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -33777,7 +33777,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -34124,7 +34124,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -34959,7 +34959,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -35231,7 +35231,7 @@
             {
               "text": "se",
               "ipa": "[sˈe]",
-              "literal": "себе",
+              "literal": "якщо",
               "base": "se",
               "pos": "сполучник",
               "note": ""
@@ -35633,7 +35633,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -35809,7 +35809,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -35847,7 +35847,7 @@
             {
               "text": "Il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -36039,7 +36039,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -36109,7 +36109,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -36529,7 +36529,7 @@
             {
               "text": "signor,",
               "ipa": "[siɲˈor]",
-              "literal": "Г-н",
+              "literal": "пане",
               "base": "signore",
               "pos": "іменник",
               "note": ""
@@ -37231,7 +37231,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -38161,7 +38161,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""
@@ -38593,7 +38593,7 @@
             {
               "text": "il",
               "ipa": "[ˈiːl]",
-              "literal": "він",
+              "literal": "(арт.)",
               "base": "il",
               "pos": "артикль",
               "note": ""

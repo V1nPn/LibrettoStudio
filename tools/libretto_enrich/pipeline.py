@@ -619,6 +619,38 @@ CURATED_UK: dict[str, str] = {
     "rat": "щур",
 }
 
+# Італійські службові слова не повинні успадковувати французькі значення
+# з CURATED_UK (наприклад, français «il» = він, але італійське «il» = артикль).
+CURATED_IT: dict[str, str] = {
+    # артиклі
+    "il": "(арт.)",
+    "lo": "(арт.)",
+    "la": "(арт.) / її",
+    "i": "(арт. мн.)",
+    "gli": "(арт. мн.)",
+    "gl": "(арт. мн.)",
+    "un": "(арт.)",
+    "una": "(арт.)",
+    "uno": "(арт.)",
+    # займенники та частки
+    "se": "якщо",
+    "sé": "себе",
+    "si": "ся / себе",
+    "mi": "мене / мені",
+    "ti": "тебе / тобі",
+    "vi": "вас / вам",
+    "ci": "нас / нам",
+    # уживані в Figaro форми й лексеми
+    "signor": "пане",
+    "signore": "пане / пані",
+    "conte": "граф",
+    "contino": "графеня (зм.-ласк. від conte)",
+    "contini": "графенята (зм.-ласк. від conte)",
+    "vuol": "хоче",
+    "vuole": "хоче",
+    "ballare": "танцювати",
+}
+
 CURATED_LINES: dict[str, str] = {
     # Арія Валентина, акт II, сцена II
     "Avant de quitter ces lieux,": "Перед тим, як покинути ці місця,",
@@ -1136,6 +1168,12 @@ CURATED_LINES: dict[str, str] = {
     "Christ vient de renaître!": "Христос щойно народився знову!",
     "Paix et félicité": "Мир і блаженство",
     "Aux disciples du maître!": "Учням Учителя!",
+    # Весілля Фігаро, N° 3 (Куровані виправлення Machine Translation).
+    "Se vuol ballare": "Якщо він хоче потанцювати",
+    "Signor Contino,": "Пане графеня,",
+    "signor Contino,": "Пане графеня,",
+    "il caro Contino,": "Дороге графеня,",
+    "Il caro Contino,": "Дороге графеня,",
 }
 
 
@@ -1146,7 +1184,11 @@ def curated_words_for(lang: str) -> dict[str, str]:
     «du», «fort», «rose» мають різні значення й не повинні перетікати.
     """
     code = (lang or "").split("-")[0].lower()
-    return CURATED_DE if code == "de" else CURATED_UK
+    if code == "de":
+        return CURATED_DE
+    if code == "it":
+        return {**CURATED_UK, **CURATED_IT}
+    return CURATED_UK
 
 
 class EnrichmentResult:

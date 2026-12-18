@@ -1623,6 +1623,16 @@ export function collectAriaEntries() {
           const roles = Array.from(new Set(lines.flatMap(line => line.roles || [])))
             .map(roleId => getRoleName(getRoleMeta(opera, roleId)))
             .filter(Boolean);
+          const number = String(first.piece || first.pieceId || first.section || '').match(/N°\s*\d+/i)?.[0] || '';
+          const formOriginal = first.pieceTitle || first.formOriginal || first.form || '';
+          const incipit = String(first.sourceText || '')
+            .replace(/^\s*[<(][^)>]*[>)]\s*/, '')
+            .replace(/[.,;:!?…]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 4)
+            .join(' ');
+          const label = [number, formOriginal].filter(Boolean).join(' ');
           entries.push({
             id: key,
             operaId: opera.id,
@@ -1633,8 +1643,10 @@ export function collectAriaEntries() {
             composer: getOperaComposer(opera),
             actTitle: act.actTitle || `Дія ${act.actIndex}`,
             sceneTitle: pickLabel(meta, 'titleUk', 'title'),
-            title: pickLabel(first, 'pieceTitleUk', 'pieceTitle') || pickLabel(first, 'form', 'formOriginal') || pickLabel(meta, 'titleUk', 'title') || 'Арія',
-            original: pickLabel(first, 'pieceTitle', 'pieceTitleUk') || pickLabel(first, 'formOriginal', 'form'),
+            title: `${label}${incipit ? ` — ${incipit}` : ''}` || 'Арія',
+            incipit,
+            number,
+            formOriginal,
             badge: pickLabel(first, 'section', 'sectionOriginal') || pickLabel(first, 'form', 'formOriginal') || 'Арія',
             roles
           });
@@ -3236,8 +3248,37 @@ export function bindChamberControls() {
   document.querySelectorAll('[data-open-arias-catalog]').forEach(btn => {
     btn.addEventListener('click', openAriasCatalog);
   });
+  // Явна навігація: ця кнопка не є жестом back і не може вивести зі застосунку.
+  document.querySelectorAll('[data-arias-back-opera]').forEach(btn => {
+    btn.addEventListener('click', () => openOperaCatalog());
+  });
   document.querySelectorAll('[data-aria-index]').forEach(btn => {
     btn.addEventListener('click', () => openOperaAria(btn.dataset.ariaIndex));
+  });
+  document.querySelectorAll('[data-aria-search]').forEach(input => {
+    input.addEventListener('input', (e) => {
+      state.ariaSearchQuery = e.target.value;
+      render();
+      const next = document.querySelector('[data-aria-search]');
+      if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+    });
+  });
+  document.querySelectorAll('[data-clear-aria-search]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.ariaSearchQuery = '';
+      render();
+      document.querySelector('[data-aria-search]')?.focus();
+    });
+  });
+  document.querySelectorAll('[data-toggle-aria-opera]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const operaId = btn.dataset.toggleAriaOpera;
+      if (!operaId) return;
+      if (state.expandedAriaOperas.has(operaId)) state.expandedAriaOperas.delete(operaId);
+      else state.expandedAriaOperas.add(operaId);
+      persistUI();
+      render();
+    });
   });
   document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
     btn.addEventListener('click', backOr);
@@ -3507,48 +3548,80 @@ export function renderChamberCatalogScreen() {
   </div>`;
 }
 
+function filterAriaEntries(entries, query) {
+  const q = normalizeSearch(query);
+  if (!q) return entries;
+  return entries.filter(entry => normalizeSearch([
+    entry.title, entry.number, entry.formOriginal, entry.incipit,
+    entry.operaTitle, entry.composer, entry.actTitle, entry.sceneTitle,
+    entry.badge, ...entry.roles
+  ].filter(Boolean).join(' ')).includes(q));
+}
+
+function renderAriaSearchBox() {
+  return `
+    <div class="relative">
+      <input data-aria-search type="text" value="${escapeHTML(state.ariaSearchQuery)}" placeholder="Пошук арії, номера, опери, партії..."
+        class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
+      <button type="button" data-clear-aria-search aria-label="Очистити пошук" title="Очистити пошук"
+        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.ariaSearchQuery ? '' : 'hidden'}">✕</button>
+    </div>
+  `;
+}
+
 function renderAriaGroups(entries, variant) {
   if (ariasLoading) {
     return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center text-sm text-muted">Завантаження арій…</div>`;
   }
-  if (!entries.length) {
+  // Індекс має вказувати в повний список, інакше пошук ламає відкриття арії.
+  const filtered = filterAriaEntries(entries.map((entry, index) => ({ ...entry, index })), state.ariaSearchQuery);
+  if (!filtered.length) {
     return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
-      <div class="text-sm font-semibold text-ink">Арій поки не знайдено</div>
+      <div class="text-sm font-semibold text-ink">${state.ariaSearchQuery.trim() ? 'Нічого не знайдено' : 'Арій поки не знайдено'}</div>
       <div class="text-xs text-muted">Список складається з оперних номерів, які потрапляють під фільтр «Тільки арії».</div>
     </div>`;
   }
   const groups = new Map();
-  entries.forEach((entry, index) => {
+  filtered.forEach(entry => {
     if (!groups.has(entry.operaId)) groups.set(entry.operaId, []);
-    groups.get(entry.operaId).push({ ...entry, index });
+    groups.get(entry.operaId).push(entry);
   });
   const desktop = variant === 'desktop';
   const buttonClass = desktop
     ? 'w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-xl px-4 py-3.5 transition'
     : 'w-full text-left bg-card border border-borderline rounded-xl px-3.5 py-3';
-  return `<div class="${desktop ? 'space-y-6' : 'space-y-4'}">
-    ${Array.from(groups, ([operaId, list]) => `
-      <section class="space-y-2">
-        <div class="flex items-baseline justify-between gap-3 px-1">
-          <h3 class="font-serif text-lg font-semibold text-ink">${escapeHTML(list[0].operaTitle)}</h3>
-          <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(list[0].composer)}</span>
-        </div>
-        <div class="space-y-1.5">
-          ${list.map(entry => `
-            <button type="button" data-aria-index="${entry.index}" class="${buttonClass}">
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-ink truncate">${escapeHTML(entry.title)}</div>
-                  <div class="text-[11px] text-muted mt-1">${escapeHTML(entry.badge)}${entry.original && entry.original !== entry.title ? ` · ${escapeHTML(entry.original)}` : ''}</div>
-                  <div class="text-[11px] text-muted mt-1">${escapeHTML(entry.actTitle)}${entry.sceneTitle ? ` · ${escapeHTML(entry.sceneTitle)}` : ''}</div>
+  const searching = !!state.ariaSearchQuery.trim();
+  return `<div class="${desktop ? 'space-y-4' : 'space-y-3'}">
+    ${Array.from(groups, ([operaId, list]) => {
+      const expanded = searching || state.expandedAriaOperas.has(operaId);
+      return `
+      <section class="rounded-2xl border border-borderline bg-elevated/40 overflow-hidden">
+        <button type="button" data-toggle-aria-opera="${escapeHTML(operaId)}" aria-expanded="${expanded}"
+          class="w-full flex items-center justify-between gap-3 px-3.5 py-3 text-left hover:bg-card transition">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="text-xs text-muted w-3 shrink-0">${expanded ? '▾' : '▸'}</span>
+            <span class="font-serif text-base font-semibold text-ink truncate">${escapeHTML(list[0].operaTitle)}</span>
+            <span class="text-[10px] text-accent font-bold uppercase truncate">${escapeHTML(list[0].composer)}</span>
+          </span>
+          <span class="text-[11px] text-muted shrink-0">${list.length} ${pluralUk(list.length, 'арія', 'арії', 'арій')}</span>
+        </button>
+        ${expanded ? `
+          <div class="border-t border-borderline p-2 space-y-1.5 bg-paper/60">
+            ${list.map(entry => `
+              <button type="button" data-aria-index="${entry.index}" class="${buttonClass}">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-ink">${escapeHTML(entry.title)}</div>
+                    <div class="text-[11px] text-muted mt-1">${escapeHTML(entry.actTitle)}${entry.sceneTitle ? ` · ${escapeHTML(entry.sceneTitle)}` : ''}</div>
+                  </div>
+                  ${entry.roles.length ? `<span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold shrink-0">${escapeHTML(entry.roles.slice(0, 2).join(', '))}${entry.roles.length > 2 ? '…' : ''}</span>` : ''}
                 </div>
-                ${entry.roles.length ? `<span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold shrink-0">${escapeHTML(entry.roles.slice(0, 2).join(', '))}${entry.roles.length > 2 ? '…' : ''}</span>` : ''}
-              </div>
-            </button>
-          `).join('')}
-        </div>
-      </section>
-    `).join('')}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </section>`;
+    }).join('')}
   </div>`;
 }
 
@@ -3556,12 +3629,13 @@ export function renderAriasCatalogScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-3">
-      <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+      <button type="button" data-arias-back-opera class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
       <div class="px-1">
         <div class="text-[11px] font-bold uppercase text-accent">Арії з опер</div>
         <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Окремі арії</h1>
         <p class="text-xs text-muted mt-1 leading-relaxed">Ті самі номери, що й під фільтром «Тільки арії» — зібрані з усіх опер.</p>
       </div>
+      ${renderAriaSearchBox()}
       ${renderAriaGroups(collectAriaEntries(), 'mobile')}
     </div>
   </div>`;
@@ -3573,13 +3647,14 @@ export function renderDesktopAriasCatalog() {
     <main class="px-7 py-10 flex justify-center">
       <div class="w-full max-w-[1080px] space-y-7">
         <div class="flex items-center justify-between gap-3 flex-wrap">
-          <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
+          <button type="button" data-arias-back-opera class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
           <span class="inline-flex px-2.5 py-0.5 rounded-md bg-goldSoft text-gold border border-gold/25 text-[11px] font-bold uppercase tracking-wide">Арії з опер</span>
         </div>
         <div class="text-center max-w-2xl mx-auto space-y-3">
           <h2 class="font-serif text-4xl font-semibold text-ink">Окремі арії</h2>
           <p class="text-sm text-muted leading-relaxed">Номери з фільтру «Тільки арії» у всіх операх. Клік відкриє сцену з цим фільтром.</p>
         </div>
+        <div class="max-w-xl mx-auto w-full">${renderAriaSearchBox()}</div>
         ${renderAriaGroups(collectAriaEntries(), 'desktop')}
       </div>
     </main>
