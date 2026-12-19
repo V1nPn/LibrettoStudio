@@ -31,6 +31,11 @@ export const state = {
   searchQuery: '',
   ariaSearchQuery: '',
   expandedAriaOperas: new Set(Array.isArray(savedUI.expandedAriaOperas) ? savedUI.expandedAriaOperas.filter(Boolean) : []),
+  expandedSceneNumberGroups: new Set(Array.isArray(savedUI.expandedSceneNumberGroups) ? savedUI.expandedSceneNumberGroups.filter(Boolean) : []),
+  pendingPieceScroll: null, // { sceneId, pieceId, lineId } — прокрутити до блоку після відкриття сцени
+  pieceView: null, // { operaId, sceneId, pieceId, lineId, title, kindLabel } — режим перегляду одного номера
+  scenesScrollY: 0,
+  restoreScenesScrollY: false,
   languageFilter: savedUI.languageFilter || 'Усі',
   selectedOperaId: savedUI.selectedOperaId || 'mozart-figaro',
   selectedSceneId: savedUI.selectedSceneId || '',
@@ -82,6 +87,7 @@ export function persistUI() {
     sceneSort: state.sceneSort,
     catalogSection: state.catalogSection,
     expandedAriaOperas: Array.from(state.expandedAriaOperas),
+    expandedSceneNumberGroups: Array.from(state.expandedSceneNumberGroups || []),
     chamberTypeFilter: state.chamberTypeFilter,
     chamberView: state.chamberView,
     chamberSelectionEnabled: state.chamberSelectionEnabled,
