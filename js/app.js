@@ -133,6 +133,9 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (state.selectedSceneId) {
         state.currentLoadedAct = await M.ensureActLoaded(opera, state.selectedSceneId);
       }
+      if (state.sceneSort === 'number') {
+        await Promise.all((opera.acts || []).map(act => M.ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+      }
     }
   }
   M.render();

@@ -348,9 +348,10 @@ export function renderOperaPieceFilterSwitcher() {
   `;
 }
 
-export function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode) {
+export function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, options = {}) {
   const items = [];
-  const lines = (scene && scene.lines) || [];
+  const filterPieceId = options.pieceId || '';
+  const lines = ((scene && scene.lines) || []).filter(line => !filterPieceId || getLinePieceBlockKey(line) === filterPieceId);
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
@@ -594,10 +595,168 @@ export function buildSceneBlocks(scenes) {
   return blocks;
 }
 
+export function getLineNumberValue(line) {
+  const match = String(line && (line.piece || line.section || line.sectionOriginal || '') || '')
+    .match(SCENE_PIECE_PREFIX_RE);
+  if (!match) return null;
+  const value = Number(match[2]);
+  return Number.isFinite(value) ? value : null;
+}
+
+function numberPieceLabel(line, fallback = '') {
+  const form = line.form || line.formOriginal || line.pieceTitle || line.pieceTitleUk || fallback;
+  return String(form || '').trim();
+}
+
+function lineIncipit(line, maxWords = 4) {
+  const text = String((line && (line.sourceText || line.text || '')) || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return '';
+  const words = text.split(' ').filter(Boolean);
+  const slice = words.slice(0, maxWords).join(' ');
+  const trimmed = slice.replace(/[.,;:!?…"'»”’)\]]+$/, '').trim();
+  return words.length > maxWords ? `${trimmed}…` : slice;
+}
+
+function numberPieceKindLabel(kind, fallback) {
+  if (kind === 'recitative') return 'Речитатив';
+  if (kind === 'aria') return 'Арія';
+  if (kind === 'ensemble') return 'Ансамбль';
+  if (kind === 'mixed') return 'Змішаний номер';
+  return fallback || 'Номер';
+}
+
+/**
+ * Нова модель режиму «За номером»:
+ * акт розбивається на музичні шматки за рядками (pieceId/form), після чого
+ * кожен N° стає розкривним блоком із окремими підблоками (речитатив/арія/ансамбль).
+ * Речитатив без N° приєднується до наступного номера.
+ */
+export function buildNumberPieceGroups(scenes, actData) {
+  const metaBySceneId = new Map((scenes || []).map(scene => [scene.id, scene]));
+  const dataScenes = (actData && actData.scenes) || [];
+  const orderedScenes = dataScenes.length
+    ? dataScenes
+    : (scenes || []).map(scene => ({ id: scene.id, lines: [] }));
+  const ordinalBySceneId = new Map();
+  for (const scene of (scenes || [])) {
+    ordinalBySceneId.set(scene.id, getSceneStructure(scene).ordinal || '');
+  }
+
+  const segments = [];
+  for (const scene of orderedScenes) {
+    const lines = (scene.lines || []).filter(line => !line.isStageDirection);
+    let currentKey = null;
+    let current = null;
+    for (const line of lines) {
+      const key = getLinePieceBlockKey(line);
+      const number = getLineNumberValue(line);
+      if (key !== currentKey) {
+        current = {
+          key,
+          number,
+          sceneId: scene.id,
+          sceneOrdinal: ordinalBySceneId.get(scene.id) || '',
+          firstLineId: line.id,
+          lines: [],
+          form: numberPieceLabel(line),
+          kind: getLinePieceKind(line),
+          incipit: lineIncipit(line)
+        };
+        segments.push(current);
+        currentKey = key;
+      } else if (current && current.number === null && number !== null) {
+        current.number = number;
+      }
+      if (current) current.lines.push(line);
+    }
+  }
+
+  const groups = new Map();
+  const pending = [];
+  let fallbackNumber = 0;
+  for (const segment of segments) {
+    if (segment.number === null) {
+      pending.push(segment);
+      continue;
+    }
+    const key = String(segment.number);
+    if (!groups.has(key)) groups.set(key, { key, number: segment.number, pieces: [] });
+    for (const piece of pending) groups.get(key).pieces.push(piece);
+    pending.length = 0;
+    groups.get(key).pieces.push(segment);
+  }
+  if (pending.length) {
+    // Речитативи/блоки без номера перед першим N° — окремий блок на початку.
+    fallbackNumber -= 1;
+    const key = `pre:${Math.abs(fallbackNumber)}`;
+    groups.set(key, { key, number: fallbackNumber, pieces: pending, label: 'Речитатив / вступ' });
+  }
+
+  return [...groups.values()]
+    .sort((a, b) => a.number - b.number)
+    .map(group => ({
+      ...group,
+      label: group.label || `N° ${group.number}`,
+      firstIndex: (group.pieces[0] && orderedScenes.findIndex(scene => scene.id === group.pieces[0].sceneId)) || 0
+    }));
+}
+
+function renderNumberPieceButton(piece, options, groupKey) {
+  const { variant, activeSceneId, operaId } = options;
+  const isDesktop = variant === 'desktop';
+  const isActive = piece.sceneId === activeSceneId
+    && state.pieceView
+    && state.pieceView.pieceId === piece.key
+    && state.pieceView.sceneId === piece.sceneId;
+  const kindLabel = numberPieceKindLabel(piece.kind, piece.form);
+  const name = piece.form || kindLabel;
+  const incipit = piece.incipit || '';
+  const targetAttrs = `data-scene-piece-target="${escapeHTML(piece.key)}" data-scene-line-target="${escapeHTML(piece.firstLineId)}" data-piece-kind-label="${escapeHTML(kindLabel)}" data-piece-form-label="${escapeHTML(piece.form || '')}" data-piece-incipit="${escapeHTML(incipit || name)}"`;
+  const dataAttrs = isDesktop
+    ? `data-select-opera="${escapeHTML(operaId || '')}" data-select-scene="${escapeHTML(piece.sceneId)}" ${targetAttrs}`
+    : `data-scene-id="${escapeHTML(piece.sceneId)}" ${targetAttrs}`;
+  const cardClass = isDesktop
+    ? `w-full text-left px-3 py-2.5 rounded-xl border transition ${
+        isActive ? 'bg-card border-accent shadow-xs' : 'bg-transparent border-borderline/60 hover:bg-card/80'
+      }`
+    : `w-full text-left p-3.5 rounded-xl border transition ${
+        isActive ? 'bg-card border-accent shadow-xs' : 'bg-card border-borderline hover:border-accent/50'
+      }`;
+
+  return `
+    <button type="button" ${dataAttrs} data-number-group="${escapeHTML(groupKey)}" class="${cardClass}">
+      <div class="flex items-center justify-between gap-2">
+        ${piece.sceneOrdinal
+          ? `<span class="text-xs font-semibold ${isActive ? 'text-accent' : 'text-muted'}">${escapeHTML(piece.sceneOrdinal)}</span>`
+          : '<span class="text-xs text-muted">—</span>'}
+      </div>
+      <div class="font-serif ${isDesktop ? 'text-sm' : 'text-base'} font-medium text-ink mt-1 leading-snug">${escapeHTML(name)}</div>
+      ${incipit ? `<div class="text-[11px] text-muted mt-1 leading-snug">${escapeHTML(incipit)}</div>` : ''}
+    </button>
+  `;
+}
+
+function renderNumberPieceBlockList(groups, options) {
+  return groups.map(group => {
+    const pieceCount = group.pieces.length;
+    return `
+      <div class="mb-1.5">
+        <div class="flex items-center justify-between gap-2 px-1.5 pt-0.5 pb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wide text-gold">${escapeHTML(group.label)}</span>
+          <span class="text-[10px] text-muted">${pieceCount} ${pluralUk(pieceCount, 'блок', 'блоки', 'блоків')}</span>
+        </div>
+        <div class="space-y-1.5">${group.pieces.map(piece => renderNumberPieceButton(piece, options, group.key)).join('')}</div>
+      </div>
+    `;
+  }).join('');
+}
+
 export function renderSceneSortSwitcher() {
   const options = [
     { id: 'scene', label: 'За сценою', hint: 'Порядок сцен як у лібрето, без об’єднання' },
-    { id: 'number', label: 'За номером', hint: 'Сортування й об’єднання сцен за музичними номерами' }
+    { id: 'number', label: 'За номером', hint: 'Номери з окремими речитативами та творами' }
   ];
   return `
     <div class="inline-flex items-center p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Порядок сцен">
@@ -632,10 +791,8 @@ export function renderSceneCardButton(entry, options) {
   const isActive = scene.id === activeSceneId;
   const isDesktop = variant === 'desktop';
   const pieces = info.pieces || [];
-  const primary = pieces[0] || null;
-  const extraPieces = showPieceBadges ? pieces.slice(1) : [];
   const mainParts = showPieceBadges
-    ? [...(primary ? primary.forms : [])]
+    ? pieces.flatMap(piece => piece.forms)
     : pieces.flatMap(piece => piece.forms);
   if (info.description) mainParts.push(info.description);
   const mainText = Array.from(new Set(mainParts.filter(Boolean))).join(' · ');
@@ -656,23 +813,21 @@ export function renderSceneCardButton(entry, options) {
     ? `data-select-opera="${escapeHTML(operaId || '')}" data-select-scene="${escapeHTML(scene.id)}"`
     : `data-scene-id="${escapeHTML(scene.id)}"`;
 
+  // У режимі «За сценою» (showPieceBadges) усі N° показуємо під назвою,
+  // щоб другий/третій номер не «падав» окремо вниз від верхнього рядка.
+  const pieceBadges = showPieceBadges ? pieces : [];
+
   return `
     <button type="button" ${dataAttrs} class="${cardClass}">
       <div class="flex items-center justify-between gap-2">
         ${info.ordinal
           ? `<span class="text-xs font-semibold ${isActive ? 'text-accent' : 'text-muted'}">${escapeHTML(info.ordinal)}</span>`
           : '<span class="text-xs text-muted">—</span>'}
-        ${showPieceBadges && primary ? `<span class="${piecePillClass}">${escapeHTML(primary.label)}</span>` : ''}
       </div>
       ${mainText ? `<div class="font-serif ${isDesktop ? 'text-sm' : 'text-base'} font-medium text-ink mt-1 leading-snug">${escapeHTML(mainText)}</div>` : ''}
-      ${extraPieces.length ? `
-        <div class="mt-1.5 space-y-1">
-          ${extraPieces.map(piece => `
-            <div class="flex items-start gap-1.5 flex-wrap">
-              <span class="${piecePillClass}">${escapeHTML(piece.label)}</span>
-              ${piece.forms.length ? `<span class="text-[11px] text-muted leading-relaxed">${escapeHTML(piece.forms.join(' · '))}</span>` : ''}
-            </div>
-          `).join('')}
+      ${pieceBadges.length ? `
+        <div class="mt-1.5 flex flex-wrap gap-1">
+          ${pieceBadges.map(piece => `<span class="${piecePillClass}">${escapeHTML(piece.label)}</span>`).join('')}
         </div>
       ` : ''}
     </button>
@@ -692,6 +847,20 @@ export function isActExpanded(opera, act, actIndexInList) {
 
 export function renderSceneBlockList(scenes, options = {}) {
   const variant = options.variant || 'desktop';
+
+  if (state.sceneSort === 'number' && options.actData) {
+    const numberGroups = buildNumberPieceGroups(scenes, options.actData);
+    const sceneMap = new Map();
+    for (const scene of (scenes || [])) {
+      sceneMap.set(scene.id, getSceneStructure(scene).ordinal || '');
+    }
+    return renderNumberPieceBlockList(numberGroups, {
+      ...options,
+      variant,
+      sceneMap
+    });
+  }
+
   const groups = buildSceneBlocks(scenes);
 
   return groups.map(block => {
@@ -1031,7 +1200,8 @@ export function getFlattenedSceneWords(scene) {
     const effectiveRoleId = getEffectiveRoleId(scene);
     const isRoleMode = state.readMode === 'role';
     lines = [];
-    buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode).forEach(item => {
+    const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+    buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' }).forEach(item => {
       if (item.type === 'line') lines.push(item.line);
     });
   } else if (state.catalogSection === 'chamber' && scene && Array.isArray(scene.lines)) {
@@ -1568,9 +1738,17 @@ export async function openOpera(operaId, options = {}) {
   } else {
     state.currentLoadedAct = null;
   }
+  if (state.sceneSort === 'number') {
+    await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+  }
 
   persistUI();
   render();
+  if (state.restoreScenesScrollY) {
+    const y = state.scenesScrollY || 0;
+    state.restoreScenesScrollY = false;
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }
 }
 
 export function openChamberCatalog(options = {}) {
@@ -1724,11 +1902,18 @@ export async function openChamberWork(workId, options = {}) {
 
   persistUI();
   render();
+  if (state.restoreScenesScrollY) {
+    const y = state.scenesScrollY || 0;
+    state.restoreScenesScrollY = false;
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }
 }
 
 export async function openScene(operaId, sceneId, options = {}) {
   stopPronunciation();
   loadAudioManifest();
+  state.pendingPieceScroll = options.pieceTarget || null;
+  state.pieceView = options.pieceView || null;
   const work = getWorkById(operaId);
   if (!work) return;
   if (isChamberWork(work)) {
@@ -2038,6 +2223,26 @@ export function render() {
   bindThemeButtons();
   bindSearchClearButtons();
   applyPendingHighlight();
+  applyPendingPieceScroll();
+}
+
+export function applyPendingPieceScroll() {
+  const target = state.pendingPieceScroll;
+  if (!target) return;
+  state.pendingPieceScroll = null;
+
+  requestAnimationFrame(() => {
+    let el = null;
+    if (target.lineId) el = document.getElementById(`line-${target.lineId}`);
+    if (!el && target.pieceId) {
+      el = Array.from(document.querySelectorAll('[data-line-id][data-piece-id]'))
+        .find(node => node.dataset.pieceId === target.pieceId) || null;
+    }
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('line-highlight');
+    setTimeout(() => el.classList.remove('line-highlight'), 2800);
+  });
 }
 
 export function renderChamberEntryButton() {
@@ -2378,7 +2583,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
         ? `bg-transparent border-b border-borderline/60 last:border-b-0 ${desktop ? 'p-5' : 'p-4'}`
         : `bg-card border ${highlightLine ? 'border-accent/55 shadow-xs' : 'border-borderline'} rounded-2xl ${desktop ? 'p-6' : 'p-4'}`;
       return `
-        <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${cardClass} ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}">
+        <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" data-piece-id="${escapeHTML(getLinePieceBlockKey(line))}" class="${cardClass} ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}">
           <div class="flex items-start gap-4">
             <span class="text-sm font-mono text-muted/75 w-7 shrink-0 text-center ${desktop ? '' : 'pt-1'}">${line.num}</span>
             <div class="flex-1 min-w-0">
@@ -2774,7 +2979,7 @@ export function renderDesktopStudio() {
           ${renderSceneSortSwitcher()}
         </div>
         <div class="px-1 text-[10px] text-muted">
-          ${state.sceneSort === 'number' ? 'Кожен номер показано окремим блоком' : 'Сцени в порядку лібрето'}
+          ${state.sceneSort === 'number' ? 'Номери по порядку; речитативи й твори окремо' : 'Сцени в порядку лібрето'}
         </div>
 
         <div class="space-y-2">
@@ -2799,7 +3004,9 @@ export function renderDesktopStudio() {
                     ` : renderSceneBlockList(act.scenes || [], {
                       variant: 'desktop',
                       operaId: opera.id,
-                      activeSceneId: scene.id
+                      activeSceneId: scene.id,
+                      actKey: `${opera.id}:${act.actIndex}`,
+                      actData: loadedActsCache.get(act.file)
                     })}
                   </div>
                 ` : ''}
@@ -2826,10 +3033,15 @@ export function renderDesktopStudio() {
                 ${opera.catalogNumber ? `<span class="text-gold">· ${escapeHTML(opera.catalogNumber)}</span>` : ''}
                 <span>· ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : pickLabel(scene, 'actTitle', 'actTitleOriginal'))}</span>
                 <span>· ${escapeHTML(getSceneNumber(scene))}</span>
+                ${state.pieceView && state.pieceView.sceneId === scene.id ? `<span>· ${escapeHTML(state.pieceView.kindLabel || 'Номер')}</span>` : ''}
               </div>
-              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">${escapeHTML(getSceneTitleDisplay(scene))}</h2>
-              ${getSceneSetting(scene) ? `<p class="text-xs text-muted mt-1.5 italic">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
-              ${scene.tempoNote ? `<p class="text-[11px] font-mono text-navy mt-1">${escapeHTML(scene.tempoNote)}</p>` : ''}
+              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">${escapeHTML(state.pieceView && state.pieceView.sceneId === scene.id ? (state.pieceView.title || getSceneTitleDisplay(scene)) : getSceneTitleDisplay(scene))}</h2>
+              ${state.pieceView && state.pieceView.sceneId === scene.id && state.pieceView.form && normalizeSearch(state.pieceView.form) !== normalizeSearch(state.pieceView.title || '') ? `<p class="text-xs text-muted mt-1">${escapeHTML(state.pieceView.form)}</p>` : ''}
+              ${!(state.pieceView && state.pieceView.sceneId === scene.id) && getSceneSetting(scene) ? `<p class="text-xs text-muted mt-1.5 italic">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
+              ${!(state.pieceView && state.pieceView.sceneId === scene.id) && scene.tempoNote ? `<p class="text-[11px] font-mono text-navy mt-1">${escapeHTML(scene.tempoNote)}</p>` : ''}
+              ${state.pieceView && state.pieceView.sceneId === scene.id ? `
+                <div class="mt-3"><button type="button" id="desktop-clear-piece-view" class="min-h-[34px] px-3 rounded-xl bg-elevated border border-borderline text-xs font-semibold text-ink hover:bg-card transition">Показати всю сцену</button></div>
+              ` : ''}
               ${getSceneArias(scene).length ? `
                 <div class="flex flex-wrap gap-2 mt-3">
                   ${getSceneArias(scene).map(aria => `
@@ -2898,7 +3110,7 @@ export function renderDesktopStudio() {
                     : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-6 transition-shadow ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
 
                 return `
-                  <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
+                  <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" data-piece-id="${escapeHTML(getLinePieceBlockKey(line))}" class="${sectionClass}">
                     <div class="flex items-center gap-4">
                       <span class="text-sm font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-7 shrink-0 text-center">${line.num}</span>
 
@@ -2934,7 +3146,8 @@ export function renderDesktopStudio() {
                 `;
               };
 
-              const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode);
+              const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+              const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
               let out = '';
               for (let i = 0; i < items.length; i++) {
                 const item = items[i];
@@ -3118,10 +3331,14 @@ export function bindDesktopEvents() {
     btn.addEventListener('click', () => { state.languageFilter = btn.dataset.lang; persistUI(); render(); });
   });
   document.querySelectorAll('[data-scene-sort]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
       if (state.sceneSort === next) return;
       state.sceneSort = next;
+      if (next === 'number') {
+        const opera = getSelectedOpera();
+        if (opera) await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+      }
       persistUI();
       render();
     });
@@ -3131,6 +3348,12 @@ export function bindDesktopEvents() {
   });
   const backToCatalog = document.getElementById('desktop-back-to-catalog');
   if (backToCatalog) backToCatalog.addEventListener('click', backOr);
+  document.getElementById('desktop-clear-piece-view')?.addEventListener('click', () => {
+    state.pieceView = null;
+    state.pendingPieceScroll = null;
+    persistUI();
+    render();
+  });
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
@@ -3180,7 +3403,23 @@ export function bindDesktopEvents() {
     });
   });
   document.querySelectorAll('[data-select-scene]').forEach(btn => {
-    btn.addEventListener('click', () => openScene(btn.dataset.selectOpera, btn.dataset.selectScene));
+    btn.addEventListener('click', async () => {
+      const pieceTarget = btn.dataset.scenePieceTarget
+        ? { sceneId: btn.dataset.selectScene, pieceId: btn.dataset.scenePieceTarget, lineId: btn.dataset.sceneLineTarget || '' }
+        : null;
+      const pieceView = btn.dataset.scenePieceTarget
+        ? {
+            operaId: btn.dataset.selectOpera || state.selectedOperaId,
+            sceneId: btn.dataset.selectScene,
+            pieceId: btn.dataset.scenePieceTarget,
+            lineId: btn.dataset.sceneLineTarget || '',
+            kindLabel: btn.dataset.pieceKindLabel || '',
+            form: btn.dataset.pieceFormLabel || '',
+            title: btn.dataset.pieceIncipit || btn.dataset.pieceFormLabel || btn.dataset.pieceKindLabel || ''
+          }
+        : null;
+      await openScene(btn.dataset.selectOpera, btn.dataset.selectScene, { pieceTarget, pieceView });
+    });
   });
   document.querySelectorAll('[data-nav-scene]').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -3779,7 +4018,7 @@ export function renderScenesScreen() {
         ${renderSceneSortSwitcher()}
       </div>
       <div class="text-[10px] text-muted">
-        ${state.sceneSort === 'number' ? 'Спільні музичні номери об’єднано в блоки' : 'Сцени в порядку лібрето'}
+        ${state.sceneSort === 'number' ? 'Номери по порядку; речитативи й твори окремо' : 'Сцени в порядку лібрето'}
       </div>
       <div class="space-y-2">
         ${(op.acts || []).map((a, actIndex) => {
@@ -3800,7 +4039,10 @@ export function renderScenesScreen() {
                 <div class="px-3 pb-3 pt-1 border-t border-borderline/70 space-y-1.5">
                   ${sceneCount === 0 ? `<div class="text-xs text-muted italic px-1 py-2">Поки немає доданих сцен</div>` : renderSceneBlockList(a.scenes || [], {
                     variant: 'mobile',
-                    activeSceneId: state.selectedSceneId
+                    activeSceneId: state.selectedSceneId,
+                    operaId: op.id,
+                    actKey: `${op.id}:${a.actIndex}`,
+                    actData: loadedActsCache.get(a.file)
                   })}
                 </div>
               ` : ''}
@@ -3814,10 +4056,14 @@ export function renderScenesScreen() {
 export function bindScenesEvents() {
   document.getElementById('back-to-catalog')?.addEventListener('click', backOr);
   document.querySelectorAll('[data-scene-sort]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const next = btn.dataset.sceneSort === 'number' ? 'number' : 'scene';
       if (state.sceneSort === next) return;
       state.sceneSort = next;
+      if (next === 'number') {
+        const opera = getSelectedOpera();
+        if (opera) await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+      }
       persistUI();
       render();
     });
@@ -3834,9 +4080,24 @@ export function bindScenesEvents() {
       render();
     });
   });
-  document.querySelectorAll('.scene-card').forEach(c => c.addEventListener('click', async () => {
+  document.querySelectorAll('[data-scene-id]').forEach(c => c.addEventListener('click', async () => {
+    state.scenesScrollY = window.scrollY || 0;
     state.screen = 'reader';
-    await openScene(state.selectedOperaId, c.dataset.sceneId);
+    const pieceTarget = c.dataset.scenePieceTarget
+      ? { sceneId: c.dataset.sceneId, pieceId: c.dataset.scenePieceTarget, lineId: c.dataset.sceneLineTarget || '' }
+      : null;
+    const pieceView = c.dataset.scenePieceTarget
+      ? {
+          operaId: state.selectedOperaId,
+          sceneId: c.dataset.sceneId,
+          pieceId: c.dataset.scenePieceTarget,
+          lineId: c.dataset.sceneLineTarget || '',
+          kindLabel: c.dataset.pieceKindLabel || '',
+          form: c.dataset.pieceFormLabel || '',
+          title: c.dataset.pieceIncipit || c.dataset.pieceFormLabel || c.dataset.pieceKindLabel || ''
+        }
+      : null;
+    await openScene(state.selectedOperaId, c.dataset.sceneId, { pieceTarget, pieceView });
   }));
 }
 
@@ -3873,10 +4134,13 @@ export function renderReaderScreen() {
             <span>${escapeHTML(getOperaTitle(opera))}</span>
             <span>· ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')}</span>
             <span>· ${escapeHTML(getSceneNumber(scene))}</span>
+            ${state.pieceView && state.pieceView.sceneId === scene.id ? `<span>· ${escapeHTML(state.pieceView.kindLabel || 'Номер')}</span>` : ''}
           </div>
-          <h1 class="font-serif text-xl font-semibold mt-1">${escapeHTML(getSceneTitleDisplay(scene))}</h1>
-          ${getSceneSetting(scene) ? `<p class="text-xs text-muted italic mt-1.5">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
-          ${arias.length ? `
+          <h1 class="font-serif text-xl font-semibold mt-1">${escapeHTML(state.pieceView && state.pieceView.sceneId === scene.id ? (state.pieceView.title || getSceneTitleDisplay(scene)) : getSceneTitleDisplay(scene))}</h1>
+          ${state.pieceView && state.pieceView.sceneId === scene.id && state.pieceView.form && normalizeSearch(state.pieceView.form) !== normalizeSearch(state.pieceView.title || '') ? `<p class="text-xs text-muted mt-1">${escapeHTML(state.pieceView.form)}</p>` : ''}
+          ${!(state.pieceView && state.pieceView.sceneId === scene.id) && getSceneSetting(scene) ? `<p class="text-xs text-muted italic mt-1.5">${escapeHTML(getSceneSetting(scene))}</p>` : ''}
+          ${state.pieceView && state.pieceView.sceneId === scene.id ? `<div class="mt-2"><button type="button" id="mobile-clear-piece-view" class="min-h-[34px] px-3 rounded-xl bg-elevated border border-borderline text-xs font-semibold text-ink">Показати всю сцену</button></div>` : ''}
+          ${!(state.pieceView && state.pieceView.sceneId === scene.id) && arias.length ? `
             <div class="flex flex-wrap gap-2 mt-3">
               ${arias.map(aria => `
                 <button type="button" data-play-aria="${escapeHTML(aria.id)}" aria-pressed="false" aria-label="Прослухати арію" class="min-h-[36px] px-3 rounded-xl bg-navySoft border border-navy/25 text-navy text-xs font-semibold flex items-center gap-1.5">
@@ -3919,7 +4183,7 @@ export function renderReaderScreen() {
                 : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
 
             return `
-              <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" class="${sectionClass}">
+              <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" data-piece-id="${escapeHTML(getLinePieceBlockKey(line))}" class="${sectionClass}">
                 <div class="flex items-start gap-3">
                   <span class="text-xs font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-6 shrink-0 text-center pt-1">${line.num}</span>
                   <div class="flex-1 min-w-0 space-y-2">
@@ -3955,7 +4219,8 @@ export function renderReaderScreen() {
             `;
           };
 
-          const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode);
+          const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+          const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
           let out = '';
           for (let i = 0; i < items.length; i++) {
             const item = items[i];
@@ -4002,7 +4267,19 @@ export function renderReaderScreen() {
 }
 
 export function bindReaderEvents() {
-  document.getElementById('back-to-scenes')?.addEventListener('click', backOr);
+  document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
+    state.pieceView = null;
+    state.pendingPieceScroll = null;
+    state.restoreScenesScrollY = true;
+    if (state.catalogSection === 'chamber') await openChamberWork(state.selectedChamberId);
+    else await openOpera(state.selectedOperaId);
+  });
+  document.getElementById('mobile-clear-piece-view')?.addEventListener('click', () => {
+    state.pieceView = null;
+    state.pendingPieceScroll = null;
+    persistUI();
+    render();
+  });
   document.querySelectorAll('[data-read-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.readMode === 'role' ? 'role' : 'all';
