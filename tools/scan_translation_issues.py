@@ -165,6 +165,19 @@ LINE_EXACT: dict[str, str] = {
     "il caro Contino,": "Дороге графеня,",
 }
 
+# Рядки, перекладені з повного літературного перекладу «Весілля Фігаро».
+# Їхні значення окремі від глос-орієнтованих LINE_EXACT/FROM_LINE.
+LITERARY_ALLOW: dict[str, str] = {
+    "mozart-figaro-1-7-73": "Але ж я знову застукав його.",
+    "mozart-figaro-2-2-158": "Мій чоловік, о Боги! Я загинула!",
+    "mozart-figaro-2-8-35": "Я збентежений",
+    "mozart-figaro-2-8-38": "Він збентежений",
+    "mozart-figaro-2-8-58": "наскільки ж",
+    "mozart-figaro-3-2-01": "Ну ж бо, зберися з духом (наберися сміливості): скажи йому,",
+    "mozart-figaro-4-12-04": "Ах, у грудях б'ється серце!",
+    "mozart-figaro-4-12-31": "Яка добросерда дружина!",
+}
+
 CACHE_EXACT: dict[str, str] = {
     "word:contino": "графеня (зм.-ласк. від conte)",
     "word:signor": "пане",
@@ -208,7 +221,7 @@ def scan_acts() -> None:
                 meaning = str(line.get("meaning") or "")
                 src = str(line.get("sourceText") or "").strip()
                 expected = FROM_LINE.get(src, LINE_EXACT.get(src, ""))
-                if expected and meaning != expected:
+                if expected and meaning != expected and meaning != LITERARY_ALLOW.get(line.get('id')):
                     note("line-exact", where, f"{src!r} -> {meaning!r}")
                 for token in line_tokens(meaning):
                     note("line-token", where, f"{token!r} -> {LINE_TOKENS[token]!r}")

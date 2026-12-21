@@ -898,7 +898,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Via, fatti core: digli",
-          "meaning": "Ну, наберися смілості, скажи йому",
+          "meaning": "Ну ж бо, зберися з духом (наберися сміливості): скажи йому,",
           "words": [
             {
               "text": "Via,",
@@ -952,7 +952,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "che ti attenda in giardino.",
-          "meaning": "що чекає на тебе в саду.",
+          "meaning": "щоб чекав на тебе в саду.",
           "words": [
             {
               "text": "che",
@@ -1014,7 +1014,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Saprò se Cherubino",
-          "meaning": "Я дізнаюся, чи Керубин",
+          "meaning": "Я дізнаюся, чи Керубіно",
           "words": [
             {
               "text": "Saprò",
@@ -1060,7 +1060,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "era giunto a Siviglia. A tale oggetto",
-          "meaning": "Він приїхав до Севільї.",
+          "meaning": "дістався Севільї. З цією метою",
           "words": [
             {
               "text": "era",
@@ -1138,7 +1138,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "ho mandato Basilio...",
-          "meaning": "Я послав Базилію...",
+          "meaning": "я відправив Базіліо…",
           "words": [
             {
               "text": "ho",
@@ -1184,7 +1184,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Oh cielo! E Figaro?",
-          "meaning": "О Боже, а що з Фігаром?",
+          "meaning": "О небо! А Фігаро?",
           "words": [
             {
               "text": "Oh",
@@ -1238,7 +1238,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "A lui non dei dir nulla: in vece tua",
-          "meaning": "Я не можу йому нічого сказати, замість тебе.",
+          "meaning": "Йому ти не повинна нічого казати: замість тебе",
           "words": [
             {
               "text": "A",
@@ -1332,7 +1332,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "voglio andarci io medesma.",
-          "meaning": "Я теж хочу піти.",
+          "meaning": "я сама хочу туди піти.",
           "words": [
             {
               "text": "voglio",
@@ -1386,7 +1386,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Avanti sera",
-          "meaning": "Наступного вечора",
+          "meaning": "До вечора",
           "words": [
             {
               "text": "Avanti",
@@ -1424,7 +1424,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "dovrebbe ritornar...",
-          "meaning": "Він повинен повернутися...",
+          "meaning": "він має повернутися…",
           "words": [
             {
               "text": "dovrebbe",
@@ -1462,7 +1462,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Oh Dio... non oso!",
-          "meaning": "О Боже, не смійся!",
+          "meaning": "О Боже... я не наважуюся!",
           "words": [
             {
               "text": "Oh",
@@ -1516,7 +1516,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Pensa, ch'è in tua mano il mio riposo.",
-          "meaning": "Подумайте, що в ваших руках мій відпочинок.",
+          "meaning": "Подумай, що в твоїх руках мій спокій!",
           "words": [
             {
               "text": "Pensa,",
@@ -1858,7 +1858,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Cosa bramate?",
-          "meaning": "Чого ви прагнете?",
+          "meaning": "Чого бажаєте?",
           "words": [
             {
               "text": "Cosa",
@@ -1896,7 +1896,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Mi par che siete in collera!",
-          "meaning": "Я думаю, ви злилися!",
+          "meaning": "Мені здається, ви гніваєтесь!",
           "words": [
             {
               "text": "Mi",
@@ -2012,7 +2012,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Signor... la vostra sposa",
-          "meaning": "Пане... Ваша наречена",
+          "meaning": "Сеньйоре...",
           "words": [
             {
               "text": "Signor...",
@@ -2066,7 +2066,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "ha i soliti vapori,",
-          "meaning": "Він має звичайні пари,",
+          "meaning": "у вашої дружини звичні напади слабкості (мігрень)",
           "words": [
             {
               "text": "ha",
@@ -2120,7 +2120,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "e vi chiede il fiaschetto degli odori.",
-          "meaning": "і запитує вас про фіякет запаху.",
+          "meaning": "і вона просить у вас флакон із нюхальною сіллю.",
           "words": [
             {
               "text": "e",
@@ -2228,7 +2228,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Or vel riporto.",
-          "meaning": "Я повернуся.",
+          "meaning": "Зараз я вам його поверну.",
           "words": [
             {
               "text": "Or",
@@ -2274,7 +2274,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ah no, potete",
-          "meaning": "А не, ви можете",
+          "meaning": "Ах ні, можете",
           "words": [
             {
               "text": "Ah",
@@ -2320,7 +2320,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ritenerlo per voi.",
-          "meaning": "Зважайте на це для себе.",
+          "meaning": "залишити його собі.",
           "words": [
             {
               "text": "Ritenerlo",
@@ -2366,7 +2366,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Per me?",
-          "meaning": "Для мене?",
+          "meaning": "Мені? N. 17. Duettino",
           "words": [
             {
               "text": "Per",
@@ -3060,7 +3060,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": true,
           "sourceText": "Crudel! Perché finora",
-          "meaning": "Крудель, тому що до теперішнього часу",
+          "meaning": "Жорстока! Чому дотепер",
           "words": [
             {
               "text": "Crudel!",
@@ -3106,7 +3106,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "farmi languir così?",
-          "meaning": "щоб я так згублюся?",
+          "meaning": "ти змушувала мене так томитися?",
           "words": [
             {
               "text": "farmi",
@@ -3152,7 +3152,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "Signor, la donna ognora",
-          "meaning": "Пане, жінка в будь-який час",
+          "meaning": "Сеньйоре, у жінки завжди",
           "words": [
             {
               "text": "Signor,",
@@ -3206,7 +3206,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "tempo ha dir di sì.",
-          "meaning": "Час говорить \"так\".",
+          "meaning": "є час сказати «так».",
           "words": [
             {
               "text": "tempo",
@@ -3268,7 +3268,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "Dunque, in giardin verrai?",
-          "meaning": "Отже, ти прийдеш до саду?",
+          "meaning": "Отже, ти прийдеш у сад?",
           "words": [
             {
               "text": "Dunque,",
@@ -3322,7 +3322,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "Se piace a voi, verrò.",
-          "meaning": "Якщо вам подобається, я приїду.",
+          "meaning": "Якщо вам завгодно, я прийду.",
           "words": [
             {
               "text": "Se",
@@ -3384,7 +3384,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "E non mi mancherai?",
-          "meaning": "І я не буду сумувати за тобою?",
+          "meaning": "І ти мене не підведеш?",
           "words": [
             {
               "text": "E",
@@ -3438,7 +3438,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "No, non vi mancherò.",
-          "meaning": "Ні, я не буду вам не вистачати.",
+          "meaning": "Ні, я вас не підведу.",
           "words": [
             {
               "text": "No,",
@@ -3492,7 +3492,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "Mi sento dal contento",
-          "meaning": "Я відчуваю себе щасливим.",
+          "meaning": "Від втіхи я відчуваю,",
           "words": [
             {
               "text": "Mi",
@@ -3546,7 +3546,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "pieno di gioia il cor.",
-          "meaning": "Серце сповнене радістю.",
+          "meaning": "як серце сповнюється радістю.",
           "words": [
             {
               "text": "pieno",
@@ -3608,7 +3608,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "Scusatemi se mento,",
-          "meaning": "Вибачте, якщо я брешу.",
+          "meaning": "Вибачте мені, якщо я брешу,",
           "words": [
             {
               "text": "Scusatemi",
@@ -3654,7 +3654,7 @@
           "sectionOriginal": "N° 17 · Duettino",
           "isSectionStart": false,
           "sourceText": "voi che intendete amor.",
-          "meaning": "Ви, хто має на увазі любов.",
+          "meaning": "ви, хто розуміється на коханні.",
           "words": [
             {
               "text": "voi",
@@ -4654,7 +4654,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ehi, Susanna, ove vai?",
-          "meaning": "Гей, Сюзанна, куди ти йдеш?",
+          "meaning": "Гей, Сюзанно, куди ти йдеш?",
           "words": [
             {
               "text": "Ehi,",
@@ -4708,7 +4708,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Taci, senza avvocato",
-          "meaning": "Тиши, без адвоката",
+          "meaning": "Мовчи, без адвоката",
           "words": [
             {
               "text": "Taci,",
@@ -4754,7 +4754,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "hai già vinta la causa.",
-          "meaning": "Ви вже виграли справу.",
+          "meaning": "ти вже виграв справу.",
           "words": [
             {
               "text": "hai",
@@ -6644,7 +6644,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": true,
           "sourceText": "È decisa la lite.",
-          "meaning": "Сварка вирішена.",
+          "meaning": "Справу (суперечку) вирішено.",
           "words": [
             {
               "text": "È",
@@ -6698,7 +6698,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "O pagarla, o sposarla, ora ammutite.",
-          "meaning": "Або заплатити за неї, або одружитися з нею, а тепер перемітіться.",
+          "meaning": "Або заплатити їй, або одружитися з нею, тепер замовкніть.",
           "words": [
             {
               "text": "O",
@@ -6768,7 +6768,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Io respiro.",
-          "meaning": "Я дихаю.",
+          "meaning": "Я зітхаю з полегшенням.",
           "words": [
             {
               "text": "Io",
@@ -6806,7 +6806,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ed io moro.",
-          "meaning": "І я помру.",
+          "meaning": "А я вмираю. —",
           "words": [
             {
               "text": "Ed",
@@ -6968,7 +6968,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "È giusta la sentenza.",
-          "meaning": "Присуд справедливий.",
+          "meaning": "Вирок справедливий.",
           "words": [
             {
               "text": "È",
@@ -7022,7 +7022,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "O pagar, o sposar, bravo Don Curzio.",
-          "meaning": "Або заплатити, або одружитися, добрий Дон Курціо.",
+          "meaning": "Або заплатити, або одружитися, браво, доне Курціо.",
           "words": [
             {
               "text": "O",
@@ -7100,7 +7100,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Bontà di sua Eccellenza.",
-          "meaning": "Добрість Його Превосходительства.",
+          "meaning": "Ласка вашої Високоповажності.",
           "words": [
             {
               "text": "Bontà",
@@ -7154,7 +7154,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Che superba sentenza!",
-          "meaning": "Який прекрасний вирок!",
+          "meaning": "Який чудовий вирок!",
           "words": [
             {
               "text": "Che",
@@ -7200,7 +7200,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "In che superba?",
-          "meaning": "У якому прекрасному?",
+          "meaning": "У чому ж він чудовий?",
           "words": [
             {
               "text": "In",
@@ -7246,7 +7246,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Siam tutti vendicati...",
-          "meaning": "Ми всі помстилися...",
+          "meaning": "Ми всі відомщені…",
           "words": [
             {
               "text": "Siam",
@@ -7292,7 +7292,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Io non la sposerò.",
-          "meaning": "Я не одружуюся з нею.",
+          "meaning": "Я з нею не одружуся.",
           "words": [
             {
               "text": "Io",
@@ -7346,7 +7346,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "La sposerai.",
-          "meaning": "Ви одружитесь з нею.",
+          "meaning": "Одружишся.",
           "words": [
             {
               "text": "La",
@@ -7384,7 +7384,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "O pagarla, o sposarla. Lei t'ha prestati",
-          "meaning": "Або заплатити, або одружитися з нею.",
+          "meaning": "Або заплатити їй, або одружитися з нею.",
           "words": [
             {
               "text": "O",
@@ -7462,7 +7462,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "due mille pezzi duri.",
-          "meaning": "дві тисячі жорстких штук.",
+          "meaning": "Вона позичила тобі дві тисячі піастрів (твердих монет).",
           "words": [
             {
               "text": "due",
@@ -7516,7 +7516,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Son gentiluomo, e senza",
-          "meaning": "Я джентльмен, і без",
+          "meaning": "Я дворянин, і без згоди",
           "words": [
             {
               "text": "Son",
@@ -7570,7 +7570,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "l'assenso de' miei nobili parenti...",
-          "meaning": "Відсутність моїх благородних родичів...",
+          "meaning": "моїх знатних родичів...",
           "words": [
             {
               "text": "l'assenso",
@@ -7686,7 +7686,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Lasciate ancor cercarli!",
-          "meaning": "Дозвольте їм шукати їх!",
+          "meaning": "Дозвольте їх ще пошукати!",
           "words": [
             {
               "text": "Lasciate",
@@ -7732,7 +7732,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Dopo dieci anni io spero di trovarli.",
-          "meaning": "Через десять років я сподіваюся знайти їх.",
+          "meaning": "Через десять років я сподіваюся їх знайти.",
           "words": [
             {
               "text": "Dopo",
@@ -7810,7 +7810,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Qualche bambin trovato?",
-          "meaning": "Ви знайшли дітей?",
+          "meaning": "Якийсь знайда (підкинуте немовля)?",
           "words": [
             {
               "text": "Qualche",
@@ -7856,7 +7856,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "No, perduto, dottor, anzi rubato.",
-          "meaning": "Ні, я втратився, доктор, навіть був викрадений.",
+          "meaning": "Ні, загублений, лікарю, ба більше — вкрадений.",
           "words": [
             {
               "text": "No,",
@@ -7918,7 +7918,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Come?",
-          "meaning": "Яким чином?",
+          "meaning": "Як?",
           "words": [
             {
               "text": "Come?",
@@ -7948,7 +7948,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Cosa?",
-          "meaning": "Що ж?",
+          "meaning": "Що?",
           "words": [
             {
               "text": "Cosa?",
@@ -7978,7 +7978,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "La prova?",
-          "meaning": "Спробуємо?",
+          "meaning": "Докази?",
           "words": [
             {
               "text": "La",
@@ -8016,7 +8016,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Il testimonio?",
-          "meaning": "Свідка?",
+          "meaning": "Свідок?",
           "words": [
             {
               "text": "Il",
@@ -8054,7 +8054,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "L'oro, le gemme, e i ricamati panni,",
-          "meaning": "Золото, дорогоцінні кам'ятари, і вишита одяг,",
+          "meaning": "Золото, коштовності та розшитий одяг, які в найніжнішому віці знайшли на мені розбійники, є справжніми ознаками мого знатного походження, а понад усе це — викарбуваний на моїй руці ієрогліф...",
           "words": [
             {
               "text": "L'oro,",
@@ -8450,7 +8450,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Una spatola impressa al braccio destro...",
-          "meaning": "Спатоль на правій руці...",
+          "meaning": "Шпатель (лопаточка), викарбуваний на правій руці...",
           "words": [
             {
               "text": "Una",
@@ -8520,7 +8520,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "E a voi chi'l disse?",
-          "meaning": "А вам хто сказав це?",
+          "meaning": "А вам хто це сказав?",
           "words": [
             {
               "text": "E",
@@ -8722,7 +8722,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Raffaello.",
-          "meaning": "Рафаель.",
+          "meaning": "Рафаелло.",
           "words": [
             {
               "text": "Raffaello.",
@@ -8752,7 +8752,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "E i ladri ti rapir...",
-          "meaning": "І крадіжки викрадуть тебе...",
+          "meaning": "І розбійники тебе викрали...",
           "words": [
             {
               "text": "E",
@@ -8814,7 +8814,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Presso un castello.",
-          "meaning": "Недалеко від замку.",
+          "meaning": "Біля замку.",
           "words": [
             {
               "text": "Presso",
@@ -8906,7 +8906,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Balia...",
-          "meaning": "Баліа...",
+          "meaning": "Годувальниця...",
           "words": [
             {
               "text": "Balia...",
@@ -8936,7 +8936,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "No, tua madre.",
-          "meaning": "Ні, твоя мама.",
+          "meaning": "Ні, твоя мати.",
           "words": [
             {
               "text": "No,",
@@ -8983,7 +8983,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Sua madre!",
-          "meaning": "Його мати!",
+          "meaning": "Його матір!",
           "words": [
             {
               "text": "Sua",
@@ -9105,7 +9105,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": true,
           "sourceText": "Riconosci in questo amplesso",
-          "meaning": "Знайдіть у цьому широкому",
+          "meaning": "Впізнай у цих обіймах",
           "words": [
             {
               "text": "Riconosci",
@@ -9159,7 +9159,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "una madre, amato figlio!",
-          "meaning": "Матір, коханий син!",
+          "meaning": "матір, любий сину!",
           "words": [
             {
               "text": "una",
@@ -9213,7 +9213,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Padre mio, fate lo stesso,",
-          "meaning": "Батько, зробіть те ж саме.",
+          "meaning": "Батьку мій, зробіть те саме,",
           "words": [
             {
               "text": "Padre",
@@ -9275,7 +9275,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "non mi fate più arrossir.",
-          "meaning": "не змушуйте мене більше ружитися.",
+          "meaning": "не змушуйте мене більше червоніти.",
           "words": [
             {
               "text": "non",
@@ -9337,7 +9337,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Resistenza la coscienza",
-          "meaning": "Совість протистоїть",
+          "meaning": "Совість не дозволяє чинити опір",
           "words": [
             {
               "text": "Resistenza",
@@ -9383,7 +9383,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "far non lascia al tuo desir.",
-          "meaning": "Ви не можете дозволити собі це робити.",
+          "meaning": "твоєму бажанню.",
           "words": [
             {
               "text": "far",
@@ -9453,7 +9453,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Ei suo padre, ella sua madre,",
-          "meaning": "І його батько, і вона його мати,",
+          "meaning": "Він його батько, вона його мати,",
           "words": [
             {
               "text": "Ei",
@@ -9523,7 +9523,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "l'imeneo non può seguir.",
-          "meaning": "В'язниця не може слідувати.",
+          "meaning": "шлюб не може відбутися.",
           "words": [
             {
               "text": "l'imeneo",
@@ -9577,7 +9577,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Son smarrito, son stordito,",
-          "meaning": "Я заблукав, я затухався,",
+          "meaning": "Я розгублений, я приголомшений,",
           "words": [
             {
               "text": "Son",
@@ -9631,7 +9631,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "meglio è assai di qua partir.",
-          "meaning": "Це набагато краще, ніж звідси піти.",
+          "meaning": "набагато краще піти звідси.",
           "words": [
             {
               "text": "meglio",
@@ -9702,7 +9702,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Figlio amato!",
-          "meaning": "Дорогий син!",
+          "meaning": "Любий сину!",
           "words": [
             {
               "text": "Figlio",
@@ -9740,7 +9740,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Parenti amati!",
-          "meaning": "Улюблені родичі!",
+          "meaning": "Любі рідні!",
           "words": [
             {
               "text": "Parenti",
@@ -10019,7 +10019,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Non sappiam com'è la cosa,",
-          "meaning": "Ми не знали, як це виглядає.",
+          "meaning": "ДОН КУРЦІО Ми не знаємо як тут справи",
           "words": [
             {
               "text": "Non",
@@ -10082,7 +10082,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "osservate un poco là!",
-          "meaning": "Подивіться!",
+          "meaning": "погляньте-но туди!",
           "words": [
             {
               "text": "osservate",
@@ -10136,7 +10136,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Già d'accordo ei colla sposa;",
-          "meaning": "Я вже погодився і наречена;",
+          "meaning": "Він вже порозумівся з нареченою;",
           "words": [
             {
               "text": "Già",
@@ -10198,7 +10198,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "giusti Dei, che infedeltà!",
-          "meaning": "Правдиві боги, яка невірність!",
+          "meaning": "праведні Боги, яка зрада!",
           "words": [
             {
               "text": "giusti",
@@ -10252,7 +10252,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Lascia iniquo!",
-          "meaning": "Нехай буде несправедливо!",
+          "meaning": "Відпусти, негіднику!",
           "words": [
             {
               "text": "Lascia",
@@ -10290,7 +10290,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "No, t'arresta!",
-          "meaning": "Ні, це вас зупинить!",
+          "meaning": "Ні, зупинись!",
           "words": [
             {
               "text": "No,",
@@ -10328,7 +10328,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Senti, oh cara!",
-          "meaning": "Слухай, о дорогий!",
+          "meaning": "Послухай, о люба!",
           "words": [
             {
               "text": "Senti,",
@@ -10374,7 +10374,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Senti questa!",
-          "meaning": "Слухайте це!",
+          "meaning": "То відчуй це!",
           "words": [
             {
               "text": "Senti",
@@ -10920,7 +10920,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Lo sdegno calmate,",
-          "meaning": "Поспокойтеся з непристойністю,",
+          "meaning": "Вгамуйте свій гнів,",
           "words": [
             {
               "text": "Lo",
@@ -10966,7 +10966,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "mia cara figliuola,",
-          "meaning": "Моя дорога донька,",
+          "meaning": "моя люба донечко,",
           "words": [
             {
               "text": "mia",
@@ -11012,7 +11012,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "sua madre abbracciate",
-          "meaning": "Його мама обіймали",
+          "meaning": "обійміть його матір,",
           "words": [
             {
               "text": "sua",
@@ -11058,7 +11058,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "che or vostra sarà.",
-          "meaning": "що тепер буде вашим.",
+          "meaning": "яка тепер стане вашою.",
           "words": [
             {
               "text": "che",
@@ -11112,7 +11112,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Sua madre?",
-          "meaning": "Його мати?",
+          "meaning": "Його матір?",
           "words": [
             {
               "text": "Sua",
@@ -11191,7 +11191,7 @@
           "sectionOriginal": "N° 19 · Sestetto",
           "isSectionStart": false,
           "sourceText": "Tua madre?",
-          "meaning": "Твоя мати?",
+          "meaning": "Твоя матір?",
           "words": [
             {
               "text": "Tua",
@@ -19497,7 +19497,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ehi! Cospettaccio! È questi l'uffiziale.",
-          "meaning": "Гляньте, це офіційний номер.",
+          "meaning": "Гей! Хай йому чорт! Та це ж офіцер.",
           "words": [
             {
               "text": "Ehi!",
@@ -19559,7 +19559,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Oh stelle!",
-          "meaning": "О, зірки!",
+          "meaning": "О зорі!",
           "words": [
             {
               "text": "Oh",
@@ -19627,7 +19627,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Ebben, madama!",
-          "meaning": "Ебен, мадам!",
+          "meaning": "Отже, мадам!",
           "words": [
             {
               "text": "Ebben,",
@@ -19665,7 +19665,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Io sono, oh signor mio,",
-          "meaning": "Я, о, мій господарю,",
+          "meaning": "Я, о мій сеньйоре,",
           "words": [
             {
               "text": "Io",
@@ -19727,7 +19727,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "irritata e sorpresa al par di voi.",
-          "meaning": "розчарована і здивована, як і ви.",
+          "meaning": "роздратована і здивована не менше за вас.",
           "words": [
             {
               "text": "irritata",
@@ -20089,7 +20089,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Signor!",
-          "meaning": "Пане!",
+          "meaning": "Сеньйоре!",
           "words": [
             {
               "text": "Signor!",
@@ -20203,7 +20203,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Eccellenza, Eccellenza,",
-          "meaning": "Ваше Превосходительство,",
+          "meaning": "Ваша Високоповажносте",
           "words": [
             {
               "text": "Eccellenza,",
@@ -20241,7 +20241,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "voi mi dite sì spesso",
-          "meaning": "Ви часто говорите мені так.",
+          "meaning": "ви так часто мені кажете",
           "words": [
             {
               "text": "voi",
@@ -20303,7 +20303,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "qual volta m'abbracciate, e mi baciate:",
-          "meaning": "Іноді ви обіймаєте мене і поцілуєте:",
+          "meaning": "щоразу як обіймаєте мене і цілуєте: Барбаріно",
           "words": [
             {
               "text": "qual",
@@ -20373,7 +20373,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Barbarina, se m'ami,",
-          "meaning": "Варварка, якщо ти любиш мене,",
+          "meaning": "якщо ти мене любиш",
           "words": [
             {
               "text": "Barbarina,",
@@ -20419,7 +20419,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "ti darò quel che brami...",
-          "meaning": "Я дам тобі те, що ти хочеш...",
+          "meaning": "я дам тобі те чого ти бажаєш…",
           "words": [
             {
               "text": "ti",
@@ -20481,7 +20481,7 @@
           "sectionOriginal": "Recitativo",
           "isSectionStart": false,
           "sourceText": "Io dissi questo?",
-          "meaning": "Я сказав це?",
+          "meaning": "Я це казав?",
           "words": [
             {
               "text": "Io",
@@ -23027,7 +23027,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": true,
           "sourceText": "Ecco la marcia, andiamo;",
-          "meaning": "Ось марш, іди.",
+          "meaning": "Ось марш, ходімо;",
           "words": [
             {
               "text": "Ecco",
@@ -23081,7 +23081,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "ai vostri posti, oh belle, ai vostri posti.",
-          "meaning": "На свої місця, о красиві, на свої місця.",
+          "meaning": "по своїх місцях, о красуні, по своїх місцях.",
           "words": [
             {
               "text": "ai",
@@ -23167,7 +23167,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Susanna, dammi il braccio.",
-          "meaning": "Сузанна, дай мені руку.",
+          "meaning": "Сюзанно, дай мені руку.",
           "words": [
             {
               "text": "Susanna,",
@@ -23221,7 +23221,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Eccolo!",
-          "meaning": "Ось він!",
+          "meaning": "Ось вона!",
           "words": [
             {
               "text": "Eccolo!",
@@ -23251,7 +23251,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Temerari.",
-          "meaning": "Тисячі.",
+          "meaning": "Зухвальці.",
           "words": [
             {
               "text": "Temerari.",
@@ -23335,7 +23335,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Contessa...",
-          "meaning": "Графиня...",
+          "meaning": "Графине…",
           "words": [
             {
               "text": "Contessa...",
@@ -24045,7 +24045,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Cantiamo, lodiamo",
-          "meaning": "Поспіваємо, хвалимо",
+          "meaning": "Співаймо, прославляймо",
           "words": [
             {
               "text": "Cantiamo,",
@@ -24083,7 +24083,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "sì saggio signor!",
-          "meaning": "Так, мудрий пане!",
+          "meaning": "такого мудрого сеньйора!",
           "words": [
             {
               "text": "sì",
@@ -24129,7 +24129,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Eh già, la solita usanza,",
-          "meaning": "Ну так, звичайна звичка,",
+          "meaning": "Еге ж, звичний звичай,",
           "words": [
             {
               "text": "Eh",
@@ -24191,7 +24191,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "le donne ficcan gli aghi in ogni loco.",
-          "meaning": "Жінки кидають іголки в будь-які місця.",
+          "meaning": "жінки встромляють шпильки (голки) куди завгодно.",
           "words": [
             {
               "text": "le",
@@ -24277,7 +24277,7 @@
           "sectionOriginal": "N° 23 · Finale",
           "isSectionStart": false,
           "sourceText": "Ah, ah, capisco il gioco.",
-          "meaning": "А, а, я розумію цю гру.",
+          "meaning": "Ах, ах, я розумію цю гру.",
           "words": [
             {
               "text": "Ah,",
