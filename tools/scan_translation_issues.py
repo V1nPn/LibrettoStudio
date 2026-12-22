@@ -220,6 +220,17 @@ def scan_acts() -> None:
                 where = f"{path}:{line.get('id', '?')}"
                 meaning = str(line.get("meaning") or "")
                 src = str(line.get("sourceText") or "").strip()
+                if not meaning.strip():
+                    note("line-empty", where, f"{src!r} has empty meaning")
+                elif not re.search(r"[А-Яа-яІіЇїЄєҐґ]", meaning):
+                    note("line-no-uk", where, f"{src!r} -> {meaning!r}")
+                if re.match(r"^[,.;:!?)]", meaning) and not re.match(r"^\s*[,.;:!?…]", src):
+                    note("line-punct", where, f"{src!r} -> {meaning!r}")
+                for marker in ("Duettino", "Terzetto", "Recitativo", "Cavatina", "Finale", "Impressum"):
+                    if marker in meaning and marker not in src:
+                        note("line-marker", where, f"{marker!r} leaked into {meaning!r}")
+                if re.search(r"\bN\.\s*\d+", meaning) and not re.search(r"\bN\.\s*\d+", src):
+                    note("line-marker", where, f"section number leaked into {meaning!r}")
                 expected = FROM_LINE.get(src, LINE_EXACT.get(src, ""))
                 if expected and meaning != expected and meaning != LITERARY_ALLOW.get(line.get('id')):
                     note("line-exact", where, f"{src!r} -> {meaning!r}")
@@ -228,6 +239,9 @@ def scan_acts() -> None:
                 for word in line.get("words", []):
                     key = surface(word.get("text"))
                     literal = str(word.get("literal") or "")
+                    if not literal.strip():
+                        note("word-literal-empty", where, f"{key}: empty literal")
+                        continue
                     expected_word = FROM_SURFACE.get(key, "")
                     if expected_word and literal != expected_word:
                         note("word-literal", where, f"{key}: {literal!r} -> {expected_word!r}")
