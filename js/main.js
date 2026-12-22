@@ -3,7 +3,7 @@ import {
   CHAMBER_TYPES, THEMES, ARIA_CUES, AUDIO_MANIFEST_URL
 } from './config.js';
 import {
-  DB, catalogLoadedFromServer, loadedActsCache, audioManifestCache, themeTransitionTimer, mobileSheetScrollY,
+  DB, catalogLoadedFromServer, loadedActsCache, actLoadStates, audioManifestCache, themeTransitionTimer, mobileSheetScrollY,
   savedUI, state, expandedHiddenBlocks, actExpandState, savedChamber, chamberState, activeAudio,
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
@@ -38,23 +38,71 @@ export function findActMetaBySceneId(opera, sceneId) {
   return (opera.acts && opera.acts[0]) || null;
 }
 
-export async function ensureActLoaded(opera, sceneId) {
+export async function ensureActLoaded(opera, sceneId, options = {}) {
   const actMeta = findActMetaBySceneId(opera, sceneId);
   if (!actMeta || !actMeta.file) return null;
+  const file = actMeta.file;
 
-  if (loadedActsCache.has(actMeta.file)) {
-    return loadedActsCache.get(actMeta.file);
+  if (loadedActsCache.has(file)) {
+    actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
+    return loadedActsCache.get(file);
   }
 
-  try {
-    const res = await fetch(actMeta.file, { cache: 'no-cache' });
-    if (!res.ok) return null;
-    const actData = await res.json();
-    loadedActsCache.set(actMeta.file, actData);
-    return actData;
-  } catch (e) {
+  const current = actLoadStates.get(file);
+  if (current && current.status === 'loading' && current.promise) {
+    return current.promise;
+  }
+  if (current && current.status === 'error' && !options.force) {
     return null;
   }
+
+  const promise = (async () => {
+    try {
+      const res = await fetch(file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const actData = await res.json();
+      if (!actData || !Array.isArray(actData.scenes)) throw new Error('Некоректний формат файлу дії');
+      loadedActsCache.set(file, actData);
+      actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
+      return actData;
+    } catch (error) {
+      actLoadStates.set(file, {
+        status: 'error',
+        error: (error && error.message) || 'Не вдалося завантажити файл',
+        promise: null
+      });
+      return null;
+    }
+  })();
+
+  actLoadStates.set(file, { status: 'loading', error: '', promise });
+  return promise;
+}
+
+export function getActLoadInfo(opera, act) {
+  const file = act && act.file ? act.file : '';
+  if (!file) return { file: '', status: 'missing', error: '' };
+  if (loadedActsCache.has(file)) return { file, status: 'loaded', error: '' };
+  const entry = actLoadStates.get(file);
+  return {
+    file,
+    status: (entry && entry.status) || 'idle',
+    error: (entry && entry.error) || ''
+  };
+}
+
+export function getSelectedActLoadInfo(opera) {
+  const sceneId = getActiveSceneId();
+  const act = opera ? findActMetaBySceneId(opera, sceneId) : null;
+  const info = getActLoadInfo(opera, act);
+  return { ...info, act, hasScene: Boolean(sceneId) };
+}
+
+export function getReaderActState(opera) {
+  const info = getSelectedActLoadInfo(opera);
+  if (!info.hasScene || info.status === 'loaded') return { ...info, kind: 'loaded' };
+  if (info.status === 'error') return { ...info, kind: 'error' };
+  return { ...info, kind: 'loading' };
 }
 
 export function beginThemeTransition() {
@@ -1080,8 +1128,10 @@ export function getSelectedScene() {
   const actTitle = actMeta ? actMeta.actTitle : '';
   const actTitleOriginal = actMeta ? (actMeta.actTitleOriginal || actMeta.actTitle) : '';
 
-  if (state.currentLoadedAct && Array.isArray(state.currentLoadedAct.scenes)) {
-    const fullScene = state.currentLoadedAct.scenes.find(sc => sc.id === activeSceneId);
+  const cachedAct = actMeta && actMeta.file ? loadedActsCache.get(actMeta.file) : null;
+  for (const actData of [state.currentLoadedAct, cachedAct]) {
+    if (!actData || !Array.isArray(actData.scenes)) continue;
+    const fullScene = actData.scenes.find(sc => sc.id === activeSceneId);
     if (fullScene) return { ...fullScene, actTitle, actTitleOriginal, actMeta };
   }
 
@@ -1733,14 +1783,17 @@ export async function openOpera(operaId, options = {}) {
     state.selectedSceneId = allScenes[0] ? allScenes[0].id : '';
   }
 
-  if (state.selectedSceneId) {
-    state.currentLoadedAct = await ensureActLoaded(opera, state.selectedSceneId);
-  } else {
-    state.currentLoadedAct = null;
+  state.currentLoadedAct = null;
+  const selectedPromise = state.selectedSceneId ? ensureActLoaded(opera, state.selectedSceneId) : null;
+  const allPromise = state.sceneSort === 'number' ? loadAllOperaActs(opera) : null;
+  const selectedInfo = state.selectedSceneId ? getSelectedActLoadInfo(opera) : null;
+  const anyActLoading = (opera.acts || []).some(act => getActLoadInfo(opera, act).status === 'loading');
+  if ((selectedPromise && selectedInfo && selectedInfo.status === 'loading') || (allPromise && anyActLoading)) {
+    render();
   }
-  if (state.sceneSort === 'number') {
-    await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
-  }
+
+  state.currentLoadedAct = selectedPromise ? await selectedPromise : null;
+  if (allPromise) await allPromise;
 
   persistUI();
   render();
@@ -1778,14 +1831,39 @@ export function openOperaCatalog(options = {}) {
 
 let ariasLoading = false;
 
-async function loadOperaActsForArias() {
+async function loadOperaActsForArias(forceErrors = false) {
   const requests = [];
   for (const opera of getOperas()) {
     for (const act of (opera.acts || [])) {
-      requests.push(ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || ''));
+      requests.push(ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '', { force: forceErrors }));
     }
   }
   await Promise.all(requests);
+}
+
+function getAriaLoadFailures() {
+  const failures = [];
+  for (const opera of getOperas()) {
+    for (const act of (opera.acts || [])) {
+      if (loadedActsCache.has(act.file)) continue;
+      const entry = actLoadStates.get(act.file);
+      if (entry && entry.status === 'error') {
+        failures.push({ opera, act, file: act.file, error: entry.error || '' });
+      }
+    }
+  }
+  return failures;
+}
+
+async function retryAriasCatalog() {
+  ariasLoading = true;
+  render();
+  try {
+    await loadOperaActsForArias(true);
+  } finally {
+    ariasLoading = false;
+  }
+  render();
 }
 
 /** Арії збираються з тих самих ознак, що й фільтр «Тільки арії». */
@@ -1860,9 +1938,9 @@ export async function openAriasCatalog() {
     ariasLoading = true;
     render();
     try {
-      await loadOperaActsForArias();
+      await loadOperaActsForArias(true);
     } catch (e) {
-      // Порожній список покажемо звичайним порожнім станом.
+      // Часткові/повні помилки завантаження покажемо попередженням у списку.
     } finally {
       ariasLoading = false;
     }
@@ -1898,7 +1976,11 @@ export async function openChamberWork(workId, options = {}) {
     sceneId = visible[0] ? visible[0].id : (allScenes[0] || '');
   }
   state.selectedChamberSceneId = sceneId;
-  state.currentLoadedAct = sceneId ? await ensureActLoaded(work, sceneId) : null;
+  state.currentLoadedAct = null;
+  const loadPromise = sceneId ? ensureActLoaded(work, sceneId) : null;
+  const actInfo = sceneId ? getSelectedActLoadInfo(work) : null;
+  if (loadPromise && actInfo && actInfo.status === 'loading') render();
+  state.currentLoadedAct = loadPromise ? await loadPromise : null;
 
   persistUI();
   render();
@@ -1930,7 +2012,14 @@ export async function openScene(operaId, sceneId, options = {}) {
   expandedHiddenBlocks.clear();
 
   const opera = getSelectedOpera();
-  state.currentLoadedAct = await ensureActLoaded(opera, sceneId);
+  state.currentLoadedAct = null;
+  const loadPromise = sceneId ? ensureActLoaded(opera, sceneId) : null;
+  const actInfo = sceneId ? getSelectedActLoadInfo(opera) : null;
+  if (loadPromise && actInfo && actInfo.status === 'loading') {
+    persistUI();
+    render();
+  }
+  state.currentLoadedAct = loadPromise ? await loadPromise : null;
 
   if (sceneId && !state.progress[sceneId]) {
     state.progress[sceneId] = 'in_progress';
@@ -2058,7 +2147,14 @@ export async function setChamberView(view, options = {}) {
   if (!list.some(scene => scene.id === getActiveSceneId())) {
     const next = list[0] || null;
     state.selectedChamberSceneId = next ? next.id : '';
-    state.currentLoadedAct = next ? await ensureActLoaded(work, next.id) : null;
+    state.currentLoadedAct = null;
+    const loadPromise = next ? ensureActLoaded(work, next.id) : null;
+    const actInfo = next ? getSelectedActLoadInfo(work) : null;
+    if (loadPromise && actInfo && actInfo.status === 'loading') {
+      persistUI();
+      render();
+    }
+    state.currentLoadedAct = loadPromise ? await loadPromise : null;
     if (next && !state.progress[next.id]) {
       state.progress[next.id] = 'in_progress';
       saveJSON(STORAGE_KEY, state.progress);
@@ -2221,6 +2317,8 @@ export function render() {
   restorePreservedScrolls(preservedScrolls);
   bindChamberControls();
   bindThemeButtons();
+  bindSettingsMenu();
+  bindActLoadControls();
   bindSearchClearButtons();
   applyPendingHighlight();
   applyPendingPieceScroll();
@@ -2245,24 +2343,201 @@ export function applyPendingPieceScroll() {
   });
 }
 
-export function renderChamberEntryButton() {
+export function renderChamberEntryButton(variant = 'header') {
   const active = state.catalogSection === 'chamber';
+  const base = variant === 'compact'
+    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   return `
     <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси та вокальні цикли"
-      class="min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition whitespace-nowrap ${
+      class="${base} transition whitespace-nowrap ${
         active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
       }">Камерний вокал</button>
   `;
 }
 
-export function renderAriasEntryButton() {
+export function renderAriasEntryButton(variant = 'header') {
   const active = state.catalogSection === 'arias';
+  const base = variant === 'compact'
+    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   return `
     <button type="button" data-open-arias-catalog aria-pressed="${active}" title="Арії з опер за фільтром «Тільки арії»"
-      class="min-h-[34px] px-3 rounded-xl border text-xs font-semibold transition whitespace-nowrap ${
+      class="${base} transition whitespace-nowrap ${
         active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
       }">Арії</button>
   `;
+}
+
+export function renderSectionNavButtons(variant = 'header') {
+  const gap = variant === 'compact' ? 'gap-1' : 'gap-1.5';
+  return `<div class="flex flex-wrap items-center ${gap}">${renderChamberEntryButton(variant)}${renderAriasEntryButton(variant)}</div>`;
+}
+
+export function renderSettingsMenu(variant = 'desktop') {
+  const mobile = variant === 'mobile';
+  return `
+    <div class="relative shrink-0" data-settings-root>
+      <button type="button" data-toggle-settings aria-label="Налаштування" title="Налаштування" aria-expanded="false"
+        class="w-10 h-10 rounded-xl bg-card border border-borderline text-ink flex items-center justify-center text-lg hover:bg-elevated hover:border-accent/50 transition">⚙</button>
+      <div data-settings-panel class="hidden absolute right-0 top-[calc(100%+0.5rem)] z-50 ${mobile ? 'w-[min(20rem,calc(100vw-2rem))]' : 'w-72'} rounded-2xl border border-borderline bg-card shadow-lg p-3.5 space-y-3">
+        <div>
+          <div class="text-[10px] font-bold uppercase text-muted px-1">Тема</div>
+          <div class="mt-1.5">${renderThemeSwitcher()}</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-muted px-1">Підписи</div>
+          <div class="mt-1.5">${renderLabelModeSwitcher()}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function bindSettingsMenu() {
+  document.querySelectorAll('[data-settings-root]').forEach(root => {
+    const button = root.querySelector('[data-toggle-settings]');
+    const panel = root.querySelector('[data-settings-panel]');
+    if (!button || !panel) return;
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const willOpen = panel.classList.contains('hidden');
+      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
+      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
+      if (willOpen) {
+        panel.classList.remove('hidden');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
+    panel.addEventListener('click', event => event.stopPropagation());
+  });
+  if (!document.body.dataset.settingsOutsideBound) {
+    document.body.dataset.settingsOutsideBound = 'true';
+    document.addEventListener('click', () => {
+      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
+      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
+      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
+    });
+  }
+}
+
+export function renderReaderSkeleton(variant = 'desktop') {
+  const desktop = variant === 'desktop';
+  const count = desktop ? 4 : 3;
+  const bar = 'rounded-md bg-elevated animate-pulse';
+  const cards = Array.from({ length: count }).map(() => `
+    <div class="${desktop ? 'p-6' : 'p-4'} bg-card border border-borderline rounded-2xl" aria-hidden="true">
+      <div class="flex items-start ${desktop ? 'gap-4' : 'gap-3'}">
+        <div class="w-6 h-4 ${bar} shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <div class="h-4 w-16 ${bar}"></div>
+            <div class="h-4 w-28 ${bar}"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <div class="h-8 w-16 ${bar}"></div>
+            <div class="h-8 w-24 ${bar}"></div>
+            <div class="h-8 w-20 ${bar}"></div>
+            ${desktop ? `<div class="h-8 w-28 ${bar}"></div>` : ''}
+          </div>
+          <div class="h-3 w-3/4 ${bar}"></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  return `
+    <div class="${desktop ? 'space-y-4' : 'space-y-3'}" role="status" aria-live="polite" aria-label="Завантаження тексту дії">
+      <div class="flex items-center gap-2 px-1 text-xs font-semibold text-muted">
+        <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-borderline border-t-accent animate-spin" aria-hidden="true"></span>
+        <span>Завантаження тексту дії…</span>
+      </div>
+      ${cards}
+    </div>
+  `;
+}
+
+export function renderActLoadErrorCard(opera, info, variant = 'desktop') {
+  const desktop = variant === 'desktop';
+  return `
+    <div class="bg-card border border-borderline rounded-2xl ${desktop ? 'p-8' : 'p-6'} text-center space-y-3" role="alert">
+      <div class="w-12 h-12 rounded-2xl bg-goldSoft text-gold border border-gold/25 font-serif text-2xl font-bold flex items-center justify-center mx-auto" aria-hidden="true">!</div>
+      <div class="font-serif ${desktop ? 'text-xl' : 'text-lg'} font-semibold text-ink">Не вдалося завантажити текст дії</div>
+      <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">Репліки не зникли — файл дії не завантажився. Перевірте з’єднання з інтернетом і спробуйте ще раз.</p>
+      ${info && info.file ? `<p class="text-[11px] text-muted/80 font-mono break-all">${escapeHTML(info.file)}</p>` : ''}
+      <button type="button" data-retry-act="${escapeHTML(info && info.file || '')}" data-retry-opera="${escapeHTML(opera && opera.id || '')}"
+        class="min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold hover:opacity-90 transition">Повторити</button>
+    </div>
+  `;
+}
+
+function renderActListLoadingRow(variant = 'desktop') {
+  const mobile = variant === 'mobile';
+  const bar = 'rounded-md bg-elevated animate-pulse';
+  return `
+    <div class="${mobile ? 'p-3' : 'p-2.5'} rounded-xl border border-borderline bg-elevated/30 space-y-2" role="status" aria-label="Завантаження дії">
+      <div class="flex items-center gap-2 text-[11px] font-semibold text-muted">
+        <span class="inline-block w-3 h-3 rounded-full border-2 border-borderline border-t-accent animate-spin" aria-hidden="true"></span>
+        <span>Завантаження дії…</span>
+      </div>
+      <div class="h-3 w-2/3 ${bar}"></div>
+      <div class="h-3 w-1/2 ${bar}"></div>
+    </div>
+  `;
+}
+
+function renderActListErrorRow(opera, info, variant = 'desktop') {
+  const mobile = variant === 'mobile';
+  return `
+    <div class="${mobile ? 'p-3' : 'p-2.5'} rounded-xl border border-gold/35 bg-goldSoft/25 space-y-2" role="alert">
+      <div class="text-xs font-semibold text-ink">Не вдалося завантажити дію</div>
+      <div class="text-[11px] text-muted">Текст номера з’явиться після повторної спроби.</div>
+      <button type="button" data-retry-act="${escapeHTML(info.file || '')}" data-retry-opera="${escapeHTML(opera.id || '')}"
+        class="min-h-[34px] px-3 rounded-lg bg-ink text-paper text-[11px] font-semibold">Повторити</button>
+    </div>
+  `;
+}
+
+async function loadAllOperaActs(opera) {
+  if (!opera) return [];
+  return Promise.all((opera.acts || []).map(act =>
+    ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')
+  ));
+}
+
+export async function retryActLoad(operaId, file) {
+  const opera = getWorkById(operaId) || getSelectedOpera();
+  if (!opera || !file) return;
+  const act = (opera.acts || []).find(item => item.file === file) || null;
+  const firstSceneId = act && act.scenes && act.scenes[0] ? act.scenes[0].id : '';
+  if (!firstSceneId) return;
+  const activeId = getActiveSceneId();
+  const activeAct = findActMetaBySceneId(opera, activeId);
+  const affectsActive = !!(activeAct && activeAct.file === file);
+  if (affectsActive) state.currentLoadedAct = null;
+  const retryPromise = ensureActLoaded(opera, firstSceneId, { force: true });
+  render();
+  const data = await retryPromise;
+  if (affectsActive) {
+    state.currentLoadedAct = data && (data.scenes || []).some(scene => scene.id === activeId) ? data : null;
+  }
+  render();
+}
+
+export function bindActLoadControls() {
+  document.querySelectorAll('[data-retry-act]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      retryActLoad(btn.dataset.retryOpera || '', btn.dataset.retryAct || '');
+    });
+  });
+  document.querySelectorAll('[data-retry-arias]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      retryAriasCatalog();
+    });
+  });
 }
 
 export function renderChamberTypeFilter(variant = 'desktop') {
@@ -2300,10 +2575,8 @@ export function renderDesktopHeader() {
       </div>
 
       <div class="flex items-center gap-3 flex-wrap justify-end">
-        ${renderChamberEntryButton()}
-        ${renderAriasEntryButton()}
-        ${renderLabelModeSwitcher()}
-        ${renderThemeSwitcher()}
+        ${state.screen === 'catalog' ? renderSectionNavButtons() : ''}
+        ${renderSettingsMenu('desktop')}
       </div>
     </header>
   `;
@@ -2534,8 +2807,9 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
 
   if (!scene || !Array.isArray(scene.lines) || scene.lines.length === 0) {
     return `
-      <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
-        У цьому номері ще немає заповнених рядків. Додайте їх у <code class="font-mono text-ink">data/chamber/${escapeHTML(work.id)}/act*.json</code>.
+      <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-2">
+        <div class="text-sm font-semibold text-ink">У цьому номері немає реплік</div>
+        <p class="text-xs text-muted">Файл твору завантажено, але в цьому номері немає жодного рядка.</p>
       </div>
     `;
   }
@@ -2757,7 +3031,12 @@ export function renderChamberReader(work, scene, variant = 'desktop') {
         </div>
       </div>
 
-      ${renderChamberLines(work, scene, variant)}
+      ${(() => {
+        const dataState = getReaderActState(work);
+        if (dataState.kind === 'loading') return renderReaderSkeleton(variant);
+        if (dataState.kind === 'error') return renderActLoadErrorCard(work, dataState, variant);
+        return renderChamberLines(work, scene, variant);
+      })()}
     </div>
   `;
 }
@@ -2785,6 +3064,7 @@ export function renderDesktopChamberStudio() {
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
         <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Камерний вокал</button>
+        ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
 
@@ -2932,6 +3212,7 @@ export function renderDesktopStudio() {
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
         <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Каталог опер</button>
+        ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
 
@@ -2987,6 +3268,7 @@ export function renderDesktopStudio() {
             const key = `${opera.id}:${act.actIndex}`;
             const expanded = isActExpanded(opera, act, actIndex);
             const sceneCount = (act.scenes || []).length;
+            const actInfo = getActLoadInfo(opera, act);
             return `
               <section class="bg-card border border-borderline rounded-xl overflow-hidden">
                 <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
@@ -3001,7 +3283,11 @@ export function renderDesktopStudio() {
                   <div class="px-2 pb-2 pt-1 border-t border-borderline/70 space-y-1.5">
                     ${sceneCount === 0 ? `
                       <div class="px-2 py-1.5 text-xs text-muted italic">Поки немає доданих сцен</div>
-                    ` : renderSceneBlockList(act.scenes || [], {
+                    ` : state.sceneSort === 'number' && actInfo.status !== 'loaded' ? (
+                      actInfo.status === 'error'
+                        ? renderActListErrorRow(opera, actInfo, 'desktop')
+                        : renderActListLoadingRow('desktop')
+                    ) : renderSceneBlockList(act.scenes || [], {
                       variant: 'desktop',
                       operaId: opera.id,
                       activeSceneId: scene.id,
@@ -3075,11 +3361,16 @@ export function renderDesktopStudio() {
           </div>
 
           <div class="space-y-4 pb-20">
-            ${(scene.lines || []).length === 0 ? `
-              <div class="bg-card border border-borderline rounded-2xl p-8 text-center text-sm text-muted">
-                У цій сцені або дії ще немає заповнених рядків. Додайте їх у відповідний файл <code class="font-mono text-ink">data/${escapeHTML(opera.id)}/act*.json</code>.
-              </div>
-            ` : (() => {
+            ${(() => {
+              const dataState = getReaderActState(opera);
+              if (dataState.kind === 'loading') return renderReaderSkeleton('desktop');
+              if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'desktop');
+              if ((scene.lines || []).length === 0) return `
+                <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-2">
+                  <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
+                  <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
+                </div>
+              `;
               const renderOperaLineCard = (line, options = {}) => {
                 const lineRoles = line.roles || [];
                 const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
@@ -3337,7 +3628,15 @@ export function bindDesktopEvents() {
       state.sceneSort = next;
       if (next === 'number') {
         const opera = getSelectedOpera();
-        if (opera) await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+        if (opera) {
+          const allPromise = loadAllOperaActs(opera);
+          const loading = (opera.acts || []).some(act => getActLoadInfo(opera, act).status === 'loading');
+          if (loading) {
+            persistUI();
+            render();
+          }
+          await allPromise;
+        }
       }
       persistUI();
       render();
@@ -3458,7 +3757,14 @@ export async function toggleChamberShowHidden() {
     if (!nav.some(scene => scene.id === getActiveSceneId())) {
       const next = nav[0] || null;
       state.selectedChamberSceneId = next ? next.id : '';
-      state.currentLoadedAct = next ? await ensureActLoaded(work, next.id) : null;
+      state.currentLoadedAct = null;
+      const loadPromise = next ? ensureActLoaded(work, next.id) : null;
+      const actInfo = next ? getSelectedActLoadInfo(work) : null;
+      if (loadPromise && actInfo && actInfo.status === 'loading') {
+        persistUI();
+        render();
+      }
+      state.currentLoadedAct = loadPromise ? await loadPromise : null;
       if (next && !state.progress[next.id]) {
         state.progress[next.id] = 'in_progress';
         saveJSON(STORAGE_KEY, state.progress);
@@ -3626,13 +3932,9 @@ export function renderMobileTopBar() {
             <div class="text-[11px] text-muted truncate">Інтерактивний підстрочник</div>
           </div>
         </div>
-        ${renderThemeSwitcher()}
+        ${renderSettingsMenu('mobile')}
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
-        ${renderChamberEntryButton()}
-        ${renderAriasEntryButton()}
-        ${renderLabelModeSwitcher()}
-      </div>
+      ${state.screen === 'catalog' ? `<div class="flex items-center gap-1.5 flex-wrap">${renderSectionNavButtons('compact')}</div>` : ''}
     </div>
   `;
 }
@@ -3819,14 +4121,30 @@ function renderAriaSearchBox() {
 
 function renderAriaGroups(entries, variant) {
   if (ariasLoading) {
-    return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center text-sm text-muted">Завантаження арій…</div>`;
+    return `
+      <div class="bg-card border border-borderline rounded-2xl p-6 text-center" role="status" aria-live="polite">
+        <div class="flex items-center justify-center gap-2 text-sm text-muted">
+          <span class="inline-block w-4 h-4 rounded-full border-2 border-borderline border-t-accent animate-spin" aria-hidden="true"></span>
+          <span>Завантаження арій…</span>
+        </div>
+      </div>
+    `;
   }
+  const failures = getAriaLoadFailures();
+  const failuresHtml = failures.length ? `
+    <div class="bg-card border border-gold/35 rounded-2xl p-4 space-y-2.5" role="alert">
+      <div class="text-sm font-semibold text-ink">Не вдалося завантажити частину дій</div>
+      <p class="text-xs text-muted leading-relaxed">Арії з цих дій зараз не показані: ${failures.map(item => escapeHTML(getActTitle(item.act))).join(', ')}. Решта списку доступна нижче.</p>
+      <button type="button" data-retry-arias class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold hover:opacity-90 transition">Повторити</button>
+    </div>
+  ` : '';
   // Індекс має вказувати в повний список, інакше пошук ламає відкриття арії.
   const filtered = filterAriaEntries(entries.map((entry, index) => ({ ...entry, index })), state.ariaSearchQuery);
   if (!filtered.length) {
-    return `<div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
-      <div class="text-sm font-semibold text-ink">${state.ariaSearchQuery.trim() ? 'Нічого не знайдено' : 'Арій поки не знайдено'}</div>
-      <div class="text-xs text-muted">Список складається з оперних номерів, які потрапляють під фільтр «Тільки арії».</div>
+    return `${failuresHtml}
+    <div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
+      <div class="text-sm font-semibold text-ink">${state.ariaSearchQuery.trim() ? 'Нічого не знайдено' : (failures.length ? 'Арії не завантажилися' : 'Арій поки не знайдено')}</div>
+      <div class="text-xs text-muted">${failures.length ? 'Спробуйте повторити завантаження дій.' : 'Список складається з оперних номерів, які потрапляють під фільтр «Тільки арії».'}</div>
     </div>`;
   }
   const groups = new Map();
@@ -3839,7 +4157,7 @@ function renderAriaGroups(entries, variant) {
     ? 'w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-xl px-4 py-3.5 transition'
     : 'w-full text-left bg-card border border-borderline rounded-xl px-3.5 py-3';
   const searching = !!state.ariaSearchQuery.trim();
-  return `<div class="${desktop ? 'space-y-4' : 'space-y-3'}">
+  return `${failuresHtml}<div class="${desktop ? 'space-y-4' : 'space-y-3'}">
     ${Array.from(groups, ([operaId, list]) => {
       const expanded = searching || state.expandedAriaOperas.has(operaId);
       return `
@@ -3925,6 +4243,7 @@ export function renderChamberScenesScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
       <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Камерний вокал</button>
+      ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
         <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(work))}</h1>
@@ -3994,8 +4313,11 @@ export function renderChamberReaderScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
-      <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60">
-        <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+      <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          ${renderSectionNavButtons('compact')}
+        </div>
       </div>
       ${renderChamberReader(work, scene, 'mobile')}
     </div>
@@ -4008,6 +4330,7 @@ export function renderScenesScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
       <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог</button>
+      ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>
         <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(op))}</h1>
@@ -4025,6 +4348,7 @@ export function renderScenesScreen() {
           const key = `${op.id}:${a.actIndex}`;
           const expanded = isActExpanded(op, a, actIndex);
           const sceneCount = (a.scenes || []).length;
+          const actInfo = getActLoadInfo(op, a);
           return `
             <section class="bg-card border border-borderline rounded-2xl overflow-hidden">
               <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
@@ -4037,7 +4361,11 @@ export function renderScenesScreen() {
               </button>
               ${expanded ? `
                 <div class="px-3 pb-3 pt-1 border-t border-borderline/70 space-y-1.5">
-                  ${sceneCount === 0 ? `<div class="text-xs text-muted italic px-1 py-2">Поки немає доданих сцен</div>` : renderSceneBlockList(a.scenes || [], {
+                  ${sceneCount === 0 ? `<div class="text-xs text-muted italic px-1 py-2">Поки немає доданих сцен</div>` : state.sceneSort === 'number' && actInfo.status !== 'loaded' ? (
+                    actInfo.status === 'error'
+                      ? renderActListErrorRow(op, actInfo, 'mobile')
+                      : renderActListLoadingRow('mobile')
+                  ) : renderSceneBlockList(a.scenes || [], {
                     variant: 'mobile',
                     activeSceneId: state.selectedSceneId,
                     operaId: op.id,
@@ -4062,7 +4390,15 @@ export function bindScenesEvents() {
       state.sceneSort = next;
       if (next === 'number') {
         const opera = getSelectedOpera();
-        if (opera) await Promise.all((opera.acts || []).map(act => ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
+        if (opera) {
+          const allPromise = loadAllOperaActs(opera);
+          const loading = (opera.acts || []).some(act => getActLoadInfo(opera, act).status === 'loading');
+          if (loading) {
+            persistUI();
+            render();
+          }
+          await allPromise;
+        }
       }
       persistUI();
       render();
@@ -4118,8 +4454,11 @@ export function renderReaderScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+            ${renderSectionNavButtons('compact')}
+          </div>
           <span class="text-[10px] text-muted truncate">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки'}</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -4167,6 +4506,15 @@ export function renderReaderScreen() {
 
       <div class="space-y-3">
         ${(() => {
+          const dataState = getReaderActState(opera);
+          if (dataState.kind === 'loading') return renderReaderSkeleton('mobile');
+          if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'mobile');
+          if ((scene.lines || []).length === 0) return `
+            <div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
+              <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
+              <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
+            </div>
+          `;
           const renderOperaLineCard = (line, options = {}) => {
             const lineRoles = line.roles || [];
             const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);

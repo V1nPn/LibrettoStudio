@@ -18,6 +18,9 @@ export function saveJSON(key, val) {
 export let DB = FALLBACK_CATALOG;
 export let catalogLoadedFromServer = false;
 export const loadedActsCache = new Map();
+// Стан завантаження файлів дій: file -> { status: 'loading'|'loaded'|'error', error, promise }.
+// Потрібен, щоб відрізняти «ще вантажиться» / «помилка мережі» від справді порожньої сцени.
+export const actLoadStates = new Map();
 // Один спільний маніфест для всіх опер: ключі — мова + нормалізована словоформа.
 export const audioManifestCache = { manifest: null, promise: null, failedAt: 0 };
 

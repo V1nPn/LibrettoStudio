@@ -119,9 +119,14 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (!allSceneIds.includes(state.selectedChamberSceneId) || (!state.showHidden && !visible.some(scene => scene.id === state.selectedChamberSceneId))) {
         state.selectedChamberSceneId = visible[0] ? visible[0].id : (allSceneIds[0] || '');
       }
+      state.currentLoadedAct = null;
+      let loadPromise = null;
       if (state.selectedChamberSceneId) {
-        state.currentLoadedAct = await M.ensureActLoaded(work, state.selectedChamberSceneId);
+        loadPromise = M.ensureActLoaded(work, state.selectedChamberSceneId);
+        const info = M.getSelectedActLoadInfo(work);
+        if (loadPromise && info.status === 'loading') M.render();
       }
+      if (loadPromise) state.currentLoadedAct = await loadPromise;
     }
   } else {
     const opera = M.getSelectedOpera();
@@ -130,12 +135,18 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (!allSceneIds.includes(state.selectedSceneId)) {
         state.selectedSceneId = allSceneIds[0] || '';
       }
-      if (state.selectedSceneId) {
-        state.currentLoadedAct = await M.ensureActLoaded(opera, state.selectedSceneId);
+      state.currentLoadedAct = null;
+      const selectedPromise = state.selectedSceneId ? M.ensureActLoaded(opera, state.selectedSceneId) : null;
+      const allPromise = state.sceneSort === 'number'
+        ? Promise.all((opera.acts || []).map(act => M.ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')))
+        : null;
+      const selectedInfo = state.selectedSceneId ? M.getSelectedActLoadInfo(opera) : null;
+      const anyActLoading = (opera.acts || []).some(act => M.getActLoadInfo(opera, act).status === 'loading');
+      if ((selectedPromise && selectedInfo && selectedInfo.status === 'loading') || (allPromise && anyActLoading)) {
+        M.render();
       }
-      if (state.sceneSort === 'number') {
-        await Promise.all((opera.acts || []).map(act => M.ensureActLoaded(opera, ((act.scenes || [])[0] || {}).id || '')));
-      }
+      if (selectedPromise) state.currentLoadedAct = await selectedPromise;
+      if (allPromise) await allPromise;
     }
   }
   M.render();
