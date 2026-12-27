@@ -98,6 +98,7 @@ export function continueTarget() {
 }
 
 export function openHome() {
+  settingsOpen = false;
   state.screen = 'home';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
@@ -211,18 +212,18 @@ function renderTiles() {
 
 function renderSettingsPanel() {
   return `
-    <section class="home-card home-settings ${settingsOpen ? '' : 'hidden'}" data-home-settings aria-labelledby="home-settings-title">
-      <header class="home-sec-head">
-        <h2 id="home-settings-title" class="home-h2">Налаштування</h2>
-        <button type="button" class="home-icon-btn" data-home-settings-close aria-label="Закрити налаштування">${ICONS.close}</button>
+    <section id="home-settings-panel" class="home-settings ${settingsOpen ? '' : 'hidden'}" data-home-settings aria-labelledby="home-settings-title">
+      <header class="home-settings-head">
+        <h2 id="home-settings-title" class="home-settings-title">Налаштування</h2>
+        <button type="button" class="home-icon-btn home-settings-close" data-home-settings-close aria-label="Закрити налаштування">${ICONS.close}</button>
       </header>
       <div class="home-settings-body">
-        <div>
-          <div class="home-field-label">Тема</div>
+        <div class="home-settings-row" role="group" aria-labelledby="home-theme-label">
+          <span id="home-theme-label" class="home-field-label">Тема</span>
           ${renderThemeSwitcher()}
         </div>
-        <div>
-          <div class="home-field-label">Підписи</div>
+        <div class="home-settings-row" role="group" aria-labelledby="home-labels-label">
+          <span id="home-labels-label" class="home-field-label">Підписи</span>
           ${renderLabelModeSwitcher()}
         </div>
       </div>
@@ -240,8 +241,9 @@ function renderTopBar() {
         <button type="button" class="home-icon-btn" data-home-theme aria-label="Перемкнути на тему «${themeLabel}»" title="Тема: ${themeLabel}">
           ${isDark ? ICONS.sun : ICONS.moon}
         </button>
-        <button type="button" class="home-icon-btn ${settingsOpen ? 'is-active' : ''}" data-home-settings-toggle aria-expanded="${settingsOpen}" aria-label="Налаштування" title="Налаштування">${ICONS.gear}</button>
+        <button type="button" class="home-icon-btn ${settingsOpen ? 'is-active' : ''}" data-home-settings-toggle aria-controls="home-settings-panel" aria-expanded="${settingsOpen}" aria-label="Налаштування" title="Налаштування">${ICONS.gear}</button>
       </div>
+      ${renderSettingsPanel()}
     </header>
   `;
 }
@@ -251,7 +253,6 @@ export function renderHome() {
   return `
     <div class="home">
       ${renderTopBar()}
-      ${renderSettingsPanel()}
       <div class="home-grid ${desktop ? 'home-grid-desktop' : ''}">
         <div class="home-col">
           ${renderStage(continueTarget())}
@@ -266,30 +267,40 @@ export function renderHome() {
   `;
 }
 
+function setSettingsOpen(open, { focusToggle = false } = {}) {
+  settingsOpen = !!open;
+  const panel = document.querySelector('[data-home-settings]');
+  if (panel) panel.classList.toggle('hidden', !settingsOpen);
+  document.querySelectorAll('[data-home-settings-toggle]').forEach(btn => {
+    btn.setAttribute('aria-expanded', String(settingsOpen));
+    btn.classList.toggle('is-active', settingsOpen);
+  });
+  if (focusToggle) document.querySelector('[data-home-settings-toggle]')?.focus({ preventScroll: true });
+}
+
+let settingsGlobalEventsBound = false;
+function bindSettingsGlobalEvents() {
+  if (settingsGlobalEventsBound) return;
+  settingsGlobalEventsBound = true;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !settingsOpen || !document.querySelector('[data-home-settings]')) return;
+    setSettingsOpen(false, { focusToggle: true });
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!settingsOpen || !document.querySelector('[data-home-settings]')) return;
+    if (e.target instanceof Element && e.target.closest('[data-home-settings], [data-home-settings-toggle]')) return;
+    setSettingsOpen(false);
+  });
+}
+
 export function bindHomeEvents() {
   document.querySelectorAll('[data-home-settings-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      settingsOpen = !settingsOpen;
-      renderHomeOnly();
-      const next = document.querySelector('[data-home-settings-toggle]');
-      if (next) next.focus({ preventScroll: true });
-      if (settingsOpen) document.querySelector('[data-home-settings]')?.scrollIntoView({ block: 'nearest' });
-    });
+    btn.addEventListener('click', () => setSettingsOpen(!settingsOpen));
   });
   document.querySelectorAll('[data-home-settings-close]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      settingsOpen = false;
-      renderHomeOnly();
-      document.querySelector('[data-home-settings-toggle]')?.focus({ preventScroll: true });
-    });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && settingsOpen && document.querySelector('[data-home-settings]')) {
-      settingsOpen = false;
-      renderHomeOnly();
-      document.querySelector('[data-home-settings-toggle]')?.focus({ preventScroll: true });
-    }
+    btn.addEventListener('click', () => setSettingsOpen(false, { focusToggle: true }));
   });
-  });
+  bindSettingsGlobalEvents();
   document.querySelectorAll('[data-home-theme]').forEach(btn => {
     btn.addEventListener('click', () => {
       const next = THEMES.find(t => t.id !== state.theme) || THEMES[0];

@@ -54,7 +54,7 @@
 }
 
 /* Верхня панель */
-.home-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 0; }
+.home-bar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 0; }
 .home-wordmark {
   display: inline-flex; align-items: center; gap: 10px; margin: 0;
   font-family: 'Rubik', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em;
@@ -183,16 +183,46 @@
 .home-empty { margin: 0; padding: 8px 20px 18px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 .home-opera-list .home-empty { padding: 8px 14px 12px; }
 
-/* Налаштування */
-.home-settings-body { display: grid; gap: 16px; padding: 8px 20px 20px; }
-.home-field-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+/* Налаштування: компактна поповер-панель, прив'язана до кнопки-шестерні */
+.home-settings {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 4px;
+  z-index: 50;
+  width: min(304px, calc(100vw - 32px));
+  padding: 6px 10px 10px 14px;
+  color: var(--text-ink);
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-float);
+  transform-origin: top right;
+  animation: home-settings-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes home-settings-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.home-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding-left: 2px; }
+.home-settings-title { margin: 0; font-family: 'Rubik', system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: var(--text-ink); }
+.home-settings-close { flex: none; background: transparent; border-color: transparent; color: var(--text-muted); }
+.home-settings-close:hover { color: var(--text-ink); background: var(--bg-elevated); border-color: var(--border-line); }
+.home-settings-close svg { width: 18px; height: 18px; stroke-width: 2; }
+.home-settings-body { display: grid; gap: 2px; }
+.home-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.home-settings-row + .home-settings-row { margin-top: 2px; padding-top: 4px; border-top: 1px solid var(--border-line); }
+.home-field-label { flex: none; margin: 0; padding-left: 2px; font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.home-settings [data-set-theme],
+.home-settings [data-set-label-mode] { padding-inline: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .home-settings { animation: none; }
+}
 
 /* Планшет і ПК: дві колонки */
 @media (min-width: 760px) {
   .home { max-width: 1240px; margin: 0 auto; padding: 24px 24px calc(32px + env(safe-area-inset-bottom, 0px)); gap: 20px; }
   .home-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 20px; align-content: stretch; }
   .home-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-  .home-settings { order: -1; }
   .home-col:first-child .home-stage[data-home-continue] { flex: 1 1 auto; justify-content: center; min-height: 380px; }
   .home-stage { padding: 36px 34px 30px; border-radius: 32px; }
   .home-stage-title { font-size: 48px; }
