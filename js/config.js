@@ -47,9 +47,8 @@ export const CHAMBER_TYPES = [
 ];
 
 export const THEMES = [
-  { id: 'paper', label: 'Папір', metaColor: '#FAF9F6' },
-  { id: 'light', label: 'Аркуш', metaColor: '#F7F9FB' },
-  { id: 'dark', label: 'Темна сцена', metaColor: '#14171C' }
+  { id: 'dark', label: 'Темна', metaColor: '#101620' },
+  { id: 'light', label: 'Світла', metaColor: '#F7F9FC' }
 ];
 
 /**

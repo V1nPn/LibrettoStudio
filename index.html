@@ -2,20 +2,21 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101620" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Libretto Studio" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/home.css" />
   <title>Libretto Studio — Інтерактивний підстрочник оперних лібрето</title>
 
-  <!-- Google Fonts: Lora (лібрето) та Inter (інтерфейс і переклади) -->
+  <!-- Google Fonts: Rubik (інтерфейс) та Literata (лібрето і назви) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,15 +33,24 @@
             muted: 'var(--text-muted)',
             borderline: 'var(--border-line)',
             accent: 'var(--accent)',
+            accentSolid: 'var(--accent-solid)',
             accentSoft: 'var(--accent-soft)',
+            accentInk: 'var(--accent-ink)',
             gold: 'var(--gold)',
             goldSoft: 'var(--gold-soft)',
             navy: 'var(--navy)',
             navySoft: 'var(--navy-soft)'
           },
           fontFamily: {
-            serif: ['Lora', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
+            serif: ['Literata', 'Georgia', 'serif'],
+            sans: ['Rubik', 'system-ui', 'sans-serif']
+          },
+          borderRadius: {
+            md: '10px',
+            lg: '14px',
+            xl: '18px',
+            '2xl': '24px',
+            '3xl': '32px'
           }
         }
       }
@@ -51,56 +61,49 @@
     /* =========================================================================
        ТЕМИ ОФОРМЛЕННЯ (CSS-ЗМІННІ)
        ========================================================================= */
+    /* Темна — основна: глибокі нічні сині поверхні, теплий бурштиновий акцент. */
     :root,
-    [data-theme="paper"] {
-      --bg-outer: #EAE5DC;
-      --bg-paper: #FAF9F6;
-      --bg-card: #FFFFFF;
-      --bg-elevated: #F3EFE8;
-      --text-ink: #1A1A1A;
-      --text-muted: #666159;
-      --border-line: #E2DDD2;
-      --accent: #8B2635;
-      --accent-soft: #FDF2F4;
-      --gold: #B07D09;
-      --gold-soft: #FBF6E8;
-      --navy: #1E3A5F;
-      --navy-soft: #EEF3F8;
-      --scroll-thumb: #D4CEC2;
-    }
-
-    [data-theme="light"] {
-      --bg-outer: #E8ECEF;
-      --bg-paper: #F7F9FB;
-      --bg-card: #FFFFFF;
-      --bg-elevated: #EDF1F5;
-      --text-ink: #111827;
-      --text-muted: #5B6472;
-      --border-line: #DCE2EA;
-      --accent: #9F1239;
-      --accent-soft: #FFF1F2;
-      --gold: #B45309;
-      --gold-soft: #FEF3C7;
-      --navy: #1D4ED8;
-      --navy-soft: #EFF6FF;
-      --scroll-thumb: #CBD5E1;
-    }
-
     [data-theme="dark"] {
-      --bg-outer: #0D0F12;
-      --bg-paper: #14171C;
-      --bg-card: #1C2027;
-      --bg-elevated: #252A34;
-      --text-ink: #F1EFEA;
-      --text-muted: #9FA5B0;
-      --border-line: #2E3440;
-      --accent: #F47280;
-      --accent-soft: rgba(244, 114, 128, 0.14);
-      --gold: #FBBF24;
-      --gold-soft: rgba(251, 191, 36, 0.12);
-      --navy: #7DD3FC;
-      --navy-soft: rgba(125, 211, 252, 0.12);
-      --scroll-thumb: #3A414F;
+      --bg-outer: #0A0E15;
+      --bg-paper: #101620;
+      --bg-card: #17202E;
+      --bg-elevated: #1F2A3A;
+      --text-ink: #EAF0F8;
+      --text-muted: #97A4B8;
+      --border-line: #2A3648;
+      --accent: #F6A821;
+      --accent-solid: #F6A821;
+      --accent-soft: rgba(246, 168, 33, 0.14);
+      --accent-ink: #1B1403;
+      --gold: #FCD34D;
+      --gold-soft: rgba(252, 211, 77, 0.12);
+      --navy: #8FC0FF;
+      --navy-soft: rgba(143, 192, 255, 0.12);
+      --scroll-thumb: #334155;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+      --shadow-float: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Світла: ті самі відтінки вдень, той самий бурштин на кнопках. */
+    [data-theme="light"] {
+      --bg-outer: #E9EDF4;
+      --bg-paper: #F7F9FC;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #EDF1F7;
+      --text-ink: #111827;
+      --text-muted: #5A667A;
+      --border-line: #DBE2EC;
+      --accent: #8A5100;
+      --accent-solid: #F6A821;
+      --accent-soft: #FFF4DC;
+      --accent-ink: #1B1403;
+      --gold: #8A5100;
+      --gold-soft: #FFF4DC;
+      --navy: #1D4ED8;
+      --navy-soft: #E8F0FE;
+      --scroll-thumb: #C5CEDB;
+      --shadow-card: 0 1px 2px rgba(16, 22, 32, 0.06), 0 8px 24px -12px rgba(16, 22, 32, 0.14);
+      --shadow-float: 0 12px 32px -8px rgba(16, 22, 32, 0.2);
     }
 
     * {
@@ -111,7 +114,8 @@
     body {
       background-color: var(--bg-outer);
       color: var(--text-ink);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Rubik', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
       margin: 0;
       padding: 0;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -124,6 +128,10 @@
     html.theme-animating body *::after {
       transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, fill 0.24s ease, stroke 0.24s ease !important;
     }
+
+    ::selection { background: var(--accent-soft); color: var(--text-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    caret-color: var(--accent);
 
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -214,9 +222,9 @@
 
     /* Кнопка вимови у стані відтворення: повторний клік зупиняє звук. */
     [data-speech-state="playing"] {
-      background-color: var(--accent) !important;
-      border-color: var(--accent) !important;
-      color: #FFFFFF !important;
+      background-color: var(--accent-solid) !important;
+      border-color: var(--accent-solid) !important;
+      color: var(--accent-ink) !important;
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
@@ -245,7 +253,7 @@
       border-radius: 9999px;
       background: var(--bg-elevated);
       color: var(--text-muted);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Rubik', system-ui, sans-serif;
       font-size: 10px;
       font-style: normal;
       font-weight: 700;
@@ -274,7 +282,7 @@
       background: var(--text-ink);
       color: var(--bg-paper);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Rubik', system-ui, sans-serif;
       font-size: 12px;
       font-style: normal;
       font-weight: 400;
@@ -366,6 +374,10 @@
     <div id="word-sheet-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
     <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl px-5 pt-3 pb-6 z-10" style="transform: translateY(100%);"></div>
   </div>
+
+  <input id="local-import-input" type="file" accept=".md,text/markdown,text/plain" multiple hidden />
+
+  <div id="local-dialog-root" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4"></div>
 
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
 

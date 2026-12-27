@@ -29,8 +29,8 @@ export let mobileSheetScrollY = 0;
 
 export const savedUI = loadJSON(UI_STATE_KEY, {});
 export const state = {
-  theme: savedUI.theme || 'paper',
-  screen: savedUI.screen || 'catalog',
+  theme: savedUI.theme === 'light' ? 'light' : 'dark', // 'paper' з попередніх версій → темна
+  screen: savedUI.screen || 'home',
   searchQuery: '',
   ariaSearchQuery: '',
   expandedAriaOperas: new Set(Array.isArray(savedUI.expandedAriaOperas) ? savedUI.expandedAriaOperas.filter(Boolean) : []),
@@ -49,7 +49,7 @@ export const state = {
   labelMode: savedUI.labelMode === 'original' ? 'original' : 'uk',
   readMode: savedUI.readMode === 'role' ? 'role' : 'all',
   sceneSort: savedUI.sceneSort === 'number' ? 'number' : 'scene',
-  catalogSection: ['chamber', 'arias'].includes(savedUI.catalogSection) ? savedUI.catalogSection : 'opera',
+  catalogSection: ['chamber', 'arias', 'local'].includes(savedUI.catalogSection) ? savedUI.catalogSection : 'opera',
   chamberTypeFilter: ['cycle', 'romance', 'scenic-cantata'].includes(savedUI.chamberTypeFilter) ? savedUI.chamberTypeFilter : 'all',
   chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
   chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
@@ -58,6 +58,7 @@ export const state = {
   pendingHighlightLineId: null,
   activeWordFlatIndex: null,
   returnToArias: false, // тимчасово: reader відкрито з розділу «Арії»
+  returnToLocal: savedUI.returnToLocal === true, // читалка відкрита з локальної бібліотеки
   currentLoadedAct: null,
   progress: loadJSON(STORAGE_KEY, {})
 };
@@ -94,7 +95,8 @@ export function persistUI() {
     chamberTypeFilter: state.chamberTypeFilter,
     chamberView: state.chamberView,
     chamberSelectionEnabled: state.chamberSelectionEnabled,
-    operaPieceFilter: state.operaPieceFilter
+    operaPieceFilter: state.operaPieceFilter,
+    returnToLocal: state.returnToLocal
   });
 }
 

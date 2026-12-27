@@ -10,6 +10,636 @@ import {
 } from './state.js';
 import { requestBack } from './nav-history.js';
 import { collectPhraseItems } from './phrase-cards.js';
+import { parseModuleMarkdown } from './module-parser.js';
+import { diffModules } from './module-diff.js';
+import { renderHome, bindHomeEvents, recordRecent, openHome } from './home.js';
+import {
+  listLocalModuleRecords,
+  putLocalModuleRecord,
+  deleteLocalModuleRecord
+} from './local-store.js';
+
+const localModuleEntries = new Map();
+let localStoreError = '';
+let localImportBusy = false;
+let localDialogActiveFinish = null;
+
+export function getLocalStoreError() {
+  return localStoreError;
+}
+
+export function getLocalModuleEntries() {
+  return Array.from(localModuleEntries.values());
+}
+
+function stripLocalWorksFromRuntime() {
+  const previous = (DB.operas || []).filter(work => work && work.local);
+  previous.forEach(work => {
+    (work.acts || []).forEach(act => {
+      if (!act || !act.file) return;
+      loadedActsCache.delete(act.file);
+      actLoadStates.delete(act.file);
+    });
+  });
+  DB.operas = (DB.operas || []).filter(work => !(work && work.local));
+}
+
+export async function loadLocalModules() {
+  stripLocalWorksFromRuntime();
+  localModuleEntries.clear();
+  localStoreError = '';
+  let records = [];
+  try {
+    records = await listLocalModuleRecords();
+  } catch (error) {
+    localStoreError = (error && error.message) || 'Не вдалося відкрити локальну бібліотеку.';
+    return;
+  }
+  records.forEach(record => {
+    const parsed = parseModuleMarkdown(record.source);
+    if (!parsed.ok || !parsed.module || !parsed.work) {
+      console.warn('Локальний модуль пропущено через помилки:', record.id, parsed.errors);
+      return;
+    }
+    localModuleEntries.set(record.id, { record, parsed: { ...parsed, module: parsed.module, work: parsed.work } });
+    if (!Array.isArray(DB.operas)) DB.operas = [];
+    DB.operas.push(parsed.work);
+    parsed.actsData.forEach(({ file, actData }) => {
+      loadedActsCache.set(file, actData);
+      actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
+    });
+  });
+}
+
+function formatLocalDate(value) {
+  const date = new Date(Number(value) || Date.now());
+  try {
+    return new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  } catch (error) {
+    return date.toLocaleDateString();
+  }
+}
+
+function localDialogRoot() {
+  return document.getElementById('local-dialog-root');
+}
+
+function closeLocalDialogWith(actionId) {
+  const finish = localDialogActiveFinish;
+  if (!finish) return;
+  localDialogActiveFinish = null;
+  finish(actionId);
+}
+
+function openLocalDialog({ title, subtitle = '', bodyHtml = '', actions = [], cancelId = 'cancel', checkbox = null }) {
+  return new Promise(resolve => {
+    const root = localDialogRoot();
+    if (!root) {
+      resolve({ actionId: cancelId, checked: false });
+      return;
+    }
+    if (localDialogActiveFinish) {
+      const previous = localDialogActiveFinish;
+      localDialogActiveFinish = null;
+      previous(cancelId);
+    }
+    const buttons = actions.map(action => {
+      const styles = action.variant === 'primary'
+        ? 'bg-accentSolid text-accentInk border-accent hover:opacity-90'
+        : action.variant === 'danger'
+          ? 'bg-[#B42318] text-white border-[#B42318] hover:opacity-90'
+          : 'bg-card text-ink border-borderline hover:bg-elevated';
+      return `<button type="button" data-local-dialog-action="${escapeHTML(action.id)}" class="min-h-[42px] px-4 rounded-xl border text-sm font-semibold transition ${styles}">${escapeHTML(action.label)}</button>`;
+    }).join('');
+    const checkboxHtml = checkbox ? `
+      <label class="flex items-start gap-2.5 mr-auto py-1.5 text-xs text-ink cursor-pointer max-w-md">
+        <input type="checkbox" data-local-dialog-checkbox class="mt-0.5 w-4 h-4 accent-[var(--color-accent)] shrink-0" ${checkbox.checked ? 'checked' : ''} />
+        <span class="leading-relaxed">${escapeHTML(checkbox.label)}</span>
+      </label>
+    ` : '';
+    root.innerHTML = `
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-[1px]" data-local-dialog-backdrop></div>
+      <div role="dialog" aria-modal="true" aria-labelledby="local-dialog-title" class="relative w-full max-w-2xl max-h-[88vh] flex flex-col bg-card border border-borderline rounded-2xl shadow-2xl overflow-hidden">
+        <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-borderline">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wide text-accent">Локальна бібліотека</div>
+            <h2 id="local-dialog-title" class="font-serif text-xl font-semibold text-ink mt-1">${escapeHTML(title)}</h2>
+            ${subtitle ? `<p class="text-xs text-muted mt-1">${escapeHTML(subtitle)}</p>` : ''}
+          </div>
+          <button type="button" data-local-dialog-action="${escapeHTML(cancelId)}" aria-label="Закрити" class="shrink-0 w-9 h-9 rounded-full bg-elevated text-muted hover:text-ink flex items-center justify-center text-lg">✕</button>
+        </div>
+        <div class="px-5 py-4 overflow-y-auto space-y-3 text-sm text-ink">${bodyHtml}</div>
+        <div class="px-5 py-4 border-t border-borderline bg-paper/60 flex flex-wrap items-center justify-end gap-2">${checkboxHtml}${buttons}</div>
+      </div>
+    `;
+    root.classList.remove('hidden');
+    const finish = actionId => {
+      const checkboxEl = root.querySelector('[data-local-dialog-checkbox]');
+      const checked = !!(checkboxEl && checkboxEl.checked);
+      document.removeEventListener('keydown', onKey);
+      root.classList.add('hidden');
+      root.innerHTML = '';
+      resolve({ actionId, checked });
+    };
+    const onKey = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLocalDialogWith(cancelId);
+      }
+    };
+    localDialogActiveFinish = finish;
+    document.addEventListener('keydown', onKey);
+    root.querySelectorAll('[data-local-dialog-action]').forEach(button => {
+      button.addEventListener('click', () => closeLocalDialogWith(button.dataset.localDialogAction));
+    });
+    root.querySelector('[data-local-dialog-backdrop]')?.addEventListener('click', () => closeLocalDialogWith(cancelId));
+    const focusTarget = root.querySelector('[data-local-dialog-action="' + cancelId + '"]')
+      || root.querySelector('[data-local-dialog-action]');
+    if (focusTarget) focusTarget.focus();
+  });
+}
+
+function showLocalDialog(options) {
+  return openLocalDialog(options).then(result => result.actionId);
+}
+
+function showLocalMessage(title, bodyHtml) {
+  return showLocalDialog({
+    title,
+    bodyHtml,
+    actions: [{ id: 'close', label: 'Закрити', variant: 'primary' }],
+    cancelId: 'close'
+  });
+}
+
+function showLocalConfirm({ title, bodyHtml, confirmLabel, cancelLabel, confirmVariant = 'primary' }) {
+  return openLocalDialog({
+    title,
+    bodyHtml,
+    actions: [
+      { id: 'cancel', label: cancelLabel || 'Скасувати', variant: 'secondary' },
+      { id: 'confirm', label: confirmLabel || 'Підтвердити', variant: confirmVariant }
+    ],
+    cancelId: 'cancel'
+  }).then(result => result.actionId === 'confirm');
+}
+
+function showLocalUpdateConfirm({ title, bodyHtml, confirmLabel, cancelLabel, checkboxLabel }) {
+  return openLocalDialog({
+    title,
+    bodyHtml,
+    checkbox: { label: checkboxLabel, checked: false },
+    actions: [
+      { id: 'cancel', label: cancelLabel || 'Залишити стару версію', variant: 'secondary' },
+      { id: 'confirm', label: confirmLabel || 'Замінити версію', variant: 'primary' }
+    ],
+    cancelId: 'cancel'
+  }).then(result => ({ confirmed: result.actionId === 'confirm', backup: result.checked }));
+}
+
+function downloadLocalModuleBackup(record, oldModule) {
+  const source = record && typeof record.source === 'string' ? record.source : '';
+  if (!source) return;
+  const originalName = String(record.fileName || `${record.id}.md`);
+  const baseName = originalName.replace(/\.md$/i, '');
+  const version = oldModule && oldModule.version ? `-v${oldModule.version}` : '';
+  const fileName = `${baseName}${version}-backup.md`;
+  try {
+    const blob = new Blob([source], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch (error) {
+    console.warn('Не вдалося підготувати резервну копію модуля:', error);
+  }
+}
+
+function renderListHtml(items) {
+  if (!items || !items.length) return '';
+  return `<ul class="space-y-1.5 list-disc pl-5">${items.map(item => `<li class="leading-relaxed">${escapeHTML(item)}</li>`).join('')}</ul>`;
+}
+
+function renderModuleWarnings(warnings) {
+  if (!warnings || !warnings.length) return '';
+  return `
+    <div class="rounded-xl border border-gold/35 bg-goldSoft/50 p-3.5 space-y-1.5">
+      <div class="text-xs font-bold uppercase text-gold">Попередження</div>
+      ${renderListHtml(warnings)}
+    </div>
+  `;
+}
+
+function renderDiffBody(diff, existingEntry, parsed, fileName) {
+  const oldTitle = (existingEntry && existingEntry.parsed && existingEntry.parsed.module && getModuleTitleFromParsed(existingEntry.parsed)) || existingEntry.record.id;
+  const newTitle = getModuleTitleFromParsed(parsed);
+  const versionLine = `${escapeHTML(oldTitle)} · версія ${diff.oldVersion} → ${diff.newVersion}`;
+  const filesLine = `Було: ${escapeHTML(existingEntry.record.fileName || existingEntry.record.id)}. Нове: ${escapeHTML(fileName || parsed.module.id)}.`;
+
+  const groupHtml = diff.groups.map(group => {
+    const shown = group.items.slice(0, 25);
+    const rest = group.total - shown.length;
+    return `
+      <section class="rounded-xl border border-borderline bg-paper/50 p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-sm font-semibold text-ink">${escapeHTML(group.title)}</h3>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-elevated border border-borderline text-muted font-semibold">${group.total}</span>
+        </div>
+        ${renderListHtml(shown)}
+        ${rest > 0 ? `<div class="text-xs text-muted">…і ще ${rest} ${rest === 1 ? 'зміна' : 'змін'} у цій категорії.</div>` : ''}
+      </section>
+    `;
+  }).join('');
+
+  return `
+    <div class="space-y-3">
+      <div class="rounded-xl bg-elevated/60 border border-borderline p-3.5">
+        <div class="text-sm font-semibold text-ink">${versionLine}</div>
+        <div class="text-xs text-muted mt-1">${filesLine}</div>
+      </div>
+      ${diff.versionWarning ? `<div class="rounded-xl border border-gold/35 bg-goldSoft/50 p-3.5 text-xs leading-relaxed text-ink">${escapeHTML(diff.versionWarning)}</div>` : ''}
+      ${renderModuleWarnings(parsed.warnings)}
+      ${diff.hasChanges
+        ? groupHtml
+        : '<div class="rounded-xl border border-borderline bg-paper/50 p-4 text-sm text-muted">Змін у змісті не знайдено: файл має той самий id і той самий текст модуля.</div>'}
+      <p class="text-xs text-muted leading-relaxed">Стара версія залишиться без змін, доки ви не натиснете «Замінити версію».</p>
+    </div>
+  `;
+}
+
+function getModuleTitleFromParsed(parsed) {
+  if (!parsed || !parsed.module) return '';
+  const meta = parsed.module.meta || {};
+  return meta.titleUk || meta.titleOriginal || parsed.module.id || '';
+}
+
+function moduleSummaryBody(parsed, fileName) {
+  const module = parsed.module;
+  const work = parsed.work;
+  const metaRows = [
+    ['Назва', getOperaTitle(work)],
+    ['Оригінал', work.titleOriginal || '—'],
+    ['Композитор', work.composer || '—'],
+    ...(work.translator ? [['Український переклад', work.translator]] : []),
+    ['Тип', module.kind === 'chamber' ? getChamberTypeLabel(work) : 'Опера'],
+    ['Версія', String(module.version)],
+    ['Файл', fileName || '—']
+  ];
+  return `
+    <div class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${metaRows.map(([label, value]) => `
+          <div class="rounded-xl border border-borderline bg-paper/50 px-3.5 py-2.5">
+            <div class="text-[10px] font-bold uppercase text-muted">${escapeHTML(label)}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5 break-words">${escapeHTML(value)}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${renderModuleWarnings(parsed.warnings)}
+      <p class="text-xs text-muted leading-relaxed">Модуль буде збережено лише в цьому браузері (IndexedDB). Він не додається до каталогу репозиторію.</p>
+    </div>
+  `;
+}
+
+async function importSingleLocalFile(file, expectedId = '') {
+  let source = '';
+  try {
+    source = await file.text();
+  } catch (error) {
+    await showLocalMessage('Не вдалося прочитати файл', `<p>Браузер не зміг прочитати <code>${escapeHTML(file.name)}</code>.</p>`);
+    return;
+  }
+  const parsed = parseModuleMarkdown(source);
+  if (!parsed.ok || !parsed.module || !parsed.work) {
+    await showLocalMessage('Не вдалося імпортувати модуль', `
+      <p class="text-sm text-ink">Файл <code>${escapeHTML(file.name || 'без назви')}</code> не відповідає специфікації:</p>
+      ${renderListHtml(parsed.errors.length ? parsed.errors : ['Невідома помилка розбору.'])}
+      <p class="text-xs text-muted leading-relaxed">Виправте ці місця у Markdown-файлі та спробуйте імпортувати знову. Поточні модули не змінено.</p>
+    `);
+    return;
+  }
+
+  if (expectedId && parsed.module.id !== expectedId) {
+    await showLocalMessage('Це інший модуль', `
+      <p>Ви обрали оновлення для модуля <code>${escapeHTML(expectedId)}</code>, але у файлі вказано <code>${escapeHTML(parsed.module.id)}</code>.</p>
+      <p class="text-xs text-muted">Щоб оновити модуль, виберіть файл із тим самим <code>id</code>. Щоб додати новий модуль, скористайтеся кнопкою «Імпортувати .md».</p>
+    `);
+    return;
+  }
+
+  const existingBuiltin = (DB.operas || []).find(work => work && work.id === parsed.module.id && !work.local);
+  if (existingBuiltin) {
+    await showLocalMessage('Ідентифікатор уже зайнятий', `
+      <p>Модуль із <code>id: ${escapeHTML(parsed.module.id)}</code> уже є серед вбудованих матеріалів читалки.</p>
+      <p class="text-xs text-muted">Змініть поле <code>id</code> у front matter на інше унікальне значення (наприклад, додайте суфікс <code>-local</code>) і спробуйте знову.</p>
+    `);
+    return;
+  }
+
+  const existingEntry = localModuleEntries.get(parsed.module.id);
+  try {
+    if (existingEntry) {
+      const oldParsed = existingEntry.parsed;
+      const oldModule = oldParsed && oldParsed.module ? oldParsed.module : null;
+      const diff = diffModules(oldModule, parsed.module);
+      const { confirmed, backup } = await showLocalUpdateConfirm({
+        title: 'Замінити стару версію модуля?',
+        bodyHtml: renderDiffBody(diff, existingEntry, parsed, file.name),
+        confirmLabel: 'Замінити версію',
+        cancelLabel: 'Залишити стару версію',
+        checkboxLabel: 'Зберегти копію попередньої версії (.md) у завантаженнях'
+      });
+      if (!confirmed) return;
+      if (backup) downloadLocalModuleBackup(existingEntry.record, oldModule);
+      const wasOpen = state.screen !== 'catalog' && state.returnToLocal
+        && (state.selectedOperaId === parsed.module.id || state.selectedChamberId === parsed.module.id);
+      const now = Date.now();
+      await putLocalModuleRecord({
+        ...existingEntry.record,
+        id: parsed.module.id,
+        fileName: file.name || existingEntry.record.fileName,
+        source,
+        updatedAt: now
+      });
+      await loadLocalModules();
+      showToast(`Модуль «${getModuleTitleFromParsed(parsed)}» оновлено.${backup ? ' Копію попередньої версії збережено.' : ''}`);
+      if (wasOpen) await openLocalModule(parsed.module.id);
+      else render();
+      return;
+    }
+
+    if (parsed.warnings.length) {
+      const confirmed = await showLocalConfirm({
+        title: 'Імпортувати модуль?',
+        bodyHtml: moduleSummaryBody(parsed, file.name),
+        confirmLabel: 'Імпортувати',
+        cancelLabel: 'Скасувати'
+      });
+      if (!confirmed) return;
+    }
+
+    const now = Date.now();
+    await putLocalModuleRecord({
+      id: parsed.module.id,
+      fileName: file.name || `${parsed.module.id}.md`,
+      source,
+      importedAt: now,
+      updatedAt: now
+    });
+    await loadLocalModules();
+    showToast(`Модуль «${getModuleTitleFromParsed(parsed)}» додано до локальної бібліотеки.`);
+    render();
+  } catch (error) {
+    await showLocalMessage('Помилка локального сховища', `<p>Не вдалося зберегти модуль: ${escapeHTML((error && error.message) || 'невідома помилка')}.</p>`);
+  }
+}
+
+export async function importLocalFiles(fileList, expectedId = '') {
+  const selectedFiles = Array.from(fileList || []).filter(Boolean);
+  const files = expectedId ? selectedFiles.slice(0, 1) : selectedFiles;
+  if (!files.length || localImportBusy) return;
+  localImportBusy = true;
+  try {
+    for (let i = 0; i < files.length; i += 1) {
+      await importSingleLocalFile(files[i], i === 0 ? expectedId : '');
+    }
+  } finally {
+    localImportBusy = false;
+  }
+}
+
+let localImportExpectedId = '';
+export function openLocalImportPicker(expectedId = '') {
+  localImportExpectedId = expectedId || '';
+  const input = document.getElementById('local-import-input');
+  if (!input) return;
+  input.value = '';
+  input.click();
+}
+
+function bindLocalImportInput() {
+  const input = document.getElementById('local-import-input');
+  if (!input || input.dataset.bound === '1') return;
+  input.dataset.bound = '1';
+  input.addEventListener('change', async () => {
+    const files = Array.from(input.files || []);
+    const expectedId = localImportExpectedId;
+    localImportExpectedId = '';
+    input.value = '';
+    await importLocalFiles(files, expectedId);
+  });
+}
+
+function localModuleEntryForDisplay(id) {
+  return localModuleEntries.get(id) || null;
+}
+
+function renderLocalModuleCard(entry, variant = 'desktop') {
+  const { record, parsed } = entry;
+  const work = parsed.work;
+  const module = parsed.module;
+  const isChamber = isChamberWork(work);
+  const sceneCount = isChamber
+    ? getChamberNumbers(work).length
+    : (work.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+  const unit = isChamber ? pluralUk(sceneCount, 'номер', 'номери', 'номерів') : pluralUk(sceneCount, 'сцена', 'сцени', 'сцен');
+  return `
+    <article class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(work.composer || '')}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(isChamber ? getChamberTypeLabel(work) : 'Опера')}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">v${escapeHTML(String(module.version))}</span>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</h3>
+          ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+        </div>
+      </div>
+      <div class="text-[11px] text-muted leading-relaxed space-y-0.5">
+        <div>${escapeHTML(getOperaLanguage(work))} · ${sceneCount} ${unit}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}${work.translator ? ` · перекл. ${escapeHTML(work.translator)}` : ''}</div>
+        <div class="break-all">${escapeHTML(record.fileName || module.id)} · оновлено ${escapeHTML(formatLocalDate(record.updatedAt))}</div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" data-local-open="${escapeHTML(work.id)}" class="min-h-[40px] px-4 rounded-xl bg-accentSolid text-accentInk text-xs font-semibold hover:opacity-90 transition">Відкрити</button>
+        <button type="button" data-local-update="${escapeHTML(work.id)}" class="min-h-[40px] px-3.5 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">Оновити з файлу</button>
+        <button type="button" data-local-delete="${escapeHTML(work.id)}" class="min-h-[40px] px-3.5 rounded-xl bg-card border border-borderline text-xs font-semibold text-muted hover:text-[#B42318] hover:border-[#B42318]/40 transition">Видалити</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderLocalCatalogContent(variant = 'desktop') {
+  const entries = getLocalModuleEntries()
+    .slice()
+    .sort((a, b) => getOperaTitle(a.parsed.work).localeCompare(getOperaTitle(b.parsed.work), 'uk'));
+  const q = state.searchQuery.trim();
+  const searchResults = collectSearchResults(q);
+  const searchBox = variant === 'desktop' ? renderDesktopSearchBox() : `
+    <div class="relative">
+      <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук у локальних модулях..."
+        class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
+      <button type="button" data-clear-search="mobile-search" aria-label="Очистити пошук" title="Очистити пошук"
+        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.searchQuery ? '' : 'hidden'}">✕</button>
+    </div>
+  `;
+  const searchHtml = `${searchBox}${q ? renderDesktopSearchResults(searchResults) : ''}`;
+  const errorHtml = localStoreError ? `
+    <div class="rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
+      <div class="font-semibold">Локальна бібліотека недоступна</div>
+      <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(localStoreError)}</p>
+    </div>
+  ` : '';
+  const empty = !entries.length ? `
+    <div class="bg-card border border-dashed border-borderline rounded-2xl p-8 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-xl font-bold flex items-center justify-center mx-auto">.md</div>
+      <div class="font-serif text-xl font-semibold text-ink">Тут з’являться ваші модулі</div>
+      <p class="text-sm text-muted max-w-xl mx-auto leading-relaxed">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
+      <button type="button" data-local-import class="min-h-[44px] px-4 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition">＋ Імпортувати .md</button>
+    </div>
+  ` : '';
+  const list = entries.length ? `
+    <div class="grid grid-cols-1 ${variant === 'desktop' ? 'md:grid-cols-2' : ''} gap-3">
+      ${entries.map(entry => renderLocalModuleCard(entry, variant)).join('')}
+    </div>
+  ` : '';
+  const intro = `
+    <div class="flex items-start justify-between gap-3 flex-wrap">
+      <div class="min-w-0">
+        <div class="text-[11px] font-bold uppercase text-accent">Локальна бібліотека</div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Мої модулі</h1>
+        <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed max-w-2xl">Це особиста полиця лише на цьому пристрої. Модулі тут не потрапляють до <code>data/catalog.json</code> і не комітяться в git. Повторний імпорт із тим самим <code>id</code> покаже зрозумілі відмінності й запитає, чи замінювати версію.</p>
+      </div>
+      <button type="button" data-local-import class="min-h-[42px] px-4 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition shrink-0">＋ Імпортувати .md</button>
+    </div>
+  `;
+  const note = `
+    <div class="rounded-2xl border border-borderline bg-elevated/45 p-4 text-xs text-muted leading-relaxed">
+      <strong class="text-ink">Як оновити модуль:</strong> натисніть «Оновити з файлу» біля потрібного модуля й виберіть новий <code>.md</code> із тим самим <code>id</code>. Читалка покаже, що саме змінилося, і замінить стару версію лише після вашого підтвердження.
+    </div>
+  `;
+  return { entries, errorHtml, empty, list, intro, note, searchHtml };
+}
+
+export function renderLocalCatalogScreen() {
+  const { errorHtml, empty, list, intro, note, searchHtml } = renderLocalCatalogContent('mobile');
+  return `<div class="min-h-screen">
+    ${renderMobileTopBar()}
+    <div class="p-4 space-y-4">
+      <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+      ${intro}
+      ${searchHtml}
+      ${errorHtml}
+      ${note}
+      ${empty}
+      ${list}
+    </div>
+  </div>`;
+}
+
+export function renderDesktopLocalCatalog() {
+  const { errorHtml, empty, list, intro, note, searchHtml } = renderLocalCatalogContent('desktop');
+  return `<div class="min-h-screen">
+    ${renderDesktopHeader()}
+    <main class="px-7 py-10 flex justify-center">
+      <div class="w-full max-w-[1080px] space-y-5">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
+          <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Особиста полиця</span>
+        </div>
+        ${intro}
+        <div class="max-w-2xl mx-auto w-full space-y-3">${searchHtml}</div>
+        ${errorHtml}
+        ${note}
+        ${empty}
+        ${list}
+      </div>
+    </main>
+  </div>`;
+}
+
+export function openLocalCatalog() {
+  stopPronunciation();
+  state.catalogSection = 'local';
+  state.screen = 'catalog';
+  state.searchQuery = '';
+  state.activeWordFlatIndex = null;
+  state.showHidden = false;
+  state.currentLoadedAct = null;
+  state.returnToArias = false;
+  state.returnToLocal = false;
+  persistUI();
+  render();
+}
+
+export async function openLocalModule(workId) {
+  const work = getWorkById(workId);
+  if (!work || !work.local) return;
+  if (isChamberWork(work)) await openChamberWork(work.id, { fromLocal: true });
+  else await openOpera(work.id, { fromLocal: true });
+}
+
+function bindLocalLibraryControls() {
+  bindLocalImportInput();
+  document.querySelectorAll('[data-open-local-catalog]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', () => openLocalCatalog());
+  });
+  document.querySelectorAll('[data-local-import]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', () => openLocalImportPicker());
+  });
+  document.querySelectorAll('[data-local-open]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', () => openLocalModule(btn.dataset.localOpen));
+  });
+  document.querySelectorAll('[data-local-update]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', () => openLocalImportPicker(btn.dataset.localUpdate));
+  });
+  document.querySelectorAll('[data-local-delete]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.localDelete;
+      const entry = localModuleEntryForDisplay(id);
+      if (!entry) return;
+      const title = getOperaTitle(entry.parsed.work);
+      const confirmed = await showLocalConfirm({
+        title: `Видалити «${title}»?`,
+        bodyHtml: `
+          <p>Модуль буде прибрано з локальної бібліотеки цього браузера. Ваш вихідний <code>.md</code>-файл на диску залишиться без змін.</p>
+          <p class="text-xs text-muted">Якщо модуль потрібен знову, його можна буде імпортувати повторно.</p>
+        `,
+        confirmLabel: 'Видалити',
+        cancelLabel: 'Скасувати',
+        confirmVariant: 'danger'
+      });
+      if (!confirmed) return;
+      try {
+        await deleteLocalModuleRecord(id);
+        await loadLocalModules();
+        if (state.selectedOperaId === id || state.selectedChamberId === id) {
+          state.currentLoadedAct = null;
+        }
+        showToast(`Модуль «${title}» видалено з локальної бібліотеки.`);
+        render();
+      } catch (error) {
+        await showLocalMessage('Не вдалося видалити модуль', `<p>${escapeHTML((error && error.message) || 'Невідома помилка локального сховища.')}</p>`);
+      }
+    });
+  });
+}
 
 // Кнопки «←» працюють так само, як жест назад: спершу — історія додатка.
 function backOr() {
@@ -388,7 +1018,7 @@ export function renderOperaPieceFilterSwitcher() {
     <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" aria-label="Фільтр музичних номерів">
       ${options.map(opt => `
         <button type="button" data-opera-piece-filter="${opt.id}" aria-pressed="${state.operaPieceFilter === opt.id}"
-          class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+          class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
             state.operaPieceFilter === opt.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
           }">${opt.label}</button>
       `).join('')}
@@ -1001,21 +1631,38 @@ export function getWorkById(workId) {
 }
 
 export function getOperas() {
-  return (DB.operas || []).filter(work => !isChamberWork(work));
+  return (DB.operas || []).filter(work => work && !work.local && !isChamberWork(work));
 }
 
 export function getChamberWorks() {
-  return (DB.operas || []).filter(isChamberWork);
+  return (DB.operas || []).filter(work => work && !work.local && isChamberWork(work));
+}
+
+export function getLocalWorks() {
+  return (DB.operas || []).filter(work => work && work.local);
+}
+
+export function getLocalOperas() {
+  return getLocalWorks().filter(work => !isChamberWork(work));
+}
+
+export function getLocalChamberWorks() {
+  return getLocalWorks().filter(isChamberWork);
 }
 
 export function getSelectedChamberWork() {
+  const selected = (DB.operas || []).find(work => work && work.id === state.selectedChamberId && isChamberWork(work)
+    && (state.returnToLocal || !work.local));
+  if (selected) return selected;
   const works = getChamberWorks();
-  return works.find(work => work.id === state.selectedChamberId) || works[0] || null;
+  return works[0] || null;
 }
 
 export function getSelectedOpera() {
   if (state.catalogSection === 'chamber') return getSelectedChamberWork();
-  return (DB.operas || []).find(work => work.id === state.selectedOperaId && !isChamberWork(work)) || getOperas()[0] || null;
+  const selected = (DB.operas || []).find(work => work && work.id === state.selectedOperaId && !isChamberWork(work)
+    && (state.returnToLocal || !work.local));
+  return selected || getOperas()[0] || null;
 }
 
 export function getActiveSceneId() {
@@ -1064,8 +1711,8 @@ export function getChamberSelectionIds(workId) {
   return new Set(chamberState.selections[workId] || []);
 }
 
-export function getChamberWorksWithSelections() {
-  return getChamberWorks()
+export function getChamberWorksWithSelections(workList = getChamberWorks()) {
+  return (workList || [])
     .map(work => ({ work, count: getChamberSelectionIds(work.id).size }))
     .filter(item => item.count > 0);
 }
@@ -1101,7 +1748,7 @@ export function getChamberDisplayNumbers(work) {
 export function pruneChamberState() {
   if (!catalogLoadedFromServer) return;
   const validByWork = new Map();
-  getChamberWorks().forEach(work => validByWork.set(work.id, new Set(getWorkSceneIds(work))));
+  (DB.operas || []).filter(work => work && isChamberWork(work)).forEach(work => validByWork.set(work.id, new Set(getWorkSceneIds(work))));
   let changed = false;
 
   for (const bucket of ['hidden', 'selections']) {
@@ -1292,7 +1939,12 @@ export function collectSearchResults(query) {
   const q = normalizeSearch(query);
   if (!q) return [];
   const results = [];
-  const searchWorks = state.catalogSection === 'chamber' ? getChamberWorks() : getOperas();
+  const localMode = state.catalogSection === 'local' || state.returnToLocal;
+  const searchWorks = state.catalogSection === 'local'
+    ? getLocalWorks()
+    : state.catalogSection === 'chamber'
+      ? (localMode ? getLocalChamberWorks() : getChamberWorks())
+      : (localMode ? getLocalOperas() : getOperas());
 
   for (const op of searchWorks) {
     const chamber = isChamberWork(op);
@@ -1395,6 +2047,7 @@ export async function openSearchResult(operaId, sceneId, lineId) {
   const work = getWorkById(operaId);
   if (!work) return;
   const chamber = isChamberWork(work);
+  const fromLocal = !!work.local;
   state.catalogSection = chamber ? 'chamber' : 'opera';
   if (chamber) {
     state.selectedChamberId = work.id;
@@ -1408,9 +2061,10 @@ export async function openSearchResult(operaId, sceneId, lineId) {
   }
   state.selectedRoleId = 'all';
   state.readMode = 'all';
+  state.returnToLocal = fromLocal;
   state.pendingHighlightLineId = lineId || null;
   state.screen = isDesktopViewport() ? 'scenes' : 'reader';
-  await openScene(operaId, sceneId);
+  await openScene(operaId, sceneId, { fromLocal });
 }
 
 /**
@@ -1722,9 +2376,9 @@ export async function playAria(aria, btn) {
 
 export function renderThemeSwitcher() {
   return `
-    <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group">
+    <div class="inline-flex items-center p-1 rounded-full bg-elevated border border-borderline" role="group">
       ${THEMES.map(t => `
-        <button type="button" data-set-theme="${t.id}" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+        <button type="button" data-set-theme="${t.id}" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
           state.theme === t.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
         }">${t.label}</button>
       `).join('')}
@@ -1755,10 +2409,10 @@ export function bindThemeButtons() {
 export function renderLabelModeSwitcher() {
   return `
     <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" title="Перемикає лише метадані: назви, ролі, номери. Текст лібрето не змінюється.">
-      <button type="button" data-set-label-mode="original" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="original" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'original' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Оригінал</button>
-      <button type="button" data-set-label-mode="uk" class="min-h-[34px] px-3 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="uk" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Переклад</button>
     </div>
@@ -1779,6 +2433,7 @@ export async function openOpera(operaId, options = {}) {
   state.screen = 'scenes';
   state.activeWordFlatIndex = null;
   state.returnToArias = false;
+  state.returnToLocal = !!(options && options.fromLocal);
   if (!currentSceneBelongs) {
     state.selectedSceneId = allScenes[0] ? allScenes[0].id : '';
   }
@@ -1812,6 +2467,8 @@ export function openChamberCatalog(options = {}) {
   state.activeWordFlatIndex = null;
   state.showHidden = false;
   state.currentLoadedAct = null;
+  state.returnToArias = false;
+  state.returnToLocal = false;
   persistUI();
   render();
 }
@@ -1825,6 +2482,7 @@ export function openOperaCatalog(options = {}) {
   state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
+  state.returnToLocal = false;
   persistUI();
   render();
 }
@@ -1931,6 +2589,7 @@ export async function openAriasCatalog() {
   state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
+  state.returnToLocal = false;
   persistUI();
 
   const needLoad = getOperas().some(opera => (opera.acts || []).some(act => !loadedActsCache.has(act.file)));
@@ -1967,6 +2626,8 @@ export async function openChamberWork(workId, options = {}) {
   state.selectedChamberId = work.id;
   state.screen = 'scenes';
   state.activeWordFlatIndex = null;
+  state.returnToArias = false;
+  state.returnToLocal = !!(options && options.fromLocal);
 
   const hidden = getChamberHiddenIds(work.id);
   const allScenes = getWorkSceneIds(work);
@@ -2009,6 +2670,9 @@ export async function openScene(operaId, sceneId, options = {}) {
   }
   state.activeWordFlatIndex = null;
   state.returnToArias = !!(options && options.fromArias);
+  if (options && Object.prototype.hasOwnProperty.call(options, 'fromLocal')) {
+    state.returnToLocal = !!options.fromLocal;
+  }
   expandedHiddenBlocks.clear();
 
   const opera = getSelectedOpera();
@@ -2025,6 +2689,7 @@ export async function openScene(operaId, sceneId, options = {}) {
     state.progress[sceneId] = 'in_progress';
     saveJSON(STORAGE_KEY, state.progress);
   }
+  recordRecent(work.id, sceneId);
   persistUI();
   render();
 }
@@ -2296,6 +2961,12 @@ export function render() {
   if (!validRoles.includes(state.selectedRoleId)) state.selectedRoleId = 'all';
 
   const chamber = state.catalogSection === 'chamber';
+  app.dataset.screen = state.screen;
+  if (state.screen === 'home') {
+    app.innerHTML = renderHome();
+    bindHomeEvents();
+    return;
+  }
   if (isDesktopViewport()) {
     app.innerHTML = renderDesktopWorkspace();
     bindDesktopEvents();
@@ -2304,7 +2975,11 @@ export function render() {
     if (state.screen === 'catalog') {
       app.innerHTML = chamber
         ? renderChamberCatalogScreen()
-        : state.catalogSection === 'arias' ? renderAriasCatalogScreen() : renderCatalogScreen();
+        : state.catalogSection === 'arias'
+          ? renderAriasCatalogScreen()
+          : state.catalogSection === 'local'
+            ? renderLocalCatalogScreen()
+            : renderCatalogScreen();
       bindCatalogEvents();
     } else if (state.screen === 'scenes') {
       app.innerHTML = chamber ? renderChamberScenesScreen() : renderScenesScreen();
@@ -2316,10 +2991,12 @@ export function render() {
   }
   restorePreservedScrolls(preservedScrolls);
   bindChamberControls();
+  bindLocalLibraryControls();
   bindThemeButtons();
   bindSettingsMenu();
   bindActLoadControls();
   bindSearchClearButtons();
+  bindHomeButton();
   applyPendingHighlight();
   applyPendingPieceScroll();
 }
@@ -2351,7 +3028,7 @@ export function renderChamberEntryButton(variant = 'header') {
   return `
     <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси та вокальні цикли"
       class="${base} transition whitespace-nowrap ${
-        active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+        active ? 'bg-accentSolid text-accentInk border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
       }">Камерний вокал</button>
   `;
 }
@@ -2364,14 +3041,51 @@ export function renderAriasEntryButton(variant = 'header') {
   return `
     <button type="button" data-open-arias-catalog aria-pressed="${active}" title="Арії з опер за фільтром «Тільки арії»"
       class="${base} transition whitespace-nowrap ${
-        active ? 'bg-accent text-white border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+        active ? 'bg-accentSolid text-accentInk border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
       }">Арії</button>
+  `;
+}
+
+export function renderLocalEntryButton(variant = 'header') {
+  const active = state.catalogSection === 'local' || (state.returnToLocal && state.screen !== 'catalog');
+  const base = variant === 'compact'
+    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
+  const count = localModuleEntries.size;
+  const label = count ? `Локальні (${count})` : 'Локальні';
+  return `
+    <button type="button" data-open-local-catalog aria-pressed="${active}" title="Особиста бібліотека .md-модулів на цьому пристрої"
+      class="${base} transition whitespace-nowrap ${
+        active ? 'bg-accentSolid text-accentInk border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+      }">${escapeHTML(label)}</button>
   `;
 }
 
 export function renderSectionNavButtons(variant = 'header') {
   const gap = variant === 'compact' ? 'gap-1' : 'gap-1.5';
-  return `<div class="flex flex-wrap items-center ${gap}">${renderChamberEntryButton(variant)}${renderAriasEntryButton(variant)}</div>`;
+  return `<div class="flex flex-wrap items-center ${gap}">${renderChamberEntryButton(variant)}${renderAriasEntryButton(variant)}${renderLocalEntryButton(variant)}</div>`;
+}
+
+export function renderHomeButton(variant = 'desktop') {
+  const compact = variant === 'compact';
+  return `
+    <button type="button" data-go-home aria-label="Головна" title="Головна" class="w-11 h-11 rounded-full shrink-0 bg-card border border-borderline text-ink hover:bg-elevated hover:border-accent/50 transition flex items-center justify-center">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>
+    </button>
+  `;
+}
+
+export function bindHomeButton() {
+  document.querySelectorAll('[data-go-home]').forEach(btn => {
+    if (btn.dataset.homeBound === '1') return;
+    btn.dataset.homeBound = '1';
+    btn.addEventListener('click', () => {
+      stopPronunciation();
+      openHome();
+      render();
+      window.scrollTo(0, 0);
+    });
+  });
 }
 
 export function renderSettingsMenu(variant = 'desktop') {
@@ -2564,17 +3278,18 @@ export function renderDesktopHeader() {
   return `
     <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <span class="w-10 h-10 rounded-xl bg-accent text-white font-serif font-bold text-lg flex items-center justify-center shadow-xs">L</span>
+        <span class="w-10 h-10 rounded-xl bg-accentSolid text-accentInk font-serif font-bold text-lg flex items-center justify-center shadow-xs">L</span>
         <div>
           <div class="flex items-center gap-2.5">
             <h1 class="text-lg font-bold tracking-tight text-ink">Libretto Studio</h1>
-            <span class="px-2.5 py-0.5 rounded-md bg-goldSoft border border-gold/25 text-gold text-xs font-semibold">Модульна база JSON</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-goldSoft border border-gold/25 text-gold text-xs font-semibold">Каталог і локальні модулі</span>
           </div>
-          <p class="text-xs text-muted">Каталог опер і не тільки :) </p>
+          <p class="text-xs text-muted">Каталог опер і не тільки :)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-3 flex-wrap justify-end">
+        ${renderHomeButton('desktop')}
         ${state.screen === 'catalog' ? renderSectionNavButtons() : ''}
         ${renderSettingsMenu('desktop')}
       </div>
@@ -2601,7 +3316,7 @@ export function renderDesktopSearchResults(searchResults) {
         <span class="text-[11px] text-muted">${searchResults.length}${searchResults.length === 60 ? '+' : ''}</span>
       </div>
       ${searchResults.length === 0 ? `
-        <div class="bg-card border border-borderline rounded-xl px-3 py-3 text-xs text-muted">Нічого не знайдено. Пошук охоплює каталог і вже завантажені дії.</div>
+        <div class="bg-card border border-borderline rounded-xl px-3 py-3 text-xs text-muted">Нічого не знайдено. Пошук охоплює поточний розділ і вже завантажені дії.</div>
       ` : searchResults.map((result, resultIdx) => `
         <button type="button" data-search-result="${resultIdx}" data-result-opera="${escapeHTML(result.operaId)}" data-result-scene="${escapeHTML(result.sceneId)}" data-result-line="${escapeHTML(result.lineId || '')}"
           class="search-snippet w-full text-left bg-card border border-borderline hover:border-accent/50 rounded-xl px-3 py-2.5 transition">
@@ -2762,7 +3477,7 @@ export function renderChamberNumberRow(work, scene, options = {}) {
         <div class="flex flex-col justify-center gap-1 pr-0.5">
           ${selectionMode ? `
             <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}" aria-label="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}"
-              class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accent text-white border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
+              class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accentSolid text-accentInk border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
           ` : (!selected ? `
             <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="false" title="Додати до «Окремих»" aria-label="Додати до «Окремих»"
               class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">＋</button>
@@ -2850,7 +3565,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       const roleBadges = lineRoles.map(rId => {
         const role = getRoleMeta(work, rId);
         const isRoleActive = effectiveRoleId === rId;
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isRoleActive ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
       }).join('');
 
       const cardClass = options.inPhrase
@@ -3000,7 +3715,7 @@ export function renderChamberReader(work, scene, variant = 'desktop') {
           <button type="button" data-chamber-nav="1" ${hasNext ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasNext ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">Наступний →</button>
           <span class="text-[11px] text-muted">${navIndex >= 0 ? `${navIndex + 1} з ${nav.length}` : ''}</span>
           <span class="flex-1"></span>
-          ${selectionMode ? `<button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ В окремих' : '＋ До окремих'}</button>` : ''}
+          ${selectionMode ? `<button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accentSolid text-accentInk border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ В окремих' : '＋ До окремих'}</button>` : ''}
         </div>
 
         <div class="pt-3 border-t border-borderline space-y-3">
@@ -3022,7 +3737,7 @@ export function renderChamberReader(work, scene, variant = 'desktop') {
               const isActive = effectiveRoleId === role.id;
               return `
                 <button type="button" data-select-role="${escapeHTML(role.id)}" title="${escapeHTML(getRoleVoice(role) || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                  isActive ? 'bg-accent text-white border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+                  isActive ? 'bg-accentSolid text-accentInk border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
                 }">${escapeHTML(getRoleName(role))}</button>
               `;
             }).join('')}
@@ -3047,9 +3762,11 @@ export function renderDesktopChamberStudio() {
     return `<div class="min-h-screen">${renderDesktopHeader()}<main class="p-10 text-center text-sm text-muted">Камерних творів ще немає.</main></div>`;
   }
   const scene = getSelectedScene();
+  const localMode = !!work.local;
   const q = state.searchQuery.trim();
   const searchResults = collectSearchResults(q);
-  const works = getFilteredChamberWorks();
+  const works = (localMode ? getLocalChamberWorks() : getChamberWorks())
+    .filter(item => state.chamberTypeFilter === 'all' || item.chamberType === state.chamberTypeFilter);
   const numbers = getChamberNumbers(work);
   const hidden = getChamberHiddenIds(work.id);
   const selection = getChamberSelectionIds(work.id);
@@ -3063,7 +3780,7 @@ export function renderDesktopChamberStudio() {
 
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Камерний вокал</button>
+        <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Локальна бібліотека' : '← Камерний вокал'}</button>
         ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
@@ -3076,9 +3793,9 @@ export function renderDesktopChamberStudio() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">Твори</div>
+          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'Локальні твори' : 'Твори'}</div>
           ${(() => {
-            const picked = getChamberWorksWithSelections();
+            const picked = getChamberWorksWithSelections(works);
             if (!picked.length) return '';
             return `
               <div class="mb-2 p-2 rounded-xl bg-accentSoft/40 border border-accent/15 space-y-1.5">
@@ -3102,7 +3819,10 @@ export function renderDesktopChamberStudio() {
               <button type="button" data-open-chamber-work="${escapeHTML(item.id)}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
                 isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
               }">
-                <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate">${escapeHTML(getOperaComposer(item))}</div>
+                <div class="flex items-center gap-2">
+                  <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate flex-1">${escapeHTML(getOperaComposer(item))}</div>
+                  ${item.local ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}
+                </div>
                 <div class="text-sm font-semibold text-ink mt-0.5 leading-snug">${escapeHTML(getOperaTitle(item))}</div>
                 <div class="text-[10px] text-muted mt-1">${escapeHTML(getChamberTypeLabel(item))} · ${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
               </button>
@@ -3188,11 +3908,13 @@ export function renderDesktopChamberStudio() {
 export function renderDesktopStudio() {
   const opera = getSelectedOpera();
   const scene = getSelectedScene();
-  const languages = ['Усі', ...Array.from(new Set(getOperas().map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
+  const localMode = !!(opera && opera.local);
+  const catalogOperas = localMode ? getLocalOperas() : getOperas();
+  const languages = ['Усі', ...Array.from(new Set(catalogOperas.map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
   if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
   const q = state.searchQuery.trim();
   const searchResults = collectSearchResults(q);
-  const filteredOperas = getOperas().filter(op => {
+  const filteredOperas = catalogOperas.filter(op => {
     const matchesLang = state.languageFilter === 'Усі' || pickLabel(op, 'language', 'languageOriginal') === state.languageFilter;
     return matchesLang;
   });
@@ -3211,7 +3933,7 @@ export function renderDesktopStudio() {
 
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">← Каталог опер</button>
+        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Локальна бібліотека' : '← Каталог опер'}</button>
         ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
@@ -3227,7 +3949,7 @@ export function renderDesktopStudio() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">Опери</div>
+          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'Локальні опери' : 'Опери'}</div>
           ${filteredOperas.map(op => {
             const isActive = op.id === opera.id;
             const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
@@ -3235,7 +3957,10 @@ export function renderDesktopStudio() {
               <button type="button" data-open-opera="${op.id}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
                 isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
               }">
-                <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate">${escapeHTML(getOperaComposer(op))}</div>
+                <div class="flex items-center gap-2">
+                  <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate flex-1">${escapeHTML(getOperaComposer(op))}</div>
+                  ${op.local ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}
+                </div>
                 <div class="text-sm font-semibold ${isActive ? 'text-ink' : 'text-ink/85'} mt-0.5 leading-snug">${escapeHTML(getOperaTitle(op))}</div>
                 <div class="text-[10px] text-muted mt-1">${escapeHTML(getOperaLanguage(op))} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
               </button>
@@ -3347,7 +4072,7 @@ export function renderDesktopStudio() {
                   const isActive = effectiveRoleId === role.id;
                   return `
                     <button type="button" data-select-role="${role.id}" title="${escapeHTML(getRoleVoice(role) || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                      isActive ? 'bg-accent text-white border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+                      isActive ? 'bg-accentSolid text-accentInk border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
                     }">${escapeHTML(getRoleName(role))}</button>
                   `;
                 }).join('')}
@@ -3413,7 +4138,7 @@ export function renderDesktopStudio() {
                               const isRoleActive = effectiveRoleId === rId;
                               return `
                                 <span title="${escapeHTML(getRoleVoice(role) || '')}" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${
-                                  isRoleActive ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'
+                                  isRoleActive ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'
                                 }">${escapeHTML(getRoleName(role))}</span>
                               `;
                             }).join(' ')}
@@ -3497,6 +4222,7 @@ export function renderDesktopWorkspace() {
   if (state.screen === 'catalog') {
     if (state.catalogSection === 'chamber') return renderDesktopChamberCatalog();
     if (state.catalogSection === 'arias') return renderDesktopAriasCatalog();
+    if (state.catalogSection === 'local') return renderDesktopLocalCatalog();
     return renderDesktopCatalog();
   }
   return state.catalogSection === 'chamber' ? renderDesktopChamberStudio() : renderDesktopStudio();
@@ -3926,12 +4652,13 @@ export function renderMobileTopBar() {
     <div class="bg-paper border-b border-borderline px-4 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-9 h-9 rounded-xl bg-accent text-white font-serif font-bold flex items-center justify-center shrink-0">L</span>
+          <span class="w-9 h-9 rounded-xl bg-accentSolid text-accentInk font-serif font-bold flex items-center justify-center shrink-0">L</span>
           <div class="min-w-0">
             <div class="text-base font-bold leading-tight">Libretto Studio</div>
             <div class="text-[11px] text-muted truncate">Інтерактивний підстрочник</div>
           </div>
         </div>
+        ${renderHomeButton('mobile')}
         ${renderSettingsMenu('mobile')}
       </div>
       ${state.screen === 'catalog' ? `<div class="flex items-center gap-1.5 flex-wrap">${renderSectionNavButtons('compact')}</div>` : ''}
@@ -4242,7 +4969,7 @@ export function renderChamberScenesScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
-      <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Камерний вокал</button>
+      <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Локальна бібліотека' : '← Камерний вокал'}</button>
       ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
@@ -4329,7 +5056,7 @@ export function renderScenesScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
-      <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог</button>
+      <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Локальна бібліотека' : '← Каталог'}</button>
       ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>
@@ -4497,7 +5224,7 @@ export function renderReaderScreen() {
             const isActive = effectiveRoleId === role.id;
             return `
               <button type="button" data-select-role="${role.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
-                isActive ? 'bg-accent text-white border-accent' : 'bg-card text-ink border-borderline'
+                isActive ? 'bg-accentSolid text-accentInk border-accent' : 'bg-card text-ink border-borderline'
               }">${escapeHTML(getRoleName(role))}</button>
             `;
           }).join('')}
@@ -4539,7 +5266,7 @@ export function renderReaderScreen() {
                       ${showMeta ? `
                         ${lineRoles.map(rId => {
                           const role = getRoleMeta(opera, rId);
-                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accent text-white' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
                         }).join('')}
                         ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
                       ` : ''}
@@ -4619,8 +5346,9 @@ export function bindReaderEvents() {
     state.pieceView = null;
     state.pendingPieceScroll = null;
     state.restoreScenesScrollY = true;
-    if (state.catalogSection === 'chamber') await openChamberWork(state.selectedChamberId);
-    else await openOpera(state.selectedOperaId);
+    const fromLocal = state.returnToLocal;
+    if (state.catalogSection === 'chamber') await openChamberWork(state.selectedChamberId, { fromLocal });
+    else await openOpera(state.selectedOperaId, { fromLocal });
   });
   document.getElementById('mobile-clear-piece-view')?.addEventListener('click', () => {
     state.pieceView = null;

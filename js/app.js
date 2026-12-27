@@ -38,6 +38,8 @@ function scrollToTop() {
 }
 
 async function handleBack() {
+  if (state.screen === 'home') return false; // головна — корінь застосунку
+
   if (state.activeWordFlatIndex !== null) {
     M.clearSelectedWordOptimized({ record: 'none' });
     return true;
@@ -59,25 +61,38 @@ async function handleBack() {
   }
 
   const chamber = state.catalogSection === 'chamber';
+  const localBack = state.returnToLocal;
   const activeScene = chamber ? state.selectedChamberSceneId : state.selectedSceneId;
   const desktop = M.isDesktopViewport();
 
   if (state.screen !== 'catalog' && activeScene && (desktop || state.screen === 'reader')) {
     if (desktop) {
       // На desktop сцени завжди видно в сайдбарі — одразу до каталогу.
-      if (chamber) M.openChamberCatalog();
+      if (localBack) M.openLocalCatalog();
+      else if (chamber) M.openChamberCatalog();
       else M.openOperaCatalog();
     } else if (chamber) {
-      await M.openChamberWork(state.selectedChamberId);
+      await M.openChamberWork(state.selectedChamberId, { fromLocal: localBack });
     } else {
-      await M.openOpera(state.selectedOperaId);
+      await M.openOpera(state.selectedOperaId, { fromLocal: localBack });
     }
     return true;
   }
 
   if (state.screen === 'scenes') {
-    if (chamber) M.openChamberCatalog();
+    if (localBack) M.openLocalCatalog();
+    else if (chamber) M.openChamberCatalog();
     else M.openOperaCatalog();
+    return true;
+  }
+
+  if (state.catalogSection === 'local') {
+    M.openOperaCatalog();
+    return true;
+  }
+
+  if (localBack) {
+    M.openLocalCatalog();
     return true;
   }
 
@@ -86,7 +101,11 @@ async function handleBack() {
     return true;
   }
 
-  return false; // каталог опер — далі вихід із додатка
+  // Корінь каталогу опер — далі лише головна сторінка.
+  M.openHome();
+  M.render();
+  window.scrollTo(0, 0);
+  return true;
 }
 
 initNavHistory(handleBack);
@@ -97,10 +116,32 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('DOMContentLoaded', async () => {
   await M.loadCatalog();
+  await M.loadLocalModules();
   M.loadAudioManifest();
   M.pruneChamberState();
 
-  if (state.catalogSection === 'chamber' && M.getChamberWorks().length === 0) {
+  if (state.returnToLocal) {
+    const selectedWork = state.catalogSection === 'chamber'
+      ? M.getWorkById(state.selectedChamberId)
+      : M.getWorkById(state.selectedOperaId);
+    if (!selectedWork || !selectedWork.local) state.returnToLocal = false;
+  }
+
+  // Хто залишив застосунок на каталозі опер, потрапляє на головну; читача повертаємо туди, де він зупинився.
+  if (state.screen === 'home' || (state.screen === 'catalog' && state.catalogSection === 'opera')) {
+    state.screen = 'home';
+    M.render();
+    return;
+  }
+
+  if (state.catalogSection === 'local') {
+    state.screen = 'catalog';
+    state.searchQuery = '';
+    M.render();
+    return;
+  }
+
+  if (state.catalogSection === 'chamber' && M.getChamberWorks().length === 0 && !state.returnToLocal) {
     state.catalogSection = 'opera';
     state.screen = 'catalog';
   }

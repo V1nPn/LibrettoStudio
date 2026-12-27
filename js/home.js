@@ -1,0 +1,341 @@
+import { state, loadJSON, saveJSON, persistUI } from './state.js';
+import { THEMES } from './config.js';
+import {
+  escapeHTML, getWorkById, getOperas, getChamberWorks, isChamberWork, getLocalModuleEntries,
+  getOperaTitle, getOperaSubtitle, getOperaComposer, getActTitle, getSceneNumber, getSceneTitleDisplay,
+  getRoleMeta, getRoleName, pluralUk, openOpera, openOperaCatalog, openAriasCatalog, openChamberCatalog,
+  openLocalCatalog, openScene, isDesktopViewport, renderThemeSwitcher, renderLabelModeSwitcher,
+  bindThemeButtons, beginThemeTransition, applyTheme, syncThemeButtons
+} from './main.js';
+
+/**
+ * Стартова сторінка: точка входу в застосунок.
+ * Тут тільки навігація та «де я зупинився»; текст лібрето не чіпається.
+ */
+const RECENT_KEY = 'libretto_studio_recent_v1';
+const RECENT_LIMIT = 8;
+let settingsOpen = false;
+
+const ICONS = {
+  curtain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M5 4c1 7 0 12-1 16M19 4c-1 7 0 12 1 16M9 4c1 6 1 10 0 14M15 4c-1 6-1 10 0 14"/></svg>',
+  note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  house: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>'
+};
+
+export function getRecent() {
+  const list = loadJSON(RECENT_KEY, []);
+  return Array.isArray(list) ? list.filter(e => e && e.workId && e.sceneId) : [];
+}
+
+/** Викликається після успішного відкриття сцени (opera або chamber). */
+export function recordRecent(workId, sceneId) {
+  if (!workId || !sceneId) return;
+  const rest = getRecent().filter(e => !(e.workId === workId && e.sceneId === sceneId));
+  const entry = { workId, sceneId, at: Date.now() };
+  const roleId = state.selectedRoleId;
+  if (roleId && roleId !== 'all') entry.roleId = roleId;
+  saveJSON(RECENT_KEY, [entry, ...rest].slice(0, RECENT_LIMIT));
+}
+
+function findScene(work, sceneId) {
+  for (const act of (work && work.acts) || []) {
+    const scene = (act.scenes || []).find(s => s && s.id === sceneId);
+    if (scene) return { act, scene };
+  }
+  return { act: null, scene: null };
+}
+
+function sceneLabel(work, sceneId) {
+  const { act, scene } = findScene(work, sceneId);
+  if (!scene) return '';
+  const number = getSceneNumber(scene);
+  const title = getSceneTitleDisplay(scene);
+  const place = [number, title].filter(Boolean).join('. ');
+  const actTitle = act ? getActTitle(act) : '';
+  return isChamberWork(work) ? place : [actTitle, place].filter(Boolean).join(' · ');
+}
+
+function roleLabel(work, roleId) {
+  if (!roleId || roleId === 'all') return 'Усі партії';
+  const role = getRoleMeta(work, roleId);
+  return role ? getRoleName(role) : 'Усі партії';
+}
+
+function formatRecentTime(value) {
+  const date = new Date(Number(value) || 0);
+  if (Number.isNaN(date.getTime())) return '';
+  let day = '';
+  try {
+    day = new Intl.RelativeTimeFormat('uk', { numeric: 'auto' }).format(
+      Math.round((date.setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000), 'day'
+    );
+  } catch (error) {
+    day = '';
+  }
+  const time = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' }).format(date);
+  return day ? `${day}, ${time}` : time;
+}
+
+/** Що саме продовжити: остання сцена, а якщо її немає — збережена позиція. */
+export function continueTarget() {
+  const last = getRecent()[0];
+  if (last && getWorkById(last.workId)) return last;
+  const chamber = state.catalogSection === 'chamber';
+  const workId = chamber ? state.selectedChamberId : state.selectedOperaId;
+  const sceneId = chamber ? state.selectedChamberSceneId : state.selectedSceneId;
+  const work = workId ? getWorkById(workId) : null;
+  if (work && sceneId && findScene(work, sceneId).scene) {
+    return { workId, sceneId, at: 0, roleId: state.selectedRoleId, saved: true };
+  }
+  return null;
+}
+
+export function openHome() {
+  state.screen = 'home';
+  state.searchQuery = '';
+  state.activeWordFlatIndex = null;
+  persistUI();
+}
+
+async function openEntry(entry) {
+  const work = getWorkById(entry.workId);
+  if (!work) return;
+  if (entry.roleId && getRoleMeta(work, entry.roleId)) state.selectedRoleId = entry.roleId;
+  state.returnToLocal = !!work.local;
+  state.screen = isDesktopViewport() ? 'scenes' : 'reader';
+  await openScene(entry.workId, entry.sceneId, { fromLocal: !!work.local });
+}
+
+function renderStage(target) {
+  const empty = `
+    <button type="button" class="home-stage" data-home-open="catalog">
+      <span class="home-stage-label">Почати</span>
+      <span class="home-stage-title">З чого почнемо?</span>
+      <span class="home-stage-text">Оберіть оперу або вокальний цикл — текст, переклад і IPA будуть під рукою.</span>
+      <span class="home-cta">Відкрити каталог ${ICONS.arrow}</span>
+    </button>
+  `;
+  if (!target) return empty;
+  const work = getWorkById(target.workId);
+  if (!work) return empty;
+  return `
+    <button type="button" class="home-stage" data-home-continue>
+      <span class="home-stage-label">${target.saved ? 'Ви зупинилися тут' : 'Продовжити читання'}</span>
+      <span class="home-stage-title">${escapeHTML(getOperaTitle(work))}</span>
+      ${getOperaSubtitle(work) ? `<span class="home-stage-sub">${escapeHTML(getOperaSubtitle(work))} · ${escapeHTML(getOperaComposer(work))}</span>` : `<span class="home-stage-sub">${escapeHTML(getOperaComposer(work))}</span>`}
+      <span class="home-stage-line">${escapeHTML(sceneLabel(work, target.sceneId))}</span>
+      <span class="home-stage-row">
+        <span class="home-chip">${escapeHTML(roleLabel(work, target.roleId))}</span>
+        <span class="home-cta">Читати ${ICONS.arrow}</span>
+      </span>
+    </button>
+  `;
+}
+
+function renderRecent() {
+  const rows = getRecent().map((entry, idx) => {
+    const work = getWorkById(entry.workId);
+    if (!work) return '';
+    return `
+      <button type="button" class="home-recent-row" data-home-recent="${idx}">
+        <span class="home-recent-time">${escapeHTML(formatRecentTime(entry.at).replace(', ', '\n'))}</span>
+        <span class="home-recent-body">
+          <span class="home-row-title">${escapeHTML(getOperaTitle(work))}</span>
+          <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
+          ${entry.roleId && entry.roleId !== 'all' ? `<span class="home-recent-role">${escapeHTML(roleLabel(work, entry.roleId))}</span>` : ''}
+        </span>
+      </button>
+    `;
+  }).join('');
+  return `
+    <section class="home-recent" aria-labelledby="home-recent-title">
+      <h2 id="home-recent-title" class="home-h2">Останні</h2>
+      ${rows ? rows : '<p class="home-empty">Тут з’являться сцени, які ви читали.</p>'}
+    </section>
+  `;
+}
+
+const HOME_OPERA_LIMIT = 5;
+
+function renderOperasWindow() {
+  const operas = getOperas();
+  const shown = operas.slice(0, HOME_OPERA_LIMIT);
+  const rest = operas.length - shown.length;
+  return `
+    <section class="home-card home-win-home-operas" aria-labelledby="home-operas-title">
+      <header class="home-sec-head">
+        <h2 id="home-operas-title" class="home-h2">Опери</h2>
+        <button type="button" class="home-link" data-home-open="operas">Каталог ${ICONS.arrow}</button>
+      </header>
+      <div class="home-opera-list">
+        ${shown.length ? shown.map(op => {
+          const scenes = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+          return `
+            <button type="button" class="home-opera-row" data-home-opera="${escapeHTML(op.id)}">
+              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}</span>
+              <span class="home-opera-meta">${escapeHTML(getOperaComposer(op))} · ${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${scenes} ${pluralUk(scenes, 'сцена', 'сцени', 'сцен')}</span>
+            </button>
+          `;
+        }).join('') : '<p class="home-empty">Каталог опер порожній.</p>'}
+        ${rest > 0 ? `<button type="button" class="home-opera-more" data-home-open="operas">Ще ${rest} ${pluralUk(rest, 'опера', 'опери', 'опер')} у каталозі</button>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+function renderTiles() {
+  const chamber = getChamberWorks().length;
+  const local = getLocalModuleEntries().length;
+  return `
+    <div class="home-tiles">
+      <button type="button" class="home-tile" data-home-open="arias">
+        <span class="home-tile-icon">${ICONS.note}</span>
+        <span class="home-tile-label">Арії</span>
+        <span class="home-tile-meta">Усі арії, з пошуком</span>
+      </button>
+      <button type="button" class="home-tile" data-home-open="chamber">
+        <span class="home-tile-icon">${ICONS.mic}</span>
+        <span class="home-tile-label">Камерний вокал</span>
+        <span class="home-tile-meta">${chamber} ${pluralUk(chamber, 'твір', 'твори', 'творів')}</span>
+      </button>
+      <button type="button" class="home-tile home-tile-wide" data-home-open="local">
+        <span class="home-tile-icon">${ICONS.file}</span>
+        <span class="home-tile-label">Мої модулі</span>
+        <span class="home-tile-meta">${local ? `${local} ${pluralUk(local, 'модуль', 'модулі', 'модулів')} на цьому пристрої` : 'Імпортувати .md'}</span>
+      </button>
+    </div>
+  `;
+}
+
+function renderSettingsPanel() {
+  return `
+    <section class="home-card home-settings ${settingsOpen ? '' : 'hidden'}" data-home-settings aria-labelledby="home-settings-title">
+      <header class="home-sec-head">
+        <h2 id="home-settings-title" class="home-h2">Налаштування</h2>
+        <button type="button" class="home-icon-btn" data-home-settings-close aria-label="Закрити налаштування">${ICONS.close}</button>
+      </header>
+      <div class="home-settings-body">
+        <div>
+          <div class="home-field-label">Тема</div>
+          ${renderThemeSwitcher()}
+        </div>
+        <div>
+          <div class="home-field-label">Підписи</div>
+          ${renderLabelModeSwitcher()}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderTopBar() {
+  const isDark = state.theme === 'dark';
+  const themeLabel = isDark ? 'Світла' : 'Темна';
+  return `
+    <header class="home-bar">
+      <h1 class="home-wordmark">${ICONS.curtain}<span>Libretto <em>Studio</em></span></h1>
+      <div class="home-bar-actions">
+        <button type="button" class="home-icon-btn" data-home-theme aria-label="Перемкнути на тему «${themeLabel}»" title="Тема: ${themeLabel}">
+          ${isDark ? ICONS.sun : ICONS.moon}
+        </button>
+        <button type="button" class="home-icon-btn ${settingsOpen ? 'is-active' : ''}" data-home-settings-toggle aria-expanded="${settingsOpen}" aria-label="Налаштування" title="Налаштування">${ICONS.gear}</button>
+      </div>
+    </header>
+  `;
+}
+
+export function renderHome() {
+  const desktop = isDesktopViewport();
+  return `
+    <div class="home">
+      ${renderTopBar()}
+      ${renderSettingsPanel()}
+      <div class="home-grid ${desktop ? 'home-grid-desktop' : ''}">
+        <div class="home-col">
+          ${renderStage(continueTarget())}
+          ${renderRecent()}
+        </div>
+        <div class="home-col">
+          ${renderOperasWindow()}
+          ${renderTiles()}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function bindHomeEvents() {
+  document.querySelectorAll('[data-home-settings-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      settingsOpen = !settingsOpen;
+      renderHomeOnly();
+      const next = document.querySelector('[data-home-settings-toggle]');
+      if (next) next.focus({ preventScroll: true });
+      if (settingsOpen) document.querySelector('[data-home-settings]')?.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  document.querySelectorAll('[data-home-settings-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      settingsOpen = false;
+      renderHomeOnly();
+      document.querySelector('[data-home-settings-toggle]')?.focus({ preventScroll: true });
+    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsOpen && document.querySelector('[data-home-settings]')) {
+      settingsOpen = false;
+      renderHomeOnly();
+      document.querySelector('[data-home-settings-toggle]')?.focus({ preventScroll: true });
+    }
+  });
+  });
+  document.querySelectorAll('[data-home-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = THEMES.find(t => t.id !== state.theme) || THEMES[0];
+      state.theme = next.id;
+      beginThemeTransition();
+      applyTheme(state.theme);
+      persistUI();
+      syncThemeButtons();
+      renderHomeOnly();
+    });
+  });
+  document.querySelectorAll('[data-home-continue]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = continueTarget();
+      if (target) openEntry(target);
+    });
+  });
+  document.querySelectorAll('[data-home-recent]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = getRecent()[Number(btn.dataset.homeRecent)];
+      if (entry) openEntry(entry);
+    });
+  });
+  document.querySelectorAll('[data-home-opera]').forEach(btn => {
+    btn.addEventListener('click', () => openOpera(btn.dataset.homeOpera));
+  });
+  document.querySelectorAll('[data-home-open]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.homeOpen;
+      if (target === 'operas' || target === 'catalog') openOperaCatalog();
+      else if (target === 'arias') openAriasCatalog();
+      else if (target === 'chamber') openChamberCatalog();
+      else if (target === 'local') openLocalCatalog();
+    });
+  });
+  bindThemeButtons();
+}
+
+function renderHomeOnly() {
+  const app = document.getElementById('app');
+  if (!app) return;
+  app.innerHTML = renderHome();
+  bindHomeEvents();
+}
