@@ -366,7 +366,7 @@
       color: var(--text-ink);
     }
     .reader-mode-bar {
-      position: sticky; top: 0; z-index: 40; display: flex; justify-content: flex-end;
+      position: sticky; top: 0; z-index: 40; display: flex; justify-content: flex-start;
       margin: -12px -16px 8px; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 8px;
       background: linear-gradient(180deg, var(--bg-paper) 70%, transparent);
     }
@@ -393,7 +393,8 @@
     .word-chip-static:active { transform: none; }
     .reader-mode-hint { margin: 10px 4px 0; text-align: center; font-size: 11px; color: var(--text-muted); }
     .reader-fab {
-      position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 35;
+      position: fixed; left: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); z-index: 45;
+      touch-action: none; user-select: none; -webkit-user-select: none;
       display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 50%;
       color: var(--accent-ink); background: var(--accent-solid); border: 0; cursor: pointer;
       box-shadow: var(--shadow-float);
@@ -403,6 +404,9 @@
     .reader-fab svg { width: 24px; height: 24px; }
     .reader-fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
     .reader-fab:active { transform: scale(0.94); }
+    .reader-fab.is-dragging { transition: none; transform: scale(1.06); cursor: grabbing; }
+    /* Коли кружечок у верхньому лівому куті, перший рядок липкої панелі зсувається праворуч. */
+    #app:has(.reader-fab.is-visible) .reader-sticky-row { padding-left: 60px; }
     .reader-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .reader-fab { transition: none; } }
 

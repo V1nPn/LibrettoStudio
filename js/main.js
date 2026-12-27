@@ -5307,7 +5307,7 @@ export function renderReaderScreen() {
     const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
     return `<div class="reader-mode" data-reader-mode>
       <div class="reader-mode-bar">
-        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання">Звичайний вигляд <span aria-hidden="true">→</span></button>
+        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
       </div>
       <main class="reader-mode-content">
         <header class="reader-mode-head">
@@ -5327,7 +5327,7 @@ export function renderReaderScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
           <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
           ${renderSectionNavButtons('compact')}
         </div>
@@ -5392,6 +5392,74 @@ function syncReaderFab() {
   fab.classList.toggle('is-visible', (window.scrollY || 0) > 160);
 }
 
+const FAB_POS_KEY = 'libretto_reader_fab_position_v1';
+
+function clampFabPos(left, top, size) {
+  const maxLeft = Math.max(8, window.innerWidth - size - 8);
+  const maxTop = Math.max(8, window.innerHeight - size - 8);
+  return { left: Math.min(Math.max(8, left), maxLeft), top: Math.min(Math.max(8, top), maxTop) };
+}
+
+function applyReaderFabPosition(fab) {
+  let pos = null;
+  try { pos = JSON.parse(localStorage.getItem(FAB_POS_KEY) || 'null'); } catch (e) { pos = null; }
+  if (!pos || typeof pos.left !== 'number' || typeof pos.top !== 'number') return;
+  const size = fab.offsetWidth || 52;
+  const clamped = clampFabPos(pos.left, pos.top, size);
+  fab.style.left = `${clamped.left}px`;
+  fab.style.top = `${clamped.top}px`;
+}
+
+function bindReaderFabDrag() {
+  const fab = document.querySelector('.reader-fab');
+  if (!fab) return;
+  applyReaderFabPosition(fab);
+  let pointerId = null;
+  let startX = 0, startY = 0, originLeft = 0, originTop = 0, moved = false;
+  const size = () => fab.offsetWidth || 52;
+
+  fab.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    pointerId = e.pointerId;
+    const rect = fab.getBoundingClientRect();
+    startX = e.clientX;
+    startY = e.clientY;
+    originLeft = rect.left;
+    originTop = rect.top;
+    moved = false;
+    fab.classList.add('is-dragging');
+    try { fab.setPointerCapture(pointerId); } catch (err) {}
+  });
+
+  fab.addEventListener('pointermove', (e) => {
+    if (pointerId === null || e.pointerId !== pointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true;
+    const pos = clampFabPos(originLeft + dx, originTop + dy, size());
+    fab.style.left = `${pos.left}px`;
+    fab.style.top = `${pos.top}px`;
+  });
+
+  const finish = (e) => {
+    if (pointerId === null || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+    try { fab.releasePointerCapture(pointerId); } catch (err) {}
+    pointerId = null;
+    fab.classList.remove('is-dragging');
+    if (moved) {
+      fab.dataset.justDragged = '1';
+      const rect = fab.getBoundingClientRect();
+      const pos = clampFabPos(rect.left, rect.top, size());
+      fab.style.left = `${pos.left}px`;
+      fab.style.top = `${pos.top}px`;
+      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
+    }
+  };
+  fab.addEventListener('pointerup', finish);
+  fab.addEventListener('pointercancel', finish);
+}
+
 export function exitReaderMode() {
   state.readerMode = false;
   state.activeWordFlatIndex = null;
@@ -5402,6 +5470,10 @@ export function exitReaderMode() {
 export function bindReaderEvents() {
   document.querySelectorAll('[data-toggle-reader-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.justDragged === '1') {
+        btn.dataset.justDragged = '0';
+        return;
+      }
       state.readerMode = true;
       state.activeWordFlatIndex = null;
       syncReaderViewport();
@@ -5417,6 +5489,7 @@ export function bindReaderEvents() {
     window.addEventListener('scroll', syncReaderFab, { passive: true });
   }
   syncReaderFab();
+  bindReaderFabDrag();
   const readerRoot = document.querySelector('.reader-mode');
   if (readerRoot) {
     let startX = 0, startY = 0, tracking = false;

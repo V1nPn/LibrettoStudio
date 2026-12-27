@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v23';
+const CACHE = 'libretto-studio-v25';
 const CORE = [
   './',
   './index.html',
@@ -17,7 +17,9 @@ const CORE = [
   './js/home.js'
 ];
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' — обхід HTTP-кешу браузера, інакше нова версія може закешувати старі файли.
+  const fresh = (url) => new Request(url, { cache: 'reload' });
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(

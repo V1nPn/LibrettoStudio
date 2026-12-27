@@ -43,6 +43,8 @@ function runBack() {
 
 export function initNavHistory(handler) {
   backHandler = typeof handler === 'function' ? handler : null;
+  // Застосунок сам керує прокруткою; інакше браузер відновлює стару позицію на back.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!history.state || !history.state[HISTORY_KEY]) {
     withMark('root');
     withMark('sentinel');

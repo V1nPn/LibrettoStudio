@@ -46,7 +46,7 @@ async function handleBack() {
   }
 
   // Режим читання закривається раніше за прокрутку: back = звичайний вигляд.
-  if (state.readerMode) {
+  if (state.readerMode || document.documentElement.hasAttribute('data-reader') || document.querySelector('.reader-mode')) {
     M.exitReaderMode();
     return true;
   }
