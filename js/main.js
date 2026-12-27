@@ -1015,10 +1015,10 @@ export function renderOperaPieceFilterSwitcher() {
     { id: 'ensemble', label: 'Тільки ансамблі' }
   ];
   return `
-    <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" aria-label="Фільтр музичних номерів">
+    <div class="inline-flex max-w-full items-center p-1 rounded-xl bg-elevated border border-borderline overflow-x-auto no-scrollbar" role="group" aria-label="Фільтр музичних номерів">
       ${options.map(opt => `
         <button type="button" data-opera-piece-filter="${opt.id}" aria-pressed="${state.operaPieceFilter === opt.id}"
-          class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+          class="min-h-[44px] shrink-0 px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
             state.operaPieceFilter === opt.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
           }">${opt.label}</button>
       `).join('')}
@@ -2378,7 +2378,7 @@ export function renderThemeSwitcher() {
   return `
     <div class="inline-flex items-center p-1 rounded-full bg-elevated border border-borderline" role="group">
       ${THEMES.map(t => `
-        <button type="button" data-set-theme="${t.id}" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+        <button type="button" data-set-theme="${t.id}" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
           state.theme === t.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
         }">${t.label}</button>
       `).join('')}
@@ -2409,10 +2409,10 @@ export function bindThemeButtons() {
 export function renderLabelModeSwitcher() {
   return `
     <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" title="Перемикає лише метадані: назви, ролі, номери. Текст лібрето не змінюється.">
-      <button type="button" data-set-label-mode="original" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="original" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'original' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Оригінал</button>
-      <button type="button" data-set-label-mode="uk" class="min-h-[40px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="uk" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Переклад</button>
     </div>
@@ -3014,6 +3014,7 @@ export function render() {
     }
   }
   restorePreservedScrolls(preservedScrolls);
+  syncMobileSticky();
   bindChamberControls();
   bindLocalLibraryControls();
   bindThemeButtons();
@@ -3047,7 +3048,7 @@ export function applyPendingPieceScroll() {
 export function renderChamberEntryButton(variant = 'header') {
   const active = state.catalogSection === 'chamber';
   const base = variant === 'compact'
-    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    ? 'min-h-[44px] px-3 rounded-xl border text-[10px] font-semibold'
     : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   return `
     <button type="button" data-open-chamber-catalog aria-pressed="${active}" title="Окремі романси та вокальні цикли"
@@ -3060,7 +3061,7 @@ export function renderChamberEntryButton(variant = 'header') {
 export function renderAriasEntryButton(variant = 'header') {
   const active = state.catalogSection === 'arias';
   const base = variant === 'compact'
-    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    ? 'min-h-[44px] px-3 rounded-xl border text-[10px] font-semibold'
     : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   return `
     <button type="button" data-open-arias-catalog aria-pressed="${active}" title="Арії з опер за фільтром «Тільки арії»"
@@ -3073,7 +3074,7 @@ export function renderAriasEntryButton(variant = 'header') {
 export function renderLocalEntryButton(variant = 'header') {
   const active = state.catalogSection === 'local' || (state.returnToLocal && state.screen !== 'catalog');
   const base = variant === 'compact'
-    ? 'min-h-[30px] px-2.5 rounded-lg border text-[10px] font-semibold'
+    ? 'min-h-[44px] px-3 rounded-xl border text-[10px] font-semibold'
     : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   const count = localModuleEntries.size;
   const label = count ? `Локальні (${count})` : 'Локальні';
@@ -5342,10 +5343,10 @@ export function renderReaderScreen() {
           <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
           </button>
-          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
-          ${renderSectionNavButtons('compact')}
+          <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+          <span class="reader-sticky-sections">${renderSectionNavButtons('compact')}</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
           ${renderReadingModeSwitcher()}
           ${renderOperaPieceFilterSwitcher()}
         </div>
@@ -6006,9 +6007,39 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', positionOpenStageTooltips);
 
-// Mobile: sticky-панель "Сцени/фільтри" ховається при скролі вниз і з'являється при скролі вгору.
+// Mobile: липка панель читалки. Біля верху — повна; при прокручуванні вниз ховається.
+// При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним рядком.
+const STICKY_TOP_SHOW = 72;
+const STICKY_TOP_HIDE = 104;
+const STICKY_UP_REVEAL = 160;
+const STICKY_FLICK_V = 0.8; // px/ms
+const STICKY_FLICK_MIN = 48;
+const STICKY_DOWN_HIDE = 40;
+
+function applyMobileSticky(panel, { hidden, compact }) {
+  if (!panel) return;
+  if (hidden !== undefined && panel.classList.contains('is-hidden') !== hidden) {
+    panel.classList.toggle('is-hidden', hidden);
+    panel.inert = hidden;
+    panel.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+  }
+  if (compact !== undefined) panel.classList.toggle('is-compact', compact);
+}
+
+/** Синхронізує стан панелі з поточною прокруткою (після render() і на resize). */
+export function syncMobileSticky() {
+  const panel = document.querySelector('.mobile-reader-sticky');
+  if (!panel) return;
+  const y = window.scrollY || 0;
+  const hidden = !isDesktopViewport() && y > STICKY_TOP_HIDE;
+  applyMobileSticky(panel, { hidden, compact: false });
+}
+
 (function bindMobileStickyHeaderAutoHide() {
-  let ticking = false;
+  let lastY = window.scrollY || 0;
+  let lastT = performance.now();
+  let up = 0, down = 0, ticking = false;
+  window.addEventListener('resize', () => { lastY = window.scrollY || 0; syncMobileSticky(); });
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
@@ -6016,11 +6047,35 @@ window.addEventListener('resize', positionOpenStageTooltips);
       ticking = false;
       if (isDesktopViewport()) return;
       const panel = document.querySelector('.mobile-reader-sticky');
-      if (!panel) return;
-      if (document.body.classList.contains('sheet-open')) return;
-      // Панель видима лише біля верху сторінки; при прокручуванні вниз ховається
-      // й більше не вискакує на дрібному русі вгору.
-      panel.classList.toggle('is-hidden', (window.scrollY || 0) > 90);
+      const y = window.scrollY || 0;
+      const now = performance.now();
+      if (!panel || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
+      const dy = y - lastY;
+      const dt = now - lastT;
+      lastY = y;
+      lastT = now;
+      if (dt > 250) up = down = 0; // пауза перериває жест
+      const hidden = panel.classList.contains('is-hidden');
+      if (y <= (hidden ? STICKY_TOP_SHOW : STICKY_TOP_HIDE)) {
+        applyMobileSticky(panel, { hidden: false, compact: false });
+        up = down = 0;
+        return;
+      }
+      if (dy > 0) {
+        up = 0;
+        down += dy;
+        if (!hidden && y > STICKY_TOP_HIDE && down >= STICKY_DOWN_HIDE) applyMobileSticky(panel, { hidden: true, compact: false });
+        return;
+      }
+      if (dy < 0) {
+        down = 0;
+        up += -dy;
+        const flick = (-dy / Math.max(dt, 1)) >= STICKY_FLICK_V && up >= STICKY_FLICK_MIN;
+        if (hidden && (up >= STICKY_UP_REVEAL || flick)) {
+          applyMobileSticky(panel, { hidden: false, compact: y > STICKY_TOP_HIDE });
+          up = down = 0;
+        }
+      }
     });
   }, { passive: true });
 })();

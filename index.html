@@ -412,12 +412,20 @@
     @media (prefers-reduced-motion: reduce) { .reader-menu-circle { transition: none; } }
 
     .mobile-reader-sticky {
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
     }
     .mobile-reader-sticky.is-hidden {
       transform: translateY(-110%);
       opacity: 0;
       pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;
+    }
+    /* Компактний вигляд, коли панель повертається посеред сцени. */
+    .mobile-reader-sticky.is-compact .reader-sticky-extra,
+    .mobile-reader-sticky.is-compact .reader-sticky-sections { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-reader-sticky, .mobile-reader-sticky.is-hidden { transition: none; }
     }
   </style>
 </head>
