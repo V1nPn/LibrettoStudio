@@ -2890,6 +2890,7 @@ export function bindWordChipEvents() {
     chip.addEventListener('click', () => {
       const selection = window.getSelection();
       if (selection && !selection.isCollapsed && selection.toString().trim()) return;
+      if (chip.dataset.flatIdx === undefined) return;
       const flatIdx = Number(chip.dataset.flatIdx);
       // Повторний клік по вже вибраному слову закриває картку.
       if (state.activeWordFlatIndex === flatIdx) {
@@ -5227,12 +5228,14 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
                 ${(line.words || []).map((word, wi) => {
                   const fIdx = lineStartFlatIdx + wi;
                   const hasNote = Boolean(word.note && word.note.trim());
-                  return `
-                    <button type="button" data-flat-idx="${fIdx}" class="word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50'}">
+                  const chipClass = `word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.readerMode ? 'word-chip-static' : (state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50')}`;
+                  const chipInner = `
                       <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
                       ${word.literal ? `<span class="word-translation text-[10px] text-muted mt-0.5 leading-snug">${escapeHTML(word.literal)}</span>` : ''}
-                    </button>
-                  `;
+                    `;
+                  return state.readerMode
+                    ? `<span class="${chipClass}">${chipInner}</span>`
+                    : `<button type="button" data-flat-idx="${fIdx}" class="${chipClass}">${chipInner}</button>`;
                 }).join('')}
               </div>
               ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
@@ -5304,7 +5307,7 @@ export function renderReaderScreen() {
     const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
     return `<div class="reader-mode" data-reader-mode>
       <div class="reader-mode-bar">
-        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання">← Звичайний вигляд</button>
+        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання">Звичайний вигляд <span aria-hidden="true">→</span></button>
       </div>
       <main class="reader-mode-content">
         <header class="reader-mode-head">
@@ -5314,6 +5317,8 @@ export function renderReaderScreen() {
         <div class="space-y-3">
           ${linesHtml}
         </div>
+        ${renderSceneNavButtons(opera, scene, 'mobile')}
+        <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступна чи попередня сцена</p>
       </main>
     </div>`;
   }
@@ -5322,18 +5327,9 @@ export function renderReaderScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
-            ${renderSectionNavButtons('compact')}
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] text-muted truncate">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки'}</span>
-            <button type="button" data-toggle-reader-mode class="min-h-[36px] px-3 rounded-full bg-accentSoft text-accent border border-accent/30 text-xs font-semibold flex items-center gap-1.5" aria-label="Режим читання">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
-              Читання
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
+          ${renderSectionNavButtons('compact')}
         </div>
         <div class="flex flex-wrap items-center gap-2">
           ${renderReadingModeSwitcher()}
@@ -5383,7 +5379,24 @@ export function renderReaderScreen() {
       </div>
       ${renderSceneNavButtons(opera, scene, 'mobile')}
     </div>
+    <button type="button" class="reader-fab" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+    </button>
   </div>`;
+}
+
+let readerScrollBound = false;
+function syncReaderFab() {
+  const fab = document.querySelector('.reader-fab');
+  if (!fab) return;
+  fab.classList.toggle('is-visible', (window.scrollY || 0) > 160);
+}
+
+export function exitReaderMode() {
+  state.readerMode = false;
+  state.activeWordFlatIndex = null;
+  syncReaderViewport();
+  render();
 }
 
 export function bindReaderEvents() {
@@ -5397,13 +5410,38 @@ export function bindReaderEvents() {
     });
   });
   document.querySelectorAll('[data-exit-reader-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.readerMode = false;
-      state.activeWordFlatIndex = null;
-      syncReaderViewport();
-      render();
-    });
+    btn.addEventListener('click', exitReaderMode);
   });
+  if (!readerScrollBound) {
+    readerScrollBound = true;
+    window.addEventListener('scroll', syncReaderFab, { passive: true });
+  }
+  syncReaderFab();
+  const readerRoot = document.querySelector('.reader-mode');
+  if (readerRoot) {
+    let startX = 0, startY = 0, tracking = false;
+    readerRoot.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      tracking = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    readerRoot.addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      const opera = getSelectedOpera();
+      const scene = getSelectedScene();
+      const nav = getOperaSceneNav(opera, scene && scene.id);
+      const target = dx < 0 ? nav.next : nav.prev;
+      if (!target) return;
+      state.activeWordFlatIndex = null;
+      openScene(state.selectedOperaId, target.id).then(() => window.scrollTo(0, 0));
+    }, { passive: true });
+  }
   document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;

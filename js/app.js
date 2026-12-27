@@ -45,6 +45,12 @@ async function handleBack() {
     return true;
   }
 
+  // Режим читання закривається раніше за прокрутку: back = звичайний вигляд.
+  if (state.readerMode) {
+    M.exitReaderMode();
+    return true;
+  }
+
   if (getScrollTop() > 80) {
     scrollToTop();
     return true;
