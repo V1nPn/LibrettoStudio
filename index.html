@@ -398,6 +398,16 @@
 
     .word-chip-static { cursor: default; }
     .word-chip-static:active { transform: none; }
+    /* Клікабельний бренд у верхній панелі: веде на головну. */
+    .brand-home { transition: background-color 0.15s ease; }
+    .brand-home .brand-mark { transition: transform 0.18s ease; }
+    .brand-home:hover .brand-mark { transform: translateY(-2px); }
+    .brand-home:active .brand-mark { transform: scale(0.96); }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-home, .brand-home .brand-mark { transition: none; }
+      .brand-home:hover .brand-mark { transform: none; }
+    }
+
     .reader-mode-hint { margin: 10px 4px 0; text-align: center; font-size: 11px; color: var(--text-muted); }
     .reader-menu-circle {
       display: inline-flex; align-items: center; justify-content: center; flex: none;

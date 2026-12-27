@@ -3299,18 +3299,35 @@ export function getFilteredChamberWorks() {
   return getChamberWorks().filter(work => state.chamberTypeFilter === 'all' || work.chamberType === state.chamberTypeFilter);
 }
 
+/** Контекстний напис у шапці: відповідає розділу, у якому зараз користувач. */
+export function getHeaderContextLabel() {
+  if (state.screen === 'home') return 'Головна';
+  if (state.catalogSection === 'arias') return 'Арії з опер';
+  if (state.catalogSection === 'opera' && state.returnToArias && state.screen !== 'catalog') return 'Арії з опер';
+  const work = state.screen !== 'catalog' ? getSelectedOpera() : null;
+  if (state.catalogSection === 'local' || (work && work.local)) return 'Мої модулі';
+  if (state.catalogSection === 'chamber') return 'Камерний вокал';
+  return 'Каталог опер';
+}
+
 export function renderDesktopHeader() {
+  const contextLabel = getHeaderContextLabel();
   return `
     <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <span class="w-10 h-10 rounded-xl bg-accentSolid text-accentInk font-serif font-bold text-lg flex items-center justify-center shadow-xs">L</span>
-        <div>
-          <div class="flex items-center gap-2.5">
-            <h1 class="text-lg font-bold tracking-tight text-ink">Libretto Studio</h1>
-            <span class="px-2.5 py-0.5 rounded-md bg-goldSoft border border-gold/25 text-gold text-xs font-semibold">Каталог і локальні модулі</span>
-          </div>
-          <p class="text-xs text-muted">Каталог опер і не тільки :)</p>
-        </div>
+      <div class="flex items-center gap-3.5 min-w-0">
+        <h1 class="m-0 min-w-0">
+          <button type="button" data-go-home aria-label="Libretto Studio — на головну" title="На головну"
+            class="brand-home group flex items-center gap-3.5 min-w-0 min-h-[44px] -m-1.5 p-1.5 rounded-2xl text-left hover:bg-elevated/70">
+            <span class="brand-mark w-10 h-10 rounded-xl bg-accentSolid text-accentInk font-serif font-bold text-lg flex items-center justify-center shadow-xs shrink-0">L</span>
+            <span class="min-w-0">
+              <span class="flex items-center gap-2.5 flex-wrap">
+                <span class="text-lg font-bold tracking-tight text-ink whitespace-nowrap">Libretto Studio</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-goldSoft border border-gold/30 text-gold text-[10px] font-bold uppercase tracking-wide whitespace-nowrap">${escapeHTML(contextLabel)}</span>
+              </span>
+              <span class="block text-xs text-muted">Каталог опер і не тільки :)</span>
+            </span>
+          </button>
+        </h1>
       </div>
 
       <div class="flex items-center gap-3 flex-wrap justify-end">
@@ -4681,14 +4698,16 @@ export function renderMobileTopBar() {
   return `
     <div class="bg-paper border-b border-borderline px-4 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-9 h-9 rounded-xl bg-accentSolid text-accentInk font-serif font-bold flex items-center justify-center shrink-0">L</span>
-          <div class="min-w-0">
-            <div class="text-base font-bold leading-tight">Libretto Studio</div>
-            <div class="text-[11px] text-muted truncate">Інтерактивний підстрочник</div>
-          </div>
+        <div class="min-w-0">
+          <button type="button" data-go-home aria-label="Libretto Studio — на головну" title="На головну"
+            class="brand-home group flex items-center gap-2.5 min-w-0 min-h-[44px] -m-1 p-1 rounded-2xl text-left hover:bg-elevated/70">
+            <span class="brand-mark w-9 h-9 rounded-xl bg-accentSolid text-accentInk font-serif font-bold flex items-center justify-center shrink-0">L</span>
+            <span class="min-w-0">
+              <span class="block text-base font-bold leading-tight text-ink truncate">Libretto Studio</span>
+              <span class="block text-[10px] font-bold uppercase tracking-wide text-gold truncate">${escapeHTML(getHeaderContextLabel())}</span>
+            </span>
+          </button>
         </div>
-        ${renderHomeButton('mobile')}
         ${renderSettingsMenu('mobile')}
       </div>
       ${state.screen === 'catalog' ? `<div class="flex items-center gap-1.5 flex-wrap">${renderSectionNavButtons('compact')}</div>` : ''}
