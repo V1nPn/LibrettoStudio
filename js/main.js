@@ -6045,13 +6045,19 @@ function applyMobileSticky(panel, { hidden, compact }) {
   if (compact !== undefined) panel.classList.toggle('is-compact', compact);
 }
 
+const STICKY_PANEL_SELECTOR = '.mobile-reader-sticky, .reader-mode-bar';
+
+function applyStickyPanels(state, panels = document.querySelectorAll(STICKY_PANEL_SELECTOR)) {
+  panels.forEach(panel => applyMobileSticky(panel, state));
+}
+
 /** Синхронізує стан панелі з поточною прокруткою (після render() і на resize). */
 export function syncMobileSticky() {
-  const panel = document.querySelector('.mobile-reader-sticky');
-  if (!panel) return;
+  const panels = document.querySelectorAll(STICKY_PANEL_SELECTOR);
+  if (!panels.length) return;
   const y = window.scrollY || 0;
   const hidden = !isDesktopViewport() && y > STICKY_TOP_HIDE;
-  applyMobileSticky(panel, { hidden, compact: false });
+  applyStickyPanels({ hidden, compact: false }, panels);
 }
 
 (function bindMobileStickyHeaderAutoHide() {
@@ -6065,25 +6071,25 @@ export function syncMobileSticky() {
     requestAnimationFrame(() => {
       ticking = false;
       if (isDesktopViewport()) return;
-      const panel = document.querySelector('.mobile-reader-sticky');
+      const panels = document.querySelectorAll(STICKY_PANEL_SELECTOR);
       const y = window.scrollY || 0;
       const now = performance.now();
-      if (!panel || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
+      if (!panels.length || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
       const dy = y - lastY;
       const dt = now - lastT;
       lastY = y;
       lastT = now;
       if (dt > 250) up = down = 0; // пауза перериває жест
-      const hidden = panel.classList.contains('is-hidden');
+      const hidden = panels[0].classList.contains('is-hidden');
       if (y <= (hidden ? STICKY_TOP_SHOW : STICKY_TOP_HIDE)) {
-        applyMobileSticky(panel, { hidden: false, compact: false });
+        applyStickyPanels({ hidden: false, compact: false }, panels);
         up = down = 0;
         return;
       }
       if (dy > 0) {
         up = 0;
         down += dy;
-        if (!hidden && y > STICKY_TOP_HIDE && down >= STICKY_DOWN_HIDE) applyMobileSticky(panel, { hidden: true, compact: false });
+        if (!hidden && y > STICKY_TOP_HIDE && down >= STICKY_DOWN_HIDE) applyStickyPanels({ hidden: true, compact: false }, panels);
         return;
       }
       if (dy < 0) {
@@ -6091,7 +6097,7 @@ export function syncMobileSticky() {
         up += -dy;
         const flick = (-dy / Math.max(dt, 1)) >= STICKY_FLICK_V && up >= STICKY_FLICK_MIN;
         if (hidden && (up >= STICKY_UP_REVEAL || flick)) {
-          applyMobileSticky(panel, { hidden: false, compact: y > STICKY_TOP_HIDE });
+          applyStickyPanels({ hidden: false, compact: y > STICKY_TOP_HIDE }, panels);
           up = down = 0;
         }
       }
