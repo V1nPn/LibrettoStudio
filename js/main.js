@@ -439,39 +439,89 @@ function localModuleEntryForDisplay(id) {
   return localModuleEntries.get(id) || null;
 }
 
+function renderLocalIcon(name, className = 'w-4 h-4') {
+  const icons = {
+    upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+    arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.4 6.4M20 4v7h-7"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    file: '<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" class="${className}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ''}</svg>`;
+}
+
+function renderLocalSearchBox(variant = 'desktop') {
+  const id = variant === 'desktop' ? 'desktop-search' : 'mobile-search';
+  return `
+    <div class="relative">
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">${renderLocalIcon('search')}</span>
+      <input id="${id}" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук у локальних модулях…" aria-label="Пошук у локальних модулях"
+        class="w-full min-h-[48px] pl-11 pr-12 py-2.5 rounded-2xl bg-card border border-borderline text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+      <button type="button" data-clear-search="${id}" aria-label="Очистити пошук" title="Очистити пошук"
+        class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition ${state.searchQuery ? '' : 'hidden'}">${renderLocalIcon('close')}</button>
+    </div>
+  `;
+}
+
 function renderLocalModuleCard(entry, variant = 'desktop') {
   const { record, parsed } = entry;
   const work = parsed.work;
   const module = parsed.module;
   const isChamber = isChamberWork(work);
+  const isDesktop = variant === 'desktop';
   const sceneCount = isChamber
     ? getChamberNumbers(work).length
     : (work.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
   const unit = isChamber ? pluralUk(sceneCount, 'номер', 'номери', 'номерів') : pluralUk(sceneCount, 'сцена', 'сцени', 'сцен');
+  const metaParts = [
+    getOperaLanguage(work),
+    `${sceneCount} ${unit}`,
+    work.librettist || '',
+    work.translator ? `перекл. ${work.translator}` : ''
+  ].filter(Boolean);
   return `
-    <article class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 space-y-3">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
+    <article class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 transition hover:border-accent/35">
+      <div class="flex flex-col gap-4 ${isDesktop ? 'md:flex-row md:items-start md:justify-between' : ''}">
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(work.composer || '')}</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(isChamber ? getChamberTypeLabel(work) : 'Опера')}</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">v${escapeHTML(String(module.version))}</span>
           </div>
-          <h3 class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</h3>
+          <h3 class="font-serif text-xl sm:text-[1.35rem] font-semibold text-ink mt-2 leading-snug">${escapeHTML(getOperaTitle(work))}</h3>
           ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+          <p class="text-xs text-muted mt-2 leading-relaxed">${escapeHTML(metaParts.join(' · '))}</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted mt-1.5">
+            <span class="font-mono text-[10.5px] break-all">${escapeHTML(record.fileName || module.id)}</span>
+            <span aria-hidden="true">·</span>
+            <span>оновлено ${escapeHTML(formatLocalDate(record.updatedAt))}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 ${isDesktop ? 'md:w-[172px] md:shrink-0 md:grid-cols-1' : ''}">
+          <button type="button" data-local-open="${escapeHTML(work.id)}" class="${isDesktop ? 'md:col-span-1' : 'col-span-2'} min-h-[44px] px-4 rounded-xl bg-accentSolid text-accentInk text-xs font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-1.5">Відкрити ${renderLocalIcon('arrowRight')}</button>
+          <button type="button" data-local-update="${escapeHTML(work.id)}" title="Оновити з файлу" class="min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated hover:border-accent/35 transition inline-flex items-center justify-center gap-1.5">${renderLocalIcon('refresh')} Оновити</button>
+          <button type="button" data-local-delete="${escapeHTML(work.id)}" class="min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-muted hover:text-[#B42318] hover:border-[#B42318]/40 transition inline-flex items-center justify-center gap-1.5">${renderLocalIcon('trash')} Видалити</button>
         </div>
       </div>
-      <div class="text-[11px] text-muted leading-relaxed space-y-0.5">
-        <div>${escapeHTML(getOperaLanguage(work))} · ${sceneCount} ${unit}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}${work.translator ? ` · перекл. ${escapeHTML(work.translator)}` : ''}</div>
-        <div class="break-all">${escapeHTML(record.fileName || module.id)} · оновлено ${escapeHTML(formatLocalDate(record.updatedAt))}</div>
-      </div>
-      <div class="flex flex-wrap gap-2 pt-1">
-        <button type="button" data-local-open="${escapeHTML(work.id)}" class="min-h-[40px] px-4 rounded-xl bg-accentSolid text-accentInk text-xs font-semibold hover:opacity-90 transition">Відкрити</button>
-        <button type="button" data-local-update="${escapeHTML(work.id)}" class="min-h-[40px] px-3.5 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">Оновити з файлу</button>
-        <button type="button" data-local-delete="${escapeHTML(work.id)}" class="min-h-[40px] px-3.5 rounded-xl bg-card border border-borderline text-xs font-semibold text-muted hover:text-[#B42318] hover:border-[#B42318]/40 transition">Видалити</button>
-      </div>
     </article>
+  `;
+}
+
+function renderLocalImportZone(variant = 'desktop') {
+  return `
+    <section class="rounded-2xl border border-dashed border-borderline bg-elevated/35 p-4 sm:p-5" aria-labelledby="local-import-title">
+      <div class="flex flex-col ${variant === 'desktop' ? 'sm:flex-row sm:items-center' : ''} gap-4">
+        <span class="w-11 h-11 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center shrink-0">${renderLocalIcon('upload', 'w-5 h-5')}</span>
+        <div class="min-w-0 flex-1">
+          <h2 id="local-import-title" class="text-sm sm:text-base font-semibold text-ink">Додати ще один модуль</h2>
+          <p class="text-xs text-muted mt-1 leading-relaxed">Оберіть <code>.md</code>-файл. Якщо <code>id</code> уже є в бібліотеці, читалка покаже відмінності й запитає підтвердження перед заміною версії.</p>
+        </div>
+        <button type="button" data-local-import class="min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 shrink-0">${renderLocalIcon('upload')} Імпортувати .md</button>
+      </div>
+    </section>
   `;
 }
 
@@ -481,15 +531,14 @@ function renderLocalCatalogContent(variant = 'desktop') {
     .sort((a, b) => getOperaTitle(a.parsed.work).localeCompare(getOperaTitle(b.parsed.work), 'uk'));
   const q = state.searchQuery.trim();
   const searchResults = collectSearchResults(q);
-  const searchBox = variant === 'desktop' ? renderDesktopSearchBox() : `
-    <div class="relative">
-      <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук у локальних модулях..."
-        class="w-full min-h-[44px] pl-4 pr-11 py-2.5 rounded-xl bg-card border border-borderline text-sm text-ink focus:outline-none focus:border-accent" />
-      <button type="button" data-clear-search="mobile-search" aria-label="Очистити пошук" title="Очистити пошук"
-        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition text-lg leading-none ${state.searchQuery ? '' : 'hidden'}">✕</button>
+  const intro = `
+    <div class="min-w-0">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Мої модулі</h1>
+      <p class="text-sm text-muted mt-2">${entries.length
+        ? `${entries.length} ${pluralUk(entries.length, 'модуль', 'модулі', 'модулів')} · лише на цьому пристрої`
+        : 'Особиста бібліотека Markdown-модулів'}</p>
     </div>
   `;
-  const searchHtml = `${searchBox}${q ? renderDesktopSearchResults(searchResults) : ''}`;
   const errorHtml = localStoreError ? `
     <div class="rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
       <div class="font-semibold">Локальна бібліотека недоступна</div>
@@ -497,68 +546,62 @@ function renderLocalCatalogContent(variant = 'desktop') {
     </div>
   ` : '';
   const empty = !entries.length ? `
-    <div class="bg-card border border-dashed border-borderline rounded-2xl p-8 text-center space-y-3">
-      <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-xl font-bold flex items-center justify-center mx-auto">.md</div>
-      <div class="font-serif text-xl font-semibold text-ink">Тут з’являться ваші модулі</div>
-      <p class="text-sm text-muted max-w-xl mx-auto leading-relaxed">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
-      <button type="button" data-local-import class="min-h-[44px] px-4 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition">＋ Імпортувати .md</button>
+    <div class="bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
+      <span class="w-14 h-14 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center mx-auto">${renderLocalIcon('file', 'w-6 h-6')}</span>
+      <h2 class="font-serif text-2xl font-semibold text-ink mt-4">Тут з’являться ваші модулі</h2>
+      <p class="text-sm text-muted max-w-lg mx-auto leading-relaxed mt-2">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
+      <button type="button" data-local-import class="mt-5 min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2">${renderLocalIcon('upload')} Імпортувати .md</button>
     </div>
   ` : '';
   const list = entries.length ? `
-    <div class="grid grid-cols-1 ${variant === 'desktop' ? 'md:grid-cols-2' : ''} gap-3">
+    <div class="space-y-3">
       ${entries.map(entry => renderLocalModuleCard(entry, variant)).join('')}
     </div>
   ` : '';
-  const intro = `
-    <div class="flex items-start justify-between gap-3 flex-wrap">
-      <div class="min-w-0">
-        <div class="text-[11px] font-bold uppercase text-accent">Локальна бібліотека</div>
-        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Мої модулі</h1>
-        <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed max-w-2xl">Це особиста полиця лише на цьому пристрої. Модулі тут не потрапляють до <code>data/catalog.json</code> і не комітяться в git. Повторний імпорт із тим самим <code>id</code> покаже зрозумілі відмінності й запитає, чи замінювати версію.</p>
-      </div>
-      <button type="button" data-local-import class="min-h-[42px] px-4 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition shrink-0">＋ Імпортувати .md</button>
-    </div>
-  `;
-  const note = `
-    <div class="rounded-2xl border border-borderline bg-elevated/45 p-4 text-xs text-muted leading-relaxed">
-      <strong class="text-ink">Як оновити модуль:</strong> натисніть «Оновити з файлу» біля потрібного модуля й виберіть новий <code>.md</code> із тим самим <code>id</code>. Читалка покаже, що саме змінилося, і замінить стару версію лише після вашого підтвердження.
-    </div>
-  `;
-  return { entries, errorHtml, empty, list, intro, note, searchHtml };
+  const searchHtml = entries.length ? renderLocalSearchBox(variant) : '';
+  const searchResultsHtml = q ? renderDesktopSearchResults(searchResults) : '';
+  const importZone = entries.length ? renderLocalImportZone(variant) : '';
+  const footnote = entries.length ? `
+    <p class="text-[11px] text-muted leading-relaxed px-1">Локальні модулі не потрапляють до <code>data/catalog.json</code> і не комітяться в git. Вони зберігаються лише в цьому браузері.</p>
+  ` : '';
+  return { entries, errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote };
 }
 
 export function renderLocalCatalogScreen() {
-  const { errorHtml, empty, list, intro, note, searchHtml } = renderLocalCatalogContent('mobile');
+  const { errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('mobile');
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
-    <div class="p-4 space-y-4">
+    <div class="p-4 space-y-4 pb-24">
       <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
       ${intro}
       ${searchHtml}
+      ${searchResultsHtml}
       ${errorHtml}
-      ${note}
       ${empty}
       ${list}
+      ${importZone}
+      ${footnote}
     </div>
   </div>`;
 }
 
 export function renderDesktopLocalCatalog() {
-  const { errorHtml, empty, list, intro, note, searchHtml } = renderLocalCatalogContent('desktop');
+  const { errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('desktop');
   return `<div class="min-h-screen">
     ${renderDesktopHeader()}
     <main class="px-7 py-10 flex justify-center">
-      <div class="w-full max-w-[1080px] space-y-5">
+      <div class="w-full max-w-[880px] space-y-6">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
-          <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Особиста полиця</span>
         </div>
         ${intro}
-        <div class="max-w-2xl mx-auto w-full space-y-3">${searchHtml}</div>
+        ${searchHtml}
+        ${searchResultsHtml}
         ${errorHtml}
-        ${note}
         ${empty}
         ${list}
+        ${importZone}
+        ${footnote}
       </div>
     </main>
   </div>`;
@@ -731,6 +774,16 @@ export function getSelectedActLoadInfo(opera) {
 export function getReaderActState(opera) {
   const info = getSelectedActLoadInfo(opera);
   if (!info.hasScene || info.status === 'loaded') return { ...info, kind: 'loaded' };
+  if (info.status === 'error') return { ...info, kind: 'error' };
+  return { ...info, kind: 'loading' };
+}
+
+/** Той самий стан, але для довільної сцени (потрібно для прев'ю сусідньої сцени). */
+function getActStateByScene(opera, sceneId) {
+  const act = opera ? findActMetaBySceneId(opera, sceneId) : null;
+  if (!act) return { file: '', status: 'loaded', error: '', kind: 'loaded' };
+  const info = getActLoadInfo(opera, act);
+  if (info.status === 'loaded') return { ...info, kind: 'loaded' };
   if (info.status === 'error') return { ...info, kind: 'error' };
   return { ...info, kind: 'loading' };
 }
@@ -1630,12 +1683,14 @@ export function getWorkById(workId) {
   return (DB.operas || []).find(work => work.id === workId) || null;
 }
 
+// Локальні модулі живуть у тій самій БД, що й вбудований каталог: опера
+// потрапляє до «Опер», камерний твір — до «Камерного вокалу».
 export function getOperas() {
-  return (DB.operas || []).filter(work => work && !work.local && !isChamberWork(work));
+  return (DB.operas || []).filter(work => work && !isChamberWork(work));
 }
 
 export function getChamberWorks() {
-  return (DB.operas || []).filter(work => work && !work.local && isChamberWork(work));
+  return (DB.operas || []).filter(work => work && isChamberWork(work));
 }
 
 export function getLocalWorks() {
@@ -1651,8 +1706,7 @@ export function getLocalChamberWorks() {
 }
 
 export function getSelectedChamberWork() {
-  const selected = (DB.operas || []).find(work => work && work.id === state.selectedChamberId && isChamberWork(work)
-    && (state.returnToLocal || !work.local));
+  const selected = (DB.operas || []).find(work => work && work.id === state.selectedChamberId && isChamberWork(work));
   if (selected) return selected;
   const works = getChamberWorks();
   return works[0] || null;
@@ -1660,8 +1714,7 @@ export function getSelectedChamberWork() {
 
 export function getSelectedOpera() {
   if (state.catalogSection === 'chamber') return getSelectedChamberWork();
-  const selected = (DB.operas || []).find(work => work && work.id === state.selectedOperaId && !isChamberWork(work)
-    && (state.returnToLocal || !work.local));
+  const selected = (DB.operas || []).find(work => work && work.id === state.selectedOperaId && !isChamberWork(work));
   return selected || getOperas()[0] || null;
 }
 
@@ -1889,6 +1942,25 @@ export function getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode) 
   return items;
 }
 
+/**
+ * Чи є в сцені хоч якийсь переклад (послівний або рядковий).
+ * Якщо немає — це одномовний текст без перекладу: його показуємо звичайною
+ * прозою, без окремих «чипів» слів і без картки слова.
+ */
+export function sceneHasTranslation(scene) {
+  return ((scene && scene.lines) || []).some(line => {
+    if (String(line.meaning || '').trim()) return true;
+    return (line.words || []).some(word => String(word.literal || '').trim());
+  });
+}
+
+function renderPlainLineWords(line) {
+  return (line.words || []).map(word => {
+    const hasNote = Boolean(word.note && word.note.trim().length > 0);
+    return `<span class="${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>`;
+  }).join(' ');
+}
+
 export function getFlattenedSceneWords(scene) {
   const list = [];
   const opera = getSelectedOpera();
@@ -1949,6 +2021,7 @@ export function collectSearchResults(query) {
   for (const op of searchWorks) {
     const chamber = isChamberWork(op);
     const typeLabel = getChamberTypeLabel(op, true);
+    const localPrefix = op.local ? 'Локальний · ' : '';
     const operaHaystack = normalizeSearch([
       op.titleUk, op.titleOriginal, op.composer, op.composerOriginal,
       op.language, op.languageOriginal, op.catalogNumber,
@@ -1960,7 +2033,7 @@ export function collectSearchResults(query) {
         operaId: op.id,
         sceneId: ((op.acts || [])[0]?.scenes || [])[0]?.id || '',
         lineId: '',
-        label: chamber ? typeLabel : 'Опера',
+        label: `${localPrefix}${chamber ? typeLabel : 'Опера'}`,
         title: getOperaTitle(op),
         meta: getOperaComposer(op),
         snippet: makeSearchSnippet(`${getOperaTitle(op)} · ${getOperaComposer(op)} · ${getOperaLanguage(op)}`, q)
@@ -1978,7 +2051,7 @@ export function collectSearchResults(query) {
             operaId: op.id,
             sceneId: sc.id,
             lineId: '',
-            label: chamber ? typeLabel : getActTitle(act),
+            label: `${localPrefix}${chamber ? typeLabel : getActTitle(act)}`,
             title: getSceneTitleDisplay(sc),
             meta: getSceneNumber(sc),
             snippet: makeSearchSnippet(`${getSceneNumber(sc)} · ${getSceneTitleDisplay(sc)}`, q)
@@ -2014,9 +2087,9 @@ export function collectSearchResults(query) {
             operaId: op.id,
             sceneId: sc.id,
             lineId: line.id,
-            label: chamber
+            label: `${localPrefix}${chamber
               ? `${typeLabel} · ${getSceneNumber(sc)} · рядок ${line.num}`
-              : `${getActTitle(act)} · ${getSceneNumber(sc)} · рядок ${line.num}`,
+              : `${getActTitle(act)} · ${getSceneNumber(sc)} · рядок ${line.num}`}`,
             title: getSceneTitleDisplay(sc),
             meta: getLineSection(line),
             snippet: makeSearchSnippet(snippetSource, q)
@@ -2047,7 +2120,9 @@ export async function openSearchResult(operaId, sceneId, lineId) {
   const work = getWorkById(operaId);
   if (!work) return;
   const chamber = isChamberWork(work);
-  const fromLocal = !!work.local;
+  // Локальний модуль, знайдений у звичайному каталозі, повертає туди ж,
+  // а не до полиці «Мої модулі».
+  const fromLocal = state.catalogSection === 'local' || state.returnToLocal;
   state.catalogSection = chamber ? 'chamber' : 'opera';
   if (chamber) {
     state.selectedChamberId = work.id;
@@ -2954,7 +3029,6 @@ export function restorePreservedScrolls(map) {
   }
 }
 
-let pendingSceneMotion = null; // 'next' | 'prev' — напрямок входу нової сцени в режимі читання
 const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
 const READER_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
 
@@ -2983,7 +3057,6 @@ export function render() {
   app.dataset.screen = state.screen;
   if (!isReaderModeActive()) {
     if (state.readerMode) state.readerMode = false;
-    pendingSceneMotion = null;
   }
   syncReaderViewport();
   if (state.screen === 'home') {
@@ -3072,17 +3145,17 @@ export function renderAriasEntryButton(variant = 'header') {
 }
 
 export function renderLocalEntryButton(variant = 'header') {
+  const count = localModuleEntries.size;
+  if (!count) return '';
   const active = state.catalogSection === 'local' || (state.returnToLocal && state.screen !== 'catalog');
   const base = variant === 'compact'
     ? 'min-h-[44px] px-3 rounded-xl border text-[10px] font-semibold'
     : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
-  const count = localModuleEntries.size;
-  const label = count ? `Локальні (${count})` : 'Локальні';
   return `
     <button type="button" data-open-local-catalog aria-pressed="${active}" title="Особиста бібліотека .md-модулів на цьому пристрої"
       class="${base} transition whitespace-nowrap ${
         active ? 'bg-accentSolid text-accentInk border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
-      }">${escapeHTML(label)}</button>
+      }">Локальні</button>
   `;
 }
 
@@ -3304,8 +3377,7 @@ export function getHeaderContextLabel() {
   if (state.screen === 'home') return 'Головна';
   if (state.catalogSection === 'arias') return 'Арії з опер';
   if (state.catalogSection === 'opera' && state.returnToArias && state.screen !== 'catalog') return 'Арії з опер';
-  const work = state.screen !== 'catalog' ? getSelectedOpera() : null;
-  if (state.catalogSection === 'local' || (work && work.local)) return 'Мої модулі';
+  if (state.catalogSection === 'local' || state.returnToLocal) return 'Мої модулі';
   if (state.catalogSection === 'chamber') return 'Камерний вокал';
   return 'Каталог опер';
 }
@@ -3414,6 +3486,7 @@ export function renderDesktopCatalog() {
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+                      ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
                       <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
                       ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
                     </div>
@@ -3472,6 +3545,7 @@ export function renderDesktopChamberCatalog() {
                     <div class="min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+                        ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
                         <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
                         <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
                       </div>
@@ -3581,6 +3655,8 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
     `;
   }
 
+  const plainScene = !sceneHasTranslation(scene);
+
   const renderChamberLineCard = (item, options = {}) => {
       const line = item.line;
       const lineRoles = line.roles || [];
@@ -3589,7 +3665,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       runningWordIndex += (line.words || []).length;
       const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
       const section = getLineSection(line);
-      const wordsHtml = (line.words || []).map((word, wIdx) => {
+      const wordsHtml = plainScene ? '' : (line.words || []).map((word, wIdx) => {
         const currentFlatIdx = lineStartFlatIdx + wIdx;
         const isSelected = state.activeWordFlatIndex === currentFlatIdx;
         const hasNote = Boolean(word.note && word.note.trim().length > 0);
@@ -3623,7 +3699,9 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
                 ${showMeta && section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
                 ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
               </div>
-              <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
+              ${plainScene
+                ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
+                : `<div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>`}
               ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 flex items-start gap-2 ${desktop ? 'text-[15px]' : 'text-xs'} text-muted italic">
                 <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
                 <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
@@ -3804,7 +3882,9 @@ export function renderDesktopChamberStudio() {
     return `<div class="min-h-screen">${renderDesktopHeader()}<main class="p-10 text-center text-sm text-muted">Камерних творів ще немає.</main></div>`;
   }
   const scene = getSelectedScene();
-  const localMode = !!work.local;
+  // Лише перехід із полиці «Мої модулі» звужує сайдбар до локальних творів.
+  // Зі звичайного каталогу локальний твір відкривається серед усіх інших.
+  const localMode = state.returnToLocal;
   const q = state.searchQuery.trim();
   const searchResults = collectSearchResults(q);
   const works = (localMode ? getLocalChamberWorks() : getChamberWorks())
@@ -3950,7 +4030,7 @@ export function renderDesktopChamberStudio() {
 export function renderDesktopStudio() {
   const opera = getSelectedOpera();
   const scene = getSelectedScene();
-  const localMode = !!(opera && opera.local);
+  const localMode = state.returnToLocal;
   const catalogOperas = localMode ? getLocalOperas() : getOperas();
   const languages = ['Усі', ...Array.from(new Set(catalogOperas.map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
   if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
@@ -4138,13 +4218,14 @@ export function renderDesktopStudio() {
                   <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
                 </div>
               `;
+              const plainScene = !sceneHasTranslation(scene);
               const renderOperaLineCard = (line, options = {}) => {
                 const lineRoles = line.roles || [];
                 const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
                 const lineStartFlatIdx = runningWordIndex;
                 runningWordIndex += (line.words || []).length;
                 const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-                const wordsHtml = (line.words || []).map((word, wIdx) => {
+                const wordsHtml = plainScene ? '' : (line.words || []).map((word, wIdx) => {
                   const currentFlatIdx = lineStartFlatIdx + wIdx;
                   const isSelected = state.activeWordFlatIndex === currentFlatIdx;
                   const hasNote = Boolean(word.note && word.note.trim().length > 0);
@@ -4193,7 +4274,9 @@ export function renderDesktopStudio() {
                           ${renderStageDirection(line, 'text-xs')}
                         </div>
 
-                        <div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>
+                        ${plainScene
+                          ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
+                          : `<div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>`}
                         ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t ${revealed ? 'border-gold/20' : 'border-borderline/75'} flex items-start gap-2 text-[15px] text-muted italic">
                           <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
                           <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
@@ -4492,8 +4575,8 @@ export function bindDesktopEvents() {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.navScene;
       if (!targetId) return;
-      if (state.readerMode) {
-        goToSceneWithMotion(targetId, getSelectedScene());
+      if (state.readerMode && isReaderModeActive()) {
+        startSceneTurn(targetId);
         return;
       }
       openScene(state.selectedOperaId, targetId).then(() => {
@@ -4757,6 +4840,7 @@ export function renderCatalogScreen() {
           <button type="button" data-opera-id="${op.id}" class="opera-card w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+              ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
               <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
               ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
             </div>
@@ -4861,6 +4945,7 @@ export function renderChamberCatalogScreen() {
           <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+              ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
               <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
               <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
             </div>
@@ -5214,7 +5299,8 @@ export function bindScenesEvents() {
 }
 
 function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, presentRoleIds, runningWordIndex) {
-    const dataState = getReaderActState(opera);
+    // Стан завантаження беремо з дії саме цієї сцени: прев'ю сусідньої сцени може належати іншій дії.
+    const dataState = getActStateByScene(opera, scene.id);
     if (dataState.kind === 'loading') return renderReaderSkeleton('mobile');
     if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'mobile');
     if ((scene.lines || []).length === 0) return `
@@ -5223,6 +5309,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
         <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
       </div>
     `;
+    const plainScene = !sceneHasTranslation(scene);
     const renderOperaLineCard = (line, options = {}) => {
       const lineRoles = line.roles || [];
       const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
@@ -5253,7 +5340,9 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
                 ` : ''}
               </div>
               ${renderStageDirection(line, 'text-[11px]')}
-              <div class="flex flex-wrap gap-1.5">
+              ${plainScene
+                ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
+                : `<div class="flex flex-wrap gap-1.5">
                 ${(line.words || []).map((word, wi) => {
                   const fIdx = lineStartFlatIdx + wi;
                   const hasNote = Boolean(word.note && word.note.trim());
@@ -5266,7 +5355,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
                     ? `<span class="${chipClass}">${chipInner}</span>`
                     : `<button type="button" data-flat-idx="${fIdx}" class="${chipClass}">${chipInner}</button>`;
                 }).join('')}
-              </div>
+              </div>`}
               ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
                 <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
                 <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
@@ -5319,40 +5408,65 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
     return out;
 }
 
-export function renderReaderScreen() {
-  const scene = getSelectedScene();
-  const opera = getSelectedOpera();
+/** Сцена з повним текстом із кешу дії; null, якщо дія ще не завантажена. */
+function getSceneDataById(opera, sceneId) {
+  if (!opera || !sceneId) return null;
+  const actMeta = findActMetaBySceneId(opera, sceneId);
+  if (!actMeta) return null;
+  const cachedAct = actMeta.file ? loadedActsCache.get(actMeta.file) : null;
+  const fullScene = cachedAct && Array.isArray(cachedAct.scenes)
+    ? cachedAct.scenes.find(sc => sc.id === sceneId)
+    : null;
+  if (!fullScene) return null;
+  return {
+    ...fullScene,
+    actTitle: actMeta.actTitle || '',
+    actTitleOriginal: actMeta.actTitleOriginal || actMeta.actTitle || '',
+    actMeta
+  };
+}
+
+function renderReaderModeHeadHtml(scene, opera, { pieceTitle = '' } = {}) {
+  return `<header class="reader-mode-head">
+          <div class="text-[11px] font-semibold text-accent">${escapeHTML(getOperaTitle(opera))} · ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')} · ${escapeHTML(getSceneNumber(scene))}</div>
+          <h1 class="font-serif text-2xl font-semibold mt-1">${escapeHTML(pieceTitle || getSceneTitleDisplay(scene))}</h1>
+        </header>`;
+}
+
+/** Вміст .reader-mode-content для сцени — спільний для поточної сторінки й прев'ю сусідньої. */
+function renderReaderModeBodyHtml(scene, opera, { pieceTitle = '' } = {}) {
   const presentRoleIds = getPresentRoleIds(scene);
   const effectiveRoleId = getEffectiveRoleId(scene);
   const isRoleMode = state.readMode === 'role';
-  const visibleLineCount = (scene.lines || []).filter(line => {
-    if (!isRoleMode || effectiveRoleId === 'all') return true;
-    return (line.roles || []).includes(effectiveRoleId);
-  }).length;
-  const arias = getSceneArias(scene);
   const linesHtml = renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, presentRoleIds, 0);
-
-  if (state.readerMode) {
-    const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
-    const enterMotion = pendingSceneMotion && getReaderActState(opera).kind === 'loaded' ? pendingSceneMotion : '';
-    if (enterMotion) pendingSceneMotion = null;
-    return `<div class="reader-mode" data-reader-mode>
-      <div class="reader-mode-bar">
-        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
-      </div>
-      <main class="reader-mode-content${enterMotion ? ` reader-enter-${enterMotion}` : ''}">
-        <header class="reader-mode-head">
-          <div class="text-[11px] font-semibold text-accent">${escapeHTML(getOperaTitle(opera))} · ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')} · ${escapeHTML(getSceneNumber(scene))}</div>
-          <h1 class="font-serif text-2xl font-semibold mt-1">${escapeHTML(isPiece ? (state.pieceView.title || getSceneTitleDisplay(scene)) : getSceneTitleDisplay(scene))}</h1>
-        </header>
+  return `${renderReaderModeHeadHtml(scene, opera, { pieceTitle })}
         <div class="space-y-3">
           ${linesHtml}
         </div>
         ${renderSceneNavButtons(opera, scene, 'mobile')}
-        <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступна чи попередня сцена</p>
-      </main>
+        <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступна чи попередня сцена</p>`;
+}
+
+export function renderReaderScreen() {
+  const scene = getSelectedScene();
+  const opera = getSelectedOpera();
+  const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
+
+  if (state.readerMode) {
+    const pieceTitle = isPiece ? (state.pieceView.title || '') : '';
+    return `<div class="reader-mode" data-reader-mode>
+      <div class="reader-mode-bar">
+        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
+      </div>
+      <main class="reader-mode-content">${renderReaderModeBodyHtml(scene, opera, { pieceTitle })}</main>
     </div>`;
   }
+
+  const presentRoleIds = getPresentRoleIds(scene);
+  const effectiveRoleId = getEffectiveRoleId(scene);
+  const isRoleMode = state.readMode === 'role';
+  const arias = getSceneArias(scene);
+  const linesHtml = renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, presentRoleIds, 0);
 
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
@@ -5416,107 +5530,547 @@ export function renderReaderScreen() {
   </div>`;
 }
 
-function goToSceneWithMotion(targetId, scene) {
-  const opera = getSelectedOpera();
+/* =========================================================================
+   Перехід між сценами в режимі читання (телефон)
+
+   Поточна й сусідня сцени їдуть однією горизонтальною стрічкою: поточна
+   зміщується за пальцем (або їде вбік за кнопкою), а сусідня вже змонтована
+   в окремому шарі поверх екрана й в'їжджає слідом. Рухаємо лише transform
+   (WAAPI), а стан і розмітку оновлюємо один раз — коли новий шар повністю
+   закрив екран. Тому немає порожньої паузи, стрибка скролу й повторного
+   блимання контенту.
+   ========================================================================= */
+const scenePreviewCache = new Map();
+const SCENE_PREVIEW_CACHE_LIMIT = 8;
+const SCENE_TURN_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const SCENE_SWIPE_EASING = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+const SCENE_SWIPE_INITIAL_SLOPE = 1.84; // початкова швидкість ease-out-quad: потрібна, щоб продовжити рух пальця без ривка
+const SCENE_SWIPE_MIN_SPEED = 0.55; // px/ms — якщо палець завмер перед відпусканням
+const SCENE_TURN_MS = 260;
+const SCENE_WASH_MS = 150; // reduced-motion / fallback: паперова пелена поверх нової сцени тане до контрасту
+const SCENE_WASH_START_OPACITY = 0.5;
+let activeSceneTurn = null;
+
+function prefersReducedSceneMotion() {
+  return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function getSceneDirection(opera, fromId, toId) {
   const flat = [];
-  (opera.acts || []).forEach(act => (act.scenes || []).forEach(sc => flat.push(sc)));
-  const from = flat.findIndex(x => x.id === (scene && scene.id));
-  const to = flat.findIndex(x => x.id === targetId);
-  if (to > from) pendingSceneMotion = 'next';
-  else if (to >= 0 && to < from) pendingSceneMotion = 'prev';
+  (opera && opera.acts || []).forEach(act => (act.scenes || []).forEach(sc => flat.push(sc.id)));
+  const from = flat.indexOf(fromId);
+  const to = flat.indexOf(toId);
+  return to >= 0 && to < from ? 'prev' : 'next';
+}
+
+function isSceneActCached(opera, sceneId) {
+  const actMeta = findActMetaBySceneId(opera, sceneId);
+  return Boolean(actMeta && actMeta.file && loadedActsCache.has(actMeta.file));
+}
+
+function getScenePreviewKey(opera, sceneId) {
+  return [
+    opera && opera.id,
+    sceneId,
+    state.readMode,
+    state.selectedRoleId,
+    state.labelMode,
+    state.dimOtherRoles ? 1 : 0,
+    state.pieceView ? `${state.pieceView.sceneId}:${state.pieceView.pieceId}` : ''
+  ].join('|');
+}
+
+function renderScenePreviewHtml(opera, sceneId) {
+  const scene = getSceneDataById(opera, sceneId);
+  if (!scene) {
+    // Дія ще не завантажена: показуємо заголовок сцени й скелет, поки вантажиться текст.
+    const actMeta = findActMetaBySceneId(opera, sceneId);
+    const meta = actMeta && (actMeta.scenes || []).find(sc => sc.id === sceneId);
+    const sceneMeta = meta ? { ...meta, actMeta } : { id: sceneId, actMeta };
+    return `${renderReaderModeHeadHtml(sceneMeta, opera)}
+      <div class="space-y-3">${renderReaderSkeleton('mobile')}</div>`;
+  }
+  const key = getScenePreviewKey(opera, sceneId);
+  if (scenePreviewCache.has(key)) return scenePreviewCache.get(key);
+  // openScene скидає розгорнуті приховані блоки — прев'ю має збігатися з фінальною сценою.
+  const expanded = Array.from(expandedHiddenBlocks);
+  expandedHiddenBlocks.clear();
+  let html;
+  try {
+    html = renderReaderModeBodyHtml(scene, opera);
+  } finally {
+    expanded.forEach(item => expandedHiddenBlocks.add(item));
+  }
+  scenePreviewCache.set(key, html);
+  if (scenePreviewCache.size > SCENE_PREVIEW_CACHE_LIMIT) {
+    scenePreviewCache.delete(scenePreviewCache.keys().next().value);
+  }
+  return html;
+}
+
+function setSceneLayerX(el, x) {
+  el.style.transform = `translate3d(${x}px, 0, 0)`;
+}
+
+function createScenePanel(readerRoot, html, contentTop, meta = {}) {
+  const panel = document.createElement('div');
+  panel.className = meta.warm ? 'reader-scene-panel is-warm' : 'reader-scene-panel';
+  panel.setAttribute('aria-hidden', 'true');
+  panel.inert = true;
+  if (meta.sceneId) panel.dataset.sceneId = meta.sceneId;
+  if (meta.dir) panel.dataset.dir = meta.dir;
+  const inner = document.createElement('div');
+  inner.className = 'reader-scene-panel-inner';
+  inner.style.top = `${Math.max(0, contentTop)}px`;
+  inner.innerHTML = `<main class="reader-mode-content">${html}</main>`;
+  panel.appendChild(inner);
+  readerRoot.appendChild(panel);
+  return panel;
+}
+
+/* Сусідні сцени заздалегідь монтуються за межами екрана, поки читач не жестикулює:
+   тоді перший кадр свайпу не витрачає час на розмітку й розмалювання нової сцени. */
+let warmReaderTimerNext = 0;
+let warmReaderTimerPrev = 0;
+
+function clearWarmSceneTimers() {
+  clearTimeout(warmReaderTimerNext);
+  clearTimeout(warmReaderTimerPrev);
+  warmReaderTimerNext = 0;
+  warmReaderTimerPrev = 0;
+}
+
+function scheduleReaderNeighborWarmup() {
+  clearWarmSceneTimers();
+  if (!isReaderModeActive() || prefersReducedSceneMotion()) return;
+  warmReaderTimerNext = setTimeout(() => {
+    warmReaderTimerNext = 0;
+    const readerRoot = warmSceneNeighbor('next');
+    if (!readerRoot) return;
+    warmReaderTimerPrev = setTimeout(() => {
+      warmReaderTimerPrev = 0;
+      warmSceneNeighbor('prev', readerRoot);
+    }, 140);
+  }, 220);
+}
+
+function warmSceneNeighbor(dir, expectedRoot = null) {
+  if (activeSceneTurn || !isReaderModeActive()) return null;
+  const readerRoot = document.querySelector('.reader-mode');
+  const content = readerRoot ? readerRoot.querySelector(':scope > .reader-mode-content') : null;
+  const opera = getSelectedOpera();
+  const scene = getSelectedScene();
+  if (!readerRoot || !content || !opera || !scene) return null;
+  if (expectedRoot && expectedRoot !== readerRoot) return null;
+  if (!expectedRoot) dropWarmScenePanels(readerRoot);
+  const nav = getOperaSceneNav(opera, scene.id);
+  const target = dir === 'next' ? nav.next : nav.prev;
+  if (!target || !target.id) return readerRoot;
+  if (!isSceneActCached(opera, target.id)) {
+    // Сусідня дія ще не в кеші: вантажимо її заздалегідь, щоб свайп через межу дій
+    // отримав справжній текст сцени, а не скелет. Після завантаження перемонтуємо теплі шари.
+    ensureActLoaded(opera, target.id).then(() => {
+      if (!isSceneActCached(opera, target.id)) return;
+      if (activeSceneTurn || !isReaderModeActive() || !readerRoot.isConnected) return;
+      scheduleReaderNeighborWarmup();
+    });
+    return readerRoot;
+  }
+  const contentTop = content.getBoundingClientRect().top + (window.scrollY || 0);
+  const width = window.innerWidth || 390;
+  const html = renderScenePreviewHtml(opera, target.id);
+  const panel = createScenePanel(readerRoot, html, contentTop, { sceneId: target.id, dir, warm: true });
+  setSceneLayerX(panel, dir === 'next' ? width : -width);
+  return readerRoot;
+}
+
+function dropWarmScenePanels(readerRoot) {
+  if (!readerRoot) return;
+  readerRoot.querySelectorAll(':scope > .reader-scene-panel.is-warm').forEach(panel => panel.remove());
+}
+
+function takeWarmScenePanel(readerRoot, targetId, dir) {
+  if (!readerRoot || !targetId) return null;
+  const panels = readerRoot.querySelectorAll(':scope > .reader-scene-panel.is-warm');
+  for (const panel of panels) {
+    if (panel.dataset.sceneId === targetId && panel.dataset.dir === dir) {
+      panel.classList.remove('is-warm');
+      return panel;
+    }
+  }
+  return null;
+}
+
+window.addEventListener('resize', () => scheduleReaderNeighborWarmup());
+
+function animateSceneTurnLayers(turn, { oldFrom, oldTo, panelFrom, panelTo, duration, easing }) {
+  const anims = [];
+  if (turn.content && oldFrom !== undefined) {
+    anims.push(turn.content.animate(
+      [{ transform: `translate3d(${oldFrom}px, 0, 0)` }, { transform: `translate3d(${oldTo}px, 0, 0)` }],
+      { duration, easing, fill: 'forwards' }
+    ));
+  }
+  if (turn.panel) {
+    anims.push(turn.panel.animate(
+      [{ transform: `translate3d(${panelFrom}px, 0, 0)` }, { transform: `translate3d(${panelTo}px, 0, 0)` }],
+      { duration, easing, fill: 'forwards' }
+    ));
+  }
+  turn.animations = anims;
+  return Promise.all(anims.map(anim => anim.finished.catch(() => {})));
+}
+
+/** Reduced motion / fallback: жодного зсуву й жодного подвійного тексту.
+    Нова сцена одразу закриває стару своїм непрозорим шаром, а паперова пелена поверх неї
+    за 150 мс тане від 50% до повного контрасту — без темної паузи й без накладання сцен. */
+function animateSceneVeilWash(turn) {
+  const anims = [];
+  if (turn.veil) {
+    anims.push(turn.veil.animate(
+      [{ opacity: SCENE_WASH_START_OPACITY }, { opacity: 0 }],
+      { duration: SCENE_WASH_MS, easing: 'ease-out', fill: 'both' }
+    ));
+  }
+  turn.animations = anims;
+  return Promise.all(anims.map(anim => anim.finished.catch(() => {})));
+}
+
+/** Один намальований кадр у кінцевому стані перед підміною DOM: жодних 1px-стрибків на коміті. */
+function waitForScenePaint() {
+  return new Promise(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+}
+
+function clearSceneTurn(turn, { keepPanel = false } = {}) {
+  if (!turn) return;
+  (turn.animations || []).forEach(anim => { try { anim.cancel(); } catch (e) {} });
+  turn.animations = [];
+  if (turn.panel && turn.panel.isConnected && !keepPanel) turn.panel.remove();
+  if (turn.content) {
+    turn.content.style.transform = '';
+    turn.content.style.opacity = '';
+  }
+  if (turn.readerRoot) turn.readerRoot.classList.remove('is-scene-turning');
+  if (activeSceneTurn === turn) activeSceneTurn = null;
+}
+
+function cancelSceneTurn(turn) {
+  if (!turn || turn.finished) return;
+  const dirSign = turn.dir === 'next' ? -1 : 1;
+  const panelStart = -dirSign * turn.width;
+  const duration = Math.min(220, Math.max(130, 130 + Math.abs(turn.dx) * 0.5));
+  animateSceneTurnLayers(turn, {
+    oldFrom: turn.dx,
+    oldTo: 0,
+    panelFrom: panelStart + turn.dx,
+    panelTo: panelStart,
+    duration,
+    easing: SCENE_TURN_EASING
+  }).then(() => {
+    // Заздалегідь змонтований сусід повертається на свою позицію й лишається готовим до наступної спроби.
+    const keepWarm = Boolean(turn.warmPanel && turn.panel && turn.panel.isConnected && turn.readerRoot && turn.readerRoot.isConnected);
+    clearSceneTurn(turn, { keepPanel: keepWarm });
+    if (keepWarm) {
+      setSceneLayerX(turn.panel, panelStart);
+      turn.panel.classList.add('is-warm');
+    }
+  });
+}
+
+function commitSceneDrag(turn) {
+  if (!turn || turn.finished) return;
+  const dirSign = turn.dir === 'next' ? -1 : 1;
+  const oldTo = dirSign * turn.width;
+  const panelStart = -dirSign * turn.width;
+  const remainingPx = Math.abs(oldTo - turn.dx);
+  // Швидкість відпускання задає темп: крива стартує зі швидкістю пальця й плавно гальмує,
+  // а не розганяється ривком. Тривалість — з відстані, що лишилась, у межах 170–300 мс.
+  const speed = Math.max(Math.abs(turn.velocity || 0), SCENE_SWIPE_MIN_SPEED);
+  const duration = Math.round(Math.min(300, Math.max(170, (SCENE_SWIPE_INITIAL_SLOPE * remainingPx) / speed)));
+  animateSceneTurnLayers(turn, {
+    oldFrom: turn.dx,
+    oldTo,
+    panelFrom: panelStart + turn.dx,
+    panelTo: 0,
+    duration,
+    easing: SCENE_SWIPE_EASING
+  }).then(() => waitForScenePaint()).then(() => finalizeSceneTurn(turn));
+}
+
+function getCachedActDataForScene(opera, sceneId) {
+  const actMeta = opera ? findActMetaBySceneId(opera, sceneId) : null;
+  return actMeta && actMeta.file ? (loadedActsCache.get(actMeta.file) || null) : null;
+}
+
+/** Переносить уже змонтований і розмальований шар нової сцени в справжню сторінку без перебудови. */
+function adoptSceneTurnPanel(turn) {
+  const root = turn.readerRoot;
+  const panel = turn.panel;
+  const nextContent = panel ? panel.querySelector('.reader-scene-panel-inner > .reader-mode-content') : null;
+  if (!root || !root.isConnected || !nextContent) return false;
+  (turn.animations || []).forEach(anim => { try { anim.cancel(); } catch (e) {} });
+  turn.animations = [];
+  panel.remove();
+  if (turn.content && turn.content !== nextContent) turn.content.remove();
+  root.classList.remove('is-scene-turning');
+  // Готовий <main> переносимо як є: жодного перестворення вузлів і повторного layout.
+  root.appendChild(nextContent);
+  turn.content = nextContent;
+  if (activeSceneTurn === turn) activeSceneTurn = null;
+  return true;
+}
+
+/** Ті самі зміни стану, що й у openScene, але без render(): DOM уже стоїть на екрані. */
+function applyAdoptedSceneState(operaId, sceneId, loadedAct) {
+  const work = getWorkById(operaId);
+  if (!work) return false;
+  stopPronunciation();
+  loadAudioManifest();
+  state.pendingPieceScroll = null;
+  state.pieceView = null;
+  if (isChamberWork(work)) {
+    state.catalogSection = 'chamber';
+    state.selectedChamberId = work.id;
+    state.selectedChamberSceneId = sceneId;
+  } else {
+    state.catalogSection = 'opera';
+    state.selectedOperaId = work.id;
+    state.selectedSceneId = sceneId;
+  }
   state.activeWordFlatIndex = null;
-  openScene(state.selectedOperaId, targetId).then(() => window.scrollTo(0, 0));
+  state.returnToArias = false;
+  expandedHiddenBlocks.clear();
+  state.currentLoadedAct = loadedAct || null;
+  if (sceneId && !state.progress[sceneId]) {
+    state.progress[sceneId] = 'in_progress';
+    saveJSON(STORAGE_KEY, state.progress);
+  }
+  recordRecent(work.id, sceneId);
+  persistUI();
+  return true;
+}
+
+async function finalizeSceneTurn(turn) {
+  if (turn.finished) return;
+  turn.finished = true;
+  dropWarmScenePanels(turn.readerRoot);
+  clearWarmSceneTimers();
+  // Новий шар щойно закрив екран: під ним оновлюємо сторінку й повертаємо скрол догори.
+  turn.panel.inert = false;
+  turn.panel.classList.add('is-interactive');
+  window.scrollTo(0, 0);
+
+  if (turn.hasFullPreview) {
+    const work = getWorkById(turn.operaId);
+    const loadedAct = work ? getCachedActDataForScene(work, turn.targetId) : null;
+    if (work && loadedAct && adoptSceneTurnPanel(turn)) {
+      applyAdoptedSceneState(turn.operaId, turn.targetId, loadedAct);
+      bindReaderContentEvents(turn.content);
+      scheduleReaderNeighborWarmup();
+      return;
+    }
+  }
+
+  // Дія ще вантажилася: під скелетом з'являється справжня сцена, скелет коротко розчиняється.
+  try {
+    await openScene(turn.operaId, turn.targetId);
+  } catch (e) {}
+  if (turn.panel.isConnected) {
+    const fade = turn.panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' });
+    await fade.finished.catch(() => {});
+  }
+  clearSceneTurn(turn);
+  scheduleReaderNeighborWarmup();
+}
+
+/** Перехід за кнопкою «Наступний/Попередній номер» або зі свайпу з reduced-motion. */
+function startSceneTurn(targetId) {
+  if (!targetId || activeSceneTurn) return;
+  const readerRoot = document.querySelector('.reader-mode');
+  const content = readerRoot ? readerRoot.querySelector(':scope > .reader-mode-content') : null;
+  const opera = getSelectedOpera();
+  const scene = getSelectedScene();
+  if (!readerRoot || !content || !opera || !scene || targetId === scene.id) return;
+
+  clearWarmSceneTimers();
+  const dir = getSceneDirection(opera, scene.id, targetId);
+  const width = window.innerWidth || 390;
+  const contentTop = content.getBoundingClientRect().top + (window.scrollY || 0);
+  const reduced = prefersReducedSceneMotion();
+  const hasFullPreview = isSceneActCached(opera, targetId);
+  // Стрічка з двома сценами — лише коли обидві готові й рух не обмежений.
+  // Інакше (reduced-motion або сцена ще вантажиться) — перехід-завіса без просторового зсуву.
+  const useStrip = !reduced && hasFullPreview;
+  const warmPanel = useStrip ? takeWarmScenePanel(readerRoot, targetId, dir) : null;
+  const panel = warmPanel || createScenePanel(readerRoot, renderScenePreviewHtml(opera, targetId), contentTop);
+  const panelStart = dir === 'next' ? width : -width;
+  const contentEnd = dir === 'next' ? -width : width;
+
+  readerRoot.classList.add('is-scene-turning');
+  const turn = {
+    readerRoot, content, panel, operaId: opera.id, targetId, dir, width, contentTop,
+    hasFullPreview, reduced, useStrip, warmPanel: Boolean(warmPanel),
+    dx: 0, velocity: 0, animations: [], finished: false
+  };
+  activeSceneTurn = turn;
+
+  if (!useStrip) {
+    setSceneLayerX(panel, 0);
+    const veil = document.createElement('div');
+    veil.className = 'reader-scene-veil';
+    // Пелена лягає ПОВЕРХ нової сцени: стара сцена зникає одразу, нова проявляється з-під пелени.
+    panel.appendChild(veil);
+    turn.veil = veil;
+  } else {
+    setSceneLayerX(content, 0);
+    setSceneLayerX(panel, panelStart);
+  }
+
+  (async () => {
+    if (!useStrip) {
+      await animateSceneVeilWash(turn);
+    } else {
+      await animateSceneTurnLayers(turn, {
+        oldFrom: 0, oldTo: contentEnd, panelFrom: panelStart, panelTo: 0,
+        duration: SCENE_TURN_MS, easing: SCENE_TURN_EASING
+      });
+    }
+    await waitForScenePaint();
+    await finalizeSceneTurn(turn);
+  })();
 }
 
 function bindReaderSwipe(readerRoot) {
-  const content = readerRoot.querySelector('.reader-mode-content');
-  if (!content) return;
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let startX = 0, startY = 0, lastX = 0, lastT = 0, velocity = 0;
-  let horizontal = false, deciding = false, active = false, committing = false;
-
-  const targetFor = (direction) => {
-    const opera = getSelectedOpera();
-    const scene = getSelectedScene();
-    const nav = getOperaSceneNav(opera, scene && scene.id);
-    return { target: direction === 'next' ? nav.next : nav.prev, scene };
-  };
-
-  const resetContent = (animated) => {
-    content.style.transition = animated && !reduced ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease' : 'none';
-    content.style.transform = '';
-    content.style.opacity = '';
-  };
+  if (!readerRoot.querySelector(':scope > .reader-mode-content')) return;
+  const getContent = () => readerRoot.querySelector(':scope > .reader-mode-content');
+  const reducedQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let gesture = null;
+  let lastSwipeAt = 0;
 
   readerRoot.addEventListener('touchstart', (e) => {
-    if (committing) return;
-    if (e.touches.length !== 1) { active = false; deciding = false; horizontal = false; return; }
-    active = true; deciding = true; horizontal = false;
-    startX = lastX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    lastT = e.timeStamp || performance.now();
-    velocity = 0;
-    content.style.transition = 'none';
+    if (activeSceneTurn) { gesture = null; return; }
+    if (!e.touches || e.touches.length !== 1) { gesture = null; return; }
+    if (e.target && e.target.closest && e.target.closest('.reader-mode-bar')) { gesture = null; return; }
+    const t = e.touches[0];
+    gesture = {
+      startX: t.clientX, startY: t.clientY, lastX: t.clientX,
+      lastT: e.timeStamp || performance.now(), velocity: 0,
+      phase: 'undecided', turn: null
+    };
   }, { passive: true });
 
   readerRoot.addEventListener('touchmove', (e) => {
-    if (!active || e.touches.length !== 1) return;
+    if (!gesture || !e.touches || e.touches.length !== 1) return;
     const x = e.touches[0].clientX;
     const y = e.touches[0].clientY;
-    const dx = x - startX;
-    const dy = y - startY;
+    const dx = x - gesture.startX;
+    const dy = y - gesture.startY;
     const now = e.timeStamp || performance.now();
-    const dt = now - lastT;
-    if (deciding) {
-      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-      deciding = false;
-      horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
-      if (!horizontal) return;
+
+    if (gesture.phase === 'undecided') {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.2) { gesture.phase = 'ignored'; return; }
+      const content = getContent();
+      const dir = dx < 0 ? 'next' : 'prev';
+      const opera = getSelectedOpera();
+      const scene = getSelectedScene();
+      const nav = getOperaSceneNav(opera, scene && scene.id);
+      const target = (opera && scene && (dir === 'next' ? nav.next : nav.prev)) || null;
+      gesture.dir = dir;
+      gesture.width = window.innerWidth || 390;
+      gesture.lastX = x; gesture.lastT = now; gesture.velocity = 0;
+      gesture.target = target;
+      lastSwipeAt = performance.now();
+      if (!content) { gesture.phase = 'ignored'; return; }
+      if (reducedQuery && reducedQuery.matches) {
+        // Без «прилипання» контенту до пальця: перехід відбудеться після відпускання.
+        gesture.phase = 'reduced';
+        return;
+      }
+      if (target && !isSceneActCached(opera, target.id)) {
+        // Сусідня дія ще вантажиться: не тягнемо скелет у стрічці. Довантажуємо й на відпусканні
+        // або запускаємо готову стрічку, або перехід-завісу без зсуву.
+        gesture.phase = 'awaiting';
+        ensureActLoaded(opera, target.id);
+        return;
+      }
+      clearWarmSceneTimers();
+      const contentTop = content.getBoundingClientRect().top + (window.scrollY || 0);
+      const warmPanel = target ? takeWarmScenePanel(readerRoot, target.id, dir) : null;
+      const panel = target
+        ? (warmPanel || createScenePanel(readerRoot, renderScenePreviewHtml(opera, target.id), contentTop))
+        : null;
+      const turn = {
+        readerRoot, content, panel,
+        operaId: opera.id,
+        targetId: target ? target.id : null,
+        dir, width: gesture.width, contentTop,
+        hasTarget: Boolean(target),
+        hasFullPreview: Boolean(target && isSceneActCached(opera, target.id)),
+        warmPanel: Boolean(warmPanel),
+        reduced: false, dx: 0, velocity: 0, animations: [], finished: false
+      };
+      readerRoot.classList.add('is-scene-turning');
+      setSceneLayerX(content, 0);
+      if (panel) setSceneLayerX(panel, dir === 'next' ? gesture.width : -gesture.width);
+      activeSceneTurn = turn;
+      gesture.turn = turn;
+      gesture.phase = 'drag';
     }
-    if (!horizontal) return;
-    if (dt > 0) velocity = 0.65 * ((x - lastX) / dt) + 0.35 * velocity;
-    lastX = x; lastT = now;
-    const direction = dx < 0 ? 'next' : 'prev';
-    const hasTarget = Boolean(targetFor(direction).target);
-    if (reduced) return;
-    const shift = hasTarget ? dx : dx * 0.28;
-    content.style.transform = `translateX(${shift}px)`;
-    content.style.opacity = hasTarget ? '1' : String(Math.max(0.6, 1 - Math.abs(dx) / 600));
+
+    if (gesture.phase !== 'drag') return;
+    const dt = now - gesture.lastT;
+    if (dt > 0) gesture.velocity = 0.7 * ((x - gesture.lastX) / dt) + 0.3 * gesture.velocity;
+    gesture.lastX = x; gesture.lastT = now;
+    const turn = gesture.turn;
+    const raw = gesture.dir === 'next' ? Math.min(0, dx) : Math.max(0, dx);
+    const shift = turn.hasTarget ? raw : raw * 0.22;
+    turn.dx = shift;
+    turn.velocity = gesture.velocity;
+    setSceneLayerX(turn.content, shift);
+    if (turn.panel) setSceneLayerX(turn.panel, (gesture.dir === 'next' ? gesture.width : -gesture.width) + shift);
   }, { passive: true });
 
   const endSwipe = (e, cancelled) => {
-    if (!active) return;
-    active = false;
-    if (!horizontal) { resetContent(false); return; }
-    if (cancelled) { resetContent(true); return; }
+    const g = gesture;
+    gesture = null;
+    if (!g || g.phase === 'undecided' || g.phase === 'ignored') return;
     const touch = e.changedTouches && e.changedTouches[0];
-    const endX = touch ? touch.clientX : lastX;
-    const dx = endX - startX;
-    const width = window.innerWidth || 390;
-    const flick = Math.abs(velocity) > 0.45;
-    const distanceOk = Math.abs(dx) > Math.min(90, width * 0.22);
-    const decided = distanceOk || (flick && Math.abs(dx) > 24);
-    const direction = dx < 0 ? 'next' : 'prev';
-    const { target, scene } = targetFor(direction);
-    if (!decided || !target) { resetContent(true); return; }
-    if (reduced) { goToSceneWithMotion(target.id, scene); return; }
-    committing = true;
-    const away = dx < 0 ? -1 : 1;
-    content.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-    content.style.transform = `translateX(${away * width * 0.9}px)`;
-    content.style.opacity = '0';
-    let done = false;
-    const commit = () => {
-      if (done) return;
-      done = true;
-      committing = false;
-      goToSceneWithMotion(target.id, scene);
-    };
-    content.addEventListener('transitionend', commit, { once: true });
-    setTimeout(commit, 240);
+    const endX = touch ? touch.clientX : g.lastX;
+    const rawDx = endX - g.startX;
+    const dx = g.dir === 'next' ? Math.min(0, rawDx) : Math.max(0, rawDx);
+    const fresh = g.lastT && (performance.now() - g.lastT) < 120;
+    const velocity = fresh ? g.velocity : 0;
+    const towardTarget = g.dir === 'next' ? velocity < 0 : velocity > 0;
+    const flick = towardTarget && Math.abs(velocity) > 0.4 && Math.abs(dx) > 20;
+    const distanceOk = Math.abs(dx) > Math.min(84, g.width * 0.2);
+    const decided = !cancelled && Boolean(g.target) && (distanceOk || flick);
+
+    if (g.phase === 'reduced' || g.phase === 'awaiting') {
+      if (decided) startSceneTurn(g.target.id);
+      return;
+    }
+    const turn = g.turn;
+    if (!turn) return;
+    lastSwipeAt = performance.now();
+    if (decided) {
+      turn.velocity = velocity;
+      commitSceneDrag(turn);
+    } else {
+      cancelSceneTurn(turn);
+    }
   };
   readerRoot.addEventListener('touchend', (e) => endSwipe(e, false), { passive: true });
   readerRoot.addEventListener('touchcancel', (e) => endSwipe(e, true), { passive: true });
+  // Горизонтальний свайп не має випадково натискати кнопку, на якій він почався.
+  readerRoot.addEventListener('click', (e) => {
+    if (performance.now() - lastSwipeAt < 350) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
 }
 
 export function exitReaderMode() {
@@ -5540,7 +6094,10 @@ export function bindReaderEvents() {
     btn.addEventListener('click', exitReaderMode);
   });
   const readerRoot = document.querySelector('.reader-mode');
-  if (readerRoot) bindReaderSwipe(readerRoot);
+  if (readerRoot) {
+    bindReaderSwipe(readerRoot);
+    scheduleReaderNeighborWarmup();
+  }
   document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;
@@ -5596,7 +6153,13 @@ export function bindReaderEvents() {
       render();
     });
   });
-  document.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
+  bindReaderContentEvents(document);
+  bindWordChipEvents();
+}
+
+/** Контролери всередині сцени: ними користуються і повний render(), і швидке прийняття готового шару сцени. */
+function bindReaderContentEvents(scope) {
+  scope.querySelectorAll('[data-toggle-hidden-block]').forEach(btn => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.toggleHiddenBlock || '';
       if (!key) return;
@@ -5605,18 +6168,18 @@ export function bindReaderEvents() {
       render();
     });
   });
-  document.querySelectorAll('[data-play-aria]').forEach(btn => {
+  scope.querySelectorAll('[data-play-aria]').forEach(btn => {
     btn.addEventListener('click', () => {
       const aria = getSceneArias(getSelectedScene()).find(item => item.id === btn.dataset.playAria);
       playAria(aria, btn);
     });
   });
-  document.querySelectorAll('[data-nav-scene]').forEach(btn => {
+  scope.querySelectorAll('[data-nav-scene]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.navScene;
       if (!targetId) return;
-      if (state.readerMode) {
-        goToSceneWithMotion(targetId, getSelectedScene());
+      if (state.readerMode && isReaderModeActive()) {
+        startSceneTurn(targetId);
         return;
       }
       openScene(state.selectedOperaId, targetId).then(() => {
@@ -5626,7 +6189,6 @@ export function bindReaderEvents() {
       });
     });
   });
-  bindWordChipEvents();
 }
 
 export function renderMobileWordSheet(flatWords, idx) {
@@ -6026,83 +6588,16 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', positionOpenStageTooltips);
 
-// Mobile: липка панель читалки. Біля верху — повна; при прокручуванні вниз ховається.
-// При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним рядком.
-const STICKY_TOP_SHOW = 72;
-const STICKY_TOP_HIDE = 104;
-const STICKY_UP_REVEAL = 160;
-const STICKY_FLICK_V = 0.8; // px/ms
-const STICKY_FLICK_MIN = 48;
-const STICKY_DOWN_HIDE = 40;
-
-function applyMobileSticky(panel, { hidden, compact }) {
-  if (!panel) return;
-  if (hidden !== undefined && panel.classList.contains('is-hidden') !== hidden) {
-    panel.classList.toggle('is-hidden', hidden);
-    panel.inert = hidden;
-    panel.setAttribute('aria-hidden', hidden ? 'true' : 'false');
-  }
-  if (compact !== undefined) panel.classList.toggle('is-compact', compact);
-}
-
+// Верхня панель читалки статична: не ховається й не з'являється під час прокручування.
 const STICKY_PANEL_SELECTOR = '.mobile-reader-sticky, .reader-mode-bar';
 
-function applyStickyPanels(state, panels = document.querySelectorAll(STICKY_PANEL_SELECTOR)) {
-  panels.forEach(panel => applyMobileSticky(panel, state));
-}
-
-/** Синхронізує стан панелі з поточною прокруткою (після render() і на resize). */
+/** Прибирає будь-які залишки старого авто-приховування після render(). */
 export function syncMobileSticky() {
-  const panels = document.querySelectorAll(STICKY_PANEL_SELECTOR);
-  if (!panels.length) return;
-  const y = window.scrollY || 0;
-  const hidden = !isDesktopViewport() && y > STICKY_TOP_HIDE;
-  applyStickyPanels({ hidden, compact: false }, panels);
+  document.querySelectorAll(STICKY_PANEL_SELECTOR).forEach(panel => {
+    panel.classList.remove('is-hidden', 'is-compact');
+    panel.inert = false;
+    panel.removeAttribute('aria-hidden');
+  });
 }
-
-(function bindMobileStickyHeaderAutoHide() {
-  let lastY = window.scrollY || 0;
-  let lastT = performance.now();
-  let up = 0, down = 0, ticking = false;
-  window.addEventListener('resize', () => { lastY = window.scrollY || 0; syncMobileSticky(); });
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      if (isDesktopViewport()) return;
-      const panels = document.querySelectorAll(STICKY_PANEL_SELECTOR);
-      const y = window.scrollY || 0;
-      const now = performance.now();
-      if (!panels.length || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
-      const dy = y - lastY;
-      const dt = now - lastT;
-      lastY = y;
-      lastT = now;
-      if (dt > 250) up = down = 0; // пауза перериває жест
-      const hidden = panels[0].classList.contains('is-hidden');
-      if (y <= (hidden ? STICKY_TOP_SHOW : STICKY_TOP_HIDE)) {
-        applyStickyPanels({ hidden: false, compact: false }, panels);
-        up = down = 0;
-        return;
-      }
-      if (dy > 0) {
-        up = 0;
-        down += dy;
-        if (!hidden && y > STICKY_TOP_HIDE && down >= STICKY_DOWN_HIDE) applyStickyPanels({ hidden: true, compact: false }, panels);
-        return;
-      }
-      if (dy < 0) {
-        down = 0;
-        up += -dy;
-        const flick = (-dy / Math.max(dt, 1)) >= STICKY_FLICK_V && up >= STICKY_FLICK_MIN;
-        if (hidden && (up >= STICKY_UP_REVEAL || flick)) {
-          applyStickyPanels({ hidden: false, compact: y > STICKY_TOP_HIDE }, panels);
-          up = down = 0;
-        }
-      }
-    });
-  }, { passive: true });
-})();
 
 // Не залишаємо звук грати, коли вкладку приховано або закрито.

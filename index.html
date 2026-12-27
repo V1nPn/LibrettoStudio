@@ -212,6 +212,22 @@
       border-color: var(--accent) !important;
     }
 
+    /* Одномовний текст без перекладу читається як звичайна проза, без «чипів». */
+    .line-prose {
+      max-width: 68ch;
+      margin: 0;
+      font-family: 'Literata', Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--text-ink);
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    @media (min-width: 960px) {
+      .line-prose { font-size: 1.4375rem; }
+    }
+    .reader-mode .line-prose { font-size: 1.5rem; line-height: 1.5; }
+
     /* Оригінал і переклад можна виділяти мишею окремо. */
     .word-original,
     .word-translation,
@@ -364,22 +380,15 @@
       min-height: 100dvh;
       padding: calc(6px + env(safe-area-inset-top, 0px)) 10px calc(28px + env(safe-area-inset-bottom, 0px));
       color: var(--text-ink);
+      /* Вертикальний скрол лишається браузеру, горизонтальний жест — наш. */
+      touch-action: pan-y;
+      overflow-x: clip;
     }
     .reader-mode-bar {
       position: sticky; top: 0; z-index: 40; display: flex; justify-content: flex-start;
-      margin: -6px -10px 2px; padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 4px;
-      background: linear-gradient(180deg, var(--bg-paper) 75%, transparent);
-      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
-    }
-    .reader-mode-bar.is-hidden {
-      transform: translateY(-110%);
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reader-mode-bar, .reader-mode-bar.is-hidden { transition: none; }
+      margin: -6px -10px 2px; padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 8px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-line);
     }
     .reader-mode-exit {
       min-height: 44px; padding: 0 16px; border-radius: 999px;
@@ -388,14 +397,24 @@
       box-shadow: var(--shadow-card); cursor: pointer;
     }
     .reader-mode-exit:active { transform: scale(0.97); }
-    .reader-mode-content { max-width: 640px; margin: 0 auto; will-change: transform; }
-    .reader-mode-content.reader-enter-next { animation: readerEnterNext 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .reader-mode-content.reader-enter-prev { animation: readerEnterPrev 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes readerEnterNext { from { opacity: 0.35; transform: translateX(56px); } to { opacity: 1; transform: none; } }
-    @keyframes readerEnterPrev { from { opacity: 0.35; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      .reader-mode-content.reader-enter-next, .reader-mode-content.reader-enter-prev { animation: none; }
+    .reader-mode-content { max-width: 640px; margin: 0 auto; touch-action: pan-y; }
+    /* Перехід між сценами: поточна й наступна сцени їдуть однією стрічкою.
+       Рухаємо лише transform; will-change живе тільки під час переходу. */
+    .reader-mode.is-scene-turning > .reader-mode-content { will-change: transform; pointer-events: none; }
+    .reader-scene-panel {
+      position: fixed; inset: 0; z-index: 35;
+      background: var(--bg-paper);
+      overflow: hidden;
+      pointer-events: none;
+      contain: layout paint style;
+      will-change: transform, opacity;
     }
+    .reader-scene-panel.is-interactive { pointer-events: auto; }
+    /* Перехід-завіса (reduced-motion або сцена ще вантажиться): без зсуву — нова сцена
+       одразу стає на місце, а паперова пелена поверх неї за 150 мс розчиняється до контрасту. */
+    .reader-scene-veil { position: absolute; inset: 0; z-index: 1; background: var(--bg-paper); pointer-events: none; }
+    .reader-scene-panel-inner { position: absolute; left: 0; right: 0; top: 0; padding: 0 10px; }
+    .reader-scene-panel .reader-mode-content { margin: 0 auto; }
     .reader-mode-head { padding: 0 4px 8px; }
     /* У режимі читання рядок лібрето — головне: більший шрифт і запас повітря. */
     .reader-mode .word-original { font-size: 1.5rem; line-height: 1.3; }
@@ -432,21 +451,9 @@
     .reader-menu-circle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .reader-menu-circle { transition: none; } }
 
+    /* Верхня панель читалки статична: лишається на місці під час прокручування. */
     .mobile-reader-sticky {
-      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
-    }
-    .mobile-reader-sticky.is-hidden {
-      transform: translateY(-110%);
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;
-    }
-    /* Компактний вигляд, коли панель повертається посеред сцени. */
-    .mobile-reader-sticky.is-compact .reader-sticky-extra,
-    .mobile-reader-sticky.is-compact .reader-sticky-sections { display: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .mobile-reader-sticky, .mobile-reader-sticky.is-hidden { transition: none; }
+      position: sticky;
     }
   </style>
 </head>

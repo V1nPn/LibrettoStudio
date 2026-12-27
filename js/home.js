@@ -176,7 +176,7 @@ function renderOperasWindow() {
           const scenes = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
           return `
             <button type="button" class="home-opera-row" data-home-opera="${escapeHTML(op.id)}">
-              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}</span>
+              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}${op.local ? '<span class="ml-2 align-middle text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}</span>
               <span class="home-opera-meta">${escapeHTML(getOperaComposer(op))} · ${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${scenes} ${pluralUk(scenes, 'сцена', 'сцени', 'сцен')}</span>
             </button>
           `;
@@ -203,7 +203,7 @@ function renderTiles() {
       </button>
       <button type="button" class="home-tile home-tile-wide" data-home-open="local">
         <span class="home-tile-icon">${ICONS.file}</span>
-        <span class="home-tile-label">Мої модулі</span>
+        <span class="home-tile-label">${local ? 'Мої модулі' : 'Додати модулі'}</span>
         <span class="home-tile-meta">${local ? `${local} ${pluralUk(local, 'модуль', 'модулі', 'модулів')} на цьому пристрої` : 'Імпортувати .md'}</span>
       </button>
     </div>
