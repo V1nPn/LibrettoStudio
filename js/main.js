@@ -2954,6 +2954,7 @@ export function restorePreservedScrolls(map) {
   }
 }
 
+let pendingSceneMotion = null; // 'next' | 'prev' — напрямок входу нової сцени в режимі читання
 const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
 const READER_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
 
@@ -2980,7 +2981,10 @@ export function render() {
 
   const chamber = state.catalogSection === 'chamber';
   app.dataset.screen = state.screen;
-  if (!isReaderModeActive() && state.readerMode) state.readerMode = false;
+  if (!isReaderModeActive()) {
+    if (state.readerMode) state.readerMode = false;
+    pendingSceneMotion = null;
+  }
   syncReaderViewport();
   if (state.screen === 'home') {
     app.innerHTML = renderHome();
@@ -4467,13 +4471,18 @@ export function bindDesktopEvents() {
     });
   });
   document.querySelectorAll('[data-nav-scene]').forEach(btn => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
       const targetId = btn.dataset.navScene;
       if (!targetId) return;
-      await openScene(state.selectedOperaId, targetId);
-      const reader = document.getElementById('desktop-reader');
-      if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.readerMode) {
+        goToSceneWithMotion(targetId, getSelectedScene());
+        return;
+      }
+      openScene(state.selectedOperaId, targetId).then(() => {
+        const reader = document.getElementById('desktop-reader');
+        if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
   });
   document.querySelectorAll('[data-select-role]').forEach(btn => {
@@ -5305,11 +5314,13 @@ export function renderReaderScreen() {
 
   if (state.readerMode) {
     const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
+    const enterMotion = pendingSceneMotion && getReaderActState(opera).kind === 'loaded' ? pendingSceneMotion : '';
+    if (enterMotion) pendingSceneMotion = null;
     return `<div class="reader-mode" data-reader-mode>
       <div class="reader-mode-bar">
         <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
       </div>
-      <main class="reader-mode-content">
+      <main class="reader-mode-content${enterMotion ? ` reader-enter-${enterMotion}` : ''}">
         <header class="reader-mode-head">
           <div class="text-[11px] font-semibold text-accent">${escapeHTML(getOperaTitle(opera))} · ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')} · ${escapeHTML(getSceneNumber(scene))}</div>
           <h1 class="font-serif text-2xl font-semibold mt-1">${escapeHTML(isPiece ? (state.pieceView.title || getSceneTitleDisplay(scene)) : getSceneTitleDisplay(scene))}</h1>
@@ -5414,12 +5425,62 @@ function bindReaderFabDrag() {
   const fab = document.querySelector('.reader-fab');
   if (!fab) return;
   applyReaderFabPosition(fab);
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pointerId = null;
   let startX = 0, startY = 0, originLeft = 0, originTop = 0, moved = false;
+  let samples = []; // { x, y, t } для швидкості кидка
+  let flightId = 0;
   const size = () => fab.offsetWidth || 52;
+
+  const stopFlight = () => {
+    if (flightId) { cancelAnimationFrame(flightId); flightId = 0; fab.classList.remove('is-flying'); }
+  };
+  const savePos = (left, top) => {
+    const pos = clampFabPos(left, top, size());
+    fab.style.left = `${pos.left}px`;
+    fab.style.top = `${pos.top}px`;
+    try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
+  };
+
+  // Інерція «як по льоду»: тертя, відскок від країв із затуханням.
+  const launch = (vx, vy) => {
+    stopFlight();
+    if (reduced) return;
+    let rect = fab.getBoundingClientRect();
+    let x = rect.left, y = rect.top;
+    let last = performance.now();
+    const FRICTION = 260; // мс — час гальмування
+    const RESTITUTION = 0.45;
+    fab.classList.add('is-flying');
+    const step = (now) => {
+      const dt = Math.min(32, now - last);
+      last = now;
+      const decay = Math.exp(-dt / FRICTION);
+      x += vx * dt;
+      y += vy * dt;
+      vx *= decay;
+      vy *= decay;
+      const maxX = Math.max(8, window.innerWidth - size() - 8);
+      const maxY = Math.max(8, window.innerHeight - size() - 8);
+      if (x < 8) { x = 8; vx = Math.abs(vx) * RESTITUTION; }
+      else if (x > maxX) { x = maxX; vx = -Math.abs(vx) * RESTITUTION; }
+      if (y < 8) { y = 8; vy = Math.abs(vy) * RESTITUTION; }
+      else if (y > maxY) { y = maxY; vy = -Math.abs(vy) * RESTITUTION; }
+      fab.style.left = `${x}px`;
+      fab.style.top = `${y}px`;
+      if (Math.hypot(vx, vy) < 0.015) {
+        stopFlight();
+        savePos(x, y);
+        return;
+      }
+      flightId = requestAnimationFrame(step);
+    };
+    flightId = requestAnimationFrame(step);
+  };
 
   fab.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
+    stopFlight();
     pointerId = e.pointerId;
     const rect = fab.getBoundingClientRect();
     startX = e.clientX;
@@ -5427,6 +5488,7 @@ function bindReaderFabDrag() {
     originLeft = rect.left;
     originTop = rect.top;
     moved = false;
+    samples = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
     fab.classList.add('is-dragging');
     try { fab.setPointerCapture(pointerId); } catch (err) {}
   });
@@ -5437,6 +5499,8 @@ function bindReaderFabDrag() {
     const dy = e.clientY - startY;
     if (!moved && Math.hypot(dx, dy) < 6) return;
     moved = true;
+    samples.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+    if (samples.length > 6) samples.shift();
     const pos = clampFabPos(originLeft + dx, originTop + dy, size());
     fab.style.left = `${pos.left}px`;
     fab.style.top = `${pos.top}px`;
@@ -5449,15 +5513,124 @@ function bindReaderFabDrag() {
     fab.classList.remove('is-dragging');
     if (moved) {
       fab.dataset.justDragged = '1';
+      // Швидкість за останні ~90 мс руху.
+      const now = e && e.timeStamp ? e.timeStamp : performance.now();
+      const recent = samples.filter(s => now - s.t <= 90);
+      if (recent.length >= 2) {
+        const first = recent[0];
+        const lastS = recent[recent.length - 1];
+        const dt = lastS.t - first.t;
+        if (dt > 0) launch((lastS.x - first.x) / dt, (lastS.y - first.y) / dt);
+      }
       const rect = fab.getBoundingClientRect();
-      const pos = clampFabPos(rect.left, rect.top, size());
-      fab.style.left = `${pos.left}px`;
-      fab.style.top = `${pos.top}px`;
-      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
+      if (!flightId) savePos(rect.left, rect.top);
     }
   };
   fab.addEventListener('pointerup', finish);
   fab.addEventListener('pointercancel', finish);
+}
+
+function goToSceneWithMotion(targetId, scene) {
+  const opera = getSelectedOpera();
+  const flat = [];
+  (opera.acts || []).forEach(act => (act.scenes || []).forEach(sc => flat.push(sc)));
+  const from = flat.findIndex(x => x.id === (scene && scene.id));
+  const to = flat.findIndex(x => x.id === targetId);
+  if (to > from) pendingSceneMotion = 'next';
+  else if (to >= 0 && to < from) pendingSceneMotion = 'prev';
+  state.activeWordFlatIndex = null;
+  openScene(state.selectedOperaId, targetId).then(() => window.scrollTo(0, 0));
+}
+
+function bindReaderSwipe(readerRoot) {
+  const content = readerRoot.querySelector('.reader-mode-content');
+  if (!content) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let startX = 0, startY = 0, lastX = 0, lastT = 0, velocity = 0;
+  let horizontal = false, deciding = false, active = false, committing = false;
+
+  const targetFor = (direction) => {
+    const opera = getSelectedOpera();
+    const scene = getSelectedScene();
+    const nav = getOperaSceneNav(opera, scene && scene.id);
+    return { target: direction === 'next' ? nav.next : nav.prev, scene };
+  };
+
+  const resetContent = (animated) => {
+    content.style.transition = animated && !reduced ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease' : 'none';
+    content.style.transform = '';
+    content.style.opacity = '';
+  };
+
+  readerRoot.addEventListener('touchstart', (e) => {
+    if (committing) return;
+    if (e.touches.length !== 1) { active = false; deciding = false; horizontal = false; return; }
+    active = true; deciding = true; horizontal = false;
+    startX = lastX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    lastT = e.timeStamp || performance.now();
+    velocity = 0;
+    content.style.transition = 'none';
+  }, { passive: true });
+
+  readerRoot.addEventListener('touchmove', (e) => {
+    if (!active || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
+    const dx = x - startX;
+    const dy = y - startY;
+    const now = e.timeStamp || performance.now();
+    const dt = now - lastT;
+    if (deciding) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      deciding = false;
+      horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+      if (!horizontal) return;
+    }
+    if (!horizontal) return;
+    if (dt > 0) velocity = 0.65 * ((x - lastX) / dt) + 0.35 * velocity;
+    lastX = x; lastT = now;
+    const direction = dx < 0 ? 'next' : 'prev';
+    const hasTarget = Boolean(targetFor(direction).target);
+    if (reduced) return;
+    const shift = hasTarget ? dx : dx * 0.28;
+    content.style.transform = `translateX(${shift}px)`;
+    content.style.opacity = hasTarget ? '1' : String(Math.max(0.6, 1 - Math.abs(dx) / 600));
+  }, { passive: true });
+
+  const endSwipe = (e, cancelled) => {
+    if (!active) return;
+    active = false;
+    if (!horizontal) { resetContent(false); return; }
+    if (cancelled) { resetContent(true); return; }
+    const touch = e.changedTouches && e.changedTouches[0];
+    const endX = touch ? touch.clientX : lastX;
+    const dx = endX - startX;
+    const width = window.innerWidth || 390;
+    const flick = Math.abs(velocity) > 0.45;
+    const distanceOk = Math.abs(dx) > Math.min(90, width * 0.22);
+    const decided = distanceOk || (flick && Math.abs(dx) > 24);
+    const direction = dx < 0 ? 'next' : 'prev';
+    const { target, scene } = targetFor(direction);
+    if (!decided || !target) { resetContent(true); return; }
+    if (reduced) { goToSceneWithMotion(target.id, scene); return; }
+    committing = true;
+    const away = dx < 0 ? -1 : 1;
+    content.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+    content.style.transform = `translateX(${away * width * 0.9}px)`;
+    content.style.opacity = '0';
+    let done = false;
+    const commit = () => {
+      if (done) return;
+      done = true;
+      committing = false;
+      goToSceneWithMotion(target.id, scene);
+    };
+    content.addEventListener('transitionend', commit, { once: true });
+    setTimeout(commit, 240);
+  };
+  readerRoot.addEventListener('touchend', (e) => endSwipe(e, false), { passive: true });
+  readerRoot.addEventListener('touchcancel', (e) => endSwipe(e, true), { passive: true });
 }
 
 export function exitReaderMode() {
@@ -5491,30 +5664,7 @@ export function bindReaderEvents() {
   syncReaderFab();
   bindReaderFabDrag();
   const readerRoot = document.querySelector('.reader-mode');
-  if (readerRoot) {
-    let startX = 0, startY = 0, tracking = false;
-    readerRoot.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) { tracking = false; return; }
-      tracking = true;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    }, { passive: true });
-    readerRoot.addEventListener('touchend', (e) => {
-      if (!tracking) return;
-      tracking = false;
-      const touch = e.changedTouches[0];
-      const dx = touch.clientX - startX;
-      const dy = touch.clientY - startY;
-      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-      const opera = getSelectedOpera();
-      const scene = getSelectedScene();
-      const nav = getOperaSceneNav(opera, scene && scene.id);
-      const target = dx < 0 ? nav.next : nav.prev;
-      if (!target) return;
-      state.activeWordFlatIndex = null;
-      openScene(state.selectedOperaId, target.id).then(() => window.scrollTo(0, 0));
-    }, { passive: true });
-  }
+  if (readerRoot) bindReaderSwipe(readerRoot);
   document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;
@@ -5586,13 +5736,18 @@ export function bindReaderEvents() {
     });
   });
   document.querySelectorAll('[data-nav-scene]').forEach(btn => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
       const targetId = btn.dataset.navScene;
       if (!targetId) return;
-      await openScene(state.selectedOperaId, targetId);
-      const reader = document.getElementById('desktop-reader');
-      if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.readerMode) {
+        goToSceneWithMotion(targetId, getSelectedScene());
+        return;
+      }
+      openScene(state.selectedOperaId, targetId).then(() => {
+        const reader = document.getElementById('desktop-reader');
+        if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
   });
   bindWordChipEvents();
