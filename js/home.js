@@ -162,12 +162,8 @@ function renderRecent() {
   `;
 }
 
-const HOME_OPERA_LIMIT = 5;
-
 function renderOperasWindow() {
   const operas = getOperas();
-  const shown = operas.slice(0, HOME_OPERA_LIMIT);
-  const rest = operas.length - shown.length;
   return `
     <section class="home-card home-win-home-operas" aria-labelledby="home-operas-title">
       <header class="home-sec-head">
@@ -175,7 +171,7 @@ function renderOperasWindow() {
         <button type="button" class="home-link" data-home-open="operas">Каталог ${ICONS.arrow}</button>
       </header>
       <div class="home-opera-list">
-        ${shown.length ? shown.map(op => {
+        ${operas.length ? operas.map(op => {
           const scenes = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
           return `
             <button type="button" class="home-opera-row" data-home-opera="${escapeHTML(op.id)}">
@@ -184,7 +180,6 @@ function renderOperasWindow() {
             </button>
           `;
         }).join('') : '<p class="home-empty">Каталог опер порожній.</p>'}
-        ${rest > 0 ? `<button type="button" class="home-opera-more" data-home-open="operas">Ще ${rest} ${pluralUk(rest, 'опера', 'опери', 'опер')} у каталозі</button>` : ''}
       </div>
     </section>
   `;

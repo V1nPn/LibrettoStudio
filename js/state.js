@@ -31,6 +31,7 @@ export const savedUI = loadJSON(UI_STATE_KEY, {});
 export const state = {
   theme: savedUI.theme === 'light' ? 'light' : 'dark', // 'paper' з попередніх версій → темна
   screen: savedUI.screen || 'home',
+  readerMode: false, // режим читання (лише телефон, не зберігається)
   searchQuery: '',
   ariaSearchQuery: '',
   expandedAriaOperas: new Set(Array.isArray(savedUI.expandedAriaOperas) ? savedUI.expandedAriaOperas.filter(Boolean) : []),

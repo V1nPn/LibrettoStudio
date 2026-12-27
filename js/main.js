@@ -2953,6 +2953,23 @@ export function restorePreservedScrolls(map) {
   }
 }
 
+const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+const READER_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
+
+/** Режим читання — лише телефон і лише екран читалки. */
+export function isReaderModeActive() {
+  return Boolean(state.readerMode) && state.screen === 'reader' && state.catalogSection !== 'chamber' && !isDesktopViewport();
+}
+
+function syncReaderViewport() {
+  const active = isReaderModeActive();
+  const meta = document.querySelector('meta[name="viewport"]');
+  if (meta) meta.setAttribute('content', active ? READER_VIEWPORT : BASE_VIEWPORT);
+  document.documentElement.toggleAttribute('data-reader', active);
+  const app = document.getElementById('app');
+  if (app) app.classList.toggle('app-reader', active);
+}
+
 export function render() {
   const app = document.getElementById('app');
   const preservedScrolls = capturePreservedScrolls();
@@ -2962,6 +2979,8 @@ export function render() {
 
   const chamber = state.catalogSection === 'chamber';
   app.dataset.screen = state.screen;
+  if (!isReaderModeActive() && state.readerMode) state.readerMode = false;
+  syncReaderViewport();
   if (state.screen === 'home') {
     app.innerHTML = renderHome();
     bindHomeEvents();
@@ -5164,6 +5183,110 @@ export function bindScenesEvents() {
   }));
 }
 
+function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, presentRoleIds, runningWordIndex) {
+    const dataState = getReaderActState(opera);
+    if (dataState.kind === 'loading') return renderReaderSkeleton('mobile');
+    if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'mobile');
+    if ((scene.lines || []).length === 0) return `
+      <div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
+        <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
+        <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
+      </div>
+    `;
+    const renderOperaLineCard = (line, options = {}) => {
+      const lineRoles = line.roles || [];
+      const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
+      const lineStartFlatIdx = runningWordIndex;
+      runningWordIndex += (line.words || []).length;
+      const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
+      const section = getLineSection(line);
+      const showMeta = !options.inPhrase || options.phraseFirst;
+      const revealed = !!options.revealed;
+      const sectionClass = options.inPhrase
+        ? `bg-transparent border-b border-borderline/60 last:border-b-0 p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+        : revealed
+          ? `bg-transparent p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
+          : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
+
+      return `
+        <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" data-piece-id="${escapeHTML(getLinePieceBlockKey(line))}" class="${sectionClass}">
+          <div class="flex items-start gap-3">
+            <span class="text-xs font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-6 shrink-0 text-center pt-1">${line.num}</span>
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${showMeta ? `
+                  ${lineRoles.map(rId => {
+                    const role = getRoleMeta(opera, rId);
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
+                  }).join('')}
+                  ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
+                ` : ''}
+              </div>
+              ${renderStageDirection(line, 'text-[11px]')}
+              <div class="flex flex-wrap gap-1.5">
+                ${(line.words || []).map((word, wi) => {
+                  const fIdx = lineStartFlatIdx + wi;
+                  const hasNote = Boolean(word.note && word.note.trim());
+                  return `
+                    <button type="button" data-flat-idx="${fIdx}" class="word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50'}">
+                      <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                      ${word.literal ? `<span class="word-translation text-[10px] text-muted mt-0.5 leading-snug">${escapeHTML(word.literal)}</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
+                <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
+                <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+              </div>` : ''}
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+    const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
+    let out = '';
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.type === 'hidden-block') {
+        if (!item.expanded) {
+          out += `
+            <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="false"
+              class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted">
+              <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+              <span class="text-[10px] font-semibold shrink-0">Відкрити</span>
+            </button>
+          `;
+          continue;
+        }
+        out += `
+          <div class="rounded-2xl border border-gold/35 bg-card shadow-xs overflow-hidden">
+            <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="true"
+              class="w-full flex items-center gap-3 px-3 py-2.5 bg-goldSoft/45 text-ink">
+              <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
+              <span class="text-[10px] font-semibold shrink-0 text-gold">Сховати</span>
+            </button>
+            <div class="border-t border-gold/20 bg-paper/25 divide-y divide-gold/15">`;
+        while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
+          out += renderOperaLineCard(items[i + 1].line, { revealed: true });
+          i++;
+        }
+        out += `</div></div>`;
+        continue;
+      }
+      const phrase = collectPhraseItems(items, i);
+      i += phrase.length - 1;
+      if (phrase.length === 1) {
+        out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
+      } else {
+        out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+      }
+    }
+    return out;
+}
+
 export function renderReaderScreen() {
   const scene = getSelectedScene();
   const opera = getSelectedOpera();
@@ -5175,7 +5298,25 @@ export function renderReaderScreen() {
     return (line.roles || []).includes(effectiveRoleId);
   }).length;
   const arias = getSceneArias(scene);
-  let runningWordIndex = 0;
+  const linesHtml = renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, presentRoleIds, 0);
+
+  if (state.readerMode) {
+    const isPiece = state.pieceView && state.pieceView.sceneId === scene.id;
+    return `<div class="reader-mode" data-reader-mode>
+      <div class="reader-mode-bar">
+        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання">← Звичайний вигляд</button>
+      </div>
+      <main class="reader-mode-content">
+        <header class="reader-mode-head">
+          <div class="text-[11px] font-semibold text-accent">${escapeHTML(getOperaTitle(opera))} · ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : '')} · ${escapeHTML(getSceneNumber(scene))}</div>
+          <h1 class="font-serif text-2xl font-semibold mt-1">${escapeHTML(isPiece ? (state.pieceView.title || getSceneTitleDisplay(scene)) : getSceneTitleDisplay(scene))}</h1>
+        </header>
+        <div class="space-y-3">
+          ${linesHtml}
+        </div>
+      </main>
+    </div>`;
+  }
 
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
@@ -5186,7 +5327,13 @@ export function renderReaderScreen() {
             <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
             ${renderSectionNavButtons('compact')}
           </div>
-          <span class="text-[10px] text-muted truncate">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки'}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] text-muted truncate">${isRoleMode && effectiveRoleId !== 'all' ? `${escapeHTML(getRoleName(getRoleMeta(opera, effectiveRoleId)))}: ${visibleLineCount}` : 'Усі репліки'}</span>
+            <button type="button" data-toggle-reader-mode class="min-h-[36px] px-3 rounded-full bg-accentSoft text-accent border border-accent/30 text-xs font-semibold flex items-center gap-1.5" aria-label="Режим читання">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+              Читання
+            </button>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           ${renderReadingModeSwitcher()}
@@ -5232,109 +5379,7 @@ export function renderReaderScreen() {
       </div>
 
       <div class="space-y-3">
-        ${(() => {
-          const dataState = getReaderActState(opera);
-          if (dataState.kind === 'loading') return renderReaderSkeleton('mobile');
-          if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'mobile');
-          if ((scene.lines || []).length === 0) return `
-            <div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
-              <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
-              <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
-            </div>
-          `;
-          const renderOperaLineCard = (line, options = {}) => {
-            const lineRoles = line.roles || [];
-            const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
-            const lineStartFlatIdx = runningWordIndex;
-            runningWordIndex += (line.words || []).length;
-            const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-            const section = getLineSection(line);
-            const showMeta = !options.inPhrase || options.phraseFirst;
-            const revealed = !!options.revealed;
-            const sectionClass = options.inPhrase
-              ? `bg-transparent border-b border-borderline/60 last:border-b-0 p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
-              : revealed
-                ? `bg-transparent p-4 ${!isMyLine && !isRoleMode ? 'opacity-55' : ''} ${highlightLine ? 'bg-accentSoft/20' : ''}`
-                : `bg-card border ${highlightLine ? 'border-accent/55' : 'border-borderline'} rounded-2xl p-4 ${!isMyLine && !isRoleMode ? 'opacity-45' : ''}`;
-
-            return `
-              <section id="line-${escapeHTML(line.id)}" data-line-id="${escapeHTML(line.id)}" data-piece-id="${escapeHTML(getLinePieceBlockKey(line))}" class="${sectionClass}">
-                <div class="flex items-start gap-3">
-                  <span class="text-xs font-mono ${revealed ? 'text-gold/70' : 'text-muted/75'} w-6 shrink-0 text-center pt-1">${line.num}</span>
-                  <div class="flex-1 min-w-0 space-y-2">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      ${showMeta ? `
-                        ${lineRoles.map(rId => {
-                          const role = getRoleMeta(opera, rId);
-                          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${effectiveRoleId === rId ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
-                        }).join('')}
-                        ${section ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
-                      ` : ''}
-                    </div>
-                    ${renderStageDirection(line, 'text-[11px]')}
-                    <div class="flex flex-wrap gap-1.5">
-                      ${(line.words || []).map((word, wi) => {
-                        const fIdx = lineStartFlatIdx + wi;
-                        const hasNote = Boolean(word.note && word.note.trim());
-                        return `
-                          <button type="button" data-flat-idx="${fIdx}" class="word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50'}">
-                            <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
-                            ${word.literal ? `<span class="word-translation text-[10px] text-muted mt-0.5 leading-snug">${escapeHTML(word.literal)}</span>` : ''}
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
-                    ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
-                      <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                      <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
-                    </div>` : ''}
-                  </div>
-                </div>
-              </section>
-            `;
-          };
-
-          const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
-          const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
-          let out = '';
-          for (let i = 0; i < items.length; i++) {
-            const item = items[i];
-            if (item.type === 'hidden-block') {
-              if (!item.expanded) {
-                out += `
-                  <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="false"
-                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed border-borderline bg-elevated/40 text-muted">
-                    <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
-                    <span class="text-[10px] font-semibold shrink-0">Відкрити</span>
-                  </button>
-                `;
-                continue;
-              }
-              out += `
-                <div class="rounded-2xl border border-gold/35 bg-card shadow-xs overflow-hidden">
-                  <button type="button" data-toggle-hidden-block="${escapeHTML(item.key)}" aria-expanded="true"
-                    class="w-full flex items-center gap-3 px-3 py-2.5 bg-goldSoft/45 text-ink">
-                    <span class="flex-1 text-center font-serif italic text-sm tracking-wide">${escapeHTML(item.label)}</span>
-                    <span class="text-[10px] font-semibold shrink-0 text-gold">Сховати</span>
-                  </button>
-                  <div class="border-t border-gold/20 bg-paper/25 divide-y divide-gold/15">`;
-              while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
-                out += renderOperaLineCard(items[i + 1].line, { revealed: true });
-                i++;
-              }
-              out += `</div></div>`;
-              continue;
-            }
-            const phrase = collectPhraseItems(items, i);
-            i += phrase.length - 1;
-            if (phrase.length === 1) {
-              out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
-            } else {
-              out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
-            }
-          }
-          return out;
-        })()}
+        ${linesHtml}
       </div>
       ${renderSceneNavButtons(opera, scene, 'mobile')}
     </div>
@@ -5342,6 +5387,23 @@ export function renderReaderScreen() {
 }
 
 export function bindReaderEvents() {
+  document.querySelectorAll('[data-toggle-reader-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.readerMode = true;
+      state.activeWordFlatIndex = null;
+      syncReaderViewport();
+      render();
+      window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll('[data-exit-reader-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.readerMode = false;
+      state.activeWordFlatIndex = null;
+      syncReaderViewport();
+      render();
+    });
+  });
   document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;
