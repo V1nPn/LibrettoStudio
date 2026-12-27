@@ -5339,6 +5339,9 @@ export function renderReaderScreen() {
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
         <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
+          <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+          </button>
           <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
           ${renderSectionNavButtons('compact')}
         </div>
@@ -5390,85 +5393,7 @@ export function renderReaderScreen() {
       </div>
       ${renderSceneNavButtons(opera, scene, 'mobile')}
     </div>
-    <button type="button" class="reader-fab" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
-    </button>
   </div>`;
-}
-
-let readerScrollBound = false;
-function syncReaderFab() {
-  const fab = document.querySelector('.reader-fab');
-  if (!fab) return;
-  fab.classList.toggle('is-visible', (window.scrollY || 0) > 160);
-}
-
-const FAB_POS_KEY = 'libretto_reader_fab_position_v2'; // v2: скидає позицію, збережену під час експериментів з інерцією
-
-function clampFabPos(left, top, size) {
-  const maxLeft = Math.max(8, window.innerWidth - size - 8);
-  const maxTop = Math.max(8, window.innerHeight - size - 8);
-  return { left: Math.min(Math.max(8, left), maxLeft), top: Math.min(Math.max(8, top), maxTop) };
-}
-
-function applyReaderFabPosition(fab) {
-  let pos = null;
-  try { pos = JSON.parse(localStorage.getItem(FAB_POS_KEY) || 'null'); } catch (e) { pos = null; }
-  if (!pos || typeof pos.left !== 'number' || typeof pos.top !== 'number') return;
-  const size = fab.offsetWidth || 52;
-  const clamped = clampFabPos(pos.left, pos.top, size);
-  fab.style.left = `${clamped.left}px`;
-  fab.style.top = `${clamped.top}px`;
-}
-
-function bindReaderFabDrag() {
-  const fab = document.querySelector('.reader-fab');
-  if (!fab) return;
-  applyReaderFabPosition(fab);
-  let pointerId = null;
-  let startX = 0, startY = 0, originLeft = 0, originTop = 0, moved = false;
-  const size = () => fab.offsetWidth || 52;
-
-  fab.addEventListener('pointerdown', (e) => {
-    if (e.button !== undefined && e.button !== 0) return;
-    pointerId = e.pointerId;
-    const rect = fab.getBoundingClientRect();
-    startX = e.clientX;
-    startY = e.clientY;
-    originLeft = rect.left;
-    originTop = rect.top;
-    moved = false;
-    fab.classList.add('is-dragging');
-    try { fab.setPointerCapture(pointerId); } catch (err) {}
-  });
-
-  fab.addEventListener('pointermove', (e) => {
-    if (pointerId === null || e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    if (!moved && Math.hypot(dx, dy) < 6) return;
-    moved = true;
-    const pos = clampFabPos(originLeft + dx, originTop + dy, size());
-    fab.style.left = `${pos.left}px`;
-    fab.style.top = `${pos.top}px`;
-  });
-
-  const finish = (e) => {
-    if (pointerId === null || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
-    try { fab.releasePointerCapture(pointerId); } catch (err) {}
-    pointerId = null;
-    fab.classList.remove('is-dragging');
-    if (moved) {
-      fab.dataset.justDragged = '1';
-      const rect = fab.getBoundingClientRect();
-      const pos = clampFabPos(rect.left, rect.top, size());
-      fab.style.left = `${pos.left}px`;
-      fab.style.top = `${pos.top}px`;
-      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
-    }
-  };
-  fab.addEventListener('pointerup', finish);
-  fab.addEventListener('pointercancel', finish);
 }
 
 function goToSceneWithMotion(targetId, scene) {
@@ -5584,10 +5509,6 @@ export function exitReaderMode() {
 export function bindReaderEvents() {
   document.querySelectorAll('[data-toggle-reader-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.justDragged === '1') {
-        btn.dataset.justDragged = '0';
-        return;
-      }
       state.readerMode = true;
       state.activeWordFlatIndex = null;
       syncReaderViewport();
@@ -5598,12 +5519,6 @@ export function bindReaderEvents() {
   document.querySelectorAll('[data-exit-reader-mode]').forEach(btn => {
     btn.addEventListener('click', exitReaderMode);
   });
-  if (!readerScrollBound) {
-    readerScrollBound = true;
-    window.addEventListener('scroll', syncReaderFab, { passive: true });
-  }
-  syncReaderFab();
-  bindReaderFabDrag();
   const readerRoot = document.querySelector('.reader-mode');
   if (readerRoot) bindReaderSwipe(readerRoot);
   document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
@@ -6093,7 +6008,6 @@ window.addEventListener('resize', positionOpenStageTooltips);
 
 // Mobile: sticky-панель "Сцени/фільтри" ховається при скролі вниз і з'являється при скролі вгору.
 (function bindMobileStickyHeaderAutoHide() {
-  let lastY = window.scrollY || 0;
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
@@ -6102,14 +6016,11 @@ window.addEventListener('resize', positionOpenStageTooltips);
       ticking = false;
       if (isDesktopViewport()) return;
       const panel = document.querySelector('.mobile-reader-sticky');
-      if (!panel) { lastY = window.scrollY || 0; return; }
-      if (document.body.classList.contains('sheet-open')) { lastY = window.scrollY || 0; return; }
-      const y = window.scrollY || 0;
-      const dy = y - lastY;
-      if (Math.abs(dy) < 10) return;
-      if (dy > 0 && y > 80) panel.classList.add('is-hidden');
-      else panel.classList.remove('is-hidden');
-      lastY = y;
+      if (!panel) return;
+      if (document.body.classList.contains('sheet-open')) return;
+      // Панель видима лише біля верху сторінки; при прокручуванні вниз ховається
+      // й більше не вискакує на дрібному русі вгору.
+      panel.classList.toggle('is-hidden', (window.scrollY || 0) > 90);
     });
   }, { passive: true });
 })();

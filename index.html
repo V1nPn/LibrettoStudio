@@ -399,23 +399,17 @@
     .word-chip-static { cursor: default; }
     .word-chip-static:active { transform: none; }
     .reader-mode-hint { margin: 10px 4px 0; text-align: center; font-size: 11px; color: var(--text-muted); }
-    .reader-fab {
-      position: fixed; left: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); z-index: 45;
-      touch-action: none; user-select: none; -webkit-user-select: none;
-      display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 50%;
-      color: var(--accent-ink); background: var(--accent-solid); border: 0; cursor: pointer;
-      box-shadow: var(--shadow-float);
-      opacity: 0; transform: translateY(10px) scale(0.95); pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+    .reader-menu-circle {
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+      width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; cursor: pointer;
+      color: var(--accent-ink); background: var(--accent-solid);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease;
     }
-    .reader-fab svg { width: 24px; height: 24px; }
-    .reader-fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-    .reader-fab:active { transform: scale(0.94); }
-    .reader-fab.is-dragging { transition: none; transform: scale(1.06); cursor: grabbing; }
-    /* Коли кружечок у верхньому лівому куті, перший рядок липкої панелі зсувається праворуч. */
-    #app:has(.reader-fab.is-visible) .reader-sticky-row { padding-left: 60px; }
-    .reader-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .reader-fab { transition: none; } }
+    .reader-menu-circle svg { width: 22px; height: 22px; }
+    .reader-menu-circle:active { transform: scale(0.94); }
+    .reader-menu-circle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .reader-menu-circle { transition: none; } }
 
     .mobile-reader-sticky {
       transition: transform 0.18s ease, opacity 0.18s ease;
