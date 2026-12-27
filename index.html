@@ -385,11 +385,14 @@
       overflow-x: clip;
     }
     .reader-mode-bar {
-      position: sticky; top: 0; z-index: 40; display: flex; justify-content: flex-start;
+      z-index: 40; display: flex; justify-content: flex-start;
       margin: -6px -10px 2px; padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 8px;
       background: var(--bg-paper);
       border-bottom: 1px solid var(--border-line);
+      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
     }
+    /* Компактна липка панель з'являється лише при прокручуванні вгору. */
+    .reader-mode-bar.is-compact { position: sticky; top: 0; }
     .reader-mode-exit {
       min-height: 44px; padding: 0 16px; border-radius: 999px;
       font: 600 13px/1 'Rubik', system-ui, sans-serif; color: var(--text-ink);
@@ -451,9 +454,38 @@
     .reader-menu-circle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .reader-menu-circle { transition: none; } }
 
-    /* Верхня панель читалки статична: лишається на місці під час прокручування. */
-    .mobile-reader-sticky {
-      position: sticky;
+    /* Верхня панель читалки статична: у потоці йде з контентом при прокручуванні вниз.
+       При виразному жесті вгору повертається компактним липким рядком. */
+    .mobile-reader-sticky,
+    .reader-mode-bar {
+      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
+    }
+    .mobile-reader-sticky.is-compact {
+      position: sticky; top: 0; z-index: 30;
+    }
+    .mobile-reader-sticky.is-compact:not(.is-hidden),
+    .reader-mode-bar.is-compact:not(.is-hidden) {
+      animation: stickyPanelIn 0.18s ease both;
+    }
+    @keyframes stickyPanelIn {
+      from { transform: translateY(-110%); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+    .mobile-reader-sticky.is-compact.is-hidden,
+    .reader-mode-bar.is-compact.is-hidden {
+      transform: translateY(-110%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;
+    }
+    .mobile-reader-sticky.is-compact .reader-sticky-extra,
+    .mobile-reader-sticky.is-compact .reader-sticky-sections { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-reader-sticky, .reader-mode-bar,
+      .mobile-reader-sticky.is-hidden, .reader-mode-bar.is-hidden,
+      .mobile-reader-sticky.is-compact:not(.is-hidden),
+      .reader-mode-bar.is-compact:not(.is-hidden) { transition: none; animation: none; }
     }
   </style>
 </head>

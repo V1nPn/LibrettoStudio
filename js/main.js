@@ -5174,7 +5174,7 @@ export function renderChamberReaderScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
-      <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+      <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
           ${renderSectionNavButtons('compact')}
@@ -5471,7 +5471,7 @@ export function renderReaderScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
-      <div class="mobile-reader-sticky sticky top-0 z-30 -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+      <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
         <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
           <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
@@ -6588,16 +6588,88 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', positionOpenStageTooltips);
 
-// Верхня панель читалки статична: не ховається й не з'являється під час прокручування.
+// Верхня панель читалки статична: у потоці йде з контентом при прокручуванні вниз.
+// При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним
+// липким рядком; при прокручуванні вниз знову згортається.
 const STICKY_PANEL_SELECTOR = '.mobile-reader-sticky, .reader-mode-bar';
+const STICKY_TOP_SHOW = 72;
+const STICKY_TOP_HIDE = 104;
+const STICKY_UP_REVEAL = 160;
+const STICKY_FLICK_V = 0.8; // px/ms
+const STICKY_FLICK_MIN = 48;
+const STICKY_DOWN_HIDE = 40;
 
-/** Прибирає будь-які залишки старого авто-приховування після render(). */
-export function syncMobileSticky() {
-  document.querySelectorAll(STICKY_PANEL_SELECTOR).forEach(panel => {
-    panel.classList.remove('is-hidden', 'is-compact');
-    panel.inert = false;
-    panel.removeAttribute('aria-hidden');
-  });
+function resetStickyPanel(panel) {
+  panel.classList.remove('is-hidden', 'is-compact');
+  panel.inert = false;
+  panel.removeAttribute('aria-hidden');
 }
+
+function revealStickyPanel(panel) {
+  panel.classList.add('is-compact');
+  panel.classList.remove('is-hidden');
+  panel.inert = false;
+  panel.removeAttribute('aria-hidden');
+}
+
+function hideStickyPanel(panel) {
+  panel.classList.add('is-compact', 'is-hidden');
+  panel.inert = true;
+  panel.setAttribute('aria-hidden', 'true');
+}
+
+function isStickyPanelShown(panel) {
+  return panel.classList.contains('is-compact') && !panel.classList.contains('is-hidden');
+}
+
+/** Скидає панелі до статичного повного вигляду після render(). */
+export function syncMobileSticky() {
+  document.querySelectorAll(STICKY_PANEL_SELECTOR).forEach(resetStickyPanel);
+}
+
+(function bindMobileStickyHeaderAutoHide() {
+  let lastY = window.scrollY || 0;
+  let lastT = performance.now();
+  let up = 0, down = 0, ticking = false;
+  window.addEventListener('resize', () => { lastY = window.scrollY || 0; syncMobileSticky(); });
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (isDesktopViewport()) return;
+      const panels = Array.from(document.querySelectorAll(STICKY_PANEL_SELECTOR));
+      const y = window.scrollY || 0;
+      const now = performance.now();
+      if (!panels.length || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
+      const dy = y - lastY;
+      const dt = now - lastT;
+      lastY = y;
+      lastT = now;
+      if (dt > 250) up = down = 0; // пауза перериває жест
+      const shown = panels.some(isStickyPanelShown);
+      if (y <= (shown ? STICKY_TOP_SHOW : STICKY_TOP_HIDE)) {
+        panels.forEach(resetStickyPanel);
+        up = down = 0;
+        return;
+      }
+      if (dy > 0) {
+        up = 0;
+        down += dy;
+        if (shown && down >= STICKY_DOWN_HIDE) panels.forEach(hideStickyPanel);
+        return;
+      }
+      if (dy < 0) {
+        down = 0;
+        up += -dy;
+        const flick = (-dy / Math.max(dt, 1)) >= STICKY_FLICK_V && up >= STICKY_FLICK_MIN;
+        if (!shown && (up >= STICKY_UP_REVEAL || flick)) {
+          panels.forEach(revealStickyPanel);
+          up = down = 0;
+        }
+      }
+    });
+  }, { passive: true });
+})();
 
 // Не залишаємо звук грати, коли вкладку приховано або закрито.
