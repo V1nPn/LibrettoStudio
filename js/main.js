@@ -5403,7 +5403,7 @@ function syncReaderFab() {
   fab.classList.toggle('is-visible', (window.scrollY || 0) > 160);
 }
 
-const FAB_POS_KEY = 'libretto_reader_fab_position_v1';
+const FAB_POS_KEY = 'libretto_reader_fab_position_v2'; // v2: скидає позицію, збережену під час експериментів з інерцією
 
 function clampFabPos(left, top, size) {
   const maxLeft = Math.max(8, window.innerWidth - size - 8);
@@ -5425,62 +5425,12 @@ function bindReaderFabDrag() {
   const fab = document.querySelector('.reader-fab');
   if (!fab) return;
   applyReaderFabPosition(fab);
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pointerId = null;
   let startX = 0, startY = 0, originLeft = 0, originTop = 0, moved = false;
-  let samples = []; // { x, y, t } для швидкості кидка
-  let flightId = 0;
   const size = () => fab.offsetWidth || 52;
-
-  const stopFlight = () => {
-    if (flightId) { cancelAnimationFrame(flightId); flightId = 0; fab.classList.remove('is-flying'); }
-  };
-  const savePos = (left, top) => {
-    const pos = clampFabPos(left, top, size());
-    fab.style.left = `${pos.left}px`;
-    fab.style.top = `${pos.top}px`;
-    try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
-  };
-
-  // Інерція «як по льоду»: тертя, відскок від країв із затуханням.
-  const launch = (vx, vy) => {
-    stopFlight();
-    if (reduced) return;
-    let rect = fab.getBoundingClientRect();
-    let x = rect.left, y = rect.top;
-    let last = performance.now();
-    const FRICTION = 260; // мс — час гальмування
-    const RESTITUTION = 0.45;
-    fab.classList.add('is-flying');
-    const step = (now) => {
-      const dt = Math.min(32, now - last);
-      last = now;
-      const decay = Math.exp(-dt / FRICTION);
-      x += vx * dt;
-      y += vy * dt;
-      vx *= decay;
-      vy *= decay;
-      const maxX = Math.max(8, window.innerWidth - size() - 8);
-      const maxY = Math.max(8, window.innerHeight - size() - 8);
-      if (x < 8) { x = 8; vx = Math.abs(vx) * RESTITUTION; }
-      else if (x > maxX) { x = maxX; vx = -Math.abs(vx) * RESTITUTION; }
-      if (y < 8) { y = 8; vy = Math.abs(vy) * RESTITUTION; }
-      else if (y > maxY) { y = maxY; vy = -Math.abs(vy) * RESTITUTION; }
-      fab.style.left = `${x}px`;
-      fab.style.top = `${y}px`;
-      if (Math.hypot(vx, vy) < 0.015) {
-        stopFlight();
-        savePos(x, y);
-        return;
-      }
-      flightId = requestAnimationFrame(step);
-    };
-    flightId = requestAnimationFrame(step);
-  };
 
   fab.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
-    stopFlight();
     pointerId = e.pointerId;
     const rect = fab.getBoundingClientRect();
     startX = e.clientX;
@@ -5488,7 +5438,6 @@ function bindReaderFabDrag() {
     originLeft = rect.left;
     originTop = rect.top;
     moved = false;
-    samples = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
     fab.classList.add('is-dragging');
     try { fab.setPointerCapture(pointerId); } catch (err) {}
   });
@@ -5499,8 +5448,6 @@ function bindReaderFabDrag() {
     const dy = e.clientY - startY;
     if (!moved && Math.hypot(dx, dy) < 6) return;
     moved = true;
-    samples.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
-    if (samples.length > 6) samples.shift();
     const pos = clampFabPos(originLeft + dx, originTop + dy, size());
     fab.style.left = `${pos.left}px`;
     fab.style.top = `${pos.top}px`;
@@ -5513,17 +5460,11 @@ function bindReaderFabDrag() {
     fab.classList.remove('is-dragging');
     if (moved) {
       fab.dataset.justDragged = '1';
-      // Швидкість за останні ~90 мс руху.
-      const now = e && e.timeStamp ? e.timeStamp : performance.now();
-      const recent = samples.filter(s => now - s.t <= 90);
-      if (recent.length >= 2) {
-        const first = recent[0];
-        const lastS = recent[recent.length - 1];
-        const dt = lastS.t - first.t;
-        if (dt > 0) launch((lastS.x - first.x) / dt, (lastS.y - first.y) / dt);
-      }
       const rect = fab.getBoundingClientRect();
-      if (!flightId) savePos(rect.left, rect.top);
+      const pos = clampFabPos(rect.left, rect.top, size());
+      fab.style.left = `${pos.left}px`;
+      fab.style.top = `${pos.top}px`;
+      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(pos)); } catch (err) {}
     }
   };
   fab.addEventListener('pointerup', finish);
