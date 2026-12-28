@@ -442,21 +442,33 @@
     #app.app-reader { max-width: none !important; background: var(--bg-paper) !important; border: 0 !important; box-shadow: none !important; }
     .reader-mode {
       min-height: 100dvh;
-      padding: calc(6px + env(safe-area-inset-top, 0px)) 10px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 0 10px calc(28px + env(safe-area-inset-bottom, 0px));
       color: var(--text-ink);
       /* Вертикальний скрол лишається браузеру, горизонтальний жест — наш. */
       touch-action: pan-y;
       overflow-x: clip;
     }
+    /* Кнопка «← Звичайний вигляд» — звичайна частина сторінки в потоці, але спочатку
+       згорнута: контент починається з заголовка сцени. Витягування пальцем розкриває
+       панель над текстом і зсуває його вниз, не перекриваючи. */
     .reader-mode-bar {
-      z-index: 40; display: flex; justify-content: flex-start;
-      margin: -6px -10px 2px; padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 8px;
+      position: relative; z-index: 40;
+      margin: 0 -10px;
+      max-height: 0; overflow: hidden;
+      opacity: 0; pointer-events: none;
+      transition: max-height 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+    .reader-mode-bar.is-revealed { max-height: 160px; opacity: 1; pointer-events: auto; }
+    .reader-mode-bar.is-pulling {
+      max-height: var(--reader-bar-pull, 0px);
+      opacity: 1; transition: none;
+    }
+    .reader-mode-bar-inner {
+      display: flex; justify-content: flex-start;
+      padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 10px;
       background: var(--bg-paper);
       border-bottom: 1px solid var(--border-line);
-      transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
     }
-    /* Компактна липка панель з'являється лише при прокручуванні вгору. */
-    .reader-mode-bar.is-compact { position: sticky; top: 0; }
     .reader-mode-exit {
       min-height: 44px; padding: 0 16px; border-radius: 999px;
       font: 600 13px/1 'Rubik', system-ui, sans-serif; color: var(--text-ink);
@@ -464,7 +476,11 @@
       box-shadow: var(--shadow-card); cursor: pointer;
     }
     .reader-mode-exit:active { transform: scale(0.97); }
-    .reader-mode-content { max-width: 640px; margin: 0 auto; touch-action: pan-y; }
+    .reader-mode-content {
+      max-width: 640px; margin: 0 auto;
+      padding-top: calc(6px + env(safe-area-inset-top, 0px));
+      touch-action: pan-y;
+    }
     /* Перехід між сценами: поточна й наступна сцени їдуть однією стрічкою.
        Рухаємо лише transform; will-change живе тільки під час переходу. */
     .reader-mode.is-scene-turning > .reader-mode-content { will-change: transform; pointer-events: none; }
@@ -518,25 +534,23 @@
     .reader-menu-circle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .reader-menu-circle { transition: none; } }
 
-    /* Верхня панель читалки статична: у потоці йде з контентом при прокручуванні вниз.
-       При виразному жесті вгору повертається компактним липким рядком. */
-    .mobile-reader-sticky,
-    .reader-mode-bar {
+    /* Панель звичайного вигляду статична: у потоці йде з контентом при прокручуванні вниз.
+       При виразному жесті вгору (флік або >=160px) повертається компактним липким рядком
+       з кружечком і «← Сцени». Горизонтальний свайп між сценами панель не викликає. */
+    .mobile-reader-sticky {
       transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0s;
     }
     .mobile-reader-sticky.is-compact {
       position: sticky; top: 0; z-index: 30;
     }
-    .mobile-reader-sticky.is-compact:not(.is-hidden),
-    .reader-mode-bar.is-compact:not(.is-hidden) {
+    .mobile-reader-sticky.is-compact:not(.is-hidden) {
       animation: stickyPanelIn 0.18s ease both;
     }
     @keyframes stickyPanelIn {
       from { transform: translateY(-110%); opacity: 0; }
       to { transform: none; opacity: 1; }
     }
-    .mobile-reader-sticky.is-compact.is-hidden,
-    .reader-mode-bar.is-compact.is-hidden {
+    .mobile-reader-sticky.is-compact.is-hidden {
       transform: translateY(-110%);
       opacity: 0;
       pointer-events: none;
@@ -547,9 +561,8 @@
     .mobile-reader-sticky.is-compact .reader-sticky-sections { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .mobile-reader-sticky, .reader-mode-bar,
-      .mobile-reader-sticky.is-hidden, .reader-mode-bar.is-hidden,
-      .mobile-reader-sticky.is-compact:not(.is-hidden),
-      .reader-mode-bar.is-compact:not(.is-hidden) { transition: none; animation: none; }
+      .mobile-reader-sticky.is-compact.is-hidden,
+      .mobile-reader-sticky.is-compact:not(.is-hidden) { transition: none; animation: none; }
     }
   </style>
 </head>

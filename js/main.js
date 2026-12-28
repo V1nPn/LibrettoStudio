@@ -3234,6 +3234,7 @@ export function render() {
   app.dataset.screen = state.screen;
   if (!isReaderModeActive()) {
     if (state.readerMode) state.readerMode = false;
+    readerBarRevealed = false;
   }
   syncReaderViewport();
   if (state.screen === 'home') {
@@ -5671,7 +5672,9 @@ export function renderReaderScreen() {
     const pieceTitle = isPiece ? (state.pieceView.title || '') : '';
     return `<div class="reader-mode" data-reader-mode>
       <div class="reader-mode-bar">
-        <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
+        <div class="reader-mode-bar-inner">
+          <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
+        </div>
       </div>
       <main class="reader-mode-content">${renderReaderModeBodyHtml(scene, opera, { pieceTitle })}</main>
     </div>`;
@@ -5765,6 +5768,13 @@ const SCENE_TURN_MS = 260;
 const SCENE_WASH_MS = 150; // reduced-motion / fallback: паперова пелена поверх нової сцени тане до контрасту
 const SCENE_WASH_START_OPACITY = 0.5;
 let activeSceneTurn = null;
+// Горизонтальний свайп між сценами не має випадково повертати верхню панель:
+// поки триває жест або одразу після нього, вертикальні коливання пальця ігноруємо.
+let horizontalSceneGestureActive = false;
+let horizontalSceneGestureAt = -Infinity;
+// Панель «← Звичайний вигляд» у режимі читання за замовчуванням схована над стартом
+// сторінки; стан переживає повторний render(), але скидається при вході/виході з режиму.
+let readerBarRevealed = false;
 
 function prefersReducedSceneMotion() {
   return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -6076,6 +6086,9 @@ async function finalizeSceneTurn(turn) {
   turn.panel.inert = false;
   turn.panel.classList.add('is-interactive');
   window.scrollTo(0, 0);
+  // Кожна нова сцена (свайп ліворуч/праворуч або кнопка переходу) починається зі
+  // згорнутої панелі «← Звичайний вигляд» — так само, як при вході в режим читання.
+  hideReaderBar();
 
   if (turn.hasFullPreview) {
     const work = getWorkById(turn.operaId);
@@ -6162,9 +6175,12 @@ function bindReaderSwipe(readerRoot) {
   const getContent = () => readerRoot.querySelector(':scope > .reader-mode-content');
   const reducedQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let gesture = null;
+  let pullGesture = null;
   let lastSwipeAt = 0;
 
   readerRoot.addEventListener('touchstart', (e) => {
+    horizontalSceneGestureActive = false;
+    pullGesture = null;
     if (activeSceneTurn) { gesture = null; return; }
     if (!e.touches || e.touches.length !== 1) { gesture = null; return; }
     if (e.target && e.target.closest && e.target.closest('.reader-mode-bar')) { gesture = null; return; }
@@ -6174,7 +6190,36 @@ function bindReaderSwipe(readerRoot) {
       lastT: e.timeStamp || performance.now(), velocity: 0,
       phase: 'undecided', turn: null
     };
+    // Витягування згорнутої панелі «← Звичайний вигляд» пальцем зверху вниз.
+    // Починаємо лише зі стартової позиції, коли панель іще не показана.
+    if (readerBarRevealed || (window.scrollY || 0) > 0 || document.body.classList.contains('sheet-open')) return;
+    const bar = readerRoot.querySelector(':scope > .reader-mode-bar');
+    const barInner = bar ? bar.querySelector(':scope > .reader-mode-bar-inner') : null;
+    if (!bar) return;
+    pullGesture = {
+      bar, startX: t.clientX, startY: t.clientY,
+      height: (barInner && barInner.offsetHeight) || 56, pulled: 0, phase: 'undecided'
+    };
   }, { passive: true });
+
+  // Непасивний слухач: під час витягування панелі гасимо нативний скрол/відскок.
+  readerRoot.addEventListener('touchmove', (e) => {
+    if (!pullGesture || !e.touches || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - pullGesture.startX;
+    const dy = t.clientY - pullGesture.startY;
+    if (pullGesture.phase === 'undecided') {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      // Рух униз від самого верху — наш жест; горизонталь і рух угору лишаємо
+      // свайпу між сценами та звичайному прокручуванню.
+      if (dy <= 0 || Math.abs(dx) > dy || (window.scrollY || 0) > 0) { pullGesture = null; return; }
+      pullGesture.phase = 'pull';
+    }
+    if (e.cancelable) e.preventDefault();
+    pullGesture.pulled = Math.max(0, Math.min(pullGesture.height, dy));
+    pullGesture.bar.classList.add('is-pulling');
+    pullGesture.bar.style.setProperty('--reader-bar-pull', `${pullGesture.pulled}px`);
+  }, { passive: false });
 
   readerRoot.addEventListener('touchmove', (e) => {
     if (!gesture || !e.touches || e.touches.length !== 1) return;
@@ -6199,6 +6244,8 @@ function bindReaderSwipe(readerRoot) {
       gesture.target = target;
       lastSwipeAt = performance.now();
       if (!content) { gesture.phase = 'ignored'; return; }
+      horizontalSceneGestureActive = true;
+      horizontalSceneGestureAt = lastSwipeAt;
       if (reducedQuery && reducedQuery.matches) {
         // Без «прилипання» контенту до пальця: перехід відбудеться після відпускання.
         gesture.phase = 'reduced';
@@ -6252,6 +6299,8 @@ function bindReaderSwipe(readerRoot) {
     const g = gesture;
     gesture = null;
     if (!g || g.phase === 'undecided' || g.phase === 'ignored') return;
+    horizontalSceneGestureActive = false;
+    horizontalSceneGestureAt = performance.now();
     const touch = e.changedTouches && e.changedTouches[0];
     const endX = touch ? touch.clientX : g.lastX;
     const rawDx = endX - g.startX;
@@ -6277,8 +6326,19 @@ function bindReaderSwipe(readerRoot) {
       cancelSceneTurn(turn);
     }
   };
+  const endPull = (cancelled) => {
+    const g = pullGesture;
+    pullGesture = null;
+    if (!g || g.phase !== 'pull') return;
+    // Панель вважається витягнутою, коли палець пройшов більшу частину її висоти.
+    const threshold = Math.min(84, Math.max(44, g.height * 0.72));
+    if (!cancelled && g.pulled >= threshold) revealReaderBar();
+    else hideReaderBar();
+  };
   readerRoot.addEventListener('touchend', (e) => endSwipe(e, false), { passive: true });
   readerRoot.addEventListener('touchcancel', (e) => endSwipe(e, true), { passive: true });
+  readerRoot.addEventListener('touchend', () => endPull(false), { passive: true });
+  readerRoot.addEventListener('touchcancel', () => endPull(true), { passive: true });
   // Горизонтальний свайп не має випадково натискати кнопку, на якій він почався.
   readerRoot.addEventListener('click', (e) => {
     if (performance.now() - lastSwipeAt < 350) {
@@ -6290,6 +6350,7 @@ function bindReaderSwipe(readerRoot) {
 
 export function exitReaderMode() {
   state.readerMode = false;
+  readerBarRevealed = false;
   state.activeWordFlatIndex = null;
   syncReaderViewport();
   render();
@@ -6299,6 +6360,7 @@ export function bindReaderEvents() {
   document.querySelectorAll('[data-toggle-reader-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.readerMode = true;
+      readerBarRevealed = false;
       state.activeWordFlatIndex = null;
       syncReaderViewport();
       render();
@@ -6814,16 +6876,50 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', positionOpenStageTooltips);
 
-// Верхня панель читалки статична: у потоці йде з контентом при прокручуванні вниз.
-// При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним
-// липким рядком; при прокручуванні вниз знову згортається.
-const STICKY_PANEL_SELECTOR = '.mobile-reader-sticky, .reader-mode-bar';
+// Верхня панель звичайного вигляду статична: у потоці йде з контентом при прокручуванні вниз.
+// При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним липким
+// рядком; при прокручуванні вниз знову згортається. Горизонтальний свайп між сценами
+// панель не викликає.
+// Панель «← Звичайний вигляд» у режимі читання — теж частина потоку, але спочатку згорнута:
+// її витягують пальцем зверху вниз, і вона розкривається над текстом, зсуваючи його вниз.
+// Після розкриття вона природно іде з контентом при прокручуванні, як і була раніше.
+const STICKY_PANEL_SELECTOR = '.mobile-reader-sticky';
 const STICKY_TOP_SHOW = 72;
 const STICKY_TOP_HIDE = 104;
 const STICKY_UP_REVEAL = 160;
 const STICKY_FLICK_V = 0.8; // px/ms
 const STICKY_FLICK_MIN = 48;
 const STICKY_DOWN_HIDE = 40;
+
+function getReaderBar() {
+  return document.querySelector('.reader-mode-bar');
+}
+
+function revealReaderBar() {
+  readerBarRevealed = true;
+  const bar = getReaderBar();
+  if (!bar) return;
+  const wasRevealed = bar.classList.contains('is-revealed');
+  bar.classList.remove('is-pulling');
+  bar.style.removeProperty('--reader-bar-pull');
+  bar.classList.add('is-revealed');
+  if (wasRevealed) return;
+  // Панель у потоці зсуває контент: заздалегідь змонтовані сусідні сцени мали стару
+  // вертикальну позицію, тож прибираємо їх і даємо змонтувати заново вже під панеллю.
+  const readerRoot = bar.closest('.reader-mode');
+  if (readerRoot) {
+    dropWarmScenePanels(readerRoot);
+    scheduleReaderNeighborWarmup();
+  }
+}
+
+function hideReaderBar() {
+  readerBarRevealed = false;
+  const bar = getReaderBar();
+  if (!bar) return;
+  bar.classList.remove('is-revealed', 'is-pulling');
+  bar.style.removeProperty('--reader-bar-pull');
+}
 
 function resetStickyPanel(panel) {
   panel.classList.remove('is-hidden', 'is-compact');
@@ -6848,10 +6944,24 @@ function isStickyPanelShown(panel) {
   return panel.classList.contains('is-compact') && !panel.classList.contains('is-hidden');
 }
 
-/** Скидає панелі до статичного повного вигляду після render(). */
+/** Скидає панелі до типового стану після render(). */
 export function syncMobileSticky() {
+  horizontalSceneGestureActive = false;
   document.querySelectorAll(STICKY_PANEL_SELECTOR).forEach(resetStickyPanel);
+  // Стан витягнутої панелі читання зберігаємо між повторними render() у межах режиму.
+  const bar = getReaderBar();
+  if (bar) {
+    bar.classList.remove('is-pulling');
+    bar.style.removeProperty('--reader-bar-pull');
+    bar.classList.toggle('is-revealed', readerBarRevealed);
+  }
 }
+
+// Клавіатурний фокус на схованій кнопці теж витягує панель — жодних недосяжних дій.
+document.addEventListener('focusin', (e) => {
+  const bar = e.target && e.target.closest ? e.target.closest('.reader-mode-bar') : null;
+  if (bar && !bar.classList.contains('is-revealed')) revealReaderBar();
+});
 
 (function bindMobileStickyHeaderAutoHide() {
   let lastY = window.scrollY || 0;
@@ -6868,6 +6978,11 @@ export function syncMobileSticky() {
       const y = window.scrollY || 0;
       const now = performance.now();
       if (!panels.length || document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = down = 0; return; }
+      // Свайп між сценами (і короткий хвіст після нього) не рахуємо як скрол угору.
+      if (activeSceneTurn || horizontalSceneGestureActive || now - horizontalSceneGestureAt < 350) {
+        lastY = y; lastT = now; up = down = 0;
+        return;
+      }
       const dy = y - lastY;
       const dt = now - lastT;
       lastY = y;
