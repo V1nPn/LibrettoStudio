@@ -11,15 +11,24 @@ import { state } from './state.js';
  *
  * Панелі (налаштування, картка слова, діалоги) — окремі записи-накладки:
  * перший «назад» закриває накладку, наступний — повертає на попередній екран.
+ *
+ * Під активним коренем завжди лежить вартовий запис: «назад» із кореня
+ * потрапляє на нього, а не виходить із застосунку. Застосунок показує підказку
+ * й на короткий час прибирає вартового, тож повторний «назад» усе ж виходить.
  */
 const HISTORY_KEY = 'librettoNav';
 const NAV_VERSION = 2;
 const DESKTOP_BREAKPOINT = 960;
+const ROOT_BACK_WINDOW = 2000; // скільки чекаємо на повторний «назад» для виходу
+// Позначка поточної сесії документа: записи з попередніх завантажень сторінки
+// лишаються в історії браузера, але вже не належать застосунку.
+const SESSION_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 let initialized = false;
 let ready = false;
 let isRestoring = false;
 let restoreCallback = null;
+let onRootBack = null;
 let currentDepth = 0;
 let currentSnapshot = null;
 let currentSignature = '';
@@ -27,6 +36,8 @@ let currentOverlay = null; // { id, close, isOpen }
 let pendingReset = null;
 let restoreSeq = 0;
 let scrollRaf = 0;
+let onGuardBase = false;
+let rootBackTimer = 0;
 
 function getWindowScrollTop() {
   return Math.max(0, window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
@@ -99,6 +110,7 @@ function makeEntry(snapshot, depth, overlay) {
     ...prev,
     [HISTORY_KEY]: {
       v: NAV_VERSION,
+      sid: SESSION_ID,
       depth,
       snapshot: cloneSnapshot(snapshot),
       overlay: overlay || null
@@ -108,12 +120,56 @@ function makeEntry(snapshot, depth, overlay) {
   return entry;
 }
 
+/** Вартовий запис під активним коренем: ловить «назад» на корені замість виходу. */
+function makeBaseEntry(snapshot) {
+  const prev = (history.state && typeof history.state === 'object') ? history.state : {};
+  const entry = {
+    ...prev,
+    [HISTORY_KEY]: {
+      v: NAV_VERSION,
+      sid: SESSION_ID,
+      depth: 0,
+      snapshot: cloneSnapshot(snapshot),
+      overlay: null,
+      guard: true
+    }
+  };
+  delete entry.librettoBack;
+  return entry;
+}
+
 function getEntry() {
   const nav = history.state && history.state[HISTORY_KEY];
-  return nav && nav.v === NAV_VERSION ? nav : null;
+  return nav && nav.v === NAV_VERSION && nav.sid === SESSION_ID ? nav : null;
+}
+
+function isOnGuardBase() {
+  if (onGuardBase) return true;
+  const entry = getEntry();
+  return !!(entry && entry.guard);
+}
+
+function clearRootBackTimer() {
+  if (!rootBackTimer) return;
+  clearTimeout(rootBackTimer);
+  rootBackTimer = 0;
+}
+
+/** Знову ставить активний корінь поверх вартового запису. */
+function rearmRoot(snapshot, depth, overlay) {
+  clearRootBackTimer();
+  onGuardBase = false;
+  const snap = cloneSnapshot(snapshot || currentSnapshot || takeSnapshot());
+  const level = Number.isInteger(depth) ? depth : currentDepth;
+  history.pushState(makeEntry(snap, level, overlay || null), '', location.href);
 }
 
 function replaceCurrentEntry(snapshot, depth, overlay) {
+  if (isOnGuardBase()) {
+    // Не перезаписуємо вартовий запис: ставимо поверх нього новий активний.
+    rearmRoot(snapshot, depth, overlay);
+    return;
+  }
   history.replaceState(makeEntry(snapshot, depth, overlay), '', location.href);
 }
 
@@ -131,6 +187,8 @@ function rememberScroll() {
   if (currentSnapshot.scrollY === y && currentSnapshot.readerScrollTop === readerTop) return;
   currentSnapshot.scrollY = y;
   currentSnapshot.readerScrollTop = readerTop;
+  // На вартовому записі не чіпаємо history.state: його перезапише rearmRoot.
+  if (isOnGuardBase()) return;
   const entry = getEntry();
   if (!entry) return;
   const snapshot = cloneSnapshot(entry.snapshot || currentSnapshot);
@@ -332,6 +390,9 @@ export function pushOverlay(id, closeFn, isOpen) {
     return true;
   }
 
+  // Якщо застосунок зараз на вартовому записі, спершу повертаємо активний корінь.
+  if (isOnGuardBase()) rearmRoot(snap, currentDepth, null);
+
   currentOverlay = overlay;
   currentSignature = signatureOf(snap);
   currentDepth += 1;
@@ -372,6 +433,50 @@ export function requestBack() {
   return true;
 }
 
+/**
+ * «Назад» на корені: браузер перевів із активного кореня на вартовий запис.
+ * Лишаємо користувача в застосунку й показуємо підказку. Вартового прибрано,
+ * тож повторний «назад» протягом ROOT_BACK_WINDOW справді виходить із застосунку;
+ * якщо повтору не було — rearmRoot знову ставить активний корінь поверх нього.
+ */
+function handleGuardBack(entry) {
+  const target = cloneSnapshot(entry.snapshot || {});
+  const targetSig = signatureOf(target);
+  const hadOverlay = currentOverlay;
+  if (hadOverlay) {
+    currentOverlay = null;
+    try { hadOverlay.close(); } catch (e) {}
+  }
+  // Зазвичай ми вже на корені; відновлюємо лише після стрибка історії з глибини.
+  const needsRestore = currentDepth !== 0 || targetSig !== currentSignature || !!hadOverlay;
+
+  clearRootBackTimer();
+  onGuardBase = true;
+  currentDepth = 0;
+
+  if (needsRestore) {
+    const seq = ++restoreSeq;
+    setCurrent(target, 0, targetSig);
+    isRestoring = true;
+    Promise.resolve()
+      .then(() => restoreCallback && restoreCallback(target))
+      .catch(() => {})
+      .finally(() => {
+        if (seq !== restoreSeq) return;
+        isRestoring = false;
+      });
+  }
+
+  if (typeof onRootBack === 'function') {
+    try { onRootBack(); } catch (e) {}
+  }
+
+  rootBackTimer = setTimeout(() => {
+    rootBackTimer = 0;
+    if (onGuardBase) rearmRoot();
+  }, ROOT_BACK_WINDOW);
+}
+
 function handlePopState(event) {
   if (!initialized) return;
 
@@ -395,10 +500,33 @@ function handlePopState(event) {
   }
 
   const entry = event.state && event.state[HISTORY_KEY];
-  if (!entry || entry.v !== NAV_VERSION) {
-    // Користувач вийшов за межі застосунку (сторінка зазвичай вивантажується).
+  if (!entry || entry.v !== NAV_VERSION || entry.sid !== SESSION_ID) {
+    // Користувач вийшов за межі поточної сесії застосунку: або на попередню
+    // сторінку (документ вивантажується), або на запис, що лишився в історії
+    // від попереднього завантаження. Старі записи пропускаємо, щоб «назад»
+    // не блукав екранами, яких уже немає в поточному стеку.
+    if (entry && entry.v === NAV_VERSION) {
+      currentOverlay = null;
+      clearRootBackTimer();
+      onGuardBase = false;
+      history.back();
+      return;
+    }
     currentOverlay = null;
+    clearRootBackTimer();
+    onGuardBase = false;
     return;
+  }
+
+  if (entry.guard) {
+    handleGuardBack(entry);
+    return;
+  }
+
+  // Будь-який інший перехід (напр., «вперед» із вартового запису) знімає його стан.
+  if (onGuardBase) {
+    clearRootBackTimer();
+    onGuardBase = false;
   }
 
   const target = cloneSnapshot(entry.snapshot || {});
@@ -434,10 +562,11 @@ function handlePopState(event) {
     });
 }
 
-export function initNavHistory(onRestore) {
+export function initNavHistory(onRestore, options = {}) {
   if (initialized) return;
   initialized = true;
   restoreCallback = typeof onRestore === 'function' ? onRestore : null;
+  onRootBack = options && typeof options.onRootBack === 'function' ? options.onRootBack : null;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   window.addEventListener('popstate', handlePopState);
@@ -454,18 +583,16 @@ export function initNavHistory(onRestore) {
 export function finalizeNavBoot() {
   if (!initialized || ready) return;
   const current = takeSnapshot();
-
-  if (current.screen === 'home') {
-    currentOverlay = null;
-    setCurrent(current, 0, signatureOf(current));
-    replaceCurrentEntry(current, 0, null);
-    ready = true;
-    return;
-  }
-
-  const crumbs = buildBootCrumbs(current);
   currentOverlay = null;
-  replaceCurrentEntry(crumbs[0], 0, null);
+  onGuardBase = false;
+
+  const crumbs = current.screen === 'home' ? [cloneSnapshot(current)] : buildBootCrumbs(current);
+  const root = cloneSnapshot(crumbs[0]);
+
+  // Вартовий запис під коренем: «назад» із головної не виходить із застосунку.
+  history.replaceState(makeBaseEntry(root), '', location.href);
+  // Активний корінь і решта ланцюжка будуються вже поверх нього.
+  history.pushState(makeEntry(root, 0, null), '', location.href);
   for (let i = 1; i < crumbs.length; i += 1) {
     history.pushState(makeEntry(crumbs[i], i, null), '', location.href);
   }
