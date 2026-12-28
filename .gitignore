@@ -7,3 +7,6 @@ __pycache__/
 *.swp
 .impeccable/
 .opencode/
+
+authoring/data/.backups/
+authoring/data/cache/

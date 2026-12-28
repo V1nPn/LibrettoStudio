@@ -2570,7 +2570,7 @@ export function getAudioLang() {
 
 export const AUDIO_APOSTROPHES = /[’‘ʼ`´]/g;
 
-// Той самий ключ, що й у tools/generate_audio.py: діакритика зберігається,
+// Той самий ключ, що й в authoring/tools/generate_audio.py: діакритика зберігається,
 // апострофи уніфікуються, регістр і зайві пробіли ігноруються.
 export function audioKey(value) {
   return String(value || '')
@@ -3936,7 +3936,7 @@ export function renderDesktopChamberCatalog() {
         ${works.length === 0 ? `
           <div class="max-w-2xl mx-auto bg-card border border-borderline rounded-2xl p-8 text-center">
             <div class="font-serif text-xl font-semibold text-ink">Творів цього типу ще немає</div>
-            <p class="text-sm text-muted mt-2">Додайте камерний твір через <code class="font-mono text-ink">tools/import_chamber.py</code> або змініть фільтр.</p>
+            <p class="text-sm text-muted mt-2">Додайте камерний твір у розділі «Мої модулі» або змініть фільтр.</p>
             <button type="button" data-chamber-type-filter="all" class="mt-4 min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">Показати всі</button>
           </div>
         ` : `
