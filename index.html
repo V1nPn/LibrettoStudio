@@ -305,23 +305,18 @@
       display: none;
     }
 
-    /* Темп: окремий ненумерований рядок-мітка з музичною нотою. */
+    /* Темп: окремий ненумерований рядок-мітка в стилі ремарки, без ноти. */
     .tempo-mark {
-      display: flex;
-      align-items: baseline;
-      gap: 0.45rem;
-      padding: 0 0.25rem;
+      max-width: 68ch;
+      margin: 0.15rem 0;
+      padding: 0.15rem 0 0.15rem 0.75rem;
+      border-left: 2px solid var(--remark-rule);
       color: var(--text-muted);
-      font-family: 'Rubik', system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .tempo-glyph {
-      font-size: 12px;
-      line-height: 1;
-      letter-spacing: 0;
+      font-family: 'Literata', Georgia, serif;
+      font-size: 0.9375rem;
+      font-style: italic;
+      line-height: 1.55;
+      overflow-wrap: break-word;
     }
 
     /* Іконка перекладу ремарки: маленьке коло «i» після опису дії. */

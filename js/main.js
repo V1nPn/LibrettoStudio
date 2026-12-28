@@ -1219,9 +1219,7 @@ export function renderTempoMark(line, options = {}) {
   const text = String(line && line.tempo || '').trim();
   if (!text) return '';
   const classes = ['tempo-mark', options.sizeClass || '', options.dimmed ? 'is-dimmed' : ''].filter(Boolean).join(' ');
-  return `<div class="${classes}">
-    <span class="tempo-glyph" aria-hidden="true">♩</span><span class="tempo-text">${escapeHTML(text)}</span>
-  </div>`;
+  return `<div class="${classes}"><span class="tempo-text">${escapeHTML(text)}</span></div>`;
 }
 
 /**
