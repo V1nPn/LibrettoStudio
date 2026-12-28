@@ -445,6 +445,7 @@ function buildReaderShape(module, options = {}) {
 
       const pieceIdByLocalIndex = new Map();
       const scenePieces = [];
+      let pieceMetaSeq = 0;
       let previousPieceKey = null;
       rawScene.lines.forEach((rawLine, lineIndex) => {
         const lineNum = lineIndex + 1;
@@ -474,6 +475,9 @@ function buildReaderShape(module, options = {}) {
             // збираємо їхні підписи й назви з рядків, не змінюючи формат модуля.
             if (rawLine.piece || rawLine.form || rawLine.formOriginal) {
               scenePieces.push({
+                atLine: lineIndex,
+                rank: 1,
+                seq: pieceMetaSeq += 1,
                 label: rawLine.piece || '',
                 form: rawLine.form || '',
                 formOriginal: rawLine.formOriginal || rawLine.form || ''
@@ -506,6 +510,41 @@ function buildReaderShape(module, options = {}) {
         scene.lines.push(line);
       });
 
+      const emptyPiecesForScene = [];
+      (rawScene.emptyPieces || []).forEach((pieceMeta, index) => {
+        pieceCounterGlobal += 1;
+        const key = `${sceneId}-p${pieceCounterGlobal}`;
+        const form = pieceMeta.form || '';
+        const formOriginal = pieceMeta.formOriginal || form;
+        const label = pieceMeta.piece || '';
+        emptyPiecesForScene.push({
+          key,
+          atLine: Number.isFinite(pieceMeta.atLine) ? pieceMeta.atLine : 0,
+          piece: label,
+          form,
+          formOriginal,
+          pieceTitle: pieceMeta.pieceTitle || formOriginal || form,
+          pieceTitleUk: pieceMeta.pieceTitleUk || form,
+          section: pieceMeta.section || '',
+          sectionOriginal: pieceMeta.sectionOriginal || pieceMeta.section || ''
+        });
+        if (label || form || formOriginal) {
+          scenePieces.push({
+            atLine: Number.isFinite(pieceMeta.atLine) ? pieceMeta.atLine : 0,
+            rank: 0,
+            seq: index,
+            label,
+            form,
+            formOriginal
+          });
+        }
+      });
+      if (emptyPiecesForScene.length) scene.emptyPieces = emptyPiecesForScene;
+      const orderedScenePieces = scenePieces
+        .slice()
+        .sort((a, b) => (a.atLine - b.atLine) || (a.rank - b.rank) || (a.seq - b.seq))
+        .map(({ label, form, formOriginal }) => ({ label, form, formOriginal }));
+
       const sceneMeta = {
         id: sceneId,
         number: scene.number,
@@ -517,7 +556,7 @@ function buildReaderShape(module, options = {}) {
         settingUk: scene.settingUk,
         settingOriginal: scene.settingOriginal
       };
-      if (scenePieces.length) sceneMeta.pieces = scenePieces;
+      if (orderedScenePieces.length) sceneMeta.pieces = orderedScenePieces;
       if (module.kind === 'chamber') {
         sceneMeta.key = '';
         sceneMeta.keyUk = '';
@@ -757,6 +796,7 @@ export function parseModuleMarkdown(sourceInput) {
       tempoNote: '',
       lines: [],
       _pieceCounter: 0,
+      _pieceHeadings: [],
       _heading: heading
     };
   };
@@ -930,6 +970,20 @@ export function parseModuleMarkdown(sourceInput) {
       const orig = consumeOriginalLine(lines, i + 1);
       scene._pieceCounter = (scene._pieceCounter || 0) + 1;
       currentPiece = applyPieceHeading(heading, scene._pieceCounter, orig.text);
+      // Запам'ятовуємо заголовок номера, навіть якщо під ним немає жодної
+      // репліки: порожній номер має лишатися в режимі «За номером».
+      scene._pieceHeadings = scene._pieceHeadings || [];
+      scene._pieceHeadings.push({
+        index: currentPiece.index,
+        atLine: scene.lines.length,
+        piece: currentPiece.piece,
+        form: currentPiece.form,
+        formOriginal: currentPiece.formOriginal,
+        pieceTitle: currentPiece.pieceTitle,
+        pieceTitleUk: currentPiece.form,
+        section: currentPiece.section,
+        sectionOriginal: currentPiece.sectionOriginal
+      });
       currentSpeaker = null;
       lastLine = null;
       if (orig.text) i = orig.nextIndex - 1;
@@ -1124,6 +1178,14 @@ export function parseModuleMarkdown(sourceInput) {
       if (!scene.title && scene.titleUk) scene.title = scene.titleUk;
       delete scene._heading;
       delete scene._pieceCounter;
+      // Номер без жодної репліки (або лише з ремарками/темпом) не має
+      // зникати зі списку номерів: зберігаємо його окремим записом.
+      const pieceHeadings = scene._pieceHeadings || [];
+      const emptyPieces = pieceHeadings
+        .filter(heading => !scene.lines.some(line => line._pieceIndex === heading.index && !line.isStageDirection && !line.isTempo))
+        .map(({ index, ...piece }) => piece);
+      if (emptyPieces.length) scene.emptyPieces = emptyPieces;
+      delete scene._pieceHeadings;
       scene.lines.forEach(line => {
         if (line.isStageDirection || line.isTempo) delete line._pieceIndex;
       });

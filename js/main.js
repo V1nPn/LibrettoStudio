@@ -1150,6 +1150,21 @@ function markFirstPieceLines(items) {
   });
 }
 
+function renderEmptyNumberCard(variant = 'desktop') {
+  const padding = variant === 'desktop' ? 'p-8' : 'p-6';
+  return `
+    <div class="bg-card border border-borderline rounded-2xl ${padding} text-center space-y-2">
+      <div class="text-sm font-semibold text-ink">У цьому номері немає тексту</div>
+      <p class="text-xs text-muted">Номер є в модулі, але не містить реплік.</p>
+    </div>
+  `;
+}
+
+function pieceHasLines(scene, pieceId) {
+  if (!pieceId) return false;
+  return ((scene && scene.lines) || []).some(line => getLinePieceBlockKey(line) === pieceId);
+}
+
 export function renderStageDirection(line, sizeClass = '', options = {}) {
   const text = (line.stageDirection || '').trim();
   if (!text) return '';
@@ -1479,12 +1494,51 @@ export function buildNumberPieceGroups(scenes, actData) {
     ordinalBySceneId.set(scene.id, getSceneStructure(scene).ordinal || '');
   }
 
+  const makeEmptyPieceSegment = (piece, scene) => {
+    const lineMeta = {
+      piece: piece.piece || '',
+      form: piece.form || '',
+      formOriginal: piece.formOriginal || piece.form || '',
+      pieceTitle: piece.pieceTitle || '',
+      pieceTitleUk: piece.pieceTitleUk || '',
+      section: piece.section || '',
+      sectionOriginal: piece.sectionOriginal || piece.section || ''
+    };
+    return {
+      key: piece.key,
+      number: getLineNumberValue(lineMeta),
+      sceneId: scene.id,
+      sceneOrdinal: ordinalBySceneId.get(scene.id) || '',
+      firstLineId: '',
+      lines: [],
+      form: numberPieceLabel(lineMeta),
+      kind: getLinePieceKind(lineMeta),
+      incipit: '',
+      isEmptyNumber: true
+    };
+  };
+
   const segments = [];
   for (const scene of orderedScenes) {
-    const lines = (scene.lines || []).filter(line => !line.isStageDirection && !line.isTempo);
+    const allLines = scene.lines || [];
+    const emptyPieces = (scene.emptyPieces || [])
+      .slice()
+      .sort((a, b) => (Number(a.atLine) || 0) - (Number(b.atLine) || 0));
+    let nextEmptyIndex = 0;
+    const emitEmptyPiecesUpTo = (lineIndex) => {
+      while (nextEmptyIndex < emptyPieces.length
+        && (Number(emptyPieces[nextEmptyIndex].atLine) || 0) <= lineIndex) {
+        segments.push(makeEmptyPieceSegment(emptyPieces[nextEmptyIndex], scene));
+        nextEmptyIndex += 1;
+      }
+    };
+
     let currentKey = null;
     let current = null;
-    for (const line of lines) {
+    for (let lineIndex = 0; lineIndex < allLines.length; lineIndex += 1) {
+      emitEmptyPiecesUpTo(lineIndex);
+      const line = allLines[lineIndex];
+      if (line.isStageDirection || line.isTempo) continue;
       const key = getLinePieceBlockKey(line);
       const number = getLineNumberValue(line);
       if (key !== currentKey) {
@@ -1506,6 +1560,7 @@ export function buildNumberPieceGroups(scenes, actData) {
       }
       if (current) current.lines.push(line);
     }
+    emitEmptyPiecesUpTo(Number.POSITIVE_INFINITY);
   }
 
   const groups = new Map();
@@ -1546,7 +1601,7 @@ function renderNumberPieceButton(piece, options, groupKey) {
     && state.pieceView.pieceId === piece.key
     && state.pieceView.sceneId === piece.sceneId;
   const kindLabel = numberPieceKindLabel(piece.kind, piece.form);
-  const name = piece.form || kindLabel;
+  const name = piece.form || (piece.isEmptyNumber ? 'Без назви' : kindLabel);
   const incipit = piece.incipit || '';
   const targetAttrs = `data-scene-piece-target="${escapeHTML(piece.key)}" data-scene-line-target="${escapeHTML(piece.firstLineId)}" data-piece-kind-label="${escapeHTML(kindLabel)}" data-piece-form-label="${escapeHTML(piece.form || '')}" data-piece-incipit="${escapeHTML(incipit || name)}"`;
   const dataAttrs = isDesktop
@@ -4347,12 +4402,15 @@ export function renderDesktopStudio() {
               const dataState = getReaderActState(opera);
               if (dataState.kind === 'loading') return renderReaderSkeleton('desktop');
               if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'desktop');
-              if ((scene.lines || []).length === 0) return `
+              if ((scene.lines || []).length === 0) {
+                if (state.pieceView && state.pieceView.sceneId === scene.id) return renderEmptyNumberCard('desktop');
+                return `
                 <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-2">
                   <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
                   <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
                 </div>
               `;
+              }
               const plainScene = !sceneHasTranslation(scene);
               const renderOperaLineCard = (line, options = {}) => {
                 const lineRoles = line.roles || [];
@@ -4423,6 +4481,7 @@ export function renderDesktopStudio() {
               };
 
               const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+              if (activePiece && !pieceHasLines(scene, activePiece.pieceId)) return renderEmptyNumberCard('desktop');
               const items = markFirstPieceLines(buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' }));
               const dimContext = isRoleMode && effectiveRoleId !== 'all';
               let out = '';
@@ -5448,12 +5507,15 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
     const dataState = getActStateByScene(opera, scene.id);
     if (dataState.kind === 'loading') return renderReaderSkeleton('mobile');
     if (dataState.kind === 'error') return renderActLoadErrorCard(opera, dataState, 'mobile');
-    if ((scene.lines || []).length === 0) return `
+    if ((scene.lines || []).length === 0) {
+      if (state.pieceView && state.pieceView.sceneId === scene.id) return renderEmptyNumberCard('mobile');
+      return `
       <div class="bg-card border border-borderline rounded-2xl p-6 text-center space-y-2">
         <div class="text-sm font-semibold text-ink">У цій сцені немає реплік</div>
         <p class="text-xs text-muted">Файл дії завантажено, але в ньому немає жодного рядка.</p>
       </div>
     `;
+    }
     const plainScene = !sceneHasTranslation(scene);
     const renderOperaLineCard = (line, options = {}) => {
       const lineRoles = line.roles || [];
@@ -5512,6 +5574,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
     };
 
     const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
+    if (activePiece && !pieceHasLines(scene, activePiece.pieceId)) return renderEmptyNumberCard('mobile');
     const items = markFirstPieceLines(buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' }));
     const dimContext = isRoleMode && effectiveRoleId !== 'all';
     let out = '';
