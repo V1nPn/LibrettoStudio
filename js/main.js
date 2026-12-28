@@ -8,11 +8,11 @@ import {
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
 } from './state.js';
-import { requestBack } from './nav-history.js';
+import { requestBack, noteNavigation, syncNavSnapshot, pushOverlay, resetToHome } from './nav-history.js';
 import { collectPhraseItems } from './phrase-cards.js';
 import { parseModuleMarkdown } from './module-parser.js';
 import { diffModules } from './module-diff.js';
-import { renderHome, bindHomeEvents, recordRecent, openHome } from './home.js';
+import { renderHome, bindHomeEvents, recordRecent, openHome, getRecent, syncHomeThemeButton } from './home.js';
 import {
   listLocalModuleRecords,
   putLocalModuleRecord,
@@ -84,9 +84,15 @@ function localDialogRoot() {
   return document.getElementById('local-dialog-root');
 }
 
+let localDialogPendingAction = 'cancel';
+
 function closeLocalDialogWith(actionId) {
+  if (!localDialogActiveFinish) return;
+  localDialogPendingAction = actionId;
+  // Закриваємо діалог як накладку: «назад» / Esc / кнопка / клік по фону
+  // роблять один і той самий крок історії.
+  if (requestBack()) return;
   const finish = localDialogActiveFinish;
-  if (!finish) return;
   localDialogActiveFinish = null;
   finish(actionId);
 }
@@ -136,19 +142,22 @@ function openLocalDialog({ title, subtitle = '', bodyHtml = '', actions = [], ca
     const finish = actionId => {
       const checkboxEl = root.querySelector('[data-local-dialog-checkbox]');
       const checked = !!(checkboxEl && checkboxEl.checked);
-      document.removeEventListener('keydown', onKey);
       root.classList.add('hidden');
       root.innerHTML = '';
       resolve({ actionId, checked });
     };
-    const onKey = event => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeLocalDialogWith(cancelId);
-      }
-    };
     localDialogActiveFinish = finish;
-    document.addEventListener('keydown', onKey);
+    localDialogPendingAction = cancelId;
+    pushOverlay(
+      'local-dialog',
+      () => {
+        const activeFinish = localDialogActiveFinish;
+        if (!activeFinish) return;
+        localDialogActiveFinish = null;
+        activeFinish(localDialogPendingAction || cancelId);
+      },
+      () => !!localDialogActiveFinish && !!root.querySelector('[role="dialog"]')
+    );
     root.querySelectorAll('[data-local-dialog-action]').forEach(button => {
       button.addEventListener('click', () => closeLocalDialogWith(button.dataset.localDialogAction));
     });
@@ -804,6 +813,7 @@ export function syncThemeButtons() {
     btn.classList.toggle('text-muted', !active);
     btn.classList.toggle('hover:text-ink', !active);
   });
+  syncHomeThemeButton();
 }
 
 export function applyTheme(themeId) {
@@ -1863,6 +1873,16 @@ export function getWorkById(workId) {
 // потрапляє до «Опер», камерний твір — до «Камерного вокалу».
 export function getOperas() {
   return (DB.operas || []).filter(work => work && !isChamberWork(work));
+}
+
+/** Опери, де нещодавно відкриті твори стоять першими, решта — у порядку каталогу. */
+export function getOperasByRecent() {
+  const operas = getOperas();
+  const order = new Map(getRecent().map((entry, index) => [entry.workId, index]));
+  return operas
+    .map((op, index) => ({ op, index, recentIndex: order.has(op.id) ? order.get(op.id) : Infinity }))
+    .sort((a, b) => (a.recentIndex - b.recentIndex) || (a.index - b.index))
+    .map(item => item.op);
 }
 
 export function getChamberWorks() {
@@ -3131,6 +3151,16 @@ export function selectWordOptimized(flatIdx, options = {}) {
   } else {
     openMobileWordSheet(flatIdx);
   }
+
+  // Картка слова — накладка: браузерний «назад» або Esc спершу закриває її.
+  // Перемикання слова стрілками / наступним кліком оновлює той самий запис.
+  pushOverlay(
+    'word-card',
+    () => clearSelectedWordOptimized({ fromNav: true }),
+    () => state.activeWordFlatIndex === flatIdx && (isDesktopViewport()
+      ? !!(document.getElementById('desktop-word-inspector-root') && !document.getElementById('desktop-word-inspector-root').classList.contains('hidden'))
+      : isMobileWordSheetOpen())
+  );
 }
 
 /**
@@ -3154,8 +3184,12 @@ export function bindWordChipEvents() {
   });
 }
 
-export function clearSelectedWordOptimized() {
-  // Картка слова закривається детермінованим back-обробником (див. app.js).
+export function clearSelectedWordOptimized(options = {}) {
+  // Закриття з інтерфейсу — це крок «назад» у історії (закриває накладку).
+  // Відновлення зі знімка (fromNav) лише прибирає DOM без нового кроку.
+  if (!(options && options.fromNav) && state.activeWordFlatIndex !== null && requestBack()) {
+    return;
+  }
   stopPronunciation();
   if (state.activeWordFlatIndex !== null) {
     const prevEl = document.querySelector(`.word-chip[data-flat-idx="${state.activeWordFlatIndex}"]`);
@@ -3206,7 +3240,7 @@ export function restorePreservedScrolls(map) {
   }
 }
 
-const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0';
 const READER_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
 
 /** Режим читання — лише телефон і лише екран читалки. */
@@ -3240,6 +3274,7 @@ export function render() {
   if (state.screen === 'home') {
     app.innerHTML = renderHome();
     bindHomeEvents();
+    noteNavigation();
     return;
   }
   if (isDesktopViewport()) {
@@ -3275,6 +3310,7 @@ export function render() {
   bindHomeButton();
   applyPendingHighlight();
   applyPendingPieceScroll();
+  noteNavigation();
 }
 
 export function applyPendingPieceScroll() {
@@ -3357,20 +3393,30 @@ export function bindHomeButton() {
     btn.dataset.homeBound = '1';
     btn.addEventListener('click', () => {
       stopPronunciation();
-      openHome();
-      render();
-      window.scrollTo(0, 0);
+      resetToHome(() => {
+        openHome();
+        render();
+        window.scrollTo(0, 0);
+      });
     });
   });
+}
+
+let settingsMenuOpen = false;
+
+function setSettingsMenuOpen(open) {
+  settingsMenuOpen = !!open;
+  document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.toggle('hidden', !settingsMenuOpen));
+  document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', String(settingsMenuOpen)));
 }
 
 export function renderSettingsMenu(variant = 'desktop') {
   const mobile = variant === 'mobile';
   return `
     <div class="relative shrink-0" data-settings-root>
-      <button type="button" data-toggle-settings aria-label="Налаштування" title="Налаштування" aria-expanded="false"
+      <button type="button" data-toggle-settings aria-label="Налаштування" title="Налаштування" aria-expanded="${settingsMenuOpen}"
         class="w-10 h-10 rounded-xl bg-card border border-borderline text-ink flex items-center justify-center text-lg hover:bg-elevated hover:border-accent/50 transition">⚙</button>
-      <div data-settings-panel class="hidden absolute right-0 top-[calc(100%+0.5rem)] z-50 ${mobile ? 'w-[min(20rem,calc(100vw-2rem))]' : 'w-72'} rounded-2xl border border-borderline bg-card shadow-lg p-3.5 space-y-3">
+      <div data-settings-panel class="${settingsMenuOpen ? '' : 'hidden '}absolute right-0 top-[calc(100%+0.5rem)] z-50 ${mobile ? 'w-[min(20rem,calc(100vw-2rem))]' : 'w-72'} rounded-2xl border border-borderline bg-card shadow-lg p-3.5 space-y-3">
         <div>
           <div class="text-[10px] font-bold uppercase text-muted px-1">Тема</div>
           <div class="mt-1.5">${renderThemeSwitcher()}</div>
@@ -3391,26 +3437,26 @@ export function bindSettingsMenu() {
     if (!button || !panel) return;
     button.addEventListener('click', event => {
       event.stopPropagation();
-      const willOpen = panel.classList.contains('hidden');
-      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
-      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
-      if (willOpen) {
-        panel.classList.remove('hidden');
-        button.setAttribute('aria-expanded', 'true');
+      const willOpen = !settingsMenuOpen;
+      if (!willOpen) {
+        if (!requestBack()) setSettingsMenuOpen(false);
+        return;
       }
+      setSettingsMenuOpen(true);
+      pushOverlay(
+        'settings-menu',
+        () => setSettingsMenuOpen(false),
+        () => settingsMenuOpen && !!document.querySelector('[data-settings-panel]:not(.hidden)')
+      );
     });
     panel.addEventListener('click', event => event.stopPropagation());
   });
   if (!document.body.dataset.settingsOutsideBound) {
     document.body.dataset.settingsOutsideBound = 'true';
-    document.addEventListener('click', () => {
-      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
-      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      document.querySelectorAll('[data-settings-panel]').forEach(node => node.classList.add('hidden'));
-      document.querySelectorAll('[data-toggle-settings]').forEach(node => node.setAttribute('aria-expanded', 'false'));
+    document.addEventListener('click', (event) => {
+      if (!settingsMenuOpen) return;
+      if (event.target instanceof Element && event.target.closest('[data-settings-root]')) return;
+      if (!requestBack()) setSettingsMenuOpen(false);
     });
   }
 }
@@ -3629,7 +3675,7 @@ export function renderDesktopCatalog() {
   const searchResults = collectSearchResults(q);
   const languages = ['Усі', ...Array.from(new Set(getOperas().map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
   if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
-  const filteredOperas = getOperas().filter(op => {
+  const filteredOperas = getOperasByRecent().filter(op => {
     const matchesLang = state.languageFilter === 'Усі' || pickLabel(op, 'language', 'languageOriginal') === state.languageFilter;
     return matchesLang;
   });
@@ -4219,7 +4265,7 @@ export function renderDesktopStudio() {
   const opera = getSelectedOpera();
   const scene = getSelectedScene();
   const localMode = state.returnToLocal;
-  const catalogOperas = localMode ? getLocalOperas() : getOperas();
+  const catalogOperas = localMode ? getLocalOperas() : getOperasByRecent();
   const languages = ['Усі', ...Array.from(new Set(catalogOperas.map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
   if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
   const q = state.searchQuery.trim();
@@ -5036,7 +5082,7 @@ export function renderCatalogScreen() {
           `).join('')}
         </div>
       ` : ''}
-      ${getOperas().map(op => {
+      ${getOperasByRecent().map(op => {
         const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
         return `
           <button type="button" data-opera-id="${op.id}" class="opera-card w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
@@ -6074,6 +6120,9 @@ function applyAdoptedSceneState(operaId, sceneId, loadedAct) {
   }
   recordRecent(work.id, sceneId);
   persistUI();
+  // Свайп у режимі читання змінює сцену без повного render(): оновлюємо
+  // поточний знімок історії, щоб вихід із режиму читався з актуальної сцени.
+  syncNavSnapshot();
   return true;
 }
 
@@ -6375,13 +6424,13 @@ export function bindReaderEvents() {
     bindReaderSwipe(readerRoot);
     scheduleReaderNeighborWarmup();
   }
-  document.getElementById('back-to-scenes')?.addEventListener('click', async () => {
+  // Кнопка «← Сцени» / «← Номери» — той самий крок назад, що й жест/Esc:
+  // зі звичайної читалки веде до списку сцен, з «Арій» — назад до «Арій»,
+  // з локального модуля — до його сцен, зі збереженого стеку — куди прийшли.
+  document.getElementById('back-to-scenes')?.addEventListener('click', () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;
-    state.restoreScenesScrollY = true;
-    const fromLocal = state.returnToLocal;
-    if (state.catalogSection === 'chamber') await openChamberWork(state.selectedChamberId, { fromLocal });
-    else await openOpera(state.selectedOperaId, { fromLocal });
+    backOr();
   });
   document.getElementById('mobile-clear-piece-view')?.addEventListener('click', () => {
     state.pieceView = null;
@@ -6858,20 +6907,24 @@ document.addEventListener('click', (event) => {
   event.stopPropagation();
   copyPlainText(button.dataset.copyValue || '');
 });
+// Дрібні підказки (IPA, переклад ремарки) закриваються першими.
+// Якщо відкритої підказки немає, Esc передається глобальному обробнику
+// навігації в app.js, який поводиться як системний «назад».
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
+  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
   const openIpaHint = document.querySelector('[id^="ipa-hint-"]:not(.hidden)');
   if (openIpaHint) {
+    event.preventDefault();
     hideAllIpaHints();
     return;
   }
-  if (state.activeWordFlatIndex !== null) {
-    clearSelectedWordOptimized();
-    return;
-  }
-  document.querySelectorAll('.sd-trigger.is-open').forEach(el => el.classList.remove('is-open'));
-  if (document.activeElement && document.activeElement.classList.contains('sd-trigger')) {
-    document.activeElement.blur();
+  const openStageTooltip = document.querySelector('.sd-trigger.is-open');
+  if (openStageTooltip) {
+    event.preventDefault();
+    document.querySelectorAll('.sd-trigger.is-open').forEach(el => el.classList.remove('is-open'));
+    if (document.activeElement && document.activeElement.classList.contains('sd-trigger')) {
+      document.activeElement.blur();
+    }
   }
 });
 window.addEventListener('resize', positionOpenStageTooltips);

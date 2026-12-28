@@ -1,7 +1,8 @@
 import { state, loadJSON, saveJSON, persistUI } from './state.js';
 import { THEMES } from './config.js';
+import { pushOverlay, requestBack } from './nav-history.js';
 import {
-  escapeHTML, getWorkById, getOperas, getChamberWorks, isChamberWork, getLocalModuleEntries,
+  escapeHTML, getWorkById, getOperasByRecent, getChamberWorks, isChamberWork, getLocalModuleEntries,
   getOperaTitle, getOperaSubtitle, getOperaComposer, getActTitle, getSceneNumber, getSceneTitleDisplay,
   getRoleMeta, getRoleName, pluralUk, openOpera, openOperaCatalog, openAriasCatalog, openChamberCatalog,
   openLocalCatalog, openScene, isDesktopViewport, renderThemeSwitcher, renderLabelModeSwitcher,
@@ -14,6 +15,7 @@ import {
  */
 const RECENT_KEY = 'libretto_studio_recent_v1';
 const RECENT_LIMIT = 8;
+const HOME_OPERA_LIMIT = 4;
 let settingsOpen = false;
 
 const ICONS = {
@@ -36,6 +38,12 @@ export function getRecent() {
   const recent = [];
   for (const entry of list) {
     if (!entry || !entry.workId || !entry.sceneId || seenWorks.has(entry.workId)) continue;
+    const work = getWorkById(entry.workId);
+    if (!work) continue;
+    // Якщо каталог уже має перелік сцен, перевіряємо, що збережена сцена ще існує
+    // (локальний модуль могли переімпортувати або відредагувати).
+    const hasSceneIndex = (work.acts || []).some(act => (act.scenes || []).length > 0);
+    if (hasSceneIndex && !findScene(work, entry.sceneId).scene) continue;
     seenWorks.add(entry.workId);
     recent.push(entry);
   }
@@ -123,6 +131,9 @@ function renderStage(target) {
   if (!target) return empty;
   const work = getWorkById(target.workId);
   if (!work) return empty;
+  const roleChip = target.roleId && target.roleId !== 'all'
+    ? `<span class="home-chip">${escapeHTML(roleLabel(work, target.roleId))}</span>`
+    : '';
   return `
     <button type="button" class="home-stage" data-home-continue>
       <span class="home-stage-label">${target.saved ? 'Ви зупинилися тут' : 'Продовжити читання'}</span>
@@ -130,7 +141,7 @@ function renderStage(target) {
       ${getOperaSubtitle(work) ? `<span class="home-stage-sub">${escapeHTML(getOperaSubtitle(work))} · ${escapeHTML(getOperaComposer(work))}</span>` : `<span class="home-stage-sub">${escapeHTML(getOperaComposer(work))}</span>`}
       <span class="home-stage-line">${escapeHTML(sceneLabel(work, target.sceneId))}</span>
       <span class="home-stage-row">
-        <span class="home-chip">${escapeHTML(roleLabel(work, target.roleId))}</span>
+        ${roleChip}
         <span class="home-cta">Читати ${ICONS.arrow}</span>
       </span>
     </button>
@@ -148,6 +159,7 @@ function renderRecent() {
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
           ${entry.roleId && entry.roleId !== 'all' ? `<span class="home-recent-role">${escapeHTML(roleLabel(work, entry.roleId))}</span>` : ''}
         </span>
+        <span class="home-recent-arrow" aria-hidden="true">${ICONS.arrow}</span>
       </button>
     `;
   }).join('');
@@ -160,7 +172,7 @@ function renderRecent() {
 }
 
 function renderOperasWindow() {
-  const operas = getOperas();
+  const operas = getOperasByRecent().filter(op => !op.local).slice(0, HOME_OPERA_LIMIT);
   return `
     <section class="home-card home-win-home-operas" aria-labelledby="home-operas-title">
       <header class="home-sec-head">
@@ -172,7 +184,7 @@ function renderOperasWindow() {
           const scenes = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
           return `
             <button type="button" class="home-opera-row" data-home-opera="${escapeHTML(op.id)}">
-              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}${op.local ? '<span class="ml-2 align-middle text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}</span>
+              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}</span>
               <span class="home-opera-meta">${escapeHTML(getOperaComposer(op))} · ${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${scenes} ${pluralUk(scenes, 'сцена', 'сцени', 'сцен')}</span>
             </button>
           `;
@@ -222,21 +234,34 @@ function renderSettingsPanel() {
           <span id="home-labels-label" class="home-field-label">Підписи</span>
           ${renderLabelModeSwitcher()}
         </div>
+        <p class="home-settings-hint">«Підписи» змінюють лише назви, ролі й номери. Текст лібрето не змінюється.</p>
       </div>
     </section>
   `;
 }
 
-function renderTopBar() {
+function homeThemeButtonContent() {
   const isDark = state.theme === 'dark';
   const themeLabel = isDark ? 'Світла' : 'Темна';
+  return { label: `Перемкнути на тему «${themeLabel}»`, icon: isDark ? ICONS.sun : ICONS.moon };
+}
+
+export function syncHomeThemeButton() {
+  document.querySelectorAll('[data-home-theme]').forEach(btn => {
+    const { label, icon } = homeThemeButtonContent();
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.innerHTML = icon;
+  });
+}
+
+function renderTopBar() {
+  const { label, icon } = homeThemeButtonContent();
   return `
     <header class="home-bar">
       <h1 class="home-wordmark">${ICONS.curtain}<span>Libretto <em>Studio</em></span></h1>
       <div class="home-bar-actions">
-        <button type="button" class="home-icon-btn" data-home-theme aria-label="Перемкнути на тему «${themeLabel}»" title="Тема: ${themeLabel}">
-          ${isDark ? ICONS.sun : ICONS.moon}
-        </button>
+        <button type="button" class="home-icon-btn" data-home-theme aria-label="${label}" title="${label}">${icon}</button>
         <button type="button" class="home-icon-btn ${settingsOpen ? 'is-active' : ''}" data-home-settings-toggle aria-controls="home-settings-panel" aria-expanded="${settingsOpen}" aria-label="Налаштування" title="Налаштування">${ICONS.gear}</button>
       </div>
       ${renderSettingsPanel()}
@@ -245,20 +270,17 @@ function renderTopBar() {
 }
 
 export function renderHome() {
-  const desktop = isDesktopViewport();
   return `
     <div class="home">
       ${renderTopBar()}
-      <div class="home-grid ${desktop ? 'home-grid-desktop' : ''}">
-        <div class="home-col">
-          ${renderStage(continueTarget())}
-          ${renderRecent()}
-        </div>
-        <div class="home-col">
+      <main class="home-grid">
+        ${renderStage(continueTarget())}
+        <div class="home-col-right">
           ${renderOperasWindow()}
           ${renderTiles()}
         </div>
-      </div>
+        ${renderRecent()}
+      </main>
     </div>
   `;
 }
@@ -275,26 +297,51 @@ function setSettingsOpen(open, { focusToggle = false } = {}) {
 }
 
 let settingsGlobalEventsBound = false;
+function closeHomeSettings({ focusToggle = false } = {}) {
+  setSettingsOpen(false, { focusToggle });
+}
+
+function homeSettingsVisible() {
+  const panel = document.querySelector('[data-home-settings]');
+  return settingsOpen && !!panel && !panel.classList.contains('hidden');
+}
+
+function openHomeSettings() {
+  setSettingsOpen(true);
+  pushOverlay(
+    'home-settings',
+    () => closeHomeSettings({ focusToggle: true }),
+    homeSettingsVisible
+  );
+}
+
 function bindSettingsGlobalEvents() {
   if (settingsGlobalEventsBound) return;
   settingsGlobalEventsBound = true;
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !settingsOpen || !document.querySelector('[data-home-settings]')) return;
-    setSettingsOpen(false, { focusToggle: true });
-  });
-  document.addEventListener('pointerdown', (e) => {
+  // Саме click (а не pointerdown): якщо клік припав на навігаційну кнопку,
+  // вона спершу відкриє новий екран, а накладка закриється без гонки з history.back().
+  document.addEventListener('click', (e) => {
     if (!settingsOpen || !document.querySelector('[data-home-settings]')) return;
     if (e.target instanceof Element && e.target.closest('[data-home-settings], [data-home-settings-toggle]')) return;
-    setSettingsOpen(false);
+    if (!requestBack()) closeHomeSettings();
   });
 }
 
 export function bindHomeEvents() {
   document.querySelectorAll('[data-home-settings-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => setSettingsOpen(!settingsOpen));
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (settingsOpen) {
+        if (!requestBack()) closeHomeSettings({ focusToggle: true });
+      } else {
+        openHomeSettings();
+      }
+    });
   });
   document.querySelectorAll('[data-home-settings-close]').forEach(btn => {
-    btn.addEventListener('click', () => setSettingsOpen(false, { focusToggle: true }));
+    btn.addEventListener('click', () => {
+      if (!requestBack()) closeHomeSettings({ focusToggle: true });
+    });
   });
   bindSettingsGlobalEvents();
   document.querySelectorAll('[data-home-theme]').forEach(btn => {
@@ -305,7 +352,6 @@ export function bindHomeEvents() {
       applyTheme(state.theme);
       persistUI();
       syncThemeButtons();
-      renderHomeOnly();
     });
   });
   document.querySelectorAll('[data-home-continue]').forEach(btn => {
@@ -333,11 +379,4 @@ export function bindHomeEvents() {
     });
   });
   bindThemeButtons();
-}
-
-function renderHomeOnly() {
-  const app = document.getElementById('app');
-  if (!app) return;
-  app.innerHTML = renderHome();
-  bindHomeEvents();
 }

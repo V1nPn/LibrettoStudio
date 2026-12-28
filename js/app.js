@@ -1,126 +1,88 @@
-import { state } from './state.js';
+import { state, persistUI } from './state.js';
 import * as M from './main.js';
-import { initNavHistory } from './nav-history.js';
+import { initNavHistory, finalizeNavBoot, requestBack } from './nav-history.js';
 
 // Apply saved theme as soon as modules are ready (main.js exports applyTheme).
 M.applyTheme(state.theme);
 
-// Back завжди означає конкретну дію залежно від того, де користувач зараз.
-// Фільтри не знімаємо: вони зберігаються в persistUI() і повертаються разом зі сценою.
-function getScrollTop() {
-  const reader = document.getElementById('desktop-reader');
-  const nodes = [
-    reader,
-    document.scrollingElement,
-    document.documentElement,
-    document.body
-  ];
-  let top = window.scrollY || window.pageYOffset || 0;
-  for (const node of nodes) {
-    if (node && typeof node.scrollTop === 'number') top = Math.max(top, node.scrollTop || 0);
-  }
-  return top;
-}
+const VALID_SECTIONS = ['opera', 'chamber', 'arias', 'local'];
+const VALID_PIECE_FILTERS = ['all', 'aria', 'recitative', 'ensemble'];
 
-function scrollToTop() {
-  const opts = { top: 0, behavior: 'smooth' };
-  const reader = document.getElementById('desktop-reader');
-  if (reader && reader.scrollTop > 0 && typeof reader.scrollTo === 'function') reader.scrollTo(opts);
-  const doc = document.scrollingElement;
-  if (doc && doc.scrollTop > 0 && typeof doc.scrollTo === 'function') doc.scrollTo(opts);
-  if (document.documentElement && document.documentElement.scrollTop > 0 && typeof document.documentElement.scrollTo === 'function') {
-    document.documentElement.scrollTo(opts);
-  }
-  if (document.body && document.body.scrollTop > 0 && typeof document.body.scrollTo === 'function') {
-    document.body.scrollTo(opts);
-  }
-  if ((window.scrollY || window.pageYOffset || 0) > 0) window.scrollTo(opts);
-}
+/** Відтворює збережений знімок екрана після кнопки/жесту «назад» або «вперед». */
+async function restoreSnapshot(snap) {
+  if (!snap) return;
 
-async function handleBack() {
-  if (state.screen === 'home') return false; // головна — корінь застосунку
-
-  if (state.activeWordFlatIndex !== null) {
-    M.clearSelectedWordOptimized({ record: 'none' });
-    return true;
+  // Закриваємо картку слова, якщо повертаємося на екран без неї.
+  if (state.activeWordFlatIndex !== null && snap.activeWordFlatIndex === null) {
+    M.clearSelectedWordOptimized({ fromNav: true });
   }
 
-  // Режим читання закривається раніше за прокрутку: back = звичайний вигляд.
-  if (state.readerMode || document.documentElement.hasAttribute('data-reader') || document.querySelector('.reader-mode')) {
-    M.exitReaderMode();
-    return true;
-  }
+  state.screen = ['home', 'catalog', 'scenes', 'reader'].includes(snap.screen) ? snap.screen : 'home';
+  state.catalogSection = VALID_SECTIONS.includes(snap.catalogSection) ? snap.catalogSection : 'opera';
+  state.selectedOperaId = snap.selectedOperaId || state.selectedOperaId;
+  state.selectedSceneId = snap.selectedSceneId || '';
+  state.selectedChamberId = snap.selectedChamberId || '';
+  state.selectedChamberSceneId = snap.selectedChamberSceneId || '';
+  state.selectedRoleId = snap.selectedRoleId || 'all';
+  state.readMode = snap.readMode === 'role' ? 'role' : 'all';
+  state.operaPieceFilter = VALID_PIECE_FILTERS.includes(snap.operaPieceFilter) ? snap.operaPieceFilter : 'all';
+  if (snap.chamberTypeFilter) state.chamberTypeFilter = snap.chamberTypeFilter;
+  state.chamberView = snap.chamberView === 'selection' ? 'selection' : 'numbers';
+  state.chamberSelectionEnabled = !!snap.chamberSelectionEnabled;
+  state.showHidden = !!snap.showHidden;
+  state.returnToArias = !!snap.returnToArias;
+  state.returnToLocal = !!snap.returnToLocal;
+  state.readerMode = !!snap.readerMode;
+  state.pieceView = snap.pieceView ? { ...snap.pieceView } : null;
+  state.activeWordFlatIndex = Number.isInteger(snap.activeWordFlatIndex) ? snap.activeWordFlatIndex : null;
+  state.searchQuery = snap.searchQuery || '';
+  state.ariaSearchQuery = snap.ariaSearchQuery || '';
+  state.expandedAriaOperas = new Set(Array.isArray(snap.expandedAriaOperas) ? snap.expandedAriaOperas : []);
+  state.expandedSceneNumberGroups = new Set(Array.isArray(snap.expandedSceneNumberGroups) ? snap.expandedSceneNumberGroups : []);
+  state.pendingPieceScroll = null;
+  state.pendingHighlightLineId = null;
 
-  if (getScrollTop() > 80) {
-    scrollToTop();
-    return true;
-  }
-
-  if (state.catalogSection === 'arias') {
-    M.openOperaCatalog();
-    return true;
-  }
-
-  if (state.returnToArias && state.catalogSection === 'opera' && state.screen !== 'catalog') {
-    await M.openAriasCatalog();
-    return true;
-  }
-
-  const chamber = state.catalogSection === 'chamber';
-  const localBack = state.returnToLocal;
-  const activeScene = chamber ? state.selectedChamberSceneId : state.selectedSceneId;
-  const desktop = M.isDesktopViewport();
-
-  if (state.screen !== 'catalog' && activeScene && (desktop || state.screen === 'reader')) {
-    if (desktop) {
-      // На desktop сцени завжди видно в сайдбарі — одразу до каталогу.
-      if (localBack) M.openLocalCatalog();
-      else if (chamber) M.openChamberCatalog();
-      else M.openOperaCatalog();
-    } else if (chamber) {
-      await M.openChamberWork(state.selectedChamberId, { fromLocal: localBack });
-    } else {
-      await M.openOpera(state.selectedOperaId, { fromLocal: localBack });
+  state.currentLoadedAct = null;
+  if (state.screen === 'scenes' || state.screen === 'reader') {
+    const work = state.catalogSection === 'chamber' ? M.getSelectedChamberWork() : M.getSelectedOpera();
+    const sceneId = state.catalogSection === 'chamber' ? state.selectedChamberSceneId : state.selectedSceneId;
+    if (work && sceneId) {
+      const loadPromise = M.ensureActLoaded(work, sceneId);
+      const info = M.getSelectedActLoadInfo(work);
+      if (loadPromise && info && info.status === 'loading') {
+        persistUI();
+        M.render();
+      }
+      if (loadPromise) state.currentLoadedAct = await loadPromise;
     }
-    return true;
   }
 
-  if (state.screen === 'scenes') {
-    if (localBack) M.openLocalCatalog();
-    else if (chamber) M.openChamberCatalog();
-    else M.openOperaCatalog();
-    return true;
-  }
-
-  if (state.catalogSection === 'local') {
-    M.openOperaCatalog();
-    return true;
-  }
-
-  if (localBack) {
-    M.openLocalCatalog();
-    return true;
-  }
-
-  if (chamber) {
-    M.openOperaCatalog();
-    return true;
-  }
-
-  // Корінь каталогу опер — далі лише головна сторінка.
-  M.openHome();
+  persistUI();
   M.render();
-  window.scrollTo(0, 0);
-  return true;
+
+  requestAnimationFrame(() => {
+    window.scrollTo(0, Number(snap.scrollY) || 0);
+    const reader = document.getElementById('desktop-reader');
+    if (reader) reader.scrollTop = Number(snap.readerScrollTop) || 0;
+  });
 }
 
-initNavHistory(handleBack);
+initNavHistory(restoreSnapshot);
+
+// Єдина клавіша Esc: спершу закриває дрібні підказки (їх обробляє main.js),
+// далі поводиться точно як системний «назад» — закриває накладку або
+// повертає на попередній рівень. На головній сторінці нічого не робить.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+  event.preventDefault();
+  requestBack();
+});
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) M.stopPronunciation();
 });
 
-window.addEventListener('DOMContentLoaded', async () => {
+async function boot() {
   await M.loadCatalog();
   await M.loadLocalModules();
   M.loadAudioManifest();
@@ -197,4 +159,15 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
   }
   M.render();
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await boot();
+  } catch (error) {
+    console.warn('Не вдалося завершити запуск застосунку:', error);
+    try { M.render(); } catch (e) {}
+  } finally {
+    finalizeNavBoot();
+  }
 });
