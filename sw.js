@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v37';
+const CACHE = 'libretto-studio-v38';
 const CORE = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const CORE = [
   './js/module-parser.js',
   './js/module-diff.js',
   './js/local-store.js',
-  './js/home.js'
+  './js/home.js',
+  './js/vendor/tailwind-3.4.17.js'
 ];
 self.addEventListener('install', (event) => {
   // cache: 'reload' — обхід HTTP-кешу браузера, інакше нова версія може закешувати старі файли.
