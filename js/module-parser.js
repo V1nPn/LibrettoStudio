@@ -258,7 +258,7 @@ function consumeOriginalLine(lines, index) {
   while (i < lines.length && !lines[i].trim()) i += 1;
   if (i >= lines.length) return { text: '', nextIndex: index };
   const trimmed = lines[i].trim();
-  const match = trimmed.match(/^\*(?!\*|\()(.+?)\*\s*$/);
+  const match = trimmed.match(/^\*(?!\*|\(|\[)(.+?)\*\s*$/);
   if (!match) return { text: '', nextIndex: index };
   return { text: match[1].trim(), nextIndex: i + 1 };
 }
@@ -354,7 +354,7 @@ function buildWordsForLines(acts, glossary) {
   acts.forEach(act => {
     act.scenes.forEach(scene => {
       scene.lines.forEach(line => {
-        if (line.isStageDirection) {
+        if (line.isStageDirection || line.isTempo) {
           line.words = [];
           return;
         }
@@ -456,6 +456,8 @@ function buildReaderShape(module, options = {}) {
           speakerLabel: rawLine.speakerLabel || '',
           sourceText: rawLine.sourceText || '',
           meaning: rawLine.meaning || '',
+          isTempo: !!rawLine.isTempo,
+          tempo: rawLine.tempo || '',
           stageDirection: rawLine.stageDirection || '',
           stageDirectionUk: rawLine.stageDirectionUk || '',
           stageDirectionOriginal: rawLine.stageDirectionOriginal || '',
@@ -656,7 +658,7 @@ export function parseModuleMarkdown(sourceInput) {
       return;
     }
     if (h1Count === 1 && !metadataStarted && !titleOriginalConsumed) {
-      const titleMatch = trimmed.match(/^\*(?!\*|\()(.+?)\*\s*$/);
+      const titleMatch = trimmed.match(/^\*(?!\*|\(|\[)(.+?)\*\s*$/);
       if (titleMatch) {
         meta.titleOriginal = titleMatch[1].trim();
         titleOriginalConsumed = true;
@@ -944,6 +946,39 @@ export function parseModuleMarkdown(sourceInput) {
       continue;
     }
 
+    // Самостійна позначка темпу — окремий абзац у квадратних дужках курсивом: *[Allegro maestoso]*.
+    const tempoDirection = trimmed.match(/^\*\[(.*)\]\*\s*$/);
+    if (tempoDirection) {
+      const text = tempoDirection[1].trim();
+      if (!text) {
+        errors.push(`Рядок ${i + 1}: порожня позначка темпу *[]*.`);
+        continue;
+      }
+      const scene = ensureScene();
+      scene.lines.push({
+        sourceText: '',
+        meaning: '',
+        roles: [],
+        speakerLabel: '',
+        stageDirection: '',
+        stageDirectionOriginal: '',
+        stageDirectionUk: '',
+        isStageDirection: false,
+        isTempo: true,
+        tempo: text,
+        _pieceIndex: currentPiece ? currentPiece.index : 0,
+        piece: currentPiece ? currentPiece.piece : '',
+        form: currentPiece ? currentPiece.form : '',
+        formOriginal: currentPiece ? currentPiece.formOriginal : '',
+        pieceTitle: currentPiece ? currentPiece.pieceTitle : '',
+        pieceTitleUk: currentPiece ? currentPiece.form : '',
+        section: currentPiece ? currentPiece.section : '',
+        sectionOriginal: currentPiece ? currentPiece.sectionOriginal : ''
+      });
+      lastLine = null;
+      continue;
+    }
+
     // Самостійна ремарка в дужках курсивом — окремий рядок сцени.
     const standaloneDirection = trimmed.match(/^\*\((.*)\)\*\s*$/);
     if (standaloneDirection) {
@@ -1090,7 +1125,7 @@ export function parseModuleMarkdown(sourceInput) {
       delete scene._heading;
       delete scene._pieceCounter;
       scene.lines.forEach(line => {
-        if (line.isStageDirection) delete line._pieceIndex;
+        if (line.isStageDirection || line.isTempo) delete line._pieceIndex;
       });
     });
   });

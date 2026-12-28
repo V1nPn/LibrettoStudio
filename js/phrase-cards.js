@@ -22,7 +22,7 @@ function endsPhrase(line) {
 
 export function lineStartsPhrase(prev, curr) {
   if (!prev) return true;
-  if (curr.isSectionStart || String(curr.stageDirection || '').trim()) return true;
+  if (curr.isSectionStart || curr.isTempo || String(curr.stageDirection || '').trim()) return true;
   if (phraseKey(prev) !== phraseKey(curr)) return true;
   return endsPhrase(prev);
 }

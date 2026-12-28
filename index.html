@@ -79,6 +79,7 @@
       --gold-soft: rgba(252, 211, 77, 0.12);
       --navy: #8FC0FF;
       --navy-soft: rgba(143, 192, 255, 0.12);
+      --remark-rule: #3B4A61;
       --scroll-thumb: #334155;
       --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
       --shadow-float: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
@@ -101,6 +102,7 @@
       --gold-soft: #FFF4DC;
       --navy: #1D4ED8;
       --navy-soft: #E8F0FE;
+      --remark-rule: #C3CDDC;
       --scroll-thumb: #C5CEDB;
       --shadow-card: 0 1px 2px rgba(16, 22, 32, 0.06), 0 8px 24px -12px rgba(16, 22, 32, 0.14);
       --shadow-float: 0 12px 32px -8px rgba(16, 22, 32, 0.2);
@@ -253,6 +255,73 @@
 
     .line-highlight {
       box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-soft);
+    }
+
+    /* Ремарки: маргіналія з лівою рискою, без дужок і номера рядка. */
+    .remark {
+      max-width: 68ch;
+      margin: 0.4rem 0 0.7rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--remark-rule);
+      color: var(--text-muted);
+      font-family: 'Literata', Georgia, serif;
+      font-size: 0.9375rem;
+      font-style: italic;
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    .remark--block {
+      margin: 0.15rem 0;
+      padding-top: 0.15rem;
+      padding-bottom: 0.15rem;
+    }
+    .remark.is-dimmed,
+    .tempo-mark.is-dimmed {
+      opacity: 0.55;
+    }
+    .remark-toggle {
+      margin-left: 0.35em;
+      padding: 0.15rem 0;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font-family: 'Rubik', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .remark-toggle:hover,
+    .remark-toggle:focus-visible {
+      color: var(--text-ink);
+      outline: none;
+    }
+    .remark-rest[hidden] {
+      display: none;
+    }
+
+    /* Темп: окремий ненумерований рядок-мітка з музичною нотою. */
+    .tempo-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 0 0.25rem;
+      color: var(--text-muted);
+      font-family: 'Rubik', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .tempo-glyph {
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0;
     }
 
     /* Іконка перекладу ремарки: маленьке коло «i» після опису дії. */

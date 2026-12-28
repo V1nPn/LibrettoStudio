@@ -1005,11 +1005,23 @@ export function normalizePieceText(value) {
     .trim();
 }
 
+// Локальні модулі за специфікацією пишуть форму українською («#### № 1 · Арія»),
+// тому класифікуємо і латинські, і українські назви. Текст уже нормалізований
+// (нижній регістр, без діакритики), тому звіряємо цілі токени, а не `\b`:
+// у JavaScript `\b` не працює для кирилиці.
+const PIECE_KIND_TOKEN_PATTERNS = {
+  recitative: /^(?:recitativ(?:o|e|i)?|recitatif|recit|rezitativ\w*|речитатив.*)$/,
+  aria: /^(?:aria|arie|arien|arietta|ariette|arioso|air|cavatina|cavatine|kavatine|canzone|canzonetta|romanza|romanze|romance|cabaletta|couplets|ballad|ballade|ballata|serenade|serenata|strophes?|strofen?|chanson|ronde|song|songs|lied|lieder|арі[яїює].*|аріозо|каватин.*|романс.*|серенад.*|пісн.*|балад.*|куплет.*|рондо|канцон.*|баркарол.*)$/,
+  ensemble: /^(?:duett?(?:o|i|ino|ini)?|duets?|duo|terzett?(?:o|i|ino)?|trios?|quartett?(?:o|i|ino)?|quartets?|quatuor|quintett?(?:o|i|ino)?|quintets?|sestett?(?:o|i|ino)?|sextets?|settett?(?:o|i|ino)?|septets?|ottett?(?:o|i|ino)?|octets?|ensembles?|cor[oi]|chor|chore|choren|chorus|choeurs?|choirs?|concertato|finale?|дует.*|дуо|тріо|терцет.*|квартет.*|квінтет.*|секстет.*|септет.*|октет.*|нонет.*|ансамбл.*|хор(?:у|ом|и|ів)?|фінал.*|концертато)$/
+};
+
 function classifyPieceText(text) {
   if (!text) return 'other';
-  const isRecit = /\b(recitativ(?:o|e)?|recitatif|recit)\b/.test(text);
-  const isAria = /\b(aria|arietta|air|cavatina|cavatine|canzone|canzonetta|romanza|romance|cabaletta|couplets|ballade?|ballata|serenade|serenata|strophes?|strofe|chanson|ronde)\b/.test(text);
-  const isEnsemble = /\b(duett(?:o|i|ino)?|duets?|duo|terzett(?:o|i|ino)?|trios?|quartett(?:o|i|ino)?|quartets?|quatuor|quintett(?:o|i|ino)?|quintets?|sestett(?:o|i|ino)?|sextets?|settett(?:o|i|ino)?|septets?|ottett(?:o|i|ino)?|octets?|ensembles?|cor[oi]|chorus|choeurs?|choirs?|concertato|finale?)\b/.test(text);
+  const tokens = text.split(' ').filter(Boolean);
+  const hasKind = kind => tokens.some(token => PIECE_KIND_TOKEN_PATTERNS[kind].test(token));
+  const isRecit = hasKind('recitative');
+  const isAria = hasKind('aria');
+  const isEnsemble = hasKind('ensemble');
   const kinds = [isRecit && 'recitative', isAria && 'aria', isEnsemble && 'ensemble'].filter(Boolean);
   if (kinds.length > 1) return 'mixed';
   return kinds[0] || 'other';
@@ -1087,9 +1099,10 @@ export function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode,
   while (i < lines.length) {
     const line = lines[i];
     const lineRoles = line.roles || [];
+    const isContextLine = Boolean(line.isStageDirection || line.isTempo);
     const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
-    if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine) { i++; continue; }
-    if (!isRoleMode && !isMyLine && !state.dimOtherRoles) { i++; continue; }
+    if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine && !isContextLine) { i++; continue; }
+    if (!isRoleMode && !isMyLine && !state.dimOtherRoles && !isContextLine) { i++; continue; }
 
     const hiddenByFilter = shouldHideLineByOperaFilter(line);
     if (hiddenByFilter) {
@@ -1098,9 +1111,10 @@ export function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode,
       while (i < lines.length) {
         const l2 = lines[i];
         const roles2 = l2.roles || [];
+        const isContext2 = Boolean(l2.isStageDirection || l2.isTempo);
         const isMy2 = effectiveRoleId === 'all' || roles2.includes(effectiveRoleId);
-        if (isRoleMode && effectiveRoleId !== 'all' && !isMy2) { i++; continue; }
-        if (!isRoleMode && !isMy2 && !state.dimOtherRoles) { i++; continue; }
+        if (isRoleMode && effectiveRoleId !== 'all' && !isMy2 && !isContext2) { i++; continue; }
+        if (!isRoleMode && !isMy2 && !state.dimOtherRoles && !isContext2) { i++; continue; }
         if (!shouldHideLineByOperaFilter(l2)) break;
         if (getLinePieceBlockKey(l2) !== key) break;
         block.push(l2);
@@ -1120,8 +1134,23 @@ export function buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode,
   return items;
 }
 
+/**
+ * Позначає перший видимий рядок кожного номера/секції: бейдж «№ … · Форма»
+ * показуємо лише на першій картці блоку, а не на кожній репліці.
+ */
+function markFirstPieceLines(items) {
+  const seen = new Set();
+  return items.map(item => {
+    if (item.type !== 'line') return item;
+    if (item.line.isStageDirection || item.line.isTempo) return item;
+    const key = getLinePieceBlockKey(item.line);
+    const isPieceFirst = !seen.has(key);
+    if (isPieceFirst) seen.add(key);
+    return { ...item, isPieceFirst };
+  });
+}
 
-export function renderStageDirection(line, sizeClass) {
+export function renderStageDirection(line, sizeClass = '', options = {}) {
   const text = (line.stageDirection || '').trim();
   if (!text) return '';
   const translation = (line.stageDirectionUk || '').trim();
@@ -1131,7 +1160,53 @@ export function renderStageDirection(line, sizeClass) {
          i<span role="tooltip" id="${escapeHTML(tooltipId)}" class="sd-tooltip">${escapeHTML(translation)}</span>
        </button>`
     : '';
-  return `<span class="${sizeClass} italic text-muted">(${escapeHTML(text)})${infoIcon}</span>`;
+  const { first, rest } = splitRemarkSentences(text);
+  const classes = [
+    'remark',
+    options.standalone ? 'remark--block' : '',
+    options.dimmed ? 'is-dimmed' : ''
+  ].filter(Boolean).join(' ');
+  const more = rest
+    ? `<span class="remark-rest" data-remark-rest hidden> ${escapeHTML(rest)}</span>
+       <button type="button" class="remark-toggle" data-remark-toggle aria-expanded="false">показати більше</button>`
+    : '';
+  return `<div class="${classes}" data-remark>
+    <span class="remark-text">${escapeHTML(first)}</span>${more}${infoIcon}
+  </div>`;
+}
+
+/**
+ * Ділить ремарку на перше речення й решту. Ремарка з кількох речень
+ * згортається до першого речення + «показати більше».
+ */
+export function splitRemarkSentences(value) {
+  const text = String(value || '').trim();
+  if (!text) return { first: '', rest: '' };
+  const boundary = /[.!?…]+(?:[»”"')\]]+)?(?=\s+\S)/g;
+  let match;
+  while ((match = boundary.exec(text))) {
+    const end = match.index + match[0].length;
+    const before = text.slice(0, match.index);
+    const after = text.slice(end);
+    const nextChar = (after.match(/^\s+(\S)/) || [])[1] || '';
+    if (!nextChar || !/[A-Za-zА-Яа-яІіЇїЄєҐґ0-9«"'(]/.test(nextChar)) continue;
+    if (!/[A-ZА-ЯІЇЄҐ]/.test(nextChar)) continue;
+    // Не ділимо після ініціалів («М. Литвинець») і скорочень («т. д.»).
+    if (/(?:^|\s)[A-Za-zА-ЯІЇЄҐ]\.$/.test(before)) continue;
+    const tail = `${before}${match[0]}`;
+    if (/(?:^|\s)(?:т|п|ін|див|пор|напр|ім|р|рр|ст|м|см|вул|просп|пл|гл|рис|табл|прим|ред|пер|вид|дод)\.$/i.test(tail)) continue;
+    return { first: text.slice(0, end).trim(), rest: after.trim() };
+  }
+  return { first: text, rest: '' };
+}
+
+export function renderTempoMark(line, options = {}) {
+  const text = String(line && line.tempo || '').trim();
+  if (!text) return '';
+  const classes = ['tempo-mark', options.sizeClass || '', options.dimmed ? 'is-dimmed' : ''].filter(Boolean).join(' ');
+  return `<div class="${classes}">
+    <span class="tempo-glyph" aria-hidden="true">♩</span><span class="tempo-text">${escapeHTML(text)}</span>
+  </div>`;
 }
 
 /**
@@ -1406,7 +1481,7 @@ export function buildNumberPieceGroups(scenes, actData) {
 
   const segments = [];
   for (const scene of orderedScenes) {
-    const lines = (scene.lines || []).filter(line => !line.isStageDirection);
+    const lines = (scene.lines || []).filter(line => !line.isStageDirection && !line.isTempo);
     let currentKey = null;
     let current = null;
     for (const line of lines) {
@@ -1963,9 +2038,10 @@ export function getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode) 
   const lines = (scene && scene.lines) || [];
   lines.forEach(line => {
     const lineRoles = line.roles || [];
+    const isContextLine = Boolean(line.isStageDirection || line.isTempo);
     const isMyLine = effectiveRoleId === 'all' || lineRoles.includes(effectiveRoleId);
-    if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine) return;
-    if (!isRoleMode && effectiveRoleId !== 'all' && !isMyLine && !state.dimOtherRoles) return;
+    if (isRoleMode && effectiveRoleId !== 'all' && !isMyLine && !isContextLine) return;
+    if (!isRoleMode && effectiveRoleId !== 'all' && !isMyLine && !state.dimOtherRoles && !isContextLine) return;
     items.push({ type: 'line', line, isHiddenRevealed: false, isMyLine });
   });
   return items;
@@ -2094,7 +2170,7 @@ export function collectSearchResults(query) {
         for (const line of (sc.lines || [])) {
           const words = line.words || [];
           const lineHaystack = normalizeSearch([
-            line.sourceText, line.meaning, line.stageDirection, line.stageDirectionUk,
+            line.sourceText, line.meaning, line.stageDirection, line.stageDirectionUk, line.tempo,
             line.section, line.sectionOriginal, line.form, line.formOriginal,
             ...words.flatMap(w => [w.text, w.literal, w.base, w.ipa, w.note])
           ].join(' '));
@@ -2106,7 +2182,7 @@ export function collectSearchResults(query) {
             if (matchingWord) {
               snippetSource = [matchingWord.text, matchingWord.ipa, matchingWord.literal].filter(Boolean).join(' — ');
             } else {
-              const candidates = [line.meaning, line.section, line.stageDirection, line.stageDirectionUk].filter(Boolean);
+              const candidates = [line.meaning, line.section, line.stageDirection, line.stageDirectionUk, line.tempo].filter(Boolean);
               snippetSource = candidates.find(value => normalizeSearch(value).includes(q)) || candidates[0] || snippetSource;
             }
           }
@@ -3674,7 +3750,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
     `;
   }
 
-  const items = getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode);
+  const items = markFirstPieceLines(getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode));
   if (!items.length) {
     return `
       <div class="bg-card border border-borderline rounded-2xl p-8 text-center space-y-2">
@@ -3693,7 +3769,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       const lineStartFlatIdx = runningWordIndex;
       runningWordIndex += (line.words || []).length;
       const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-      const section = getLineSection(line);
+      const section = options.isPieceFirst ? getLineSection(line) : '';
       const wordsHtml = plainScene ? '' : (line.words || []).map((word, wIdx) => {
         const currentFlatIdx = lineStartFlatIdx + wIdx;
         const isSelected = state.activeWordFlatIndex === currentFlatIdx;
@@ -3726,8 +3802,8 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
               <div class="flex items-center gap-2 flex-wrap ${desktop ? 'mb-2.5' : 'mb-2'}">
                 ${showMeta ? roleBadges : ''}
                 ${showMeta && section ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-goldSoft text-gold border border-gold/25">${escapeHTML(section)}</span>` : ''}
-                ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
               </div>
+              ${renderStageDirection(line, desktop ? 'text-xs' : 'text-[11px]')}
               ${plainScene
                 ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
                 : `<div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>`}
@@ -3741,14 +3817,24 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       `;
   };
 
+  const dimContext = isRoleMode && effectiveRoleId !== 'all';
   let out = '';
   for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (item.type === 'line' && item.line.isTempo) {
+      out += renderTempoMark(item.line, { dimmed: dimContext });
+      continue;
+    }
+    if (item.type === 'line' && item.line.isStageDirection) {
+      out += renderStageDirection(item.line, desktop ? 'text-xs' : 'text-[11px]', { standalone: true, dimmed: dimContext });
+      continue;
+    }
     const phrase = collectPhraseItems(items, i, it => it.line, it => !!it.line);
     i += phrase.length - 1;
     if (phrase.length === 1) {
-      out += renderChamberLineCard(phrase[0]);
+      out += renderChamberLineCard(phrase[0], { isPieceFirst: !!phrase[0].isPieceFirst });
     } else {
-      out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderChamberLineCard(it, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+      out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderChamberLineCard(it, { inPhrase: true, phraseFirst: idx === 0, isPieceFirst: !!it.isPieceFirst })).join('')}</div>`;
     }
   }
   return `<div class="${desktop ? 'space-y-4 pb-20' : 'space-y-3'}">${out}</div>`;
@@ -4268,7 +4354,7 @@ export function renderDesktopStudio() {
                   `;
                 }).join('');
 
-                const formBadgeText = getLineSection(line);
+                const formBadgeText = options.isPieceFirst ? getLineSection(line) : '';
                 const showMeta = !options.inPhrase || options.phraseFirst;
                 const revealed = !!options.revealed;
                 const sectionClass = options.inPhrase
@@ -4300,8 +4386,8 @@ export function renderDesktopStudio() {
                               </span>
                             ` : ''}
                           ` : ''}
-                          ${renderStageDirection(line, 'text-xs')}
                         </div>
+                        ${renderStageDirection(line, 'text-xs')}
 
                         ${plainScene
                           ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
@@ -4317,10 +4403,19 @@ export function renderDesktopStudio() {
               };
 
               const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
-              const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
+              const items = markFirstPieceLines(buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' }));
+              const dimContext = isRoleMode && effectiveRoleId !== 'all';
               let out = '';
               for (let i = 0; i < items.length; i++) {
                 const item = items[i];
+                if (item.type === 'line' && item.line.isTempo) {
+                  out += renderTempoMark(item.line, { dimmed: dimContext });
+                  continue;
+                }
+                if (item.type === 'line' && item.line.isStageDirection) {
+                  out += renderStageDirection(item.line, 'text-xs', { standalone: true, dimmed: dimContext });
+                  continue;
+                }
                 if (item.type === 'hidden-block') {
                   if (!item.expanded) {
                     out += `
@@ -4341,7 +4436,7 @@ export function renderDesktopStudio() {
                       </button>
                       <div class="border-t border-gold/20 bg-paper/25">`;
                   while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
-                    out += renderOperaLineCard(items[i + 1].line, { revealed: true });
+                    out += renderOperaLineCard(items[i + 1].line, { revealed: true, isPieceFirst: !!items[i + 1].isPieceFirst });
                     i++;
                   }
                   out += `</div></div>`;
@@ -4350,9 +4445,9 @@ export function renderDesktopStudio() {
                 const phrase = collectPhraseItems(items, i);
                 i += phrase.length - 1;
                 if (phrase.length === 1) {
-                  out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
+                  out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed, isPieceFirst: !!phrase[0].isPieceFirst });
                 } else {
-                  out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+                  out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0, isPieceFirst: !!it.isPieceFirst })).join('')}</div>`;
                 }
               }
               return out;
@@ -5345,7 +5440,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
       const lineStartFlatIdx = runningWordIndex;
       runningWordIndex += (line.words || []).length;
       const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
-      const section = getLineSection(line);
+      const section = options.isPieceFirst ? getLineSection(line) : '';
       const showMeta = !options.inPhrase || options.phraseFirst;
       const revealed = !!options.revealed;
       const sectionClass = options.inPhrase
@@ -5396,10 +5491,19 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
     };
 
     const activePiece = (state.pieceView && state.pieceView.sceneId === scene.id) ? state.pieceView : null;
-    const items = buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' });
+    const items = markFirstPieceLines(buildOperaRenderItems(scene, opera, effectiveRoleId, isRoleMode, { pieceId: activePiece ? activePiece.pieceId : '' }));
+    const dimContext = isRoleMode && effectiveRoleId !== 'all';
     let out = '';
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
+      if (item.type === 'line' && item.line.isTempo) {
+        out += renderTempoMark(item.line, { dimmed: dimContext });
+        continue;
+      }
+      if (item.type === 'line' && item.line.isStageDirection) {
+        out += renderStageDirection(item.line, 'text-[11px]', { standalone: true, dimmed: dimContext });
+        continue;
+      }
       if (item.type === 'hidden-block') {
         if (!item.expanded) {
           out += `
@@ -5420,7 +5524,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
             </button>
             <div class="border-t border-gold/20 bg-paper/25 divide-y divide-gold/15">`;
         while (i + 1 < items.length && items[i + 1].type === 'line' && items[i + 1].isHiddenRevealed) {
-          out += renderOperaLineCard(items[i + 1].line, { revealed: true });
+          out += renderOperaLineCard(items[i + 1].line, { revealed: true, isPieceFirst: !!items[i + 1].isPieceFirst });
           i++;
         }
         out += `</div></div>`;
@@ -5429,9 +5533,9 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
       const phrase = collectPhraseItems(items, i);
       i += phrase.length - 1;
       if (phrase.length === 1) {
-        out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed });
+        out += renderOperaLineCard(phrase[0].line, { revealed: !!phrase[0].isHiddenRevealed, isPieceFirst: !!phrase[0].isPieceFirst });
       } else {
-        out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0 })).join('')}</div>`;
+        out += `<div class="phrase-card rounded-2xl border border-borderline bg-card overflow-hidden">${phrase.map((it, idx) => renderOperaLineCard(it.line, { inPhrase: true, phraseFirst: idx === 0, isPieceFirst: !!it.isPieceFirst })).join('')}</div>`;
       }
     }
     return out;
@@ -6502,6 +6606,17 @@ document.addEventListener('focusin', (event) => {
   if (trigger) positionStageTooltip(trigger);
 });
 document.addEventListener('click', (event) => {
+  const remarkBtn = event.target.closest ? event.target.closest('[data-remark-toggle]') : null;
+  if (remarkBtn) {
+    const root = remarkBtn.closest('[data-remark]');
+    const rest = root ? root.querySelector('[data-remark-rest]') : null;
+    if (rest) {
+      const expanded = remarkBtn.getAttribute('aria-expanded') === 'true';
+      rest.hidden = expanded;
+      remarkBtn.setAttribute('aria-expanded', String(!expanded));
+      remarkBtn.textContent = expanded ? 'показати більше' : 'згорнути';
+    }
+  }
   const trigger = event.target.closest ? event.target.closest('.sd-trigger') : null;
   document.querySelectorAll('.sd-trigger.is-open').forEach(el => {
     if (el !== trigger) el.classList.remove('is-open');

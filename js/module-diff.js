@@ -22,6 +22,7 @@ function same(a, b) {
 
 function lineDisplay(line) {
   if (!line) return '';
+  if (line.isTempo) return text(line.tempo);
   if (line.isStageDirection) {
     return `(${text(line.stageDirection)})`;
   }
@@ -29,6 +30,7 @@ function lineDisplay(line) {
 }
 
 function lineKey(line) {
+  if (line.isTempo) return `tempo:${text(line.tempo)}`;
   if (line.isStageDirection) return `sd:${text(line.stageDirection)}|${text(line.stageDirectionOriginal)}`;
   return text(line.sourceText);
 }
@@ -230,7 +232,9 @@ export function diffModules(oldModule, newModule) {
       if (!oldLine && newLine) {
         const where = whereScene(actTitle, newScene);
         counts.linesAdded += 1;
-        if (newLine.isStageDirection) {
+        if (newLine.isTempo) {
+          groups.stageDirections.push(`${where}: додано темп ${quote(lineDisplay(newLine))}.`);
+        } else if (newLine.isStageDirection) {
           groups.stageDirections.push(`${where}: додано ремарку ${quote(lineDisplay(newLine))}.`);
         } else {
           groups.lines.push(`${where}, рядок ${numberOf(newScene, newLine)}: додано рядок ${quote(lineDisplay(newLine))}.`);
@@ -240,7 +244,9 @@ export function diffModules(oldModule, newModule) {
       if (oldLine && !newLine) {
         const where = whereScene(actTitle, oldScene);
         counts.linesRemoved += 1;
-        if (oldLine.isStageDirection) {
+        if (oldLine.isTempo) {
+          groups.stageDirections.push(`${where}: вилучено темп ${quote(lineDisplay(oldLine))}.`);
+        } else if (oldLine.isStageDirection) {
           groups.stageDirections.push(`${where}: вилучено ремарку ${quote(lineDisplay(oldLine))}.`);
         } else {
           groups.lines.push(`${where}, рядок ${numberOf(oldScene, oldLine)}: вилучено рядок ${quote(lineDisplay(oldLine))}.`);
@@ -270,6 +276,10 @@ export function diffModules(oldModule, newModule) {
       if (!same(oldDir, newDir)) {
         counts.stageDirections += 1;
         groups.stageDirections.push(changeMessage(`${where}, рядок ${lineNo}: ремарка`, 'текст', oldDir, newDir));
+      }
+      if (!same(oldLine.tempo, newLine.tempo)) {
+        counts.stageDirections += 1;
+        groups.stageDirections.push(changeMessage(`${where}, рядок ${lineNo}: темп`, 'текст', text(oldLine.tempo), text(newLine.tempo)));
       }
       const oldRoles = (oldLine.roles || []).map(id => oldRoleNames.get(id) || id);
       const newRoles = (newLine.roles || []).map(id => newRoleNames.get(id) || id);
