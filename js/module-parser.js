@@ -444,6 +444,7 @@ function buildReaderShape(module, options = {}) {
       };
 
       const pieceIdByLocalIndex = new Map();
+      const scenePieces = [];
       let previousPieceKey = null;
       rawScene.lines.forEach((rawLine, lineIndex) => {
         const lineNum = lineIndex + 1;
@@ -467,6 +468,15 @@ function buildReaderShape(module, options = {}) {
           if (!pieceIdByLocalIndex.has(localPieceKey)) {
             pieceCounterGlobal += 1;
             pieceIdByLocalIndex.set(localPieceKey, `${sceneId}-p${pieceCounterGlobal}`);
+            // Номери сцени (####) лишаються в тексті модуля; для списку сцен
+            // збираємо їхні підписи й назви з рядків, не змінюючи формат модуля.
+            if (rawLine.piece || rawLine.form || rawLine.formOriginal) {
+              scenePieces.push({
+                label: rawLine.piece || '',
+                form: rawLine.form || '',
+                formOriginal: rawLine.formOriginal || rawLine.form || ''
+              });
+            }
           }
           line.pieceId = pieceIdByLocalIndex.get(localPieceKey);
           line.piece = rawLine.piece || '';
@@ -505,6 +515,7 @@ function buildReaderShape(module, options = {}) {
         settingUk: scene.settingUk,
         settingOriginal: scene.settingOriginal
       };
+      if (scenePieces.length) sceneMeta.pieces = scenePieces;
       if (module.kind === 'chamber') {
         sceneMeta.key = '';
         sceneMeta.keyUk = '';

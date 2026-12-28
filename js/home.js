@@ -31,13 +31,25 @@ const ICONS = {
 
 export function getRecent() {
   const list = loadJSON(RECENT_KEY, []);
-  return Array.isArray(list) ? list.filter(e => e && e.workId && e.sceneId) : [];
+  if (!Array.isArray(list)) return [];
+  const seenWorks = new Set();
+  const recent = [];
+  for (const entry of list) {
+    if (!entry || !entry.workId || !entry.sceneId || seenWorks.has(entry.workId)) continue;
+    seenWorks.add(entry.workId);
+    recent.push(entry);
+  }
+  return recent.slice(0, RECENT_LIMIT);
 }
 
-/** Викликається після успішного відкриття сцени (opera або chamber). */
+/**
+ * Викликається після успішного відкриття сцени (opera або chamber).
+ * Один твір — один запис: перехід між сценами/діями оновлює його,
+ * а не засмічує історію однаковою оперою.
+ */
 export function recordRecent(workId, sceneId) {
   if (!workId || !sceneId) return;
-  const rest = getRecent().filter(e => !(e.workId === workId && e.sceneId === sceneId));
+  const rest = getRecent().filter(e => e.workId !== workId);
   const entry = { workId, sceneId, at: Date.now() };
   const roleId = state.selectedRoleId;
   if (roleId && roleId !== 'all') entry.roleId = roleId;
@@ -66,21 +78,6 @@ function roleLabel(work, roleId) {
   if (!roleId || roleId === 'all') return 'Усі партії';
   const role = getRoleMeta(work, roleId);
   return role ? getRoleName(role) : 'Усі партії';
-}
-
-function formatRecentTime(value) {
-  const date = new Date(Number(value) || 0);
-  if (Number.isNaN(date.getTime())) return '';
-  let day = '';
-  try {
-    day = new Intl.RelativeTimeFormat('uk', { numeric: 'auto' }).format(
-      Math.round((date.setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000), 'day'
-    );
-  } catch (error) {
-    day = '';
-  }
-  const time = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' }).format(date);
-  return day ? `${day}, ${time}` : time;
 }
 
 /** Що саме продовжити: остання сцена, а якщо її немає — збережена позиція. */
@@ -146,7 +143,6 @@ function renderRecent() {
     if (!work) return '';
     return `
       <button type="button" class="home-recent-row" data-home-recent="${idx}">
-        <span class="home-recent-time">${escapeHTML(formatRecentTime(entry.at).replace(', ', '\n'))}</span>
         <span class="home-recent-body">
           <span class="home-row-title">${escapeHTML(getOperaTitle(work))}</span>
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
@@ -158,7 +154,7 @@ function renderRecent() {
   return `
     <section class="home-recent" aria-labelledby="home-recent-title">
       <h2 id="home-recent-title" class="home-h2">Останні</h2>
-      ${rows ? rows : '<p class="home-empty">Тут з’являться сцени, які ви читали.</p>'}
+      ${rows ? rows : '<p class="home-empty">Тут з’являться твори, які ви відкривали.</p>'}
     </section>
   `;
 }

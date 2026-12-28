@@ -1199,12 +1199,41 @@ export function mergeScenePieces(pieces) {
   return merged;
 }
 
+function getSceneMetaPieces(scene) {
+  const raw = Array.isArray(scene && scene.pieces) ? scene.pieces : [];
+  if (!raw.length) return [];
+  const original = isOriginalMode();
+  return raw.map((piece, index) => {
+    const label = String((piece && piece.label) || '').trim();
+    const form = String((piece && (original
+      ? (piece.formOriginal || piece.form)
+      : (piece.form || piece.formOriginal))) || '').trim();
+    const match = label.match(SCENE_PIECE_PREFIX_RE);
+    if (match) {
+      const start = Number(match[2]);
+      const end = match[4] ? Number(match[4]) : start;
+      return {
+        label: `${match[1]} ${match[2]}${match[4] ? `–${match[4]}` : ''}`,
+        key: start === end ? String(start) : `${start}-${end}`,
+        start,
+        end,
+        forms: form ? [form] : []
+      };
+    }
+    return { label: '', key: `meta-${index}`, forms: form ? [form] : [] };
+  });
+}
+
 export function getSceneStructure(scene) {
   const numberText = getSceneNumber(scene);
   const titleText = getSceneTitle(scene);
   const numberParts = tokenizeSceneText(numberText);
   const titleParts = tokenizeSceneText(titleText);
-  const pieces = mergeScenePieces([...numberParts.pieces, ...titleParts.pieces]);
+  const pieces = mergeScenePieces([
+    ...numberParts.pieces,
+    ...titleParts.pieces,
+    ...getSceneMetaPieces(scene)
+  ]);
 
   return {
     ordinal: numberParts.leading || (numberParts.pieces.length === 0 ? numberText : ''),
@@ -1476,7 +1505,7 @@ function renderNumberPieceBlockList(groups, options) {
       <div class="mb-1.5">
         <div class="flex items-center justify-between gap-2 px-1.5 pt-0.5 pb-1">
           <span class="text-[10px] font-bold uppercase tracking-wide text-gold">${escapeHTML(group.label)}</span>
-          <span class="text-[10px] text-muted">${pieceCount} ${pluralUk(pieceCount, 'блок', 'блоки', 'блоків')}</span>
+          ${pieceCount > 1 ? `<span class="text-[10px] text-muted">${pieceCount} ${pluralUk(pieceCount, 'блок', 'блоки', 'блоків')}</span>` : ''}
         </div>
         <div class="space-y-1.5">${group.pieces.map(piece => renderNumberPieceButton(piece, options, group.key)).join('')}</div>
       </div>
@@ -1546,7 +1575,7 @@ export function renderSceneCardButton(entry, options) {
 
   // У режимі «За сценою» (showPieceBadges) усі N° показуємо під назвою,
   // щоб другий/третій номер не «падав» окремо вниз від верхнього рядка.
-  const pieceBadges = showPieceBadges ? pieces : [];
+  const pieceBadges = showPieceBadges ? pieces.filter(piece => piece.label) : [];
 
   return `
     <button type="button" ${dataAttrs} class="${cardClass}">
