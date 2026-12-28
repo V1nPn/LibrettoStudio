@@ -579,8 +579,26 @@
 
   <div id="local-dialog-root" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4"></div>
 
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
 
+  <script>
+    // Реєстрація та оновлення service worker живуть окремо від модулів:
+    // навіть якщо після деплою сторінка не змогла завантажити змішані модулі,
+    // новий SW активується, а сторінка один раз перезавантажується.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+      });
+    })();
+  </script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

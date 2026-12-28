@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v53';
+const CACHE = 'libretto-studio-v55';
 const CORE = [
   './',
   './index.html',
@@ -42,6 +42,12 @@ function isAppShellRequest(request, url) {
   return request.mode === 'navigate' || url.pathname === ROOT_PATH || url.pathname === INDEX_PATH;
 }
 
+// Код застосунку завжди з мережі, коли вона доступна: інакше після оновлення
+// один браузер може змішати свіжі та закешовані модулі й отримати порожній екран.
+function isCodeAsset(url) {
+  return /\.(?:js|css)$/i.test(url.pathname);
+}
+
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   try {
@@ -79,7 +85,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
-  if (isAppShellRequest(event.request, url)) {
+  if (isAppShellRequest(event.request, url) || isCodeAsset(url)) {
     event.respondWith(networkFirst(event.request));
     return;
   }

@@ -114,22 +114,7 @@ export function persistChamberState() {
 }
 
 // initTheme(state.theme) is called from app.js after all modules are loaded.
-
-if ('serviceWorker' in navigator) {
-  // Якщо сторінка вже була під контролем старого SW, після активації нового
-  // перезавантажуємось один раз, щоб одразу підхопити нові HTML/JS/CSS.
-  // На першому встановленні controller був відсутній — перезавантаження не потрібне.
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  let reloadingForUpdate = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloadingForUpdate) return;
-    reloadingForUpdate = true;
-    window.location.reload();
-  });
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
-  });
-}
+// Реєстрація service worker перенесена в index.html, щоб працювати навіть при збої модулів.
 
 /**
  * =========================================================================
