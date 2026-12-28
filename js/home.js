@@ -2,9 +2,9 @@ import { state, loadJSON, saveJSON, persistUI } from './state.js';
 import { THEMES } from './config.js';
 import { pushOverlay, requestBack } from './nav-history.js';
 import {
-  escapeHTML, getWorkById, getOperasByRecent, getChamberWorks, isChamberWork, getLocalModuleEntries,
+  escapeHTML, getWorkById, getChamberWorks, isChamberWork, getLocalModuleEntries,
   getOperaTitle, getOperaSubtitle, getOperaComposer, getActTitle, getSceneNumber, getSceneTitleDisplay,
-  getRoleMeta, getRoleName, pluralUk, openOpera, openOperaCatalog, openAriasCatalog, openChamberCatalog,
+  getRoleMeta, getRoleName, pluralUk, openOperaCatalog, openAriasCatalog, openChamberCatalog,
   openLocalCatalog, openScene, isDesktopViewport, renderThemeSwitcher, renderLabelModeSwitcher,
   bindThemeButtons, beginThemeTransition, applyTheme, syncThemeButtons
 } from './main.js';
@@ -15,7 +15,6 @@ import {
  */
 const RECENT_KEY = 'libretto_studio_recent_v1';
 const RECENT_LIMIT = 8;
-const HOME_OPERA_LIMIT = 4;
 let settingsOpen = false;
 
 const ICONS = {
@@ -148,12 +147,12 @@ function renderStage(target) {
   `;
 }
 
-function renderRecent() {
+function renderRecentCard() {
   const rows = getRecent().map((entry, idx) => {
     const work = getWorkById(entry.workId);
     if (!work) return '';
     return `
-      <button type="button" class="home-recent-row" data-home-recent="${idx}">
+      <button type="button" class="home-opera-row home-recent-row" data-home-recent="${idx}">
         <span class="home-recent-body">
           <span class="home-row-title">${escapeHTML(getOperaTitle(work))}</span>
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
@@ -163,31 +162,13 @@ function renderRecent() {
     `;
   }).join('');
   return `
-    <section class="home-recent" aria-labelledby="home-recent-title">
-      <h2 id="home-recent-title" class="home-h2">Останні</h2>
-      ${rows ? rows : '<p class="home-empty">Тут з’являться твори, які ви відкривали.</p>'}
-    </section>
-  `;
-}
-
-function renderOperasWindow() {
-  const operas = getOperasByRecent().filter(op => !op.local).slice(0, HOME_OPERA_LIMIT);
-  return `
-    <section class="home-card home-win-home-operas" aria-labelledby="home-operas-title">
+    <section class="home-card home-recent-card" aria-labelledby="home-recent-title">
       <header class="home-sec-head">
-        <h2 id="home-operas-title" class="home-h2">Опери</h2>
-        <button type="button" class="home-link" data-home-open="operas">Каталог ${ICONS.arrow}</button>
+        <h2 id="home-recent-title" class="home-h2">Останні</h2>
+        ${rows ? `<button type="button" class="home-link" data-home-open="operas">Каталог ${ICONS.arrow}</button>` : ''}
       </header>
-      <div class="home-opera-list">
-        ${operas.length ? operas.map(op => {
-          const scenes = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
-          return `
-            <button type="button" class="home-opera-row" data-home-opera="${escapeHTML(op.id)}">
-              <span class="home-row-title">${escapeHTML(getOperaTitle(op))}</span>
-              <span class="home-opera-meta">${escapeHTML(getOperaComposer(op))} · ${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${scenes} ${pluralUk(scenes, 'сцена', 'сцени', 'сцен')}</span>
-            </button>
-          `;
-        }).join('') : '<p class="home-empty">Каталог опер порожній.</p>'}
+      <div class="home-recent-list">
+        ${rows || '<p class="home-empty">Тут з’являться твори, які ви відкривали.</p>'}
       </div>
     </section>
   `;
@@ -275,10 +256,9 @@ export function renderHome() {
       <main class="home-grid">
         ${renderStage(continueTarget())}
         <div class="home-col-right">
-          ${renderOperasWindow()}
+          ${renderRecentCard()}
           ${renderTiles()}
         </div>
-        ${renderRecent()}
       </main>
     </div>
   `;
@@ -364,9 +344,6 @@ export function bindHomeEvents() {
       const entry = getRecent()[Number(btn.dataset.homeRecent)];
       if (entry) openEntry(entry);
     });
-  });
-  document.querySelectorAll('[data-home-opera]').forEach(btn => {
-    btn.addEventListener('click', () => openOpera(btn.dataset.homeOpera));
   });
   document.querySelectorAll('[data-home-open]').forEach(btn => {
     btn.addEventListener('click', () => {
