@@ -89,6 +89,7 @@ document.addEventListener('visibilitychange', () => {
 async function boot() {
   await M.loadCatalog();
   await M.loadLocalModules();
+  await M.loadDownloads();
   M.loadAudioManifest();
   M.pruneChamberState();
 
@@ -96,7 +97,7 @@ async function boot() {
     const selectedWork = state.catalogSection === 'chamber'
       ? M.getWorkById(state.selectedChamberId)
       : M.getWorkById(state.selectedOperaId);
-    if (!selectedWork || !selectedWork.local) state.returnToLocal = false;
+    if (!selectedWork || !M.isInLibrary(selectedWork)) state.returnToLocal = false;
   }
 
   // Хто залишив застосунок на каталозі опер, потрапляє на головну; читача повертаємо туди, де він зупинився.

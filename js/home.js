@@ -2,11 +2,12 @@ import { state, loadJSON, saveJSON, persistUI } from './state.js';
 import { THEMES } from './config.js';
 import { pushOverlay, requestBack } from './nav-history.js';
 import {
-  escapeHTML, getWorkById, getChamberWorks, isChamberWork, getLocalModuleEntries,
+  escapeHTML, getWorkById, getOperas, getChamberWorks, isChamberWork, getLocalModuleEntries,
+  getDownloadedEntries, isInLibrary,
   getOperaTitle, getOperaSubtitle, getOperaComposer, getActTitle, getSceneNumber, getSceneTitleDisplay,
   getRoleMeta, getRoleName, pluralUk, openOperaCatalog, openAriasCatalog, openChamberCatalog,
   openLocalCatalog, openScene, isDesktopViewport, renderThemeSwitcher, renderLabelModeSwitcher,
-  bindThemeButtons, beginThemeTransition, applyTheme, syncThemeButtons
+  bindThemeButtons, beginThemeTransition, applyTheme, syncThemeButtons, shouldSuppressHomeSettingsAnim
 } from './main.js';
 
 /**
@@ -15,7 +16,9 @@ import {
  */
 const RECENT_KEY = 'libretto_studio_recent_v1';
 const RECENT_LIMIT = 8;
+const RECENT_PREVIEW = 2;
 let settingsOpen = false;
+let recentExpanded = false;
 
 const ICONS = {
   curtain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M5 4c1 7 0 12-1 16M19 4c-1 7 0 12 1 16M9 4c1 6 1 10 0 14M15 4c-1 6-1 10 0 14"/></svg>',
@@ -103,6 +106,7 @@ export function continueTarget() {
 
 export function openHome() {
   settingsOpen = false;
+  recentExpanded = false;
   state.screen = 'home';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
@@ -113,9 +117,10 @@ async function openEntry(entry) {
   const work = getWorkById(entry.workId);
   if (!work) return;
   if (entry.roleId && getRoleMeta(work, entry.roleId)) state.selectedRoleId = entry.roleId;
-  state.returnToLocal = !!work.local;
+  const fromLibrary = isInLibrary(work);
+  state.returnToLocal = fromLibrary;
   state.screen = isDesktopViewport() ? 'scenes' : 'reader';
-  await openScene(entry.workId, entry.sceneId, { fromLocal: !!work.local });
+  await openScene(entry.workId, entry.sceneId, { fromLocal: fromLibrary });
 }
 
 function renderStage(target) {
@@ -147,12 +152,34 @@ function renderStage(target) {
   `;
 }
 
+/**
+ * Історія для картки «Останні». Якщо головна картка вже показує останній
+ * відкритий твір, прибираємо його дубль зі списку. Якщо резюме взято зі
+ * збереженого стану (не з історії), відповідний рядок лишається.
+ */
+function getRecentEntries() {
+  const recents = getRecent();
+  const target = continueTarget();
+  if (target && !target.saved) {
+    return {
+      entries: recents.filter(entry => !(entry.workId === target.workId && entry.sceneId === target.sceneId)),
+      hasHistory: recents.length > 0
+    };
+  }
+  return { entries: recents, hasHistory: recents.length > 0 };
+}
+
 function renderRecentCard() {
-  const rows = getRecent().map((entry, idx) => {
+  const { entries, hasHistory } = getRecentEntries();
+  // Історія не порожня, але весь вміст уже показано в головній картці — картка зайва.
+  if (hasHistory && !entries.length) return '';
+  const canCollapse = entries.length > RECENT_PREVIEW;
+  const collapsed = canCollapse && !recentExpanded;
+  const rows = entries.map((entry, idx) => {
     const work = getWorkById(entry.workId);
     if (!work) return '';
     return `
-      <button type="button" class="home-opera-row home-recent-row" data-home-recent="${idx}">
+      <button type="button" class="home-opera-row home-recent-row" data-home-recent="${idx}"${collapsed && idx >= RECENT_PREVIEW ? ' hidden' : ''}>
         <span class="home-recent-body">
           <span class="home-row-title">${escapeHTML(getOperaTitle(work))}</span>
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
@@ -161,13 +188,16 @@ function renderRecentCard() {
       </button>
     `;
   }).join('');
+  const toggle = canCollapse
+    ? `<button type="button" class="home-link" data-home-recent-toggle aria-expanded="${recentExpanded}" aria-controls="home-recent-list">${recentExpanded ? 'Згорнути' : `Показати всі (${entries.length})`}</button>`
+    : '';
   return `
     <section class="home-card home-recent-card" aria-labelledby="home-recent-title">
       <header class="home-sec-head">
         <h2 id="home-recent-title" class="home-h2">Останні</h2>
-        ${rows ? `<button type="button" class="home-link" data-home-open="operas">Каталог ${ICONS.arrow}</button>` : ''}
+        ${toggle}
       </header>
-      <div class="home-recent-list">
+      <div id="home-recent-list" class="home-recent-list">
         ${rows || '<p class="home-empty">Тут з’являться твори, які ви відкривали.</p>'}
       </div>
     </section>
@@ -175,14 +205,19 @@ function renderRecentCard() {
 }
 
 function renderTiles() {
+  const operas = getOperas().length;
   const chamber = getChamberWorks().length;
   const local = getLocalModuleEntries().length;
+  const downloaded = getDownloadedEntries().length;
+  const libraryMeta = downloaded || local
+    ? `${downloaded} ${pluralUk(downloaded, 'завантаження', 'завантаження', 'завантажень')} · ${local} ${pluralUk(local, 'локальний модуль', 'локальні модулі', 'локальних модулів')}`
+    : 'Завантажені твори та локальні модулі';
   return `
     <div class="home-tiles">
-      <button type="button" class="home-tile" data-home-open="arias">
-        <span class="home-tile-icon">${ICONS.note}</span>
-        <span class="home-tile-label">Арії</span>
-        <span class="home-tile-meta">Усі арії, з пошуком</span>
+      <button type="button" class="home-tile" data-home-open="operas">
+        <span class="home-tile-icon">${ICONS.curtain}</span>
+        <span class="home-tile-label">Опери</span>
+        <span class="home-tile-meta">${operas} ${pluralUk(operas, 'опера', 'опери', 'опер')} · дії та сцени</span>
       </button>
       <button type="button" class="home-tile" data-home-open="chamber">
         <span class="home-tile-icon">${ICONS.mic}</span>
@@ -191,16 +226,17 @@ function renderTiles() {
       </button>
       <button type="button" class="home-tile home-tile-wide" data-home-open="local">
         <span class="home-tile-icon">${ICONS.file}</span>
-        <span class="home-tile-label">${local ? 'Мої модулі' : 'Додати модулі'}</span>
-        <span class="home-tile-meta">${local ? `${local} ${pluralUk(local, 'модуль', 'модулі', 'модулів')} на цьому пристрої` : 'Імпортувати .md'}</span>
+        <span class="home-tile-label">Моя бібліотека</span>
+        <span class="home-tile-meta">${libraryMeta}</span>
       </button>
     </div>
   `;
 }
 
 function renderSettingsPanel() {
+  const noAnim = shouldSuppressHomeSettingsAnim() ? ' no-anim' : '';
   return `
-    <section id="home-settings-panel" class="home-settings ${settingsOpen ? '' : 'hidden'}" data-home-settings aria-labelledby="home-settings-title">
+    <section id="home-settings-panel" class="home-settings${noAnim} ${settingsOpen ? '' : 'hidden'}" data-home-settings aria-labelledby="home-settings-title">
       <header class="home-settings-head">
         <h2 id="home-settings-title" class="home-settings-title">Налаштування</h2>
         <button type="button" class="home-icon-btn home-settings-close" data-home-settings-close aria-label="Закрити налаштування">${ICONS.close}</button>
@@ -267,7 +303,11 @@ export function renderHome() {
 function setSettingsOpen(open, { focusToggle = false } = {}) {
   settingsOpen = !!open;
   const panel = document.querySelector('[data-home-settings]');
-  if (panel) panel.classList.toggle('hidden', !settingsOpen);
+  if (panel) {
+    panel.classList.toggle('hidden', !settingsOpen);
+    // Наступне відкриття панелі знову має програвати анімацію появи.
+    if (!settingsOpen) panel.classList.remove('no-anim');
+  }
   document.querySelectorAll('[data-home-settings-toggle]').forEach(btn => {
     btn.setAttribute('aria-expanded', String(settingsOpen));
     btn.classList.toggle('is-active', settingsOpen);
@@ -341,8 +381,21 @@ export function bindHomeEvents() {
   });
   document.querySelectorAll('[data-home-recent]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const entry = getRecent()[Number(btn.dataset.homeRecent)];
+      const entry = getRecentEntries().entries[Number(btn.dataset.homeRecent)];
       if (entry) openEntry(entry);
+    });
+  });
+  document.querySelectorAll('[data-home-recent-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      recentExpanded = !recentExpanded;
+      const list = document.getElementById('home-recent-list');
+      if (!list) return;
+      const rows = list.querySelectorAll('[data-home-recent]');
+      rows.forEach((row, idx) => {
+        row.hidden = !recentExpanded && idx >= RECENT_PREVIEW;
+      });
+      btn.setAttribute('aria-expanded', String(recentExpanded));
+      btn.textContent = recentExpanded ? 'Згорнути' : `Показати всі (${rows.length})`;
     });
   });
   document.querySelectorAll('[data-home-open]').forEach(btn => {

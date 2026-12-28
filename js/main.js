@@ -18,6 +18,12 @@ import {
   putLocalModuleRecord,
   deleteLocalModuleRecord
 } from './local-store.js';
+import {
+  listDownloadSummaries,
+  getDownloadedActData,
+  putDownloadedWork,
+  deleteDownloadedWork
+} from './download-store.js';
 
 const localModuleEntries = new Map();
 let localStoreError = '';
@@ -27,8 +33,38 @@ let localImportDrawerOpen = false;
 let localCardMenuOpenId = '';
 let localLibraryGlobalEventsBound = false;
 
+// Завантажені публічні твори: у пам'яті тримаємо лише короткі знімки,
+// файли дій читаємо з IndexedDB тоді, коли твір реально відкривають.
+const downloadedWorks = new Map();
+const downloadJobs = new Map();
+let downloadStoreError = '';
+
 export function getLocalStoreError() {
   return localStoreError;
+}
+
+export function getDownloadStoreError() {
+  return downloadStoreError;
+}
+
+export function getDownloadedEntries() {
+  return Array.from(downloadedWorks.values());
+}
+
+export function getDownloadedSummary(workId) {
+  return downloadedWorks.get(workId) || null;
+}
+
+export function isWorkDownloaded(workId) {
+  return downloadedWorks.has(workId);
+}
+
+export function isDownloadJobActive(workId) {
+  return downloadJobs.has(workId);
+}
+
+export function isInLibrary(work) {
+  return Boolean(work && (work.local || downloadedWorks.has(work.id)));
 }
 
 export function getLocalModuleEntries() {
@@ -70,6 +106,297 @@ export async function loadLocalModules() {
     parsed.actsData.forEach(({ file, actData }) => {
       loadedActsCache.set(file, actData);
       actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
+    });
+  });
+}
+
+/** Знімок публічних метаданих без внутрішніх позначок читалки. */
+function publicWorkSnapshot(work) {
+  if (!work || typeof work !== 'object') return null;
+  const snapshot = JSON.parse(JSON.stringify(work));
+  delete snapshot.__downloadedOnly;
+  delete snapshot.local;
+  return snapshot;
+}
+
+function workSignature(work) {
+  const snapshot = publicWorkSnapshot(work);
+  return snapshot ? JSON.stringify(snapshot) : '';
+}
+
+function stripDownloadedSnapshotWorks() {
+  if (!Array.isArray(DB.operas)) return;
+  DB.operas = DB.operas.filter(work => !(work && work.__downloadedOnly));
+}
+
+/**
+ * Читає лише короткі записи про завантажені твори. Самі файли дій
+ * лишаються в IndexedDB і підвантажуються в пам'ять під час відкриття.
+ */
+export async function loadDownloads() {
+  stripDownloadedSnapshotWorks();
+  downloadedWorks.clear();
+  downloadStoreError = '';
+  let summaries = [];
+  try {
+    summaries = await listDownloadSummaries();
+  } catch (error) {
+    downloadStoreError = (error && error.message) || 'Не вдалося відкрити сховище завантажень.';
+    return;
+  }
+  summaries.forEach(summary => {
+    if (!summary || !summary.id) return;
+    downloadedWorks.set(summary.id, summary);
+    // Якщо каталог не завантажився (офлайн-фолбек), збережений знімок
+    // метаданих усе одно дає змогу відкрити завантажений твір.
+    if (summary.work && !getWorkById(summary.id)) {
+      if (!Array.isArray(DB.operas)) DB.operas = [];
+      DB.operas.push({ ...publicWorkSnapshot(summary.work), __downloadedOnly: true });
+    }
+  });
+}
+
+export function isDownloadStale(workId) {
+  const summary = downloadedWorks.get(workId);
+  const work = getWorkById(workId);
+  if (!summary || !work || work.__downloadedOnly) return false;
+  return Boolean(summary.signature) && summary.signature !== workSignature(work);
+}
+
+function formatBytes(bytes) {
+  const value = Number(bytes) || 0;
+  if (value <= 0) return '0 КБ';
+  if (value >= 1024 * 1024) {
+    return `${(value / (1024 * 1024)).toFixed(1).replace('.', ',')} МБ`;
+  }
+  return `${Math.max(1, Math.round(value / 1024))} КБ`;
+}
+
+function downloadNoteText(workId) {
+  const work = getWorkById(workId);
+  if (work && work.local) return 'Локальний модуль';
+  const summary = downloadedWorks.get(workId);
+  if (summary) {
+    return `Офлайн · ${formatBytes(summary.bytes)}${isDownloadStale(workId) ? ' · є оновлення' : ''}`;
+  }
+  return 'Читання онлайн';
+}
+
+export function refreshDownloadControls(workId) {
+  document.querySelectorAll('[data-download-toggle]').forEach(btn => {
+    if (btn.dataset.downloadToggle !== workId) return;
+    const work = getWorkById(workId);
+    if (!work || work.local) return;
+    const stateInfo = getDownloadButtonState(workId);
+    btn.dataset.downloadState = stateInfo.state;
+    btn.disabled = stateInfo.disabled;
+    btn.setAttribute('aria-busy', String(stateInfo.state === 'downloading'));
+    btn.setAttribute('aria-label', stateInfo.ariaLabel);
+    btn.title = stateInfo.ariaLabel;
+    btn.innerHTML = stateInfo.content;
+  });
+  document.querySelectorAll('[data-download-note]').forEach(note => {
+    if (note.dataset.downloadNote === workId) note.textContent = downloadNoteText(workId);
+  });
+}
+
+function getDownloadButtonState(workId) {
+  const work = getWorkById(workId);
+  const title = work ? getOperaTitle(work) : 'твір';
+  const job = downloadJobs.get(workId);
+  if (job) {
+    return {
+      state: 'downloading',
+      disabled: true,
+      ariaLabel: `Завантаження твору «${title}»…`,
+      content: `<span class="download-spinner" aria-hidden="true"></span><span>Завантаження ${Math.min(job.done + 1, job.total)}/${job.total}…</span>`
+    };
+  }
+  if (downloadedWorks.has(workId)) {
+    const stale = isDownloadStale(workId);
+    return {
+      state: 'downloaded',
+      disabled: false,
+      ariaLabel: stale
+        ? `Твір «${title}» завантажено, є оновлення. Натисніть, щоб оновити завантаження`
+        : `Твір «${title}» завантажено. Натисніть, щоб видалити з завантажень`,
+      content: stale
+        ? `${renderLocalIcon('refresh', 'w-4 h-4')}<span>Оновити</span>`
+        : `${renderLocalIcon('check', 'w-4 h-4')}<span>Завантажено</span>`
+    };
+  }
+  return {
+    state: 'idle',
+    disabled: false,
+    ariaLabel: `Завантажити твір «${title}» для читання офлайн`,
+    content: `${renderLocalIcon('download', 'w-4 h-4')}<span>Завантажити</span>`
+  };
+}
+
+function renderDownloadButton(work) {
+  if (!work || work.local) return '';
+  const info = getDownloadButtonState(work.id);
+  return `<button type="button" data-download-toggle="${escapeHTML(work.id)}" data-download-state="${info.state}"
+    aria-busy="${info.state === 'downloading'}" aria-label="${escapeHTML(info.ariaLabel)}" title="${escapeHTML(info.ariaLabel)}"${info.disabled ? ' disabled' : ''}
+    class="work-download-btn">${info.content}</button>`;
+}
+
+function renderDownloadNote(work) {
+  if (!work || work.local) return '<span class="text-[11px] text-muted">Локальний модуль</span>';
+  return `<span class="text-[11px] text-muted" data-download-note="${escapeHTML(work.id)}">${escapeHTML(downloadNoteText(work.id))}</span>`;
+}
+
+async function purgeCachedWorkUrls(files) {
+  if (typeof caches === 'undefined' || !files || !files.length) return;
+  try {
+    const urls = files.map(file => new URL(file, window.location.href).href);
+    const keys = await caches.keys();
+    await Promise.all(keys.map(async key => {
+      try {
+        const cache = await caches.open(key);
+        await Promise.all(urls.map(url => cache.delete(url)));
+      } catch (error) {}
+    }));
+  } catch (error) {}
+}
+
+export async function downloadPublicWork(workId, options = {}) {
+  const work = getWorkById(workId);
+  if (!work || work.local) return false;
+  if (downloadJobs.has(workId)) return false;
+  const files = (work.acts || []).map(act => act && act.file).filter(Boolean);
+  if (!files.length) {
+    showToast('У цього твору ще немає файлів дій для завантаження.');
+    return false;
+  }
+  const wasDownloaded = downloadedWorks.has(workId);
+  const job = { total: files.length, done: 0 };
+  downloadJobs.set(workId, job);
+  refreshDownloadControls(workId);
+  try {
+    const loaded = await Promise.all(files.map(async file => {
+      const res = await fetch(file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.scenes)) throw new Error('Некоректний формат файлу дії');
+      job.done += 1;
+      refreshDownloadControls(workId);
+      return { file, data };
+    }));
+    const snapshot = publicWorkSnapshot(work);
+    const bytes = loaded.reduce((sum, item) => {
+      try { return sum + new Blob([JSON.stringify(item.data)]).size; } catch (error) { return sum; }
+    }, 0);
+    const summary = await putDownloadedWork({
+      id: workId,
+      work: snapshot,
+      files,
+      acts: loaded,
+      bytes,
+      signature: workSignature(work),
+      downloadedAt: Date.now()
+    });
+    downloadedWorks.set(workId, summary);
+    loaded.forEach(({ file, data }) => {
+      loadedActsCache.set(file, data);
+      actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
+    });
+    showToast(wasDownloaded || options.updated
+      ? `«${getOperaTitle(work)}» оновлено для читання офлайн.`
+      : `«${getOperaTitle(work)}» завантажено для читання офлайн.`);
+    return true;
+  } catch (error) {
+    console.warn('Не вдалося завантажити твір:', workId, error);
+    const quota = error && (error.name === 'QuotaExceededError' || /quota/i.test(String(error.message || '')));
+    showToast(quota
+      ? 'Не вдалося зберегти твір: на пристрої бракує місця.'
+      : `Не вдалося завантажити «${getOperaTitle(work)}». Перевірте з’єднання й спробуйте ще раз.`);
+    return false;
+  } finally {
+    downloadJobs.delete(workId);
+    refreshDownloadControls(workId);
+    if (state.screen === 'catalog' && state.catalogSection === 'local') {
+      render();
+    }
+  }
+}
+
+async function removeDownloadedWork(workId) {
+  const summary = downloadedWorks.get(workId);
+  const work = getWorkById(workId) || (summary && summary.work);
+  if (!summary) return false;
+  const title = work ? getOperaTitle(work) : workId;
+  const files = (summary.files || []).slice();
+  try {
+    await deleteDownloadedWork(workId);
+  } catch (error) {
+    console.warn('Не вдалося видалити завантаження:', workId, error);
+    showToast('Не вдалося видалити твір із завантажень. Спробуйте ще раз.');
+    return false;
+  }
+  downloadedWorks.delete(workId);
+  files.forEach(file => {
+    loadedActsCache.delete(file);
+    actLoadStates.delete(file);
+  });
+  if (state.selectedOperaId === workId || state.selectedChamberId === workId) {
+    state.currentLoadedAct = null;
+  }
+  // Твір, який існував лише як офлайн-знімок, прибираємо з каталогу в пам'яті.
+  if (Array.isArray(DB.operas)) {
+    DB.operas = DB.operas.filter(item => !(item && item.id === workId && item.__downloadedOnly));
+  }
+  await purgeCachedWorkUrls(files);
+  showToast(`«${title}» видалено із завантажень.`);
+  return true;
+}
+
+async function confirmAndRemoveDownload(workId) {
+  const summary = downloadedWorks.get(workId);
+  const work = getWorkById(workId) || (summary && summary.work);
+  if (!summary || !work) return false;
+  const confirmed = await showLocalConfirm({
+    title: `Видалити «${getOperaTitle(work)}» із завантажень?`,
+    bodyHtml: `
+      <p>Текст твору буде прибрано з цього пристрою. Він залишиться в каталозі — його можна завантажити знову, коли буде інтернет.</p>
+      <p class="text-xs text-muted">Прогрес навчання, партії та локальні модулі не зміняться.</p>
+    `,
+    confirmLabel: 'Видалити',
+    cancelLabel: 'Скасувати',
+    confirmVariant: 'danger'
+  });
+  if (!confirmed) return false;
+  const removed = await removeDownloadedWork(workId);
+  if (!removed) return false;
+  if (state.screen === 'catalog' && state.catalogSection === 'local') {
+    render();
+  } else {
+    refreshDownloadControls(workId);
+    document.querySelectorAll('[data-downloaded-badge]').forEach(badge => {
+      if (badge.dataset.downloadedBadge === workId) badge.remove();
+    });
+  }
+  return true;
+}
+
+async function handleDownloadToggle(workId) {
+  if (!workId || downloadJobs.has(workId)) return;
+  if (downloadedWorks.has(workId)) {
+    if (isDownloadStale(workId)) {
+      await downloadPublicWork(workId, { updated: true });
+      return;
+    }
+    await confirmAndRemoveDownload(workId);
+    return;
+  }
+  await downloadPublicWork(workId);
+}
+
+export function bindDownloadControls() {
+  document.querySelectorAll('[data-download-toggle]').forEach(btn => {
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      handleDownloadToggle(btn.dataset.downloadToggle || '');
     });
   });
 }
@@ -131,7 +458,7 @@ function openLocalDialog({ title, subtitle = '', bodyHtml = '', actions = [], ca
       <div role="dialog" aria-modal="true" aria-labelledby="local-dialog-title" class="relative w-full max-w-2xl max-h-[88vh] flex flex-col bg-card border border-borderline rounded-2xl shadow-2xl overflow-hidden">
         <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-borderline">
           <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase tracking-wide text-accent">Локальна бібліотека</div>
+            <div class="text-[10px] font-bold uppercase tracking-wide text-accent">Моя бібліотека</div>
             <h2 id="local-dialog-title" class="font-serif text-xl font-semibold text-ink mt-1">${escapeHTML(title)}</h2>
             ${subtitle ? `<p class="text-xs text-muted mt-1">${escapeHTML(subtitle)}</p>` : ''}
           </div>
@@ -472,6 +799,8 @@ function renderLocalIcon(name, className = 'w-4 h-4') {
     arrowUp: '<path d="M12 19V5M6 12l6-6 6 6"/>',
     arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     refresh: '<path d="M20 11a8 8 0 1 0-2.4 6.4M20 4v7h-7"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -482,12 +811,12 @@ function renderLocalIcon(name, className = 'w-4 h-4') {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="${className}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ''}</svg>`;
 }
 
-function renderLocalSearchBox(variant = 'desktop') {
+function renderLocalSearchBox(variant = 'desktop', placeholder = 'Пошук у локальних модулях…') {
   const id = variant === 'desktop' ? 'desktop-search' : 'mobile-search';
   return `
     <div class="relative">
       <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">${renderLocalIcon('search')}</span>
-      <input id="${id}" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук у локальних модулях…" aria-label="Пошук у локальних модулях"
+      <input id="${id}" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="${escapeHTML(placeholder)}" aria-label="${escapeHTML(placeholder)}"
         class="w-full min-h-[48px] pl-11 pr-12 py-2.5 rounded-2xl bg-card border border-borderline text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
       <button type="button" data-clear-search="${id}" aria-label="Очистити пошук" title="Очистити пошук"
         class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-elevated transition ${state.searchQuery ? '' : 'hidden'}">${renderLocalIcon('close')}</button>
@@ -546,6 +875,62 @@ function renderLocalModuleCard(entry, variant = 'desktop') {
   `;
 }
 
+function getLibraryTab() {
+  if (state.libraryTab === 'downloads' || state.libraryTab === 'local') return state.libraryTab;
+  if (downloadedWorks.size) return 'downloads';
+  if (localModuleEntries.size) return 'local';
+  return 'downloads';
+}
+
+function renderDownloadedWorkCard(summary, variant = 'desktop') {
+  const work = getWorkById(summary.id) || summary.work;
+  if (!work) return '';
+  const id = work.id;
+  const safeId = escapeHTML(id);
+  const title = getOperaTitle(work);
+  const chamber = isChamberWork(work);
+  const stale = isDownloadStale(id);
+  const sceneCount = chamber
+    ? getChamberNumbers(work).length
+    : (work.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
+  const actCount = (work.acts || []).length;
+  const countText = chamber
+    ? `${sceneCount} ${pluralUk(sceneCount, 'номер', 'номери', 'номерів')}`
+    : `${actCount} ${pluralUk(actCount, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}`;
+  const metaParts = [
+    getOperaLanguage(work),
+    countText,
+    work.librettist || '',
+    work.translator ? `перекл. ${work.translator}` : ''
+  ].filter(Boolean);
+  const filesCount = (summary.files || []).length;
+  return `
+    <article class="local-card" data-download-card="${safeId}" aria-labelledby="download-card-title-${safeId}">
+      <div class="local-card-main">
+        <div class="local-card-badges">
+          <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(work.composer || '')}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded ${stale ? 'bg-goldSoft text-gold border border-gold/25' : 'bg-accentSoft text-accent border border-accent/20'} font-bold uppercase">${stale ? 'Є оновлення' : 'Офлайн'}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(chamber ? getChamberTypeLabel(work) : 'Опера')}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-elevated text-muted border border-borderline font-semibold">${escapeHTML(formatBytes(summary.bytes))}</span>
+        </div>
+        <h3 id="download-card-title-${safeId}" class="font-serif text-xl sm:text-[1.35rem] font-semibold text-ink mt-2 leading-snug">${escapeHTML(title)}</h3>
+        ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+        <p class="text-xs text-muted mt-2 leading-relaxed">${escapeHTML(metaParts.join(' · '))}</p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted mt-1.5">
+          <span>завантажено ${escapeHTML(formatLocalDate(summary.downloadedAt))}</span>
+          <span aria-hidden="true">·</span>
+          <span>${filesCount} ${pluralUk(filesCount, 'файл', 'файли', 'файлів')} дій</span>
+        </div>
+      </div>
+      <div class="local-card-footer download-card-footer">
+        <button type="button" data-local-open="${safeId}" class="local-card-open" aria-label="Відкрити твір «${escapeHTML(title)}»">Відкрити ${renderLocalIcon('arrowRight')}</button>
+        ${stale ? `<button type="button" data-download-refresh="${safeId}" class="download-card-action" aria-label="Оновити завантаження твору «${escapeHTML(title)}»" title="Оновити завантаження">${renderLocalIcon('refresh', 'w-[18px] h-[18px]')}</button>` : ''}
+        <button type="button" data-download-remove="${safeId}" class="download-card-action download-card-action--danger" aria-label="Видалити твір «${escapeHTML(title)}» із завантажень" title="Видалити із завантажень">${renderLocalIcon('trash', 'w-[18px] h-[18px]')}</button>
+      </div>
+    </article>
+  `;
+}
+
 function renderLocalImportZone(variant = 'desktop') {
   const open = localImportDrawerOpen;
   return `
@@ -571,49 +956,129 @@ function renderLocalImportZone(variant = 'desktop') {
 }
 
 function renderLocalCatalogContent(variant = 'desktop') {
-  const entries = getLocalModuleEntries()
+  const activeTab = getLibraryTab();
+  const downloadedCount = downloadedWorks.size;
+  const localEntries = getLocalModuleEntries()
     .slice()
     .sort((a, b) => getOperaTitle(a.parsed.work).localeCompare(getOperaTitle(b.parsed.work), 'uk'));
+  const localCount = localEntries.length;
   const q = state.searchQuery.trim();
-  const searchResults = collectSearchResults(q);
+  const query = normalizeSearch(q);
+
   const intro = `
     <div class="min-w-0">
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Мої модулі</h1>
-      <p class="text-sm text-muted mt-2">${entries.length
-        ? `${entries.length} ${pluralUk(entries.length, 'модуль', 'модулі', 'модулів')} · лише на цьому пристрої`
-        : 'Особиста бібліотека Markdown-модулів'}</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Моя бібліотека</h1>
+      <p class="text-sm text-muted mt-2">${activeTab === 'downloads'
+        ? (downloadedCount
+          ? `${downloadedCount} ${pluralUk(downloadedCount, 'завантажений твір', 'завантажені твори', 'завантажених творів')} · доступні офлайн на цьому пристрої`
+          : 'Твори, завантажені для читання офлайн')
+        : (localCount
+          ? `${localCount} ${pluralUk(localCount, 'модуль', 'модулі', 'модулів')} · лише на цьому пристрої`
+          : 'Особиста бібліотека Markdown-модулів')}</p>
     </div>
   `;
-  const errorHtml = localStoreError ? `
-    <div class="local-empty rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
-      <div class="font-semibold">Локальна бібліотека недоступна</div>
-      <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(localStoreError)}</p>
+  const tabButton = (id, label, count) => {
+    const active = activeTab === id;
+    return `<button type="button" role="tab" id="library-tab-${id}" aria-selected="${active}" aria-controls="library-tab-panel"
+      data-library-tab="${id}" class="library-tab ${active ? 'is-active' : ''}">
+      <span>${label}</span>
+      <span class="library-tab-count" aria-hidden="true">${count}</span>
+    </button>`;
+  };
+  const tabsHtml = `
+    <div class="library-tabs" role="tablist" aria-label="Розділи бібліотеки">
+      ${tabButton('downloads', 'Завантажені', downloadedCount)}
+      ${tabButton('local', 'Локальні модулі', localCount)}
     </div>
-  ` : '';
-  const empty = !entries.length ? `
-    <div class="local-empty bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
-      <span class="w-14 h-14 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center mx-auto">${renderLocalIcon('file', 'w-6 h-6')}</span>
-      <h2 class="font-serif text-2xl font-semibold text-ink mt-4">Тут з’являться ваші модулі</h2>
-      <p class="text-sm text-muted max-w-lg mx-auto leading-relaxed mt-2">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
-      <button type="button" data-local-import class="mt-5 min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2">${renderLocalIcon('upload')} Імпортувати .md</button>
-    </div>
-  ` : '';
-  const list = entries.length ? `
-    <div class="local-grid">
-      ${entries.map(entry => renderLocalModuleCard(entry, variant)).join('')}
-    </div>
-  ` : '';
-  const searchHtml = entries.length ? renderLocalSearchBox(variant) : '';
-  const searchResultsHtml = q ? renderDesktopSearchResults(searchResults) : '';
-  const importZone = entries.length ? renderLocalImportZone(variant) : '';
-  const footnote = entries.length ? `
-    <p class="text-[11px] text-muted leading-relaxed px-1">Локальні модулі не потрапляють до <code>data/catalog.json</code> і не комітяться в git. Вони зберігаються лише в цьому браузері.</p>
-  ` : '';
-  return { entries, errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote };
+  `;
+
+  let errorHtml = '';
+  let empty = '';
+  let list = '';
+  let searchHtml = '';
+  let searchResultsHtml = '';
+  let importZone = '';
+  let footnote = '';
+
+  if (activeTab === 'downloads') {
+    const downloads = getDownloadedEntries().slice().sort((a, b) => (Number(b.downloadedAt) || 0) - (Number(a.downloadedAt) || 0));
+    const filtered = query
+      ? downloads.filter(summary => {
+          const work = getWorkById(summary.id) || summary.work;
+          if (!work) return false;
+          const haystack = normalizeSearch([
+            getOperaTitle(work), getOperaSubtitle(work), getOperaComposer(work),
+            getOperaLanguage(work), isChamberWork(work) ? getChamberTypeLabel(work) : 'Опера'
+          ].filter(Boolean).join(' '));
+          return haystack.includes(query);
+        })
+      : downloads;
+    errorHtml = downloadStoreError ? `
+      <div class="local-empty rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
+        <div class="font-semibold">Сховище завантажень недоступне</div>
+        <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(downloadStoreError)}</p>
+      </div>
+    ` : '';
+    if (!downloadedCount) {
+      empty = `
+        <div class="local-empty bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
+          <span class="w-14 h-14 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center mx-auto">${renderLocalIcon('download', 'w-6 h-6')}</span>
+          <h2 class="font-serif text-2xl font-semibold text-ink mt-4">Тут з’являться завантажені твори</h2>
+          <p class="text-sm text-muted max-w-lg mx-auto leading-relaxed mt-2">Відкрийте каталог опер або камерний вокал і натисніть «Завантажити» біля твору. Він читатиметься без інтернету, поки ви його не видалите.</p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" data-empty-open-opera class="min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2">Каталог опер</button>
+            <button type="button" data-open-chamber-catalog class="min-h-[46px] px-5 rounded-xl bg-card border border-borderline text-sm font-semibold text-ink hover:border-accent/50 transition">Камерний вокал</button>
+          </div>
+        </div>
+      `;
+    } else if (filtered.length) {
+      list = `<div class="local-grid">${filtered.map(summary => renderDownloadedWorkCard(summary, variant)).join('')}</div>`;
+    } else {
+      list = `
+        <div class="local-empty bg-card border border-borderline rounded-2xl px-5 py-6 text-center">
+          <div class="text-sm font-semibold text-ink">Нічого не знайдено</div>
+          <div class="text-xs text-muted mt-1">Спробуйте інший запит або очистіть пошук.</div>
+        </div>
+      `;
+    }
+    searchHtml = downloadedCount ? renderLocalSearchBox(variant, 'Пошук у завантажених творах…') : '';
+    footnote = downloadedCount ? `
+      <p class="text-[11px] text-muted leading-relaxed px-1">Завантажені твори зберігаються лише в цьому браузері. Прогрес навчання залишається, навіть якщо видалити твір із завантажень.</p>
+    ` : '';
+  } else {
+    const entries = localEntries;
+    const searchResults = collectSearchResults(q);
+    errorHtml = localStoreError ? `
+      <div class="local-empty rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
+        <div class="font-semibold">Локальна бібліотека недоступна</div>
+        <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(localStoreError)}</p>
+      </div>
+    ` : '';
+    if (!entries.length) {
+      empty = `
+        <div class="local-empty bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
+          <span class="w-14 h-14 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center mx-auto">${renderLocalIcon('file', 'w-6 h-6')}</span>
+          <h2 class="font-serif text-2xl font-semibold text-ink mt-4">Тут з’являться ваші модулі</h2>
+          <p class="text-sm text-muted max-w-lg mx-auto leading-relaxed mt-2">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
+          <button type="button" data-local-import class="mt-5 min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2">${renderLocalIcon('upload')} Імпортувати .md</button>
+        </div>
+      `;
+    } else {
+      list = `<div class="local-grid">${entries.map(entry => renderLocalModuleCard(entry, variant)).join('')}</div>`;
+    }
+    searchHtml = entries.length ? renderLocalSearchBox(variant, 'Пошук у локальних модулях…') : '';
+    searchResultsHtml = q ? renderDesktopSearchResults(searchResults) : '';
+    importZone = entries.length ? renderLocalImportZone(variant) : '';
+    footnote = entries.length ? `
+      <p class="text-[11px] text-muted leading-relaxed px-1">Локальні модулі не потрапляють до <code>data/catalog.json</code> і не комітяться в git. Вони зберігаються лише в цьому браузері.</p>
+    ` : '';
+  }
+
+  return { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote };
 }
 
 export function renderLocalCatalogScreen() {
-  const { errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('mobile');
+  const { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('mobile');
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
@@ -622,18 +1087,21 @@ export function renderLocalCatalogScreen() {
         ${intro}
         ${searchHtml}
       </div>
-      ${searchResultsHtml}
-      ${errorHtml}
-      ${empty}
-      ${list}
-      ${importZone}
-      ${footnote}
+      ${tabsHtml}
+      <div id="library-tab-panel" role="tabpanel" aria-labelledby="library-tab-${activeTab}" class="space-y-4">
+        ${searchResultsHtml}
+        ${errorHtml}
+        ${empty}
+        ${list}
+        ${importZone}
+        ${footnote}
+      </div>
     </div>
   </div>`;
 }
 
 export function renderDesktopLocalCatalog() {
-  const { errorHtml, empty, list, intro, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('desktop');
+  const { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('desktop');
   return `<div class="min-h-screen">
     ${renderDesktopHeader()}
     <main class="px-7 py-10 flex justify-center">
@@ -645,22 +1113,26 @@ export function renderDesktopLocalCatalog() {
           ${intro}
           ${searchHtml}
         </div>
-        ${searchResultsHtml}
-        ${errorHtml}
-        ${empty}
-        ${list}
-        ${importZone}
-        ${footnote}
+        ${tabsHtml}
+        <div id="library-tab-panel" role="tabpanel" aria-labelledby="library-tab-${activeTab}" class="space-y-5">
+          ${searchResultsHtml}
+          ${errorHtml}
+          ${empty}
+          ${list}
+          ${importZone}
+          ${footnote}
+        </div>
       </div>
     </main>
   </div>`;
 }
 
-export function openLocalCatalog() {
+export function openLocalCatalog(tab = '') {
   stopPronunciation();
   state.catalogSection = 'local';
   state.screen = 'catalog';
   state.searchQuery = '';
+  state.libraryTab = ['downloads', 'local'].includes(tab) ? tab : (downloadedWorks.size ? 'downloads' : (localModuleEntries.size ? 'local' : 'downloads'));
   state.activeWordFlatIndex = null;
   state.showHidden = false;
   state.currentLoadedAct = null;
@@ -674,7 +1146,7 @@ export function openLocalCatalog() {
 
 export async function openLocalModule(workId) {
   const work = getWorkById(workId);
-  if (!work || !work.local) return;
+  if (!work || !isInLibrary(work)) return;
   if (isChamberWork(work)) await openChamberWork(work.id, { fromLocal: true });
   else await openOpera(work.id, { fromLocal: true });
 }
@@ -736,6 +1208,43 @@ function bindLocalLibraryGlobalEvents() {
 function bindLocalLibraryControls() {
   bindLocalImportInput();
   bindLocalLibraryGlobalEvents();
+  document.querySelectorAll('[data-library-tab]').forEach(btn => {
+    if (btn.dataset.libraryBound === '1') return;
+    btn.dataset.libraryBound = '1';
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.libraryTab;
+      if (!['downloads', 'local'].includes(next) || getLibraryTab() === next) return;
+      state.libraryTab = next;
+      state.searchQuery = '';
+      localCardMenuOpenId = '';
+      persistUI();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-download-remove]').forEach(btn => {
+    if (btn.dataset.libraryBound === '1') return;
+    btn.dataset.libraryBound = '1';
+    btn.addEventListener('click', event => {
+      event.stopPropagation();
+      confirmAndRemoveDownload(btn.dataset.downloadRemove || '');
+    });
+  });
+  document.querySelectorAll('[data-download-refresh]').forEach(btn => {
+    if (btn.dataset.libraryBound === '1') return;
+    btn.dataset.libraryBound = '1';
+    btn.addEventListener('click', async event => {
+      event.stopPropagation();
+      const id = btn.dataset.downloadRefresh || '';
+      if (!id) return;
+      btn.disabled = true;
+      await downloadPublicWork(id, { updated: true });
+    });
+  });
+  document.querySelectorAll('[data-empty-open-opera]').forEach(btn => {
+    if (btn.dataset.libraryBound === '1') return;
+    btn.dataset.libraryBound = '1';
+    btn.addEventListener('click', () => openOperaCatalog());
+  });
   document.querySelectorAll('[data-open-local-catalog]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
     btn.dataset.localBound = '1';
@@ -920,9 +1429,20 @@ export async function ensureActLoaded(opera, sceneId, options = {}) {
 
   const promise = (async () => {
     try {
-      const res = await fetch(file, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const actData = await res.json();
+      const summary = downloadedWorks.get(opera.id);
+      let actData = null;
+      if (summary && (summary.files || []).includes(file)) {
+        try {
+          actData = await getDownloadedActData(opera.id, file);
+        } catch (error) {
+          actData = null;
+        }
+      }
+      if (!actData) {
+        const res = await fetch(file, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        actData = await res.json();
+      }
       if (!actData || !Array.isArray(actData.scenes)) throw new Error('Некоректний формат файлу дії');
       loadedActsCache.set(file, actData);
       actLoadStates.set(file, { status: 'loaded', error: '', promise: null });
@@ -987,6 +1507,7 @@ export function beginThemeTransition() {
 export function syncThemeButtons() {
   document.querySelectorAll('[data-set-theme]').forEach(btn => {
     const active = btn.dataset.setTheme === state.theme;
+    btn.setAttribute('aria-pressed', String(active));
     btn.classList.toggle('bg-card', active);
     btn.classList.toggle('text-ink', active);
     btn.classList.toggle('shadow-xs', active);
@@ -2081,6 +2602,19 @@ export function getLocalChamberWorks() {
   return getLocalWorks().filter(isChamberWork);
 }
 
+// «Моя бібліотека» = локальні .md-модулі + завантажені публічні твори.
+export function getLibraryWorks() {
+  return (DB.operas || []).filter(work => work && isInLibrary(work));
+}
+
+export function getLibraryOperas() {
+  return getLibraryWorks().filter(work => !isChamberWork(work));
+}
+
+export function getLibraryChamberWorks() {
+  return getLibraryWorks().filter(isChamberWork);
+}
+
 export function getSelectedChamberWork() {
   const selected = (DB.operas || []).find(work => work && work.id === state.selectedChamberId && isChamberWork(work));
   if (selected) return selected;
@@ -2390,15 +2924,15 @@ export function collectSearchResults(query) {
   const results = [];
   const localMode = state.catalogSection === 'local' || state.returnToLocal;
   const searchWorks = state.catalogSection === 'local'
-    ? getLocalWorks()
+    ? getLibraryWorks()
     : state.catalogSection === 'chamber'
-      ? (localMode ? getLocalChamberWorks() : getChamberWorks())
-      : (localMode ? getLocalOperas() : getOperas());
+      ? (localMode ? getLibraryChamberWorks() : getChamberWorks())
+      : (localMode ? getLibraryOperas() : getOperas());
 
   for (const op of searchWorks) {
     const chamber = isChamberWork(op);
     const typeLabel = getChamberTypeLabel(op, true);
-    const localPrefix = op.local ? 'Локальний · ' : '';
+    const localPrefix = op.local ? 'Локальний · ' : (isWorkDownloaded(op.id) ? 'Завантажений · ' : '');
     const operaHaystack = normalizeSearch([
       op.titleUk, op.titleOriginal, op.composer, op.composerOriginal,
       op.language, op.languageOriginal, op.catalogNumber,
@@ -2826,11 +3360,19 @@ export async function playAria(aria, btn) {
   await playPronunciation(aria.text, btn, { ariaId: aria.id });
 }
 
+// Після зміни підписів Home перемальовується; щоб поповер налаштувань
+// не програвав анімацію появи вдруге, на час цього рендера вимикаємо її.
+let suppressNextHomeSettingsAnim = false;
+
+export function shouldSuppressHomeSettingsAnim() {
+  return suppressNextHomeSettingsAnim;
+}
+
 export function renderThemeSwitcher() {
   return `
     <div class="inline-flex items-center p-1 rounded-full bg-elevated border border-borderline" role="group">
       ${THEMES.map(t => `
-        <button type="button" data-set-theme="${t.id}" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+        <button type="button" data-set-theme="${t.id}" aria-pressed="${state.theme === t.id}" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
           state.theme === t.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
         }">${t.label}</button>
       `).join('')}
@@ -2851,9 +3393,15 @@ export function bindThemeButtons() {
   });
   document.querySelectorAll('[data-set-label-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.labelMode = btn.dataset.setLabelMode === 'original' ? 'original' : 'uk';
+      const mode = btn.dataset.setLabelMode === 'original' ? 'original' : 'uk';
+      if (state.labelMode === mode) return;
+      state.labelMode = mode;
       persistUI();
+      suppressNextHomeSettingsAnim = true;
       render();
+      suppressNextHomeSettingsAnim = false;
+      // Повертаємо фокус на вибраний перемикач, бо render() замінив DOM.
+      document.querySelector(`[data-set-label-mode="${mode}"]`)?.focus({ preventScroll: true });
     });
   });
 }
@@ -2861,10 +3409,10 @@ export function bindThemeButtons() {
 export function renderLabelModeSwitcher() {
   return `
     <div class="inline-flex items-center p-1 rounded-xl bg-elevated border border-borderline" role="group" title="Перемикає лише метадані: назви, ролі, номери. Текст лібрето не змінюється.">
-      <button type="button" data-set-label-mode="original" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="original" aria-pressed="${state.labelMode === 'original'}" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'original' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Оригінал</button>
-      <button type="button" data-set-label-mode="uk" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+      <button type="button" data-set-label-mode="uk" aria-pressed="${state.labelMode === 'uk'}" class="min-h-[44px] px-4 rounded-full text-xs font-semibold transition whitespace-nowrap ${
         state.labelMode === 'uk' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
       }">Переклад</button>
     </div>
@@ -3483,6 +4031,7 @@ export function render() {
   syncMobileSticky();
   bindChamberControls();
   bindLocalLibraryControls();
+  bindDownloadControls();
   bindThemeButtons();
   bindSettingsMenu();
   bindActLoadControls();
@@ -3539,17 +4088,16 @@ export function renderAriasEntryButton(variant = 'header') {
 }
 
 export function renderLocalEntryButton(variant = 'header') {
-  const count = localModuleEntries.size;
-  if (!count) return '';
+  const count = downloadedWorks.size + localModuleEntries.size;
   const active = state.catalogSection === 'local' || (state.returnToLocal && state.screen !== 'catalog');
   const base = variant === 'compact'
     ? 'min-h-[44px] px-3 rounded-xl border text-[10px] font-semibold'
     : 'min-h-[34px] px-3 rounded-xl border text-xs font-semibold';
   return `
-    <button type="button" data-open-local-catalog aria-pressed="${active}" title="Особиста бібліотека .md-модулів на цьому пристрої"
+    <button type="button" data-open-local-catalog aria-pressed="${active}" title="Завантажені твори та локальні модулі на цьому пристрої"
       class="${base} transition whitespace-nowrap ${
         active ? 'bg-accentSolid text-accentInk border-accent shadow-xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
-      }">Локальні</button>
+      }">Бібліотека${count ? ` · ${count}` : ''}</button>
   `;
 }
 
@@ -3781,7 +4329,7 @@ export function getHeaderContextLabel() {
   if (state.screen === 'home') return 'Головна';
   if (state.catalogSection === 'arias') return 'Арії з опер';
   if (state.catalogSection === 'opera' && state.returnToArias && state.screen !== 'catalog') return 'Арії з опер';
-  if (state.catalogSection === 'local' || state.returnToLocal) return 'Мої модулі';
+  if (state.catalogSection === 'local' || state.returnToLocal) return 'Моя бібліотека';
   if (state.catalogSection === 'chamber') return 'Камерний вокал';
   return 'Каталог опер';
 }
@@ -3885,22 +4433,28 @@ export function renderDesktopCatalog() {
             const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
             const actCount = (op.acts || []).length;
             return `
-              <button type="button" data-open-opera="${op.id}" class="group w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-2xl p-5 transition">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
-                      ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
-                      <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
-                      ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+              <article class="catalog-work-card">
+                <button type="button" data-open-opera="${op.id}" class="catalog-work-open group">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+                        ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(op.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(op.id)}">Завантажений</span>` : '')}
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
+                        ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+                      </div>
+                      <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(op))}</div>
+                      ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+                      <div class="text-xs text-muted mt-3">${actCount} ${pluralUk(actCount, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
                     </div>
-                    <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(op))}</div>
-                    ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
-                    <div class="text-xs text-muted mt-3">${actCount} ${pluralUk(actCount, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                    <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </div>
-                  <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </button>
+                <div class="catalog-work-actions">
+                  ${renderDownloadNote(op)}
+                  ${renderDownloadButton(op)}
                 </div>
-              </button>
+              </article>
             `;
           }).join('')}
         </div>
@@ -3936,7 +4490,7 @@ export function renderDesktopChamberCatalog() {
         ${works.length === 0 ? `
           <div class="max-w-2xl mx-auto bg-card border border-borderline rounded-2xl p-8 text-center">
             <div class="font-serif text-xl font-semibold text-ink">Творів цього типу ще немає</div>
-            <p class="text-sm text-muted mt-2">Додайте камерний твір у розділі «Мої модулі» або змініть фільтр.</p>
+            <p class="text-sm text-muted mt-2">Додайте камерний твір у розділі «Моя бібліотека» або змініть фільтр.</p>
             <button type="button" data-chamber-type-filter="all" class="mt-4 min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">Показати всі</button>
           </div>
         ` : `
@@ -3944,24 +4498,30 @@ export function renderDesktopChamberCatalog() {
             ${works.map(work => {
               const numbers = getChamberNumbers(work);
               return `
-                <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="group w-full text-left bg-card border border-borderline hover:border-accent/60 rounded-2xl p-5 transition">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
-                        ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
-                        <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-                        <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+                <article class="catalog-work-card">
+                  <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="catalog-work-open group">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+                          ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(work.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(work.id)}">Завантажений</span>` : '')}
+                          <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                          <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+                        </div>
+                        <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
+                        ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+                        <div class="text-xs text-muted mt-3">
+                          ${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}
+                        </div>
                       </div>
-                      <div class="font-serif text-2xl font-semibold text-ink mt-2 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
-                      ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
-                      <div class="text-xs text-muted mt-3">
-                        ${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}
-                      </div>
+                      <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                     </div>
-                    <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                  </button>
+                  <div class="catalog-work-actions">
+                    ${renderDownloadNote(work)}
+                    ${renderDownloadButton(work)}
                   </div>
-                </button>
+                </article>
               `;
             }).join('')}
           </div>
@@ -4301,7 +4861,7 @@ export function renderDesktopChamberStudio() {
   const localMode = state.returnToLocal;
   const q = state.searchQuery.trim();
   const searchResults = collectSearchResults(q);
-  const works = (localMode ? getLocalChamberWorks() : getChamberWorks())
+  const works = (localMode ? getLibraryChamberWorks() : getChamberWorks())
     .filter(item => state.chamberTypeFilter === 'all' || item.chamberType === state.chamberTypeFilter);
   const numbers = getChamberNumbers(work);
   const hidden = getChamberHiddenIds(work.id);
@@ -4316,7 +4876,7 @@ export function renderDesktopChamberStudio() {
 
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Локальна бібліотека' : '← Камерний вокал'}</button>
+        <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Камерний вокал'}</button>
         ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
@@ -4329,7 +4889,7 @@ export function renderDesktopChamberStudio() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'Локальні твори' : 'Твори'}</div>
+          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'З бібліотеки' : 'Твори'}</div>
           ${(() => {
             const picked = getChamberWorksWithSelections(works);
             if (!picked.length) return '';
@@ -4445,7 +5005,7 @@ export function renderDesktopStudio() {
   const opera = getSelectedOpera();
   const scene = getSelectedScene();
   const localMode = state.returnToLocal;
-  const catalogOperas = localMode ? getLocalOperas() : getOperasByRecent();
+  const catalogOperas = localMode ? getLibraryOperas() : getOperasByRecent();
   const languages = ['Усі', ...Array.from(new Set(catalogOperas.map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
   if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
   const q = state.searchQuery.trim();
@@ -4469,7 +5029,7 @@ export function renderDesktopStudio() {
 
     <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
       <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Локальна бібліотека' : '← Каталог опер'}</button>
+        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Каталог опер'}</button>
         ${renderSectionNavButtons('compact')}
 
         ${renderDesktopSearchBox()}
@@ -4485,7 +5045,7 @@ export function renderDesktopStudio() {
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'Локальні опери' : 'Опери'}</div>
+          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'З бібліотеки' : 'Опери'}</div>
           ${filteredOperas.map(op => {
             const isActive = op.id === opera.id;
             const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
@@ -4922,7 +5482,7 @@ export function bindDesktopEvents() {
     });
   });
   document.querySelectorAll('[data-open-opera]').forEach(btn => {
-    btn.addEventListener('click', () => openOpera(btn.dataset.openOpera));
+    btn.addEventListener('click', () => openOpera(btn.dataset.openOpera, { fromLocal: state.returnToLocal }));
   });
   const backToCatalog = document.getElementById('desktop-back-to-catalog');
   if (backToCatalog) backToCatalog.addEventListener('click', backOr);
@@ -5145,7 +5705,7 @@ export function bindChamberControls() {
       const workId = btn.dataset.openChamberWork;
       if (!workId) return;
       if (btn.dataset.openChamberView === 'selection') state.chamberView = 'selection';
-      await openChamberWork(workId);
+      await openChamberWork(workId, { fromLocal: state.returnToLocal });
     });
   });
   document.querySelectorAll('[data-chamber-view]').forEach(btn => {
@@ -5265,17 +5825,23 @@ export function renderCatalogScreen() {
       ${getOperasByRecent().map(op => {
         const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
         return `
-          <button type="button" data-opera-id="${op.id}" class="opera-card w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
-              ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
-              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
-              ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+          <article class="catalog-work-card catalog-work-card--mobile">
+            <button type="button" data-opera-id="${op.id}" class="opera-card catalog-work-open">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
+                ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(op.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(op.id)}">Завантажений</span>` : '')}
+                <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
+                ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
+              </div>
+              <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(op))}</div>
+              ${getOperaSubtitle(op) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+              <div class="text-[11px] text-muted mt-2">${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+            </button>
+            <div class="catalog-work-actions">
+              ${renderDownloadNote(op)}
+              ${renderDownloadButton(op)}
             </div>
-            <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(op))}</div>
-            ${getOperaSubtitle(op) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
-            <div class="text-[11px] text-muted mt-2">${(op.acts || []).length} ${pluralUk((op.acts || []).length, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
-          </button>
+          </article>
         `;
       }).join('')}
     </div>
@@ -5370,17 +5936,23 @@ export function renderChamberCatalogScreen() {
       ` : works.map(work => {
         const count = getChamberNumbers(work).length;
         return `
-          <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="w-full text-left p-4 bg-card border border-borderline rounded-2xl hover:border-accent/50 transition">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
-              ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : ''}
-              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+          <article class="catalog-work-card catalog-work-card--mobile">
+            <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="catalog-work-open">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
+                ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(work.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(work.id)}">Завантажений</span>` : '')}
+                <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
+              </div>
+              <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(work))}</div>
+              ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+              <div class="text-[11px] text-muted mt-2">${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}</div>
+            </button>
+            <div class="catalog-work-actions">
+              ${renderDownloadNote(work)}
+              ${renderDownloadButton(work)}
             </div>
-            <div class="text-lg font-bold mt-1">${escapeHTML(getOperaTitle(work))}</div>
-            ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
-            <div class="text-[11px] text-muted mt-2">${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}</div>
-          </button>
+          </article>
         `;
       }).join('')}
     </div>
@@ -5531,7 +6103,7 @@ export function renderChamberScenesScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
-      <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Локальна бібліотека' : '← Камерний вокал'}</button>
+      <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Камерний вокал'}</button>
       ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
@@ -5618,7 +6190,7 @@ export function renderScenesScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
-      <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Локальна бібліотека' : '← Каталог'}</button>
+      <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Каталог'}</button>
       ${renderSectionNavButtons('compact')}
       <div>
         <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>

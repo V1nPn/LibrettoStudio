@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v56';
+const CACHE = 'libretto-studio-v58';
 const CORE = [
   './',
   './index.html',
@@ -14,14 +14,18 @@ const CORE = [
   './js/module-parser.js',
   './js/module-diff.js',
   './js/local-store.js',
+  './js/download-store.js',
   './js/home.js',
-  './js/vendor/tailwind-3.4.17.js'
+  './js/vendor/tailwind-3.4.17.js',
+  './data/catalog.json'
 ];
 
 const SCOPE_URL = new URL('./', self.location.href);
 const INDEX_URL = new URL('index.html', SCOPE_URL).href;
 const ROOT_PATH = SCOPE_URL.pathname;
 const INDEX_PATH = new URL(INDEX_URL).pathname;
+const CATALOG_PATH = new URL('data/catalog.json', SCOPE_URL).pathname;
+const AUDIO_MANIFEST_PATH = new URL('data/audio/manifest.json', SCOPE_URL).pathname;
 
 self.addEventListener('install', (event) => {
   // cache: 'reload' — обхід HTTP-кешу браузера, інакше нова версія може закешувати старі файли.
@@ -46,6 +50,17 @@ function isAppShellRequest(request, url) {
 // один браузер може змішати свіжі та закешовані модулі й отримати порожній екран.
 function isCodeAsset(url) {
   return /\.(?:js|css)$/i.test(url.pathname);
+}
+
+// Довідник потрібен для запуску застосунку офлайн, тому його тримаємо в
+// кеші оболонки. Файли дій (./data/**/*.json) сюди не потрапляють: для
+// офлайн-читання твір має бути явно завантажений у IndexedDB.
+function isShellData(url) {
+  return url.pathname === CATALOG_PATH || url.pathname === AUDIO_MANIFEST_PATH;
+}
+
+function isDownloadableData(url) {
+  return /\/data\/.*\.json$/i.test(url.pathname) && !isShellData(url);
 }
 
 async function networkFirst(request) {
@@ -85,7 +100,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
-  if (isAppShellRequest(event.request, url) || isCodeAsset(url)) {
+  // Файли дій не кешуємо неявно: інакше видалений твір усе одно лишався б
+  // офлайн у Cache Storage. Ними керує js/download-store.js.
+  if (isDownloadableData(url)) return;
+  if (isAppShellRequest(event.request, url) || isCodeAsset(url) || isShellData(url)) {
     event.respondWith(networkFirst(event.request));
     return;
   }
