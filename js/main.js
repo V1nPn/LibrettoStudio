@@ -1669,6 +1669,25 @@ export function renderSceneCardButton(entry, options) {
   `;
 }
 
+/** Підпис під назвою дії: у режимі сцен — кількість сцен, у режимі номерів — кількість номерів (разом із речитативами). */
+function getActCountLabel(opera, act) {
+  const sceneCount = (act.scenes || []).length;
+  if (state.sceneSort !== 'number') {
+    return `${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}`;
+  }
+  if (sceneCount === 0) {
+    return `0 ${pluralUk(0, 'номер', 'номери', 'номерів')}`;
+  }
+  const info = getActLoadInfo(opera, act);
+  const actData = act && act.file ? loadedActsCache.get(act.file) : null;
+  if (info.status === 'loaded' && actData) {
+    const numberCount = buildNumberPieceGroups(act.scenes || [], actData).length;
+    return `${numberCount} ${pluralUk(numberCount, 'номер', 'номери', 'номерів')}`;
+  }
+  if (info.status === 'error') return '—';
+  return '…';
+}
+
 export function isActExpanded(opera, act, actIndexInList) {
   const key = `${opera.id}:${act.actIndex}`;
   if (actExpandState.has(key)) return Boolean(actExpandState.get(key));
@@ -4231,13 +4250,14 @@ export function renderDesktopStudio() {
             const expanded = isActExpanded(opera, act, actIndex);
             const sceneCount = (act.scenes || []).length;
             const actInfo = getActLoadInfo(opera, act);
+            const actCountLabel = getActCountLabel(opera, act);
             return `
               <section class="bg-card border border-borderline rounded-xl overflow-hidden">
                 <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
                   class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-elevated/60 transition">
                   <div class="min-w-0">
                     <div class="text-[11px] font-bold uppercase text-navy leading-tight truncate">${escapeHTML(getActTitle(act))}</div>
-                    <div class="text-[10px] text-muted mt-0.5">${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                    <div class="text-[10px] text-muted mt-0.5">${actCountLabel}</div>
                   </div>
                   <span class="shrink-0 w-6 h-6 rounded-md bg-elevated border border-borderline text-muted flex items-center justify-center text-xs" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
                 </button>
@@ -5334,13 +5354,14 @@ export function renderScenesScreen() {
           const expanded = isActExpanded(op, a, actIndex);
           const sceneCount = (a.scenes || []).length;
           const actInfo = getActLoadInfo(op, a);
+          const actCountLabel = getActCountLabel(op, a);
           return `
             <section class="bg-card border border-borderline rounded-2xl overflow-hidden">
               <button type="button" data-toggle-act="${escapeHTML(key)}" aria-expanded="${expanded ? 'true' : 'false'}"
                 class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-elevated/60 transition">
                 <div class="min-w-0">
                   <div class="font-bold text-navy text-sm leading-tight">${escapeHTML(getActTitle(a))}</div>
-                  <div class="text-[11px] text-muted mt-0.5">${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
+                  <div class="text-[11px] text-muted mt-0.5">${actCountLabel}</div>
                 </div>
                 <span class="shrink-0 w-7 h-7 rounded-lg bg-elevated border border-borderline text-muted flex items-center justify-center text-sm" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
               </button>
