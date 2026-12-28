@@ -32,6 +32,8 @@ let localDialogActiveFinish = null;
 let localImportDrawerOpen = false;
 let localCardMenuOpenId = '';
 let localLibraryGlobalEventsBound = false;
+let workMenuOpenId = '';
+let workMenuGlobalEventsBound = false;
 
 // Завантажені публічні твори: у пам'яті тримаємо лише короткі знімки,
 // файли дій читаємо з IndexedDB тоді, коли твір реально відкривають.
@@ -182,68 +184,106 @@ function downloadNoteText(workId) {
   return 'Читання онлайн';
 }
 
+function renderCatalogAvailabilityBadge(work) {
+  if (!work) return '';
+  if (work.local) {
+    return '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>';
+  }
+  if (isWorkDownloaded(work.id)) {
+    return `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(work.id)}">Завантажений</span>`;
+  }
+  return '';
+}
+
 export function refreshDownloadControls(workId) {
-  document.querySelectorAll('[data-download-toggle]').forEach(btn => {
-    if (btn.dataset.downloadToggle !== workId) return;
-    const work = getWorkById(workId);
-    if (!work || work.local) return;
-    const stateInfo = getDownloadButtonState(workId);
-    btn.dataset.downloadState = stateInfo.state;
-    btn.disabled = stateInfo.disabled;
-    btn.setAttribute('aria-busy', String(stateInfo.state === 'downloading'));
-    btn.setAttribute('aria-label', stateInfo.ariaLabel);
-    btn.title = stateInfo.ariaLabel;
-    btn.innerHTML = stateInfo.content;
-  });
   document.querySelectorAll('[data-download-note]').forEach(note => {
     if (note.dataset.downloadNote === workId) note.textContent = downloadNoteText(workId);
   });
-}
-
-function getDownloadButtonState(workId) {
   const work = getWorkById(workId);
-  const title = work ? getOperaTitle(work) : 'твір';
-  const job = downloadJobs.get(workId);
-  if (job) {
-    return {
-      state: 'downloading',
-      disabled: true,
-      ariaLabel: `Завантаження твору «${title}»…`,
-      content: `<span class="download-spinner" aria-hidden="true"></span><span>Завантаження ${Math.min(job.done + 1, job.total)}/${job.total}…</span>`
-    };
-  }
-  if (downloadedWorks.has(workId)) {
-    const stale = isDownloadStale(workId);
-    return {
-      state: 'downloaded',
-      disabled: false,
-      ariaLabel: stale
-        ? `Твір «${title}» завантажено, є оновлення. Натисніть, щоб оновити завантаження`
-        : `Твір «${title}» завантажено. Натисніть, щоб видалити з завантажень`,
-      content: stale
-        ? `${renderLocalIcon('refresh', 'w-4 h-4')}<span>Оновити</span>`
-        : `${renderLocalIcon('check', 'w-4 h-4')}<span>Завантажено</span>`
-    };
-  }
-  return {
-    state: 'idle',
-    disabled: false,
-    ariaLabel: `Завантажити твір «${title}» для читання офлайн`,
-    content: `${renderLocalIcon('download', 'w-4 h-4')}<span>Завантажити</span>`
-  };
-}
-
-function renderDownloadButton(work) {
-  if (!work || work.local) return '';
-  const info = getDownloadButtonState(work.id);
-  return `<button type="button" data-download-toggle="${escapeHTML(work.id)}" data-download-state="${info.state}"
-    aria-busy="${info.state === 'downloading'}" aria-label="${escapeHTML(info.ariaLabel)}" title="${escapeHTML(info.ariaLabel)}"${info.disabled ? ' disabled' : ''}
-    class="work-download-btn">${info.content}</button>`;
+  document.querySelectorAll('[data-catalog-badge]').forEach(slot => {
+    if (slot.dataset.catalogBadge === workId) slot.innerHTML = renderCatalogAvailabilityBadge(work);
+  });
+  document.querySelectorAll('[data-download-menu-action]').forEach(item => {
+    if (item.dataset.downloadMenuAction !== workId) return;
+    const info = getDownloadMenuItemState(workId);
+    item.dataset.downloadMenuState = info.state;
+    item.disabled = info.disabled;
+    item.setAttribute('aria-busy', String(info.busy));
+    item.classList.toggle('work-menu-item--danger', info.danger);
+    item.innerHTML = renderDownloadMenuItemContent(info);
+  });
 }
 
 function renderDownloadNote(work) {
   if (!work || work.local) return '<span class="text-[11px] text-muted">Локальний модуль</span>';
   return `<span class="text-[11px] text-muted" data-download-note="${escapeHTML(work.id)}">${escapeHTML(downloadNoteText(work.id))}</span>`;
+}
+
+function getDownloadMenuItemState(workId) {
+  if (downloadJobs.has(workId)) {
+    return {
+      state: 'downloading',
+      disabled: true,
+      busy: true,
+      danger: false,
+      label: 'Завантаження…',
+      content: '<span class="download-spinner" aria-hidden="true"></span>'
+    };
+  }
+  if (downloadedWorks.has(workId)) {
+    if (isDownloadStale(workId)) {
+      return {
+        state: 'downloaded',
+        disabled: false,
+        busy: false,
+        danger: false,
+        label: 'Оновити завантаження',
+        content: renderLocalIcon('refresh', 'w-[17px] h-[17px]')
+      };
+    }
+    return {
+      state: 'downloaded',
+      disabled: false,
+      busy: false,
+      danger: true,
+      label: 'Видалити із завантажень',
+      content: renderLocalIcon('trash', 'w-[17px] h-[17px]')
+    };
+  }
+  return {
+    state: 'idle',
+    disabled: false,
+    busy: false,
+    danger: false,
+    label: 'Завантажити офлайн',
+    content: renderLocalIcon('download', 'w-[17px] h-[17px]')
+  };
+}
+
+function renderDownloadMenuItemContent(info) {
+  return `${info.content}<span data-download-menu-label>${escapeHTML(info.label)}</span>`;
+}
+
+function renderWorkMenu(work, variant = 'inline') {
+  if (!work || work.local) return '';
+  const id = escapeHTML(work.id);
+  const title = getOperaTitle(work);
+  const open = workMenuOpenId === work.id;
+  const info = getDownloadMenuItemState(work.id);
+  return `
+    <div class="work-menu${variant === 'card' ? ' work-menu--card' : ''}">
+      <button type="button" id="work-menu-toggle-${id}" data-work-menu-toggle="${id}" class="work-menu-toggle"
+        aria-label="Більше дій для твору «${escapeHTML(title)}»" title="Більше дій" aria-haspopup="menu"
+        aria-expanded="${open}" aria-controls="work-menu-${id}">${renderLocalIcon('more', 'w-5 h-5')}</button>
+      <div id="work-menu-${id}" class="work-menu-panel" data-work-menu="${id}" role="menu"
+        aria-labelledby="work-menu-toggle-${id}" ${open ? '' : 'hidden'}>
+        <button type="button" role="menuitem" data-download-menu-action="${id}" data-download-menu-state="${info.state}"
+          aria-busy="${info.busy}" class="work-menu-item${info.danger ? ' work-menu-item--danger' : ''}"${info.disabled ? ' disabled' : ''}>
+          ${renderDownloadMenuItemContent(info)}
+        </button>
+      </div>
+    </div>
+  `;
 }
 
 async function purgeCachedWorkUrls(files) {
@@ -372,9 +412,6 @@ async function confirmAndRemoveDownload(workId) {
     render();
   } else {
     refreshDownloadControls(workId);
-    document.querySelectorAll('[data-downloaded-badge]').forEach(badge => {
-      if (badge.dataset.downloadedBadge === workId) badge.remove();
-    });
   }
   return true;
 }
@@ -392,11 +429,105 @@ async function handleDownloadToggle(workId) {
   await downloadPublicWork(workId);
 }
 
-export function bindDownloadControls() {
-  document.querySelectorAll('[data-download-toggle]').forEach(btn => {
-    btn.addEventListener('click', (event) => {
+function setWorkMenuOpen(id) {
+  workMenuOpenId = id || '';
+  document.querySelectorAll('[data-work-menu-toggle]').forEach(toggle => {
+    const isOpen = toggle.dataset.workMenuToggle === workMenuOpenId;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const menuId = toggle.getAttribute('aria-controls');
+    const menu = menuId ? document.getElementById(menuId) : null;
+    if (menu) menu.hidden = !isOpen;
+  });
+}
+
+function closeWorkMenu({ restoreFocus = false } = {}) {
+  if (!workMenuOpenId) return;
+  const id = workMenuOpenId;
+  setWorkMenuOpen('');
+  if (restoreFocus) {
+    const toggle = document.getElementById(`work-menu-toggle-${id}`);
+    if (toggle) toggle.focus({ preventScroll: true });
+  }
+}
+
+function bindWorkMenuControls() {
+  if (!workMenuGlobalEventsBound) {
+    workMenuGlobalEventsBound = true;
+    document.addEventListener('click', event => {
+      if (!workMenuOpenId) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest('[data-work-menu], [data-work-menu-toggle]')) return;
+      closeWorkMenu();
+    });
+    // Capture phase: меню має закрити Esc раніше за глобальний обробник
+    // навігації в app.js, інакше Esc сприйметься як «назад» по історії.
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !workMenuOpenId || event.defaultPrevented) return;
+      event.preventDefault();
+      closeWorkMenu({ restoreFocus: true });
+    }, true);
+  }
+  document.querySelectorAll('[data-work-menu-toggle]').forEach(btn => {
+    if (btn.dataset.workMenuBound === '1') return;
+    btn.dataset.workMenuBound = '1';
+    btn.addEventListener('click', event => {
       event.stopPropagation();
-      handleDownloadToggle(btn.dataset.downloadToggle || '');
+      const id = btn.dataset.workMenuToggle || '';
+      if (workMenuOpenId === id) {
+        closeWorkMenu();
+        return;
+      }
+      setWorkMenuOpen(id);
+    });
+    btn.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const id = btn.dataset.workMenuToggle || '';
+      if (workMenuOpenId !== id) setWorkMenuOpen(id);
+      const menu = btn.closest('.work-menu')?.querySelector('[data-work-menu]');
+      const items = menu ? Array.from(menu.querySelectorAll('[role="menuitem"]:not(:disabled)')) : [];
+      const target = event.key === 'ArrowUp' ? items[items.length - 1] : items[0];
+      if (target) {
+        event.preventDefault();
+        target.focus();
+      }
+    });
+  });
+  document.querySelectorAll('[data-work-menu]').forEach(menu => {
+    if (menu.dataset.workMenuBound === '1') return;
+    menu.dataset.workMenuBound = '1';
+    menu.addEventListener('keydown', event => {
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]:not(:disabled)'));
+      if (!items.length) return;
+      const currentIndex = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(currentIndex + 1 + items.length) % items.length].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(currentIndex - 1 + items.length) % items.length].focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeWorkMenu({ restoreFocus: true });
+      } else if (event.key === 'Tab') {
+        closeWorkMenu();
+      }
+    });
+  });
+  document.querySelectorAll('[data-download-menu-action]').forEach(btn => {
+    if (btn.dataset.workMenuBound === '1') return;
+    btn.dataset.workMenuBound = '1';
+    btn.addEventListener('click', async event => {
+      event.stopPropagation();
+      const id = btn.dataset.downloadMenuAction || '';
+      closeWorkMenu({ restoreFocus: true });
+      await handleDownloadToggle(id);
     });
   });
 }
@@ -876,9 +1007,9 @@ function renderLocalModuleCard(entry, variant = 'desktop') {
 }
 
 function getLibraryTab() {
+  // «Завантажені» існують лише тоді, коли є хоч один завантажений твір.
+  if (!downloadedWorks.size) return 'local';
   if (state.libraryTab === 'downloads' || state.libraryTab === 'local') return state.libraryTab;
-  if (downloadedWorks.size) return 'downloads';
-  if (localModuleEntries.size) return 'local';
   return 'downloads';
 }
 
@@ -985,12 +1116,17 @@ function renderLocalCatalogContent(variant = 'desktop') {
       <span class="library-tab-count" aria-hidden="true">${count}</span>
     </button>`;
   };
-  const tabsHtml = `
+  // Перемикач розділів потрібен лише тоді, коли є завантажені твори.
+  const hasTabs = downloadedCount > 0;
+  const tabsHtml = hasTabs ? `
     <div class="library-tabs" role="tablist" aria-label="Розділи бібліотеки">
       ${tabButton('downloads', 'Завантажені', downloadedCount)}
       ${tabButton('local', 'Локальні модулі', localCount)}
     </div>
-  `;
+  ` : '';
+  const panelAttrs = hasTabs
+    ? `id="library-tab-panel" role="tabpanel" aria-labelledby="library-tab-${activeTab}"`
+    : 'id="library-local-panel"';
 
   let errorHtml = '';
   let empty = '';
@@ -1074,11 +1210,11 @@ function renderLocalCatalogContent(variant = 'desktop') {
     ` : '';
   }
 
-  return { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote };
+  return { activeTab, errorHtml, empty, list, intro, tabsHtml, panelAttrs, searchHtml, searchResultsHtml, importZone, footnote };
 }
 
 export function renderLocalCatalogScreen() {
-  const { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('mobile');
+  const { activeTab, errorHtml, empty, list, intro, tabsHtml, panelAttrs, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('mobile');
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
@@ -1088,7 +1224,7 @@ export function renderLocalCatalogScreen() {
         ${searchHtml}
       </div>
       ${tabsHtml}
-      <div id="library-tab-panel" role="tabpanel" aria-labelledby="library-tab-${activeTab}" class="space-y-4">
+      <div ${panelAttrs} class="space-y-4">
         ${searchResultsHtml}
         ${errorHtml}
         ${empty}
@@ -1101,7 +1237,7 @@ export function renderLocalCatalogScreen() {
 }
 
 export function renderDesktopLocalCatalog() {
-  const { activeTab, errorHtml, empty, list, intro, tabsHtml, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('desktop');
+  const { activeTab, errorHtml, empty, list, intro, tabsHtml, panelAttrs, searchHtml, searchResultsHtml, importZone, footnote } = renderLocalCatalogContent('desktop');
   return `<div class="min-h-screen">
     ${renderDesktopHeader()}
     <main class="px-7 py-10 flex justify-center">
@@ -1114,7 +1250,7 @@ export function renderDesktopLocalCatalog() {
           ${searchHtml}
         </div>
         ${tabsHtml}
-        <div id="library-tab-panel" role="tabpanel" aria-labelledby="library-tab-${activeTab}" class="space-y-5">
+        <div ${panelAttrs} class="space-y-5">
           ${searchResultsHtml}
           ${errorHtml}
           ${empty}
@@ -3389,6 +3525,9 @@ export function bindThemeButtons() {
       applyTheme(state.theme);
       persistUI();
       syncThemeButtons();
+      // Панель налаштувань не перемальовується, але повертаємо фокус на
+      // вибраний перемикач, щоб він не губився після перемикання теми.
+      document.querySelector(`[data-set-theme="${state.theme}"]`)?.focus({ preventScroll: true });
     });
   });
   document.querySelectorAll('[data-set-label-mode]').forEach(btn => {
@@ -3987,6 +4126,7 @@ function syncReaderViewport() {
 
 export function render() {
   const app = document.getElementById('app');
+  workMenuOpenId = '';
   const preservedScrolls = capturePreservedScrolls();
   const opera = getSelectedOpera();
   const validRoles = ['all', ...((opera && opera.roles) || []).map(r => r.id)];
@@ -4031,7 +4171,7 @@ export function render() {
   syncMobileSticky();
   bindChamberControls();
   bindLocalLibraryControls();
-  bindDownloadControls();
+  bindWorkMenuControls();
   bindThemeButtons();
   bindSettingsMenu();
   bindActLoadControls();
@@ -4439,7 +4579,7 @@ export function renderDesktopCatalog() {
                     <div class="min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
-                        ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(op.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(op.id)}">Завантажений</span>` : '')}
+                        <span class="contents" data-catalog-badge="${escapeHTML(op.id)}">${renderCatalogAvailabilityBadge(op)}</span>
                         <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
                         ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
                       </div>
@@ -4447,12 +4587,10 @@ export function renderDesktopCatalog() {
                       ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted mt-1">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
                       <div class="text-xs text-muted mt-3">${actCount} ${pluralUk(actCount, 'дія', 'дії', 'дій')} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
                     </div>
-                    <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </div>
                 </button>
                 <div class="catalog-work-actions">
                   ${renderDownloadNote(op)}
-                  ${renderDownloadButton(op)}
                 </div>
               </article>
             `;
@@ -4504,7 +4642,7 @@ export function renderDesktopChamberCatalog() {
                       <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                           <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
-                          ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(work.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(work.id)}">Завантажений</span>` : '')}
+                          <span class="contents" data-catalog-badge="${escapeHTML(work.id)}">${renderCatalogAvailabilityBadge(work)}</span>
                           <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
                           <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
                         </div>
@@ -4514,12 +4652,10 @@ export function renderDesktopChamberCatalog() {
                           ${work.catalogNumber ? `${escapeHTML(work.catalogNumber)} · ` : ''}${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}${work.librettist ? ` · ${escapeHTML(work.librettist)}` : ''}
                         </div>
                       </div>
-                      <span class="shrink-0 text-2xl text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                     </div>
                   </button>
                   <div class="catalog-work-actions">
                     ${renderDownloadNote(work)}
-                    ${renderDownloadButton(work)}
                   </div>
                 </article>
               `;
@@ -4928,14 +5064,17 @@ export function renderDesktopChamberStudio() {
       </aside>
 
       <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
-        <div class="bg-card border border-borderline rounded-2xl p-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-            ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+        <div class="relative bg-card border border-borderline rounded-2xl p-4">
+          <div class="${work.local ? '' : 'pr-12'}">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+              ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+            </div>
+            <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
+            ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
           </div>
-          <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
-          ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+          ${renderWorkMenu(work, 'card')}
         </div>
 
         <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
@@ -5066,14 +5205,17 @@ export function renderDesktopStudio() {
       </aside>
 
       <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
-        <div class="bg-card border border-borderline rounded-2xl p-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(opera))}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(opera))}</span>
-            ${opera.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(opera.catalogNumber)}</span>` : ''}
+        <div class="relative bg-card border border-borderline rounded-2xl p-4">
+          <div class="${opera.local ? '' : 'pr-12'}">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(opera))}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(opera))}</span>
+              ${opera.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(opera.catalogNumber)}</span>` : ''}
+            </div>
+            <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(opera))}</div>
+            ${getOperaSubtitle(opera) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(opera))}</div>` : ''}
           </div>
-          <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(opera))}</div>
-          ${getOperaSubtitle(opera) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(opera))}</div>` : ''}
+          ${renderWorkMenu(opera, 'card')}
         </div>
 
         <div class="flex items-center justify-between gap-2 px-1">
@@ -5829,7 +5971,7 @@ export function renderCatalogScreen() {
             <button type="button" data-opera-id="${op.id}" class="opera-card catalog-work-open">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(op))}</span>
-                ${op.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(op.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(op.id)}">Завантажений</span>` : '')}
+                <span class="contents" data-catalog-badge="${escapeHTML(op.id)}">${renderCatalogAvailabilityBadge(op)}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getOperaLanguage(op))}</span>
                 ${op.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(op.catalogNumber)}</span>` : ''}
               </div>
@@ -5839,7 +5981,6 @@ export function renderCatalogScreen() {
             </button>
             <div class="catalog-work-actions">
               ${renderDownloadNote(op)}
-              ${renderDownloadButton(op)}
             </div>
           </article>
         `;
@@ -5940,7 +6081,7 @@ export function renderChamberCatalogScreen() {
             <button type="button" data-open-chamber-work="${escapeHTML(work.id)}" class="catalog-work-open">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] text-accent font-bold uppercase">${escapeHTML(getOperaComposer(work))}</span>
-                ${work.local ? '<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>' : (isWorkDownloaded(work.id) ? `<span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase" data-downloaded-badge="${escapeHTML(work.id)}">Завантажений</span>` : '')}
+                <span class="contents" data-catalog-badge="${escapeHTML(work.id)}">${renderCatalogAvailabilityBadge(work)}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(getOperaLanguage(work))}</span>
               </div>
@@ -5950,7 +6091,6 @@ export function renderChamberCatalogScreen() {
             </button>
             <div class="catalog-work-actions">
               ${renderDownloadNote(work)}
-              ${renderDownloadButton(work)}
             </div>
           </article>
         `;
@@ -6105,15 +6245,18 @@ export function renderChamberScenesScreen() {
     <div class="p-4 space-y-4">
       <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Камерний вокал'}</button>
       ${renderSectionNavButtons('compact')}
-      <div>
-        <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
-        <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(work))}</h1>
-        ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
-        <div class="flex items-center gap-1.5 flex-wrap mt-2">
-          <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-          ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
-          <span class="text-[11px] text-muted">${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}</span>
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(work))}</div>
+          <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(work))}</h1>
+          ${getOperaSubtitle(work) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+          <div class="flex items-center gap-1.5 flex-wrap mt-2">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
+            ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+            <span class="text-[11px] text-muted">${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}</span>
+          </div>
         </div>
+        ${renderWorkMenu(work)}
       </div>
 
       <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
@@ -6192,10 +6335,13 @@ export function renderScenesScreen() {
     <div class="p-4 space-y-4">
       <button id="back-to-catalog" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Каталог'}</button>
       ${renderSectionNavButtons('compact')}
-      <div>
-        <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>
-        <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(op))}</h1>
-        ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-accent">${escapeHTML(getOperaComposer(op))}</div>
+          <h1 class="text-xl font-bold mt-0.5">${escapeHTML(getOperaTitle(op))}</h1>
+          ${getOperaSubtitle(op) ? `<div class="font-serif italic text-sm text-muted">${escapeHTML(getOperaSubtitle(op))}</div>` : ''}
+        </div>
+        ${renderWorkMenu(op)}
       </div>
       <div class="flex items-center justify-between gap-2">
         <span class="text-[11px] font-bold uppercase text-muted">Порядок сцен</span>

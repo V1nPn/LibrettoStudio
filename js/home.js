@@ -209,9 +209,10 @@ function renderTiles() {
   const chamber = getChamberWorks().length;
   const local = getLocalModuleEntries().length;
   const downloaded = getDownloadedEntries().length;
-  const libraryMeta = downloaded || local
-    ? `${downloaded} ${pluralUk(downloaded, 'завантаження', 'завантаження', 'завантажень')} · ${local} ${pluralUk(local, 'локальний модуль', 'локальні модулі', 'локальних модулів')}`
-    : 'Завантажені твори та локальні модулі';
+  const localMeta = `${local} ${pluralUk(local, 'локальний модуль', 'локальні модулі', 'локальних модулів')}`;
+  const libraryMeta = downloaded
+    ? `${downloaded} ${pluralUk(downloaded, 'завантаження', 'завантаження', 'завантажень')} · ${localMeta}`
+    : (local ? localMeta : 'Локальні модулі Markdown');
   return `
     <div class="home-tiles">
       <button type="button" class="home-tile" data-home-open="operas">
