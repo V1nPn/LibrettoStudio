@@ -23,6 +23,9 @@ const localModuleEntries = new Map();
 let localStoreError = '';
 let localImportBusy = false;
 let localDialogActiveFinish = null;
+let localImportDrawerOpen = false;
+let localCardMenuOpenId = '';
+let localLibraryGlobalEventsBound = false;
 
 export function getLocalStoreError() {
   return localStoreError;
@@ -206,13 +209,9 @@ function showLocalUpdateConfirm({ title, bodyHtml, confirmLabel, cancelLabel, ch
   }).then(result => ({ confirmed: result.actionId === 'confirm', backup: result.checked }));
 }
 
-function downloadLocalModuleBackup(record, oldModule) {
+function saveLocalModuleFile(record, fileName) {
   const source = record && typeof record.source === 'string' ? record.source : '';
-  if (!source) return;
-  const originalName = String(record.fileName || `${record.id}.md`);
-  const baseName = originalName.replace(/\.md$/i, '');
-  const version = oldModule && oldModule.version ? `-v${oldModule.version}` : '';
-  const fileName = `${baseName}${version}-backup.md`;
+  if (!source) return false;
   try {
     const blob = new Blob([source], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -224,9 +223,24 @@ function downloadLocalModuleBackup(record, oldModule) {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return true;
   } catch (error) {
-    console.warn('Не вдалося підготувати резервну копію модуля:', error);
+    console.warn('Не вдалося підготувати файл модуля:', error);
+    return false;
   }
+}
+
+function downloadLocalModuleBackup(record, oldModule) {
+  const originalName = String((record && record.fileName) || `${record && record.id}.md`);
+  const baseName = originalName.replace(/\.md$/i, '');
+  const version = oldModule && oldModule.version ? `-v${oldModule.version}` : '';
+  return saveLocalModuleFile(record, `${baseName}${version}-backup.md`);
+}
+
+function downloadLocalModule(record) {
+  const originalName = String((record && record.fileName) || `${record && record.id}.md`);
+  const fileName = /\.md$/i.test(originalName) ? originalName : `${originalName}.md`;
+  return saveLocalModuleFile(record, fileName);
 }
 
 function renderListHtml(items) {
@@ -376,6 +390,8 @@ async function importSingleLocalFile(file, expectedId = '') {
         updatedAt: now
       });
       await loadLocalModules();
+      localImportDrawerOpen = false;
+      localCardMenuOpenId = '';
       showToast(`Модуль «${getModuleTitleFromParsed(parsed)}» оновлено.${backup ? ' Копію попередньої версії збережено.' : ''}`);
       if (wasOpen) await openLocalModule(parsed.module.id);
       else render();
@@ -401,6 +417,8 @@ async function importSingleLocalFile(file, expectedId = '') {
       updatedAt: now
     });
     await loadLocalModules();
+    localImportDrawerOpen = false;
+    localCardMenuOpenId = '';
     showToast(`Модуль «${getModuleTitleFromParsed(parsed)}» додано до локальної бібліотеки.`);
     render();
   } catch (error) {
@@ -451,12 +469,15 @@ function localModuleEntryForDisplay(id) {
 function renderLocalIcon(name, className = 'w-4 h-4') {
   const icons = {
     upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+    arrowUp: '<path d="M12 19V5M6 12l6-6 6 6"/>',
     arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     refresh: '<path d="M20 11a8 8 0 1 0-2.4 6.4M20 4v7h-7"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
-    file: '<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>'
+    file: '<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>',
+    chevronDown: '<path d="M6 9l6 6 6-6"/>',
+    more: '<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>'
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="${className}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ''}</svg>`;
 }
@@ -478,8 +499,11 @@ function renderLocalModuleCard(entry, variant = 'desktop') {
   const { record, parsed } = entry;
   const work = parsed.work;
   const module = parsed.module;
+  const id = work.id;
+  const safeId = escapeHTML(id);
+  const title = getOperaTitle(work);
   const isChamber = isChamberWork(work);
-  const isDesktop = variant === 'desktop';
+  const menuOpen = localCardMenuOpenId === id;
   const sceneCount = isChamber
     ? getChamberNumbers(work).length
     : (work.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
@@ -491,44 +515,56 @@ function renderLocalModuleCard(entry, variant = 'desktop') {
     work.translator ? `перекл. ${work.translator}` : ''
   ].filter(Boolean);
   return `
-    <article class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 transition hover:border-accent/35">
-      <div class="flex flex-col gap-4 ${isDesktop ? 'md:flex-row md:items-start md:justify-between' : ''}">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(work.composer || '')}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(isChamber ? getChamberTypeLabel(work) : 'Опера')}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">v${escapeHTML(String(module.version))}</span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-[1.35rem] font-semibold text-ink mt-2 leading-snug">${escapeHTML(getOperaTitle(work))}</h3>
-          ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
-          <p class="text-xs text-muted mt-2 leading-relaxed">${escapeHTML(metaParts.join(' · '))}</p>
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted mt-1.5">
-            <span class="font-mono text-[10.5px] break-all">${escapeHTML(record.fileName || module.id)}</span>
-            <span aria-hidden="true">·</span>
-            <span>оновлено ${escapeHTML(formatLocalDate(record.updatedAt))}</span>
-          </div>
+    <article class="local-card" data-local-card="${safeId}" aria-labelledby="local-card-title-${safeId}">
+      <div class="local-card-main">
+        <div class="local-card-badges">
+          <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(work.composer || '')}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-accentSoft text-accent border border-accent/20 font-bold uppercase">Локальний</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(isChamber ? getChamberTypeLabel(work) : 'Опера')}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">v${escapeHTML(String(module.version))}</span>
         </div>
-        <div class="grid grid-cols-2 gap-2 ${isDesktop ? 'md:w-[172px] md:shrink-0 md:grid-cols-1' : ''}">
-          <button type="button" data-local-open="${escapeHTML(work.id)}" class="${isDesktop ? 'md:col-span-1' : 'col-span-2'} min-h-[44px] px-4 rounded-xl bg-accentSolid text-accentInk text-xs font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-1.5">Відкрити ${renderLocalIcon('arrowRight')}</button>
-          <button type="button" data-local-update="${escapeHTML(work.id)}" title="Оновити з файлу" class="min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated hover:border-accent/35 transition inline-flex items-center justify-center gap-1.5">${renderLocalIcon('refresh')} Оновити</button>
-          <button type="button" data-local-delete="${escapeHTML(work.id)}" class="min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-muted hover:text-[#B42318] hover:border-[#B42318]/40 transition inline-flex items-center justify-center gap-1.5">${renderLocalIcon('trash')} Видалити</button>
+        <h3 id="local-card-title-${safeId}" class="font-serif text-xl sm:text-[1.35rem] font-semibold text-ink mt-2 leading-snug">${escapeHTML(title)}</h3>
+        ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
+        <p class="text-xs text-muted mt-2 leading-relaxed">${escapeHTML(metaParts.join(' · '))}</p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted mt-1.5">
+          <span class="font-mono text-[10.5px] break-all">${escapeHTML(record.fileName || module.id)}</span>
+          <span aria-hidden="true">·</span>
+          <span>оновлено ${escapeHTML(formatLocalDate(record.updatedAt))}</span>
         </div>
+      </div>
+      <div class="local-card-footer">
+        <button type="button" data-local-open="${safeId}" class="local-card-open" aria-label="Відкрити модуль «${escapeHTML(title)}»">Відкрити ${renderLocalIcon('arrowRight')}</button>
+      </div>
+      <button type="button" id="local-card-menu-toggle-${safeId}" data-local-menu-toggle="${safeId}" class="local-card-menu-toggle" aria-label="Більше дій для модуля «${escapeHTML(title)}»" title="Більше дій" aria-haspopup="menu" aria-expanded="${menuOpen}" aria-controls="local-card-menu-${safeId}">${renderLocalIcon('more', 'w-5 h-5')}</button>
+      <div id="local-card-menu-${safeId}" class="local-card-menu" data-local-menu="${safeId}" role="menu" aria-labelledby="local-card-menu-toggle-${safeId}" ${menuOpen ? '' : 'hidden'}>
+        <button type="button" role="menuitem" data-local-update="${safeId}" class="local-menu-item">${renderLocalIcon('refresh', 'w-[17px] h-[17px]')}<span>Оновити</span></button>
+        <button type="button" role="menuitem" data-local-download="${safeId}" class="local-menu-item">${renderLocalIcon('arrowUp', 'w-[17px] h-[17px]')}<span>Завантажити модуль</span></button>
+        <div class="local-menu-divider" role="separator"></div>
+        <button type="button" role="menuitem" data-local-delete="${safeId}" class="local-menu-item local-menu-item--danger">${renderLocalIcon('trash', 'w-[17px] h-[17px]')}<span>Видалити</span></button>
       </div>
     </article>
   `;
 }
 
 function renderLocalImportZone(variant = 'desktop') {
+  const open = localImportDrawerOpen;
   return `
-    <section class="rounded-2xl border border-dashed border-borderline bg-elevated/35 p-4 sm:p-5" aria-labelledby="local-import-title">
-      <div class="flex flex-col ${variant === 'desktop' ? 'sm:flex-row sm:items-center' : ''} gap-4">
-        <span class="w-11 h-11 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center shrink-0">${renderLocalIcon('upload', 'w-5 h-5')}</span>
-        <div class="min-w-0 flex-1">
-          <h2 id="local-import-title" class="text-sm sm:text-base font-semibold text-ink">Додати ще один модуль</h2>
-          <p class="text-xs text-muted mt-1 leading-relaxed">Оберіть <code>.md</code>-файл. Якщо <code>id</code> уже є в бібліотеці, читалка покаже відмінності й запитає підтвердження перед заміною версії.</p>
+    <section class="local-import-drawer ${open ? 'is-open' : ''}" data-local-import-drawer aria-labelledby="local-import-title">
+      <button type="button" class="local-import-toggle" data-local-import-toggle aria-expanded="${open}" aria-controls="local-import-panel">
+        <span class="local-import-icon">${renderLocalIcon('upload', 'w-5 h-5')}</span>
+        <span class="local-import-heading">
+          <span id="local-import-title" class="local-import-title">Додати ще один модуль</span>
+          <span class="local-import-summary">Імпортувати <code>.md</code> у бібліотеку</span>
+        </span>
+        <span class="local-import-chevron">${renderLocalIcon('chevronDown', 'w-5 h-5')}</span>
+      </button>
+      <div id="local-import-panel" class="local-import-panel" data-local-import-panel aria-hidden="${!open}" ${open ? '' : 'inert'}>
+        <div class="local-import-panel-inner">
+          <div class="local-import-panel-body">
+            <p>Оберіть <code>.md</code>-файл. Якщо <code>id</code> уже є в бібліотеці, читалка покаже відмінності й запитає підтвердження перед заміною версії.</p>
+            <button type="button" data-local-import class="min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 shrink-0">${renderLocalIcon('upload')} Імпортувати .md</button>
+          </div>
         </div>
-        <button type="button" data-local-import class="min-h-[46px] px-5 rounded-xl bg-accentSolid text-accentInk text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 shrink-0">${renderLocalIcon('upload')} Імпортувати .md</button>
       </div>
     </section>
   `;
@@ -549,13 +585,13 @@ function renderLocalCatalogContent(variant = 'desktop') {
     </div>
   `;
   const errorHtml = localStoreError ? `
-    <div class="rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
+    <div class="local-empty rounded-2xl border border-gold/35 bg-goldSoft/50 p-4 text-sm text-ink" role="alert">
       <div class="font-semibold">Локальна бібліотека недоступна</div>
       <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(localStoreError)}</p>
     </div>
   ` : '';
   const empty = !entries.length ? `
-    <div class="bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
+    <div class="local-empty bg-card border border-dashed border-borderline rounded-3xl px-6 py-10 text-center">
       <span class="w-14 h-14 rounded-2xl bg-accentSoft text-accent border border-accent/20 flex items-center justify-center mx-auto">${renderLocalIcon('file', 'w-6 h-6')}</span>
       <h2 class="font-serif text-2xl font-semibold text-ink mt-4">Тут з’являться ваші модулі</h2>
       <p class="text-sm text-muted max-w-lg mx-auto leading-relaxed mt-2">Імпортуйте готовий Markdown-модуль (файл <code>.md</code>). Він збережеться лише в цьому браузері й буде доступний щодня без повторного імпорту.</p>
@@ -563,7 +599,7 @@ function renderLocalCatalogContent(variant = 'desktop') {
     </div>
   ` : '';
   const list = entries.length ? `
-    <div class="space-y-3">
+    <div class="local-grid">
       ${entries.map(entry => renderLocalModuleCard(entry, variant)).join('')}
     </div>
   ` : '';
@@ -582,8 +618,10 @@ export function renderLocalCatalogScreen() {
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
       <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
-      ${intro}
-      ${searchHtml}
+      <div class="local-catalog-head">
+        ${intro}
+        ${searchHtml}
+      </div>
       ${searchResultsHtml}
       ${errorHtml}
       ${empty}
@@ -599,12 +637,14 @@ export function renderDesktopLocalCatalog() {
   return `<div class="min-h-screen">
     ${renderDesktopHeader()}
     <main class="px-7 py-10 flex justify-center">
-      <div class="w-full max-w-[880px] space-y-6">
+      <div class="local-catalog w-full max-w-[1080px]">
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <button type="button" data-back-to-opera-catalog class="min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink hover:bg-elevated transition">← Каталог опер</button>
         </div>
-        ${intro}
-        ${searchHtml}
+        <div class="local-catalog-head">
+          ${intro}
+          ${searchHtml}
+        </div>
         ${searchResultsHtml}
         ${errorHtml}
         ${empty}
@@ -626,6 +666,8 @@ export function openLocalCatalog() {
   state.currentLoadedAct = null;
   state.returnToArias = false;
   state.returnToLocal = false;
+  localImportDrawerOpen = false;
+  localCardMenuOpenId = '';
   persistUI();
   render();
 }
@@ -637,12 +679,72 @@ export async function openLocalModule(workId) {
   else await openOpera(work.id, { fromLocal: true });
 }
 
+function setLocalImportDrawerOpen(open) {
+  localImportDrawerOpen = !!open;
+  document.querySelectorAll('[data-local-import-drawer]').forEach(drawer => {
+    drawer.classList.toggle('is-open', localImportDrawerOpen);
+    const toggle = drawer.querySelector('[data-local-import-toggle]');
+    const panel = drawer.querySelector('[data-local-import-panel]');
+    if (toggle) toggle.setAttribute('aria-expanded', String(localImportDrawerOpen));
+    if (panel) {
+      panel.toggleAttribute('inert', !localImportDrawerOpen);
+      panel.setAttribute('aria-hidden', String(!localImportDrawerOpen));
+    }
+  });
+}
+
+function setLocalCardMenuOpen(id) {
+  localCardMenuOpenId = id || '';
+  document.querySelectorAll('[data-local-card]').forEach(card => {
+    const isOpen = card.dataset.localCard === localCardMenuOpenId;
+    const toggle = card.querySelector('[data-local-menu-toggle]');
+    const menu = card.querySelector('[data-local-menu]');
+    if (toggle) toggle.setAttribute('aria-expanded', String(isOpen));
+    if (menu) menu.hidden = !isOpen;
+    card.classList.toggle('has-menu-open', isOpen);
+  });
+}
+
+function closeLocalCardMenu({ restoreFocus = false } = {}) {
+  if (!localCardMenuOpenId) return;
+  const id = localCardMenuOpenId;
+  setLocalCardMenuOpen('');
+  if (restoreFocus) {
+    const toggle = document.getElementById(`local-card-menu-toggle-${id}`);
+    if (toggle) toggle.focus({ preventScroll: true });
+  }
+}
+
+function bindLocalLibraryGlobalEvents() {
+  if (localLibraryGlobalEventsBound) return;
+  localLibraryGlobalEventsBound = true;
+  document.addEventListener('click', event => {
+    if (!localCardMenuOpenId) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && target.closest('[data-local-menu], [data-local-menu-toggle]')) return;
+    closeLocalCardMenu();
+  });
+  // Capture phase: меню має закрити Esc раніше за глобальний обробник
+  // навігації в app.js, інакше Esc сприйметься як «назад» по історії.
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !localCardMenuOpenId || event.defaultPrevented) return;
+    event.preventDefault();
+    closeLocalCardMenu({ restoreFocus: true });
+  }, true);
+}
+
 function bindLocalLibraryControls() {
   bindLocalImportInput();
+  bindLocalLibraryGlobalEvents();
   document.querySelectorAll('[data-open-local-catalog]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
     btn.dataset.localBound = '1';
     btn.addEventListener('click', () => openLocalCatalog());
+  });
+  document.querySelectorAll('[data-local-import-toggle]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', () => setLocalImportDrawerOpen(!localImportDrawerOpen));
   });
   document.querySelectorAll('[data-local-import]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
@@ -652,18 +754,95 @@ function bindLocalLibraryControls() {
   document.querySelectorAll('[data-local-open]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
     btn.dataset.localBound = '1';
-    btn.addEventListener('click', () => openLocalModule(btn.dataset.localOpen));
+    btn.addEventListener('click', () => {
+      if (localCardMenuOpenId) closeLocalCardMenu();
+      openLocalModule(btn.dataset.localOpen);
+    });
+  });
+  document.querySelectorAll('[data-local-menu-toggle]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', event => {
+      event.stopPropagation();
+      const id = btn.dataset.localMenuToggle;
+      if (localCardMenuOpenId === id) {
+        closeLocalCardMenu();
+        return;
+      }
+      setLocalCardMenuOpen(id);
+    });
+    btn.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      const id = btn.dataset.localMenuToggle;
+      if (localCardMenuOpenId !== id) setLocalCardMenuOpen(id);
+      const firstItem = btn.closest('[data-local-card]')?.querySelector('[role="menuitem"]');
+      if (firstItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    });
+  });
+  document.querySelectorAll('[data-local-menu]').forEach(menu => {
+    if (menu.dataset.localBound === '1') return;
+    menu.dataset.localBound = '1';
+    menu.addEventListener('keydown', event => {
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+      if (!items.length) return;
+      const currentIndex = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(currentIndex + 1 + items.length) % items.length].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(currentIndex - 1 + items.length) % items.length].focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeLocalCardMenu({ restoreFocus: true });
+      } else if (event.key === 'Tab') {
+        closeLocalCardMenu();
+      }
+    });
   });
   document.querySelectorAll('[data-local-update]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
     btn.dataset.localBound = '1';
-    btn.addEventListener('click', () => openLocalImportPicker(btn.dataset.localUpdate));
+    btn.addEventListener('click', event => {
+      event.stopPropagation();
+      const id = btn.dataset.localUpdate;
+      closeLocalCardMenu();
+      openLocalImportPicker(id);
+    });
+  });
+  document.querySelectorAll('[data-local-download]').forEach(btn => {
+    if (btn.dataset.localBound === '1') return;
+    btn.dataset.localBound = '1';
+    btn.addEventListener('click', async event => {
+      event.stopPropagation();
+      const id = btn.dataset.localDownload;
+      closeLocalCardMenu();
+      const entry = localModuleEntryForDisplay(id);
+      if (!entry) return;
+      if (downloadLocalModule(entry.record)) {
+        showToast(`Модуль «${getOperaTitle(entry.parsed.work)}» завантажено.`);
+      } else {
+        await showLocalMessage('Не вдалося завантажити модуль', '<p>Браузер не зміг підготувати файл модуля. Спробуйте ще раз.</p>');
+      }
+    });
   });
   document.querySelectorAll('[data-local-delete]').forEach(btn => {
     if (btn.dataset.localBound === '1') return;
     btn.dataset.localBound = '1';
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', async event => {
+      event.stopPropagation();
       const id = btn.dataset.localDelete;
+      closeLocalCardMenu();
       const entry = localModuleEntryForDisplay(id);
       if (!entry) return;
       const title = getOperaTitle(entry.parsed.work);
@@ -681,6 +860,7 @@ function bindLocalLibraryControls() {
       try {
         await deleteLocalModuleRecord(id);
         await loadLocalModules();
+        localCardMenuOpenId = '';
         if (state.selectedOperaId === id || state.selectedChamberId === id) {
           state.currentLoadedAct = null;
         }
