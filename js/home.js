@@ -159,7 +159,6 @@ function renderRecent() {
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
           ${entry.roleId && entry.roleId !== 'all' ? `<span class="home-recent-role">${escapeHTML(roleLabel(work, entry.roleId))}</span>` : ''}
         </span>
-        <span class="home-recent-arrow" aria-hidden="true">${ICONS.arrow}</span>
       </button>
     `;
   }).join('');

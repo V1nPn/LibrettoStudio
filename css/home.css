@@ -166,9 +166,6 @@
 }
 .home-recent-row:hover { background: var(--bg-elevated); }
 .home-recent-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.home-recent-arrow { display: inline-flex; margin-left: auto; flex: none; color: var(--text-muted); transition: color 0.15s ease; }
-.home-recent-arrow svg { width: 16px; height: 16px; stroke-width: 2; }
-.home-recent-row:hover .home-recent-arrow { color: var(--text-ink); }
 .home-recent-scene { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
 .home-recent-role { font-size: 12px; font-weight: 600; color: var(--accent); }
 .home-empty { margin: 0; padding: 8px 16px 18px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
@@ -211,7 +208,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-settings { animation: none; }
-  .home-tile, .home-link, .home-opera-row, .home-recent-row, .home-recent-arrow { transition: none; }
+  .home-tile, .home-link, .home-opera-row, .home-recent-row { transition: none; }
   .home-tile:hover, .home-tile:active { transform: none; }
 }
 
