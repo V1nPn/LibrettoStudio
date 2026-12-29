@@ -642,6 +642,17 @@ function showLocalMessage(title, bodyHtml) {
   });
 }
 
+function isStorageConnectionError(error) {
+  if (!error) return false;
+  if (error.name === 'InvalidStateError') return true;
+  return /database connection is (closing|closed)|connection is closing|connection to indexed database server lost|database is not open/i.test(String(error.message || ''));
+}
+
+function storageRetryHint(error) {
+  if (!isStorageConnectionError(error)) return '';
+  return '<p class="text-xs text-muted leading-relaxed">Браузер закрив локальне сховище — так буває, коли вкладка була у фоні або в приватному режимі Safari. Спробуйте ще раз.</p>';
+}
+
 function showLocalConfirm({ title, bodyHtml, confirmLabel, cancelLabel, confirmVariant = 'primary' }) {
   return openLocalDialog({
     title,
@@ -880,7 +891,7 @@ async function importSingleLocalFile(file, expectedId = '') {
     showToast(`Модуль «${getModuleTitleFromParsed(parsed)}» додано до локальної бібліотеки.`);
     render();
   } catch (error) {
-    await showLocalMessage('Помилка локального сховища', `<p>Не вдалося зберегти модуль: ${escapeHTML((error && error.message) || 'невідома помилка')}.</p>`);
+    await showLocalMessage('Помилка локального сховища', `<p>Не вдалося зберегти модуль: ${escapeHTML((error && error.message) || 'невідома помилка')}.</p>${storageRetryHint(error)}`);
   }
 }
 
@@ -1512,7 +1523,7 @@ function bindLocalLibraryControls() {
         showToast(`Модуль «${title}» видалено з локальної бібліотеки.`);
         render();
       } catch (error) {
-        await showLocalMessage('Не вдалося видалити модуль', `<p>${escapeHTML((error && error.message) || 'Невідома помилка локального сховища.')}</p>`);
+        await showLocalMessage('Не вдалося видалити модуль', `<p>${escapeHTML((error && error.message) || 'Невідома помилка локального сховища.')}</p>${storageRetryHint(error)}`);
       }
     });
   });

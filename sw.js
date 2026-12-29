@@ -1,4 +1,4 @@
-const CACHE = 'libretto-studio-v61';
+const CACHE = 'libretto-studio-v62';
 const CORE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const CORE = [
   './js/phrase-cards.js',
   './js/module-parser.js',
   './js/module-diff.js',
+  './js/idb.js',
   './js/local-store.js',
   './js/download-store.js',
   './js/home.js',

@@ -6,66 +6,32 @@
  * на сервер. Кожен запис — один самодостатній файл-модуль.
  */
 
+import { createIdbStore, requestToPromise } from './idb.js';
+
 const DB_NAME = 'libretto-studio-local';
 const DB_VERSION = 1;
 const STORE_NAME = 'modules';
 
-let dbPromise = null;
-
-function openDatabase() {
-  if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('Цей браузер не підтримує IndexedDB для локальної бібліотеки.'));
+const store = createIdbStore({
+  name: DB_NAME,
+  version: DB_VERSION,
+  stores: STORE_NAME,
+  upgrade(db) {
+    if (!db.objectStoreNames.contains(STORE_NAME)) {
+      db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+    }
+  },
+  messages: {
+    unsupported: 'Цей браузер не підтримує IndexedDB для локальної бібліотеки.',
+    open: 'Не вдалося відкрити локальне сховище.',
+    blocked: 'Локальне сховище заблоковане іншою вкладкою.',
+    transaction: 'Помилка локального сховища.',
+    abort: 'Операцію локального сховища скасовано.'
   }
-  if (dbPromise) return dbPromise;
-  dbPromise = new Promise((resolve, reject) => {
-    let request;
-    try {
-      request = indexedDB.open(DB_NAME, DB_VERSION);
-    } catch (error) {
-      reject(error);
-      return;
-    }
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Не вдалося відкрити локальне сховище.'));
-    request.onblocked = () => reject(new Error('Локальне сховище заблоковане іншою вкладкою.'));
-  }).catch(error => {
-    dbPromise = null;
-    throw error;
-  });
-  return dbPromise;
-}
+});
 
-async function runTransaction(mode, operation) {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    let result;
-    let tx;
-    try {
-      tx = db.transaction(STORE_NAME, mode);
-    } catch (error) {
-      reject(error);
-      return;
-    }
-    tx.oncomplete = () => resolve(result);
-    tx.onerror = () => reject(tx.error || new Error('Помилка локального сховища.'));
-    tx.onabort = () => reject(tx.error || new Error('Операцію локального сховища скасовано.'));
-    try {
-      const store = tx.objectStore(STORE_NAME);
-      const request = operation(store);
-      if (request) {
-        request.onsuccess = () => { result = request.result; };
-        request.onerror = () => reject(request.error || new Error('Помилка читання локального сховища.'));
-      }
-    } catch (error) {
-      reject(error);
-    }
-  });
+function runTransaction(mode, operation) {
+  return store.runTransaction(mode, tx => requestToPromise(operation(tx.objectStore(STORE_NAME)), 'Помилка читання локального сховища.'));
 }
 
 export async function listLocalModuleRecords() {

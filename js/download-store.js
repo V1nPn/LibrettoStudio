@@ -9,73 +9,42 @@
  * публічні твори не змішуються і можуть видалятися незалежно.
  */
 
+import { createIdbStore, requestToPromise } from './idb.js';
+
 const DB_NAME = 'libretto-studio-downloads';
 const DB_VERSION = 1;
 const WORKS_STORE = 'works';
 const ACTS_STORE = 'acts';
 const WORK_ID_INDEX = 'workId';
 
-let dbPromise = null;
-
-function openDatabase() {
-  if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('Цей браузер не підтримує IndexedDB для завантажених творів.'));
-  }
-  if (dbPromise) return dbPromise;
-  dbPromise = new Promise((resolve, reject) => {
-    let request;
-    try {
-      request = indexedDB.open(DB_NAME, DB_VERSION);
-    } catch (error) {
-      reject(error);
-      return;
+const store = createIdbStore({
+  name: DB_NAME,
+  version: DB_VERSION,
+  stores: [WORKS_STORE, ACTS_STORE],
+  upgrade(db) {
+    if (!db.objectStoreNames.contains(WORKS_STORE)) {
+      db.createObjectStore(WORKS_STORE, { keyPath: 'id' });
     }
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(WORKS_STORE)) {
-        db.createObjectStore(WORKS_STORE, { keyPath: 'id' });
-      }
-      if (!db.objectStoreNames.contains(ACTS_STORE)) {
-        const store = db.createObjectStore(ACTS_STORE, { keyPath: 'key' });
-        store.createIndex(WORK_ID_INDEX, 'workId', { unique: false });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Не вдалося відкрити сховище завантажень.'));
-    request.onblocked = () => reject(new Error('Сховище завантажень заблоковане іншою вкладкою.'));
-  }).catch(error => {
-    dbPromise = null;
-    throw error;
-  });
-  return dbPromise;
+    if (!db.objectStoreNames.contains(ACTS_STORE)) {
+      const acts = db.createObjectStore(ACTS_STORE, { keyPath: 'key' });
+      acts.createIndex(WORK_ID_INDEX, 'workId', { unique: false });
+    }
+  },
+  messages: {
+    unsupported: 'Цей браузер не підтримує IndexedDB для завантажених творів.',
+    open: 'Не вдалося відкрити сховище завантажень.',
+    blocked: 'Сховище завантажень заблоковане іншою вкладкою.',
+    transaction: 'Помилка сховища завантажень.',
+    abort: 'Операцію зі сховищем завантажень скасовано.'
+  }
+});
+
+function runTransaction(mode, operation) {
+  return store.runTransaction(mode, operation);
 }
 
 function requestAsPromise(request) {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Помилка читання сховища завантажень.'));
-  });
-}
-
-function runTransaction(mode, operation) {
-  return openDatabase().then(db => new Promise((resolve, reject) => {
-    let result;
-    let tx;
-    try {
-      tx = db.transaction([WORKS_STORE, ACTS_STORE], mode);
-      tx.oncomplete = () => resolve(result);
-      tx.onerror = () => reject(tx.error || new Error('Помилка сховища завантажень.'));
-      tx.onabort = () => reject(tx.error || new Error('Операцію зі сховищем завантажень скасовано.'));
-      Promise.resolve(operation(tx))
-        .then(value => { result = value; })
-        .catch(error => {
-          try { tx.abort(); } catch (e) {}
-          reject(error);
-        });
-    } catch (error) {
-      reject(error);
-    }
-  }));
+  return requestToPromise(request, 'Помилка читання сховища завантажень.');
 }
 
 function actKey(workId, file) {
