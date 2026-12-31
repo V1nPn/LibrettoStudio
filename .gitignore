@@ -10,3 +10,6 @@ __pycache__/
 
 authoring/data/.backups/
 authoring/data/cache/
+
+# Local issue tracker (mattpocock/skills)
+/.scratch/
