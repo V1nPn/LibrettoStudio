@@ -172,13 +172,13 @@
         transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .desktop-workspace[data-panel-scenes="open"][data-inspector="open"] {
-        grid-template-columns: var(--panel-w) minmax(0, 1fr) var(--inspector-w);
+        grid-template-columns: var(--panel-w) minmax(0, 1fr) minmax(var(--inspector-w), min-content);
       }
       .desktop-workspace[data-panel-scenes="open"][data-inspector="closed"] {
         grid-template-columns: var(--panel-w) minmax(0, 1fr) 0px;
       }
       .desktop-workspace[data-panel-scenes="closed"][data-inspector="open"] {
-        grid-template-columns: 0px minmax(0, 1fr) var(--inspector-w);
+        grid-template-columns: 0px minmax(0, 1fr) minmax(var(--inspector-w), min-content);
       }
       .desktop-workspace[data-panel-scenes="closed"][data-inspector="closed"] {
         grid-template-columns: 0px minmax(0, 1fr) 0px;
@@ -513,6 +513,13 @@
       max-height: calc(100dvh - 16px);
     }
     #word-sheet-panel.dragging {
+      transition: none;
+    }
+    #desktop-word-inspector {
+      touch-action: pan-y;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    #desktop-word-inspector.swiping {
       transition: none;
     }
 

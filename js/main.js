@@ -5054,6 +5054,11 @@ export function renderIpaBlock(wordData, variant = 'desktop') {
   const valueClass = variant === 'mobile' ? 'font-mono text-xl font-bold text-navy mt-0.5' : 'font-mono text-2xl font-bold text-navy mt-1';
   const wrapClass = variant === 'mobile' ? 'p-3.5 rounded-xl bg-navySoft border border-navy/20' : 'p-4 rounded-2xl bg-navySoft border border-navy/20';
   const btnSize = variant === 'mobile' ? 'w-5 h-5 text-[10px]' : 'w-5 h-5 text-[11px]';
+  const ipaDisplay = formatIpaDisplay(wordData);
+  const ipaBlockInner = ipaDisplay === '—' ? '—' : `
+          <button type="button" data-copy-value="${escapeHTML(ipaDisplay)}" aria-label="Копіювати IPA" title="Натисніть, щоб скопіювати IPA" class="inline max-w-full text-left rounded-md hover:opacity-80 active:opacity-60 transition">
+            <span class="break-words [overflow-wrap:anywhere]">${escapeHTML(ipaDisplay)}</span>
+          </button>`;
   return `
       <div class="${wrapClass}">
         <div class="flex items-center gap-2">
@@ -5068,7 +5073,7 @@ export function renderIpaBlock(wordData, variant = 'desktop') {
             </span>
           ` : ''}
         </div>
-        <div class="${valueClass}">${escapeHTML(formatIpaDisplay(wordData))}</div>
+        <div class="${valueClass}">${ipaBlockInner}</div>
       </div>`;
 }
 
@@ -5273,8 +5278,8 @@ export function renderDesktopChamberStudio() {
       </main>
 
       <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
-        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
-        <div id="desktop-word-inspector">
+        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-hidden p-3">
+        <div id="desktop-word-inspector" class="max-h-full overflow-y-auto desktop-scroll rounded-2xl border border-borderline bg-card p-4 shadow-[var(--shadow-card)]">
           ${renderDesktopWordInspector(scene)}
         </div>
       </aside>
@@ -5564,8 +5569,8 @@ export function renderDesktopStudio() {
       </main>
 
       <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
-        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
-        <div id="desktop-word-inspector">
+        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-hidden p-3">
+        <div id="desktop-word-inspector" class="max-h-full overflow-y-auto desktop-scroll rounded-2xl border border-borderline bg-card p-4 shadow-[var(--shadow-card)]">
           ${renderDesktopWordInspector(scene)}
         </div>
       </aside>
@@ -5590,7 +5595,7 @@ export function renderDesktopWordInspector(scene) {
 
   if (idx === null || idx < 0 || idx >= flatWords.length) {
     return `
-      <div class="bg-paper border border-borderline rounded-2xl p-6 text-center">
+      <div class="p-2 text-center">
         <div class="w-12 h-12 rounded-2xl bg-accentSoft text-accent font-serif text-2xl font-bold flex items-center justify-center mx-auto">Aa</div>
         <h4 class="text-base font-bold text-ink mt-3.5">Оберіть слово у тексті</h4>
         <p class="text-sm text-muted mt-2">Натисніть на будь-яке слово, щоб побачити IPA, переклад, словникову форму та примітки.</p>
@@ -5614,10 +5619,11 @@ export function renderDesktopWordInspector(scene) {
           <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent text-xs font-semibold">${escapeHTML(wordData.pos || 'слово')}</span>
           ${speakerNames ? `<span class="text-xs font-semibold text-navy">${escapeHTML(speakerNames)}</span>` : ''}
         </div>
-        <div class="flex items-start justify-between gap-3 mt-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <h2 class="font-serif text-4xl font-semibold text-ink break-words">${escapeHTML(wordData.text)}</h2>
-            <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово" title="Копіювати слово" class="shrink-0 mt-1 px-1.5 py-1 rounded-md text-sm text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+        <div class="flex flex-wrap items-start justify-between gap-3 mt-2">
+          <div class="min-w-fit max-w-full">
+            <h2 class="font-serif text-4xl font-semibold text-ink">
+              <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово: ${escapeHTML(wordData.text)}" title="Натисніть, щоб скопіювати слово" class="inline text-left rounded-md hover:text-accent active:opacity-60 transition-colors">${escapeHTML(wordData.text)}</button>
+            </h2>
           </div>
           <button type="button" data-pronounce-word="${escapeHTML(wordData.text)}" aria-pressed="false" aria-label="Прослухати вимову" class="shrink-0 min-h-[40px] px-3 rounded-xl bg-navy text-paper text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition">
             <span aria-hidden="true">🔊</span><span>Вимова</span>
@@ -5636,7 +5642,9 @@ ${renderIpaBlock(wordData, 'desktop')}
       </div>
       <div class="p-3.5 rounded-xl bg-paper border border-borderline">
         <div class="text-xs text-muted">Початкова форма</div>
-        <div class="font-serif italic text-base text-ink mt-0.5">${escapeHTML(wordData.base || wordData.text)}</div>
+        <button type="button" data-copy-value="${escapeHTML(wordData.base || wordData.text)}" aria-label="Копіювати початкову форму: ${escapeHTML(wordData.base || wordData.text)}" title="Натисніть, щоб скопіювати початкову форму" class="mt-0.5 block max-w-full text-left rounded-md hover:text-accent active:opacity-60 transition-colors">
+          <span class="font-serif italic text-base text-ink break-words [overflow-wrap:anywhere]">${escapeHTML(wordData.base || wordData.text)}</span>
+        </button>
       </div>
       <div class="p-4 rounded-2xl bg-goldSoft border border-gold/25">
         <div class="text-xs font-bold uppercase text-gold mb-1">Примітка</div>
@@ -5650,7 +5658,73 @@ ${renderIpaBlock(wordData, 'desktop')}
   `;
 }
 
+function bindDesktopInspectorSwipe() {
+  const card = document.getElementById('desktop-word-inspector');
+  if (!card || card.dataset.swipeBound === '1') return;
+  card.dataset.swipeBound = '1';
+  let startX = 0;
+  let startY = 0;
+  let dragX = 0;
+  let dragging = false;
+  let locked = false;
+  let closing = false;
+
+  card.addEventListener('touchstart', (e) => {
+    if (closing || !e.touches || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    dragX = 0;
+    dragging = false;
+    locked = false;
+  }, { passive: true });
+
+  card.addEventListener('touchmove', (e) => {
+    if (closing || !e.touches || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (!dragging && !locked) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dy) >= Math.abs(dx) || dx <= 0) {
+        locked = true;
+        return;
+      }
+      dragging = true;
+      card.classList.add('swiping');
+    }
+    if (!dragging) return;
+    dragX = Math.max(0, dx);
+    card.style.transform = `translateX(${dragX}px)`;
+    card.style.opacity = String(Math.max(0.45, 1 - dragX / 420));
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+
+  const finish = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('swiping');
+    if (dragX > 80) {
+      closing = true;
+      card.style.transform = 'translateX(110%)';
+      card.style.opacity = '0';
+      setTimeout(() => {
+        card.style.transform = '';
+        card.style.opacity = '';
+        closing = false;
+        clearSelectedWordOptimized();
+      }, 160);
+    } else {
+      card.style.transform = '';
+      card.style.opacity = '';
+    }
+    dragX = 0;
+  };
+
+  card.addEventListener('touchend', finish, { passive: true });
+  card.addEventListener('touchcancel', finish, { passive: true });
+}
+
 export function bindDesktopInspectorEvents() {
+  bindDesktopInspectorSwipe();
   const clearBtn = document.getElementById('desktop-clear-word');
   if (clearBtn) clearBtn.addEventListener('click', clearSelectedWordOptimized);
   const prevBtn = document.getElementById('desktop-prev-word');
@@ -7541,13 +7615,12 @@ export function renderMobileWordSheet(flatWords, idx) {
       <button id="mobile-close-word" class="w-9 h-9 rounded-full flex items-center justify-center text-muted bg-elevated" aria-label="Закрити">✕</button>
     </div>
     <div class="mobile-sheet-scroll py-4 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-fit max-w-full">
           <div class="inline-flex px-2.5 py-1 rounded-md bg-accentSoft text-accent text-xs font-semibold">${escapeHTML(wordData.pos || 'слово')}</div>
-          <div class="flex items-center gap-2 mt-1.5">
-            <h2 class="font-serif text-3xl font-semibold text-ink break-words">${escapeHTML(wordData.text)}</h2>
-            <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово" title="Копіювати слово" class="shrink-0 px-2 py-1 rounded-md text-base text-muted/70 active:bg-elevated">⧉</button>
-          </div>
+          <h2 class="font-serif text-3xl font-semibold text-ink mt-1.5">
+            <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово: ${escapeHTML(wordData.text)}" title="Натисніть, щоб скопіювати слово" class="inline text-left rounded-md active:opacity-60 transition-colors">${escapeHTML(wordData.text)}</button>
+          </h2>
         </div>
         <button type="button" data-pronounce-word="${escapeHTML(wordData.text)}" aria-pressed="false" aria-label="Прослухати вимову" class="shrink-0 min-h-[42px] px-3 rounded-xl bg-navy text-paper text-xs font-semibold flex items-center gap-1.5">
           <span aria-hidden="true">🔊</span><span>Вимова</span>
@@ -7566,7 +7639,9 @@ ${renderIpaBlock(wordData, 'mobile')}
         </div>
         <div class="p-3 rounded-xl bg-paper border border-borderline">
           <div class="text-[11px] text-muted">Початкова форма</div>
-          <div class="font-serif italic text-sm text-ink mt-0.5">${escapeHTML(wordData.base || wordData.text)}</div>
+          <button type="button" data-copy-value="${escapeHTML(wordData.base || wordData.text)}" aria-label="Копіювати початкову форму: ${escapeHTML(wordData.base || wordData.text)}" title="Натисніть, щоб скопіювати початкову форму" class="mt-0.5 block max-w-full text-left rounded-md active:opacity-60 transition-colors">
+            <span class="font-serif italic text-sm text-ink break-words [overflow-wrap:anywhere]">${escapeHTML(wordData.base || wordData.text)}</span>
+          </button>
         </div>
         ${wordData.note ? `
           <div class="p-3 rounded-xl bg-goldSoft border border-gold/25">
@@ -7620,16 +7695,22 @@ export function closeMobileWordSheetAnimated() {
   if (root.dataset.closing === '1') return;
   root.dataset.closing = '1';
   root.classList.add('sheet-closing');
+  const closeDir = panel && panel.dataset.closeDir === 'right' ? 'right' : 'down';
   if (panel) {
     panel.classList.remove('dragging');
-    panel.style.transform = 'translateY(100%)';
+    panel.style.opacity = '';
+    panel.style.transform = closeDir === 'right' ? 'translateX(100%)' : 'translateY(100%)';
   }
   const finish = () => {
     if (!root || root.dataset.closing !== '1') return;
     root.dataset.closing = '0';
     root.classList.remove('sheet-closing');
     root.classList.add('hidden');
-    if (panel) panel.style.transform = 'translateY(100%)';
+    if (panel) {
+      panel.style.transform = 'translateY(100%)';
+      panel.style.opacity = '';
+      delete panel.dataset.closeDir;
+    }
     unlockMobileSheetBackground();
   };
   let done = false;
@@ -7668,8 +7749,10 @@ export function bindMobileSheetDrag(panel) {
   let startY = 0;
   let startX = 0;
   let dragY = 0;
+  let dragX = 0;
   let dragging = false;
-  let canDismiss = false;
+  let mode = null;
+  let locked = false;
   let startedInScroll = false;
 
   const scrollEl = () => panel.querySelector('.mobile-sheet-scroll');
@@ -7679,8 +7762,10 @@ export function bindMobileSheetDrag(panel) {
     startY = e.touches[0].clientY;
     startX = e.touches[0].clientX;
     dragY = 0;
+    dragX = 0;
     dragging = false;
-    canDismiss = false;
+    mode = null;
+    locked = false;
     const sc = scrollEl();
     startedInScroll = !!(sc && sc.contains(e.target));
   }, { passive: true });
@@ -7691,42 +7776,62 @@ export function bindMobileSheetDrag(panel) {
     const x = e.touches[0].clientX;
     const dy = y - startY;
     const dx = x - startX;
-    if (!dragging) {
-      if (Math.abs(dy) < 8) return;
-      if (Math.abs(dx) > Math.abs(dy)) return;
-      if (dy <= 0) return; // upward swipe: normal content scroll
-      const sc = scrollEl();
-      if (startedInScroll && sc && sc.scrollTop > 0) return;
-      dragging = true;
-      canDismiss = true;
-      panel.classList.add('dragging');
+    if (!dragging && !locked) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        if (dx <= 0) { locked = true; return; } // лівий свайп не закриває картку
+        mode = 'x';
+        dragging = true;
+        panel.classList.add('dragging');
+      } else {
+        if (dy <= 0) { locked = true; return; } // свайп угору — звичайний скрол вмісту
+        const sc = scrollEl();
+        if (startedInScroll && sc && sc.scrollTop > 0) { locked = true; return; }
+        mode = 'y';
+        dragging = true;
+        panel.classList.add('dragging');
+      }
     }
-    if (!canDismiss) return;
-    dragY = Math.max(0, dy);
-    panel.style.transform = `translateY(${dragY}px)`;
-    e.preventDefault();
+    if (!dragging) return;
+    if (mode === 'x') {
+      dragX = Math.max(0, dx);
+      panel.style.transform = `translateX(${dragX}px)`;
+      panel.style.opacity = String(Math.max(0.55, 1 - dragX / 480));
+    } else {
+      dragY = Math.max(0, dy);
+      panel.style.transform = `translateY(${dragY}px)`;
+    }
+    if (e.cancelable) e.preventDefault();
   }, { passive: false });
 
   panel.addEventListener('touchend', () => {
     if (!dragging) return;
     panel.classList.remove('dragging');
-    const shouldClose = dragY > 90;
+    panel.style.opacity = '';
+    const shouldClose = mode === 'x' ? dragX > 90 : dragY > 90;
     if (shouldClose) {
+      if (mode === 'x') panel.dataset.closeDir = 'right';
+      else delete panel.dataset.closeDir;
       clearSelectedWordOptimized();
     } else {
-      panel.style.transform = 'translateY(0px)';
+      panel.style.transform = 'translate(0px, 0px)';
     }
     dragging = false;
-    canDismiss = false;
+    mode = null;
+    locked = false;
     dragY = 0;
+    dragX = 0;
   }, { passive: true });
 
   panel.addEventListener('touchcancel', () => {
     panel.classList.remove('dragging');
-    panel.style.transform = 'translateY(0px)';
+    panel.style.transform = 'translate(0px, 0px)';
+    panel.style.opacity = '';
     dragging = false;
-    canDismiss = false;
+    mode = null;
+    locked = false;
     dragY = 0;
+    dragX = 0;
   }, { passive: true });
 }
 
@@ -7740,6 +7845,8 @@ export function openMobileWordSheet(flatIdx) {
   const panel = document.getElementById('word-sheet-panel');
   if (!root || !panel) return;
   const wasOpen = isMobileWordSheetOpen();
+  delete panel.dataset.closeDir;
+  panel.style.opacity = '';
   panel.innerHTML = renderMobileWordSheet(flatWords, flatIdx);
   root.classList.remove('hidden');
   root.classList.remove('sheet-closing');
