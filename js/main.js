@@ -4009,6 +4009,9 @@ export function selectWordOptimized(flatIdx, options = {}) {
   const flatWords = getFlattenedSceneWords(scene);
   if (flatIdx < 0 || flatIdx >= flatWords.length) return;
 
+  const desktopCardWasOpen = isDesktopViewport()
+    && !(document.getElementById('desktop-word-inspector-root')?.classList.contains('hidden') ?? false);
+
   stopPronunciation();
   // Підвантажуємо маніфест заздалегідь, щоб клік «Вимова» не втрачав жест користувача.
   loadAudioManifest();
@@ -4043,6 +4046,15 @@ export function selectWordOptimized(flatIdx, options = {}) {
       root.setAttribute('aria-hidden', 'false');
       const workspace = root.closest('.desktop-workspace');
       if (workspace) workspace.dataset.inspector = 'open';
+      // Анімація появи — лише коли картка відкривається, а не при переході між словами.
+      const card = document.getElementById('desktop-word-inspector');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (card && !desktopCardWasOpen && !reduceMotion) {
+        card.classList.remove('word-inspector-enter');
+        void card.offsetWidth;
+        card.classList.add('word-inspector-enter');
+        card.addEventListener('animationend', () => card.classList.remove('word-inspector-enter'), { once: true });
+      }
     }
   } else {
     openMobileWordSheet(flatIdx);
@@ -5002,9 +5014,8 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
               ${plainScene
                 ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
                 : `<div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>`}
-              ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 flex items-start gap-2 ${desktop ? 'text-[15px]' : 'text-xs'} text-muted italic">
-                <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+              ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t border-borderline/75 ${desktop ? 'text-[15px]' : 'text-xs'} text-muted italic">
+                <span class="line-translation">«${escapeHTML(line.meaning)}»</span>
               </div>` : ''}
             </div>
           </div>
@@ -5531,9 +5542,8 @@ export function renderDesktopStudio() {
                         ${plainScene
                           ? `<p class="line-prose">${renderPlainLineWords(line)}</p>`
                           : `<div class="flex flex-wrap items-end gap-x-2 gap-y-3">${wordsHtml}</div>`}
-                        ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t ${revealed ? 'border-gold/20' : 'border-borderline/75'} flex items-start gap-2 text-[15px] text-muted italic">
-                          <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                          <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-1 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+                        ${line.meaning ? `<div class="mt-3.5 pt-3.5 border-t ${revealed ? 'border-gold/20' : 'border-borderline/75'} text-[15px] text-muted italic">
+                          <span class="line-translation">«${escapeHTML(line.meaning)}»</span>
                         </div>` : ''}
                       </div>
                     </div>
@@ -5649,8 +5659,8 @@ export function renderDesktopWordInspector(scene) {
           ${speakerNames ? `<span class="text-xs font-semibold text-navy">${escapeHTML(speakerNames)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-start justify-between gap-3 mt-2">
-          <div class="min-w-fit max-w-full">
-            <h2 class="font-serif text-4xl font-semibold text-ink">
+          <div class="min-w-0 max-w-full">
+            <h2 class="font-serif text-4xl font-semibold text-ink break-words">
               <button type="button" data-copy-value="${escapeHTML(wordData.text)}" aria-label="Копіювати слово: ${escapeHTML(wordData.text)}" title="Натисніть, щоб скопіювати слово" class="inline text-left rounded-md hover:text-accent active:opacity-60 transition-colors">${escapeHTML(wordData.text)}</button>
             </h2>
           </div>
@@ -5681,8 +5691,8 @@ ${renderWordFact(wordData, 'desktop')}
         <p class="text-sm text-ink">${wordData.note ? escapeHTML(wordData.note) : 'Стандартна словникова форма.'}</p>
       </div>
       <div class="grid grid-cols-2 gap-3">
-        <button id="desktop-prev-word" ${!hasPrev ? 'disabled' : ''} class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Попереднє</button>
-        <button id="desktop-next-word" ${!hasNext ? 'disabled' : ''} class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Наступне →</button>
+        <button id="desktop-prev-word" ${!hasPrev ? 'disabled' : ''} aria-keyshortcuts="ArrowLeft" title="Попереднє слово (←)" class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Попереднє</button>
+        <button id="desktop-next-word" ${!hasNext ? 'disabled' : ''} aria-keyshortcuts="ArrowRight" title="Наступне слово (→)" class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Наступне →</button>
       </div>
     </div>
   `;
@@ -6719,9 +6729,8 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
                     : `<button type="button" data-flat-idx="${fIdx}" class="${chipClass}">${chipInner}</button>`;
                 }).join('')}
               </div>`}
-              ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'} flex items-start gap-2">
-                <span class="line-translation flex-1">«${escapeHTML(line.meaning)}»</span>
-                <button type="button" data-copy-value="${escapeHTML(line.meaning)}" aria-label="Копіювати переклад" title="Копіювати переклад" class="shrink-0 -mt-0.5 px-1.5 py-0.5 rounded-md text-[11px] not-italic text-muted/70 hover:text-ink hover:bg-elevated transition">⧉</button>
+              ${line.meaning ? `<div class="text-xs text-muted italic pt-2 border-t ${revealed ? 'border-gold/20' : 'border-borderline/60'}">
+                <span class="line-translation">«${escapeHTML(line.meaning)}»</span>
               </div>` : ''}
             </div>
           </div>
@@ -8113,6 +8122,27 @@ document.addEventListener('click', (event) => {
   event.stopPropagation();
   copyPlainText(button.dataset.copyValue || '');
 });
+
+// Потрійний клік (або потрійний тап) по перекладу рядка виділяє лише текст
+// у лапках «…», без самих лапок — його зручно скопіювати звичним ⌘C/Ctrl+C.
+document.addEventListener('click', (event) => {
+  if (event.detail !== 3) return;
+  const el = event.target && event.target.closest ? event.target.closest('.line-translation') : null;
+  if (!el) return;
+  const textNode = el.firstChild;
+  if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+  const raw = textNode.nodeValue || '';
+  const close = raw.lastIndexOf('»');
+  if (!raw.startsWith('«') || close !== raw.length - 1 || close <= 1) return;
+  const range = document.createRange();
+  range.setStart(textNode, 1);
+  range.setEnd(textNode, close);
+  const selection = window.getSelection();
+  if (!selection) return;
+  selection.removeAllRanges();
+  selection.addRange(range);
+  event.preventDefault();
+});
 // Дрібні підказки (IPA, переклад ремарки) закриваються першими.
 // Якщо відкритої підказки немає, Esc передається глобальному обробнику
 // навігації в app.js, який поводиться як системний «назад».
@@ -8144,6 +8174,24 @@ document.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('resize', positionOpenStageTooltips);
+
+// Відкрита картка слова: стрілки ←/→ переводять до попереднього/наступного слова.
+// Не втручаємось у поля вводу, виділення тексту й комбінації з модифікаторами.
+document.addEventListener('keydown', (event) => {
+  if (event.defaultPrevented || event.isComposing) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (!isDesktopViewport() || state.activeWordFlatIndex === null) return;
+  const root = document.getElementById('desktop-word-inspector-root');
+  if (!root || root.classList.contains('hidden')) return;
+  const target = event.target;
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"]')) return;
+  const total = getFlattenedSceneWords(getSelectedScene()).length;
+  const next = state.activeWordFlatIndex + (event.key === 'ArrowRight' ? 1 : -1);
+  if (next < 0 || next >= total) return;
+  event.preventDefault();
+  selectWordOptimized(next, { record: 'replace' });
+});
 
 // Робоча колонка: Ctrl/Cmd+\ ховає й показує список дій/сцен.
 document.addEventListener('keydown', (event) => {
@@ -8298,6 +8346,7 @@ document.addEventListener('focusin', (e) => {
 let desktopReaderBarRevealed = false;
 let desktopReaderBarProgress = 0; // 0 — схована, 1 — повністю видима
 let desktopReaderBarRaf = 0;
+let desktopReaderBarHeight = 0;
 
 function getDesktopReaderBar() {
   return document.querySelector('[data-desktop-reader-bar]');
@@ -8331,6 +8380,8 @@ function applyDesktopReaderBarProgress(bar, progress) {
   bar.style.opacity = clamped.toFixed(3);
   bar.style.visibility = clamped > 0 ? 'visible' : 'hidden';
   bar.style.pointerEvents = clamped > 0.5 ? 'auto' : 'none';
+  // Картка слова зсувається рівно на стільки, на скільки смуга закриває верх.
+  document.documentElement.style.setProperty('--desktop-reader-bar-shift', `${(desktopReaderBarHeight * clamped).toFixed(1)}px`);
 }
 
 function setDesktopReaderBarRevealed(revealed) {
@@ -8340,6 +8391,7 @@ function setDesktopReaderBarRevealed(revealed) {
   bar.classList.toggle('is-revealed', revealed);
   bar.inert = !revealed;
   bar.setAttribute('aria-hidden', revealed ? 'false' : 'true');
+  desktopReaderBarHeight = bar.offsetHeight || 0;
   window.cancelAnimationFrame(desktopReaderBarRaf);
   const target = revealed ? 1 : 0;
   const from = desktopReaderBarProgress;
@@ -8378,6 +8430,7 @@ export function syncDesktopReaderBar() {
     desktopReaderBarRevealed = false;
     desktopReaderBarProgress = 0;
     window.cancelAnimationFrame(desktopReaderBarRaf);
+    document.documentElement.style.setProperty('--desktop-reader-bar-shift', '0px');
     return;
   }
   const canShow = isDesktopViewport()

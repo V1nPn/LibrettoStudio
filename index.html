@@ -166,29 +166,23 @@
     @media (min-width: 960px) {
       .desktop-workspace {
         --panel-w: 300px;
-        --inspector-w: 320px;
+        --inspector-w: 280px;
       }
       .desktop-workspace.is-panel-animating {
         transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .desktop-workspace[data-panel-scenes="open"][data-inspector="open"] {
-        grid-template-columns: var(--panel-w) minmax(0, 1fr) minmax(var(--inspector-w), min-content);
+      .desktop-workspace[data-panel-scenes="open"] {
+        grid-template-columns: var(--panel-w) minmax(0, 1fr);
       }
-      .desktop-workspace[data-panel-scenes="open"][data-inspector="closed"] {
-        grid-template-columns: var(--panel-w) minmax(0, 1fr) 0px;
-      }
-      .desktop-workspace[data-panel-scenes="closed"][data-inspector="open"] {
-        grid-template-columns: 0px minmax(0, 1fr) minmax(var(--inspector-w), min-content);
-      }
-      .desktop-workspace[data-panel-scenes="closed"][data-inspector="closed"] {
-        grid-template-columns: 0px minmax(0, 1fr) 0px;
+      .desktop-workspace[data-panel-scenes="closed"] {
+        grid-template-columns: 0px minmax(0, 1fr);
       }
     }
     @media (min-width: 1280px) {
-      .desktop-workspace { --inspector-w: 340px; }
+      .desktop-workspace { --inspector-w: 300px; }
     }
     @media (min-width: 1536px) {
-      .desktop-workspace { --panel-w: 340px; --inspector-w: 360px; }
+      .desktop-workspace { --panel-w: 340px; --inspector-w: 320px; }
     }
 
     /*
@@ -244,6 +238,22 @@
      * і CSS-переходи, і Web Animations під час інерційної прокрутки. Смуга
      * лежить на власному шарі (will-change), тож покадрова зміна transform/opacity дешева.
      */
+    @media (min-width: 960px) {
+      /* Картка слова — накладка поверх читалки: відкриття не звужує й не зсуває
+         колонку слів, читалка лишається по центру. Ширина росте під довге слово
+         (min-content), але не менша за --inspector-w і не ширша за половину екрана.
+         Зсувається лише вниз, коли зверху виїжджає компактна смуга, щоб «Закрити» була видимою. */
+      .desktop-workspace > #desktop-word-inspector-root {
+        position: fixed;
+        top: var(--desktop-reader-bar-shift, 0px);
+        right: 0;
+        width: min-content;
+        min-width: var(--inspector-w);
+        max-width: 50vw;
+        height: calc(100dvh - var(--desktop-reader-bar-shift, 0px));
+        z-index: 36;
+      }
+    }
     .desktop-reader-bar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -558,8 +568,26 @@
       touch-action: pan-y;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
+    /* Слово в заголовку картки: звичайна інлайнова кнопка, щоб довге слово
+       могло перенестися, коли картка вперлася в максимальну ширину. */
+    #desktop-word-inspector h2 button {
+      display: inline;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
     #desktop-word-inspector.swiping {
       transition: none;
+    }
+    /* Поява картки слова: виїжджає справа й проявляється. */
+    @keyframes wordInspectorIn {
+      from { opacity: 0; transform: translateX(22px); }
+      to { opacity: 1; transform: none; }
+    }
+    #desktop-word-inspector.word-inspector-enter {
+      animation: wordInspectorIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #desktop-word-inspector.word-inspector-enter { animation: none; }
     }
 
     /* Режим читання (лише телефон): чиста поверхня без обвісу, дозволене масштабування. */
