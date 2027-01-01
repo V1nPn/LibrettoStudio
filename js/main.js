@@ -7110,6 +7110,7 @@ function clearSceneTurn(turn, { keepPanel = false } = {}) {
 
 function cancelSceneTurn(turn) {
   if (!turn || turn.finished) return;
+  turn.phase = 'cancel';
   const dirSign = turn.dir === 'next' ? -1 : 1;
   const panelStart = -dirSign * turn.width;
   const duration = Math.min(220, Math.max(130, 130 + Math.abs(turn.dx) * 0.5));
@@ -7121,6 +7122,8 @@ function cancelSceneTurn(turn) {
     duration,
     easing: SCENE_TURN_EASING
   }).then(() => {
+    // Перехід могли примусово завершити новим свайпом — тоді не чіпаємо вже новий стан.
+    if (turn.finished || activeSceneTurn !== turn) return;
     // Заздалегідь змонтований сусід повертається на свою позицію й лишається готовим до наступної спроби.
     const keepWarm = Boolean(turn.warmPanel && turn.panel && turn.panel.isConnected && turn.readerRoot && turn.readerRoot.isConnected);
     clearSceneTurn(turn, { keepPanel: keepWarm });
@@ -7133,6 +7136,7 @@ function cancelSceneTurn(turn) {
 
 function commitSceneDrag(turn) {
   if (!turn || turn.finished) return;
+  turn.phase = 'commit';
   const dirSign = turn.dir === 'next' ? -1 : 1;
   const oldTo = dirSign * turn.width;
   const panelStart = -dirSign * turn.width;
@@ -7174,6 +7178,42 @@ function adoptSceneTurnPanel(turn) {
   return true;
 }
 
+/** Новий свайп під час доводки попереднього переходу: миттєво завершуємо поточний
+    перехід, щоб жест почався вже з нової сцени, а не чекав кінця анімації.
+    Повертає false, якщо перехід не можна завершити одразу (сцена ще вантажиться). */
+function rushActiveSceneTurn() {
+  const turn = activeSceneTurn;
+  if (!turn) return true;
+  if (turn.phase === 'drag') return false;
+  const root = turn.readerRoot;
+  if (turn.phase === 'cancel') {
+    const dirSign = turn.dir === 'next' ? -1 : 1;
+    const panelStart = -dirSign * turn.width;
+    const keepWarm = Boolean(turn.warmPanel && turn.panel && turn.panel.isConnected && root && root.isConnected);
+    clearSceneTurn(turn, { keepPanel: keepWarm });
+    if (keepWarm) {
+      setSceneLayerX(turn.panel, panelStart);
+      turn.panel.classList.add('is-warm');
+    }
+    return true;
+  }
+  if (!turn.hasFullPreview || !turn.panel || !turn.panel.isConnected || !root || !root.isConnected) return false;
+  if (!turn.panel.querySelector('.reader-scene-panel-inner > .reader-mode-content')) return false;
+  const work = getWorkById(turn.operaId);
+  const loadedAct = work ? getCachedActDataForScene(work, turn.targetId) : null;
+  if (!work || !loadedAct) return false;
+  turn.finished = true;
+  dropWarmScenePanels(turn.readerRoot);
+  clearWarmSceneTimers();
+  window.scrollTo(0, 0);
+  hideReaderBar();
+  adoptSceneTurnPanel(turn);
+  applyAdoptedSceneState(turn.operaId, turn.targetId, loadedAct);
+  bindReaderContentEvents(turn.content);
+  scheduleReaderNeighborWarmup();
+  return true;
+}
+
 /** Ті самі зміни стану, що й у openScene, але без render(): DOM уже стоїть на екрані. */
 function applyAdoptedSceneState(operaId, sceneId, loadedAct) {
   const work = getWorkById(operaId);
@@ -7210,6 +7250,7 @@ function applyAdoptedSceneState(operaId, sceneId, loadedAct) {
 async function finalizeSceneTurn(turn) {
   if (turn.finished) return;
   turn.finished = true;
+  turn.phase = 'finalizing';
   dropWarmScenePanels(turn.readerRoot);
   clearWarmSceneTimers();
   // Новий шар щойно закрив екран: під ним оновлюємо сторінку й повертаємо скрол догори.
@@ -7270,7 +7311,7 @@ function startSceneTurn(targetId) {
   const turn = {
     readerRoot, content, panel, operaId: opera.id, targetId, dir, width, contentTop,
     hasFullPreview, reduced, useStrip, warmPanel: Boolean(warmPanel),
-    dx: 0, velocity: 0, animations: [], finished: false
+    phase: 'commit', dx: 0, velocity: 0, animations: [], finished: false
   };
   activeSceneTurn = turn;
 
@@ -7311,7 +7352,9 @@ function bindReaderSwipe(readerRoot) {
   readerRoot.addEventListener('touchstart', (e) => {
     horizontalSceneGestureActive = false;
     pullGesture = null;
-    if (activeSceneTurn) { gesture = null; return; }
+    // Під час активного перетягування новий жест не починаємо, але під час
+    // доводки чи повернення попереднього переходу — можна: його завершимо одразу.
+    if (activeSceneTurn && activeSceneTurn.phase === 'drag') { gesture = null; return; }
     if (!e.touches || e.touches.length !== 1) { gesture = null; return; }
     if (e.target && e.target.closest && e.target.closest('.reader-mode-bar')) { gesture = null; return; }
     const t = e.touches[0];
@@ -7362,6 +7405,9 @@ function bindReaderSwipe(readerRoot) {
     if (gesture.phase === 'undecided') {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dx) <= Math.abs(dy) * 1.2) { gesture.phase = 'ignored'; return; }
+      // Свайп під час доводки попереднього переходу: доводимо його миттєво,
+      // щоб напрямок і ціль нового жесту рахувалися вже з нової сцени.
+      if (!rushActiveSceneTurn()) { gesture.phase = 'ignored'; return; }
       const content = getContent();
       const dir = dx < 0 ? 'next' : 'prev';
       const opera = getSelectedOpera();
@@ -7402,7 +7448,7 @@ function bindReaderSwipe(readerRoot) {
         hasTarget: Boolean(target),
         hasFullPreview: Boolean(target && isSceneActCached(opera, target.id)),
         warmPanel: Boolean(warmPanel),
-        reduced: false, dx: 0, velocity: 0, animations: [], finished: false
+        phase: 'drag', reduced: false, dx: 0, velocity: 0, animations: [], finished: false
       };
       readerRoot.classList.add('is-scene-turning');
       setSceneLayerX(content, 0);
