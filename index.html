@@ -158,27 +158,106 @@
     }
 
     /*
-     * Картка слова на десктопі — повноцінна колонка праворуч.
-     * На вузьких екранах вона не накриває текст: каталог тимчасово
-     * згортається, а список сцен і читалка залишаються на місці.
+     * Робоча колонка на десктопі — список дій/сцен ліворуч від читалки,
+     * читалка посередині й картка слова праворуч. Сітка завжди має три доріжки:
+     * згорнута панель тримає доріжку 0px, тож відкриття й закриття плавно
+     * перетікає без стрибка читалки (див. «Рух» у DESIGN.md).
      */
-    @media (min-width: 960px) and (max-width: 1279.98px) {
-      .desktop-workspace[data-inspector="open"] {
-        grid-template-columns: 300px minmax(0, 1fr) 320px;
+    @media (min-width: 960px) {
+      .desktop-workspace {
+        --panel-w: 300px;
+        --inspector-w: 320px;
       }
-      .desktop-workspace[data-inspector="open"] > .desktop-catalog-sidebar {
-        display: none;
+      .desktop-workspace.is-panel-animating {
+        transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .desktop-workspace[data-panel-scenes="open"][data-inspector="open"] {
+        grid-template-columns: var(--panel-w) minmax(0, 1fr) var(--inspector-w);
+      }
+      .desktop-workspace[data-panel-scenes="open"][data-inspector="closed"] {
+        grid-template-columns: var(--panel-w) minmax(0, 1fr) 0px;
+      }
+      .desktop-workspace[data-panel-scenes="closed"][data-inspector="open"] {
+        grid-template-columns: 0px minmax(0, 1fr) var(--inspector-w);
+      }
+      .desktop-workspace[data-panel-scenes="closed"][data-inspector="closed"] {
+        grid-template-columns: 0px minmax(0, 1fr) 0px;
       }
     }
     @media (min-width: 1280px) {
-      .desktop-workspace[data-inspector="open"] {
-        grid-template-columns: 260px 300px minmax(0, 1fr) 340px;
-      }
+      .desktop-workspace { --inspector-w: 340px; }
     }
     @media (min-width: 1536px) {
-      .desktop-workspace[data-inspector="open"] {
-        grid-template-columns: 300px 340px minmax(0, 1fr) 360px;
+      .desktop-workspace { --panel-w: 340px; --inspector-w: 360px; }
+    }
+
+    /*
+     * Бічна колонка: вміст тримає власну ширину, поки доріжка сітки звужується,
+     * і виїжджає за край, обрізаючись, — замість переливання тексту щокадру.
+     * Закритий стан лишається в DOM (inert + aria-hidden), щоб анімація виходу
+     * мала що рухати.
+     */
+    .desktop-scenes-sidebar {
+      display: flex;
+      justify-content: flex-end;
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+      border-right-color: var(--border-line);
+      transition: border-color 0.2s ease;
+    }
+    .desktop-workspace[data-panel-scenes="closed"] > .desktop-scenes-sidebar {
+      border-right-color: transparent;
+    }
+    .desktop-sidebar-inner {
+      flex: none;
+      width: var(--panel-w, 300px);
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .desktop-workspace[data-panel-scenes="closed"] > .desktop-scenes-sidebar > .desktop-sidebar-inner {
+      transform: translateX(-16px);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .desktop-workspace,
+      .desktop-workspace.is-panel-animating { transition: none; }
+      .desktop-sidebar-inner,
+      .desktop-workspace[data-panel-scenes="closed"] > .desktop-scenes-sidebar > .desktop-sidebar-inner {
+        transition: none;
+        transform: none;
       }
+    }
+
+    /*
+     * Компактна смуга читалки на десктопі: у спокої схована над екраном.
+     * Виїжджає лише при виразному прокручуванні вгору (як мобільна панель
+     * читалки) і згортається назад при прокручуванні вниз; у стані спокою
+     * не забирає жодного пікселя висоти й не ловить фокус (inert).
+     */
+    /*
+     * Рух смуги веде JS через requestAnimationFrame: Safari на iPad призупиняє
+     * і CSS-переходи, і Web Animations під час інерційної прокрутки. Смуга
+     * лежить на власному шарі (will-change), тож покадрова зміна transform/opacity дешева.
+     */
+    .desktop-reader-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-line);
+      transform: translateY(-110%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    @media (max-width: 959.98px) {
+      .desktop-reader-bar { display: none; }
     }
 
     @keyframes fadeIn {

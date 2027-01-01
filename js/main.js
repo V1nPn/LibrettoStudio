@@ -2723,14 +2723,21 @@ export function getOperas() {
   return (DB.operas || []).filter(work => work && !isChamberWork(work));
 }
 
-/** Опери, де нещодавно відкриті твори стоять першими, решта — у порядку каталогу. */
-export function getOperasByRecent() {
-  const operas = getOperas();
+/** Твори, де нещодавно відкриті стоять першими, решта — у порядку каталогу. */
+function sortWorksByRecent(works) {
   const order = new Map(getRecent().map((entry, index) => [entry.workId, index]));
-  return operas
-    .map((op, index) => ({ op, index, recentIndex: order.has(op.id) ? order.get(op.id) : Infinity }))
+  return works
+    .map((work, index) => ({ work, index, recentIndex: order.has(work.id) ? order.get(work.id) : Infinity }))
     .sort((a, b) => (a.recentIndex - b.recentIndex) || (a.index - b.index))
-    .map(item => item.op);
+    .map(item => item.work);
+}
+
+export function getOperasByRecent() {
+  return sortWorksByRecent(getOperas());
+}
+
+export function getChamberWorksByRecent() {
+  return sortWorksByRecent(getChamberWorks());
 }
 
 export function getChamberWorks() {
@@ -3587,6 +3594,10 @@ export async function openOpera(operaId, options = {}) {
   if (!currentSceneBelongs) {
     state.selectedSceneId = allScenes[0] ? allScenes[0].id : '';
   }
+  // Відкриття твору зі списку сцен теж вважається останнім: інакше на
+  // планшеті/десктопі, де читалка показує вибрану сцену одразу, твір не
+  // потрапляв до «Останні» й не піднімався в каталозі.
+  if (state.selectedSceneId) recordRecent(opera.id, state.selectedSceneId);
 
   state.currentLoadedAct = null;
   const selectedPromise = state.selectedSceneId ? ensureActLoaded(opera, state.selectedSceneId) : null;
@@ -3787,6 +3798,7 @@ export async function openChamberWork(workId, options = {}) {
     sceneId = visible[0] ? visible[0].id : (allScenes[0] || '');
   }
   state.selectedChamberSceneId = sceneId;
+  if (sceneId) recordRecent(work.id, sceneId);
   state.currentLoadedAct = null;
   const loadPromise = sceneId ? ensureActLoaded(work, sceneId) : null;
   const actInfo = sceneId ? getSelectedActLoadInfo(work) : null;
@@ -4126,6 +4138,176 @@ export function isReaderModeActive() {
   return Boolean(state.readerMode) && state.screen === 'reader' && state.catalogSection !== 'chamber' && !isDesktopViewport();
 }
 
+/**
+ * Робоча колонка на десктопі: список дій/сцен ліворуч від читалки.
+ * Ховається кнопкою в шапці читалки; стан запам'ятовується між сеансами.
+ */
+export function isScenesPanelOpen() {
+  return state.panels.scenes;
+}
+
+/**
+ * Синхронізує розмітку робочої колонки зі станом без повного render():
+ * сітка, inert/aria-hidden і підписи обох перемикачів (у шапці та смузі).
+ */
+function syncWorkspacePanelDom() {
+  const open = state.panels.scenes;
+  const workspace = document.querySelector('.desktop-workspace');
+  if (workspace) workspace.dataset.panelScenes = open ? 'open' : 'closed';
+  const sidebar = document.getElementById('desktop-scenes-sidebar');
+  if (sidebar) {
+    sidebar.toggleAttribute('inert', !open);
+    if (open) sidebar.removeAttribute('aria-hidden');
+    else sidebar.setAttribute('aria-hidden', 'true');
+  }
+  const name = workspacePanelName();
+  const label = `${open ? 'Сховати' : 'Показати'} ${name.toLocaleLowerCase('uk-UA')}`;
+  document.querySelectorAll('[data-toggle-panel="scenes"]').forEach(btn => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', `${label} (${panelShortcutLabel()})`);
+  });
+}
+
+let workspacePanelAnimTimer = 0;
+
+/**
+ * Перемикає робочу колонку. Не перемальовує екран: сітка, вміст колонки
+ * й читалка переходять у новий стан на місці, тож анімація не збивається,
+ * а фокус і прокручування лишаються там, де були.
+ */
+export function toggleWorkspacePanel(options = {}) {
+  const source = options.source || 'header';
+  const y = window.scrollY || 0;
+  const sidebar = document.getElementById('desktop-scenes-sidebar');
+  const focusWasInSidebar = !!(sidebar && sidebar.contains(document.activeElement));
+  const workspace = document.querySelector('.desktop-workspace');
+  if (workspace) {
+    // Transition лише на час перемикання: відкриття картки слова та ресайз
+    // не мають анімувати доріжки сітки.
+    workspace.classList.add('is-panel-animating');
+    void workspace.offsetWidth;
+    window.clearTimeout(workspacePanelAnimTimer);
+    workspacePanelAnimTimer = window.setTimeout(() => {
+      workspace.classList.remove('is-panel-animating');
+    }, 320);
+  }
+  state.panels.scenes = !state.panels.scenes;
+  persistUI();
+  syncWorkspacePanelDom();
+  // Клавіатурний шорткат унизу сторінки не смикає фокус на шапку, якої не видно.
+  const barRevealed = !!(getDesktopReaderBar() && getDesktopReaderBar().classList.contains('is-revealed'));
+  const btn = document.querySelector(
+    source === 'bar' || (focusWasInSidebar && barRevealed)
+      ? '[data-desktop-reader-bar] [data-toggle-panel="scenes"]'
+      : 'header [data-toggle-panel="scenes"]'
+  );
+  if (btn && (source === 'bar' || y <= STICKY_TOP_SHOW || (focusWasInSidebar && barRevealed))) {
+    btn.focus({ preventScroll: true });
+  }
+}
+
+function workspacePanelAttrs() {
+  return `data-panel-scenes="${state.panels.scenes ? 'open' : 'closed'}"`;
+}
+
+function hiddenPanelAttrs(hidden) {
+  return hidden ? 'inert aria-hidden="true"' : '';
+}
+
+const PANEL_SHORTCUT_MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+
+function panelShortcutLabel() {
+  return `${PANEL_SHORTCUT_MAC ? '⌘' : 'Ctrl'}\\`;
+}
+
+function workspacePanelName() {
+  return state.catalogSection === 'chamber' ? 'Номери' : 'Сцени';
+}
+
+/** Кнопка робочої колонки в шапці читалки та в компактній смузі, що виїжджає. */
+function renderPanelToggle(variant = 'header') {
+  const open = state.panels.scenes;
+  const name = workspacePanelName();
+  const label = `${open ? 'Сховати' : 'Показати'} ${name.toLocaleLowerCase('uk-UA')}`;
+  return `
+    <button type="button" data-toggle-panel="scenes" data-toggle-source="${variant}" aria-expanded="${open}" aria-controls="desktop-scenes-sidebar" aria-label="${label}" title="${label} (${panelShortcutLabel()})"
+      class="min-h-[44px] h-11 shrink-0 px-3.5 rounded-full bg-card border border-borderline text-ink hover:bg-elevated hover:border-accent/40 transition inline-flex items-center gap-2">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      <span class="text-xs font-semibold">${escapeHTML(name)}</span>
+    </button>
+  `;
+}
+
+/**
+ * Компактна смуга орієнтації на десктопі. Не займає місце в потоці:
+ * з'являється зверху при виразному прокручуванні вгору (флік або ≥160px), далі
+ * лишається на місці, поки сторінка прокручена нижче шапки; на самому верху зникає.
+ * Містить перемикач колонки, «де я?» та сусідні сцени, поки шапка й бічна колонка
+ * зникли з очей.
+ */
+function renderReaderContextStrip(labelHtml, prev, next) {
+  const navBtn = (item, direction) => {
+    if (!item) return '';
+    const arrow = direction < 0
+      ? '<path d="M15 18l-6-6 6-6"/>'
+      : '<path d="M9 18l6-6-6-6"/>';
+    const arrowHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${arrow}</svg>`;
+    return `
+      <button type="button" ${item.attr}="${escapeHTML(item.value)}" aria-label="${escapeHTML(item.aria)}" title="${escapeHTML(item.aria)}"
+        class="min-h-[44px] h-11 px-3 rounded-full bg-card border border-borderline text-xs font-semibold text-ink hover:border-accent/40 hover:bg-elevated transition flex items-center gap-1.5 shrink-0">
+        ${direction < 0 ? arrowHtml : ''}<span class="max-w-[9rem] truncate">${escapeHTML(item.label)}</span>${direction > 0 ? arrowHtml : ''}
+      </button>
+    `;
+  };
+  return `
+    <div class="desktop-reader-bar" data-desktop-reader-bar aria-hidden="true" inert>
+      <div class="flex items-center gap-2 px-7 py-2">
+        ${renderPanelToggle('bar')}
+        <div class="min-w-0 flex-1 px-1 text-xs text-muted truncate">${labelHtml}</div>
+        ${navBtn(prev, -1)}
+        ${navBtn(next, 1)}
+      </div>
+    </div>
+  `;
+}
+
+function renderOperaContextStrip(opera, scene) {
+  const nav = getOperaSceneNav(opera, scene.id);
+  const item = (sc, direction) => sc ? {
+    attr: 'data-nav-scene',
+    value: sc.id,
+    direction,
+    label: getSceneNumber(sc) || 'Сцена',
+    aria: `${direction < 0 ? 'Попередній номер' : 'Наступний номер'}: ${getSceneNumber(sc) || ''} ${getSceneTitleDisplay(sc) || ''}`.trim()
+  } : null;
+  const label = `
+    <span class="font-semibold text-accent">${escapeHTML(getOperaTitle(opera))}</span>
+    <span> · ${escapeHTML(scene.actMeta ? getActTitle(scene.actMeta) : pickLabel(scene, 'actTitle', 'actTitleOriginal'))}</span>
+    <span> · ${escapeHTML(getSceneNumber(scene))}</span>
+    ${state.pieceView && state.pieceView.sceneId === scene.id ? `<span> · ${escapeHTML(state.pieceView.kindLabel || 'Номер')}</span>` : ''}
+  `;
+  return renderReaderContextStrip(label, item(nav.prev, -1), item(nav.next, 1));
+}
+
+function renderChamberContextStrip(work, scene) {
+  const nav = getChamberNavigation(work);
+  const index = nav.findIndex(entry => entry.id === (scene && scene.id));
+  const item = (entry, direction) => entry ? {
+    attr: 'data-chamber-nav',
+    value: direction < 0 ? '-1' : '1',
+    direction,
+    label: getSceneNumber(entry) || '№',
+    aria: `${direction < 0 ? 'Попередній номер' : 'Наступний номер'}: ${getSceneNumber(entry) || ''} ${getSceneTitleDisplay(entry) || ''}`.trim()
+  } : null;
+  const label = `
+    <span class="font-semibold text-accent">${escapeHTML(getOperaTitle(work))}</span>
+    <span> · ${escapeHTML(getSceneNumber(scene) || '')}</span>
+    ${scene && getChamberKey(scene) ? `<span> · ${escapeHTML(getChamberKey(scene))}</span>` : ''}
+  `;
+  return renderReaderContextStrip(label, item(index > 0 ? nav[index - 1] : null, -1), item(index >= 0 && index < nav.length - 1 ? nav[index + 1] : null, 1));
+}
+
 function syncReaderViewport() {
   const active = isReaderModeActive();
   const meta = document.querySelector('meta[name="viewport"]');
@@ -4180,6 +4362,7 @@ export function render() {
   }
   restorePreservedScrolls(preservedScrolls);
   syncMobileSticky();
+  syncDesktopReaderBar();
   bindChamberControls();
   bindLocalLibraryControls();
   bindWorkMenuControls();
@@ -4257,15 +4440,6 @@ export function renderSectionNavButtons(variant = 'header') {
   return `<div class="flex flex-wrap items-center ${gap}">${renderChamberEntryButton(variant)}${renderAriasEntryButton(variant)}${renderLocalEntryButton(variant)}</div>`;
 }
 
-export function renderHomeButton(variant = 'desktop') {
-  const compact = variant === 'compact';
-  return `
-    <button type="button" data-go-home aria-label="Головна" title="Головна" class="w-11 h-11 rounded-full shrink-0 bg-card border border-borderline text-ink hover:bg-elevated hover:border-accent/50 transition flex items-center justify-center">
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>
-    </button>
-  `;
-}
-
 export function bindHomeButton() {
   document.querySelectorAll('[data-go-home]').forEach(btn => {
     if (btn.dataset.homeBound === '1') return;
@@ -4294,7 +4468,9 @@ export function renderSettingsMenu(variant = 'desktop') {
   return `
     <div class="relative shrink-0" data-settings-root>
       <button type="button" data-toggle-settings aria-label="Налаштування" title="Налаштування" aria-expanded="${settingsMenuOpen}"
-        class="w-10 h-10 rounded-xl bg-card border border-borderline text-ink flex items-center justify-center text-lg hover:bg-elevated hover:border-accent/50 transition">⚙</button>
+        class="w-11 h-11 shrink-0 rounded-full bg-card border border-borderline text-ink flex items-center justify-center hover:bg-elevated hover:border-accent/50 transition">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
       <div data-settings-panel class="${settingsMenuOpen ? '' : 'hidden '}absolute right-0 top-[calc(100%+0.5rem)] z-50 ${mobile ? 'w-[min(20rem,calc(100vw-2rem))]' : 'w-72'} rounded-2xl border border-borderline bg-card shadow-lg p-3.5 space-y-3">
         <div>
           <div class="text-[10px] font-bold uppercase text-muted px-1">Тема</div>
@@ -4472,7 +4648,7 @@ export function renderChamberTypeFilter(variant = 'desktop') {
 }
 
 export function getFilteredChamberWorks() {
-  return getChamberWorks().filter(work => state.chamberTypeFilter === 'all' || work.chamberType === state.chamberTypeFilter);
+  return getChamberWorksByRecent().filter(work => state.chamberTypeFilter === 'all' || work.chamberType === state.chamberTypeFilter);
 }
 
 /** Контекстний напис у шапці: відповідає розділу, у якому зараз користувач. */
@@ -4485,10 +4661,17 @@ export function getHeaderContextLabel() {
   return 'Каталог опер';
 }
 
-export function renderDesktopHeader() {
+export function renderDesktopHeader(options = {}) {
+  const { reading = false } = options;
   const contextLabel = getHeaderContextLabel();
+  // У читалці шапка — у потоці: при прокручуванні вниз вона природно їде з контентом,
+  // а компактна смуга з контекстом сцени з'являється при прокручуванні вгору.
+  // У каталозі шапка лишається липкою, бо це навігація розділу.
+  const headerClass = reading
+    ? 'bg-paper border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4'
+    : 'sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4';
   return `
-    <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-borderline px-7 h-[72px] flex items-center justify-between gap-4">
+    <header class="${headerClass}">
       <div class="flex items-center gap-3.5 min-w-0">
         <h1 class="m-0 min-w-0">
           <button type="button" data-go-home aria-label="Libretto Studio — на головну" title="На головну"
@@ -4506,7 +4689,7 @@ export function renderDesktopHeader() {
       </div>
 
       <div class="flex items-center gap-3 flex-wrap justify-end">
-        ${renderHomeButton('desktop')}
+        ${reading ? renderPanelToggle('header') : ''}
         ${state.screen === 'catalog' ? renderSectionNavButtons() : ''}
         ${renderSettingsMenu('desktop')}
       </div>
@@ -5006,10 +5189,6 @@ export function renderDesktopChamberStudio() {
   // Лише перехід із полиці «Мої модулі» звужує сайдбар до локальних творів.
   // Зі звичайного каталогу локальний твір відкривається серед усіх інших.
   const localMode = state.returnToLocal;
-  const q = state.searchQuery.trim();
-  const searchResults = collectSearchResults(q);
-  const works = (localMode ? getLibraryChamberWorks() : getChamberWorks())
-    .filter(item => state.chamberTypeFilter === 'all' || item.chamberType === state.chamberTypeFilter);
   const numbers = getChamberNumbers(work);
   const hidden = getChamberHiddenIds(work.id);
   const selection = getChamberSelectionIds(work.id);
@@ -5019,62 +5198,12 @@ export function renderDesktopChamberStudio() {
   const allHidden = numbers.length > 0 && hiddenCount >= numbers.length;
 
   return `<div class="min-h-screen">
-    ${renderDesktopHeader()}
+    ${renderDesktopHeader({ reading: true })}
 
-    <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
-      <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" data-chamber-back-catalog class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Камерний вокал'}</button>
-        ${renderSectionNavButtons('compact')}
-
-        ${renderDesktopSearchBox()}
-
-        ${q ? renderDesktopSearchResults(searchResults) : ''}
-
-        <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">Тип твору</div>
-          ${renderChamberTypeFilter('desktop')}
-        </div>
-
-        <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'З бібліотеки' : 'Твори'}</div>
-          ${(() => {
-            const picked = getChamberWorksWithSelections(works);
-            if (!picked.length) return '';
-            return `
-              <div class="mb-2 p-2 rounded-xl bg-accentSoft/40 border border-accent/15 space-y-1.5">
-                <div class="text-[10px] font-bold uppercase text-accent px-1">Мають окремі</div>
-                ${picked.map(({ work: pickedWork, count }) => `
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" data-open-chamber-work="${escapeHTML(pickedWork.id)}" data-open-chamber-view="selection" class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg bg-card border border-borderline hover:border-accent/40 transition">
-                      <div class="text-[11px] font-semibold text-ink truncate">${escapeHTML(getOperaTitle(pickedWork))}</div>
-                      <div class="text-[10px] text-muted">${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
-                    </button>
-                    <button type="button" data-chamber-reset-selection-work="${escapeHTML(pickedWork.id)}" class="shrink-0 min-h-[36px] px-2 rounded-lg bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink" title="Скинути окремі для твору">Скинути</button>
-                  </div>
-                `).join('')}
-              </div>
-            `;
-          })()}
-          ${works.length === 0 ? '<div class="px-2 py-1.5 text-xs text-muted italic">Немає творів цього типу</div>' : works.map(item => {
-            const isActive = item.id === work.id;
-            const count = getChamberNumbers(item).length;
-            return `
-              <button type="button" data-open-chamber-work="${escapeHTML(item.id)}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
-                isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
-              }">
-                <div class="flex items-center gap-2">
-                  <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate flex-1">${escapeHTML(getOperaComposer(item))}</div>
-                  ${item.local ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}
-                </div>
-                <div class="text-sm font-semibold text-ink mt-0.5 leading-snug">${escapeHTML(getOperaTitle(item))}</div>
-                <div class="text-[10px] text-muted mt-1">${escapeHTML(getChamberTypeLabel(item))} · ${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </aside>
-
-      <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+    <div class="desktop-workspace flex-1 grid grid-cols-[300px_minmax(0,1fr)] min-[1536px]:grid-cols-[340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}" ${workspacePanelAttrs()}>
+      <aside id="desktop-scenes-sidebar" class="desktop-scenes-sidebar sticky top-0 h-[100dvh] border-r border-borderline bg-paper/70" ${hiddenPanelAttrs(!state.panels.scenes)}>
+        <div class="desktop-sidebar-inner desktop-scroll p-4 space-y-4" data-preserve-scroll="chamber-list">
+        <button type="button" data-chamber-back-catalog class="w-full min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Камерний вокал'}</button>
         <div class="relative bg-card border border-borderline rounded-2xl p-4">
           <div class="${work.local ? '' : 'pr-12'}">
             <div class="flex items-center gap-2 flex-wrap">
@@ -5135,14 +5264,16 @@ export function renderDesktopChamberStudio() {
             <button type="button" data-chamber-reset-selection class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Скинути всі</button>
           </div>
         ` : ''}
+        </div>
       </aside>
 
-      <main id="desktop-reader" class="min-w-0 px-6 py-7 flex justify-center">
+      <main id="desktop-reader" class="min-w-0 w-full px-6 py-7 flex flex-col items-center">
+        ${renderChamberContextStrip(work, scene)}
         ${renderChamberReader(work, scene, 'desktop')}
       </main>
 
       <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
-        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
+        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
         <div id="desktop-word-inspector">
           ${renderDesktopWordInspector(scene)}
         </div>
@@ -5155,15 +5286,6 @@ export function renderDesktopStudio() {
   const opera = getSelectedOpera();
   const scene = getSelectedScene();
   const localMode = state.returnToLocal;
-  const catalogOperas = localMode ? getLibraryOperas() : getOperasByRecent();
-  const languages = ['Усі', ...Array.from(new Set(catalogOperas.map(op => pickLabel(op, 'language', 'languageOriginal')).filter(Boolean)))];
-  if (!languages.includes(state.languageFilter)) state.languageFilter = 'Усі';
-  const q = state.searchQuery.trim();
-  const searchResults = collectSearchResults(q);
-  const filteredOperas = catalogOperas.filter(op => {
-    const matchesLang = state.languageFilter === 'Усі' || pickLabel(op, 'language', 'languageOriginal') === state.languageFilter;
-    return matchesLang;
-  });
 
   let runningWordIndex = 0;
   const presentRoleIds = getPresentRoleIds(scene);
@@ -5175,47 +5297,12 @@ export function renderDesktopStudio() {
   }).length;
 
   return `<div class="min-h-screen">
-    ${renderDesktopHeader()}
+    ${renderDesktopHeader({ reading: true })}
 
-    <div class="desktop-workspace flex-1 grid grid-cols-[260px_300px_minmax(0,1fr)] min-[1536px]:grid-cols-[300px_340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}">
-      <aside class="desktop-catalog-sidebar sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-3.5">
-        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[40px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Каталог опер'}</button>
-        ${renderSectionNavButtons('compact')}
-
-        ${renderDesktopSearchBox()}
-
-        ${q ? renderDesktopSearchResults(searchResults) : ''}
-
-        <div class="flex flex-wrap gap-1.5">
-          ${languages.map(lang => `
-            <button data-lang="${lang}" class="desktop-lang-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
-              state.languageFilter === lang ? 'bg-ink text-paper border-ink' : 'bg-card text-muted border-borderline hover:text-ink'
-            }">${lang}</button>
-          `).join('')}
-        </div>
-
-        <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase text-muted px-1">${localMode ? 'З бібліотеки' : 'Опери'}</div>
-          ${filteredOperas.map(op => {
-            const isActive = op.id === opera.id;
-            const sceneCount = (op.acts || []).reduce((sum, act) => sum + (act.scenes || []).length, 0);
-            return `
-              <button type="button" data-open-opera="${op.id}" class="w-full text-left px-3 py-2.5 rounded-xl border transition ${
-                isActive ? 'bg-card border-accent/60 shadow-xs' : 'bg-transparent border-transparent hover:bg-card/80 hover:border-borderline'
-              }">
-                <div class="flex items-center gap-2">
-                  <div class="text-[10px] font-bold uppercase ${isActive ? 'text-accent' : 'text-muted'} truncate flex-1">${escapeHTML(getOperaComposer(op))}</div>
-                  ${op.local ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">Локальний</span>' : ''}
-                </div>
-                <div class="text-sm font-semibold ${isActive ? 'text-ink' : 'text-ink/85'} mt-0.5 leading-snug">${escapeHTML(getOperaTitle(op))}</div>
-                <div class="text-[10px] text-muted mt-1">${escapeHTML(getOperaLanguage(op))} · ${sceneCount} ${pluralUk(sceneCount, 'сцена', 'сцени', 'сцен')}</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </aside>
-
-      <aside data-preserve-scroll="chamber-list" class="sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-r border-borderline bg-paper/70 p-4 space-y-4">
+    <div class="desktop-workspace flex-1 grid grid-cols-[300px_minmax(0,1fr)] min-[1536px]:grid-cols-[340px_minmax(0,1fr)] items-start" data-inspector="${state.activeWordFlatIndex === null ? 'closed' : 'open'}" ${workspacePanelAttrs()}>
+      <aside id="desktop-scenes-sidebar" class="desktop-scenes-sidebar sticky top-0 h-[100dvh] border-r border-borderline bg-paper/70" ${hiddenPanelAttrs(!state.panels.scenes)}>
+        <div class="desktop-sidebar-inner desktop-scroll p-4 space-y-4" data-preserve-scroll="chamber-list">
+        <button type="button" id="desktop-back-to-catalog" class="w-full min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Каталог опер'}</button>
         <div class="relative bg-card border border-borderline rounded-2xl p-4">
           <div class="${opera.local ? '' : 'pr-12'}">
             <div class="flex items-center gap-2 flex-wrap">
@@ -5275,9 +5362,11 @@ export function renderDesktopStudio() {
             `;
           }).join('')}
         </div>
+        </div>
       </aside>
 
-      <main id="desktop-reader" class="min-w-0 px-6 py-7 flex justify-center">
+      <main id="desktop-reader" class="min-w-0 w-full px-6 py-7 flex flex-col items-center">
+        ${renderOperaContextStrip(opera, scene)}
         <div class="w-full max-w-[900px] space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -5475,7 +5564,7 @@ export function renderDesktopStudio() {
       </main>
 
       <aside id="desktop-word-inspector-root" aria-hidden="${state.activeWordFlatIndex === null ? 'true' : 'false'}"
-        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
+        class="${state.activeWordFlatIndex === null ? 'hidden' : ''} sticky top-0 h-[100dvh] overflow-y-auto desktop-scroll border-l border-borderline bg-card p-6">
         <div id="desktop-word-inspector">
           ${renderDesktopWordInspector(scene)}
         </div>
@@ -5588,6 +5677,9 @@ export function bindSearchClearButtons() {
 }
 
 export function bindDesktopEvents() {
+  document.querySelectorAll('[data-toggle-panel]').forEach(btn => {
+    btn.addEventListener('click', () => toggleWorkspacePanel({ source: btn.dataset.toggleSource || 'header' }));
+  });
   const searchInput = document.getElementById('desktop-search');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
@@ -5638,7 +5730,10 @@ export function bindDesktopEvents() {
     btn.addEventListener('click', () => openOpera(btn.dataset.openOpera, { fromLocal: state.returnToLocal }));
   });
   const backToCatalog = document.getElementById('desktop-back-to-catalog');
-  if (backToCatalog) backToCatalog.addEventListener('click', backOr);
+  if (backToCatalog) backToCatalog.addEventListener('click', () => {
+    if (state.returnToLocal) openLocalCatalog();
+    else openOperaCatalog();
+  });
   document.getElementById('desktop-clear-piece-view')?.addEventListener('click', () => {
     state.pieceView = null;
     state.pendingPieceScroll = null;
@@ -5832,10 +5927,13 @@ export function bindChamberControls() {
     });
   });
   document.querySelectorAll('[data-back-to-opera-catalog]').forEach(btn => {
-    btn.addEventListener('click', backOr);
+    btn.addEventListener('click', () => openOperaCatalog());
   });
   document.querySelectorAll('[data-chamber-back-catalog]').forEach(btn => {
-    btn.addEventListener('click', backOr);
+    btn.addEventListener('click', () => {
+      if (state.returnToLocal) openLocalCatalog();
+      else openChamberCatalog();
+    });
   });
   document.querySelectorAll('[data-chamber-type-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -7838,6 +7936,15 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', positionOpenStageTooltips);
 
+// Робоча колонка: Ctrl/Cmd+\ ховає й показує список дій/сцен.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '\\' || event.defaultPrevented || event.isComposing) return;
+  if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+  if (state.screen === 'catalog' || state.screen === 'home' || !isDesktopViewport()) return;
+  event.preventDefault();
+  toggleWorkspacePanel({ source: 'shortcut' });
+});
+
 // Верхня панель звичайного вигляду статична: у потоці йде з контентом при прокручуванні вниз.
 // При виразному жесті вгору (флік або >=160px одним рухом) повертається компактним липким
 // рядком; при прокручуванні вниз знову згортається. Горизонтальний свайп між сценами
@@ -7969,6 +8076,149 @@ document.addEventListener('focusin', (e) => {
         if (!shown && (up >= STICKY_UP_REVEAL || flick)) {
           panels.forEach(revealStickyPanel);
           up = down = 0;
+        }
+      }
+    });
+  }, { passive: true });
+})();
+
+// Компактна панель читалки на десктопі: шапка читалки лежить у потоці й зникає разом
+// із контентом при прокручуванні вниз. Смуга з контекстом сцени та сусідніми номерами
+// з'являється зверху, коли прокрутити вгору, і далі лишається статично, поки сторінка
+// прокручена нижче шапки; на самому верху вона зникає, бо там уже видно шапку.
+let desktopReaderBarRevealed = false;
+let desktopReaderBarProgress = 0; // 0 — схована, 1 — повністю видима
+let desktopReaderBarRaf = 0;
+
+function getDesktopReaderBar() {
+  return document.querySelector('[data-desktop-reader-bar]');
+}
+
+function prefersReducedMotionNow() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+// Та сама крива, що й у бокової панелі: cubic-bezier(0.22, 1, 0.36, 1).
+const BAR_BEZIER = [0.22, 1, 0.36, 1];
+
+function cubicBezierAt(bezier, x) {
+  const [x1, y1, x2, y2] = bezier;
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 8; i++) {
+    t = (lo + hi) / 2;
+    const mt = 1 - t;
+    const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+    if (bx < x) lo = t; else hi = t;
+  }
+  const mt = 1 - t;
+  return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+}
+
+function applyDesktopReaderBarProgress(bar, progress) {
+  const clamped = Math.max(0, Math.min(1, progress));
+  bar.style.transform = `translateY(${(-110 * (1 - clamped)).toFixed(2)}%)`;
+  bar.style.opacity = clamped.toFixed(3);
+  bar.style.visibility = clamped > 0 ? 'visible' : 'hidden';
+  bar.style.pointerEvents = clamped > 0.5 ? 'auto' : 'none';
+}
+
+function setDesktopReaderBarRevealed(revealed) {
+  desktopReaderBarRevealed = revealed;
+  const bar = getDesktopReaderBar();
+  if (!bar) return;
+  bar.classList.toggle('is-revealed', revealed);
+  bar.inert = !revealed;
+  bar.setAttribute('aria-hidden', revealed ? 'false' : 'true');
+  window.cancelAnimationFrame(desktopReaderBarRaf);
+  const target = revealed ? 1 : 0;
+  const from = desktopReaderBarProgress;
+  if (prefersReducedMotionNow() || from === target) {
+    desktopReaderBarProgress = target;
+    applyDesktopReaderBarProgress(bar, target);
+    return;
+  }
+  // Під час інерційної прокрутки Safari і CSS-переходи, і Web Animations
+  // призупиняє, тому ведемо рух покадрово через rAF. Смуга лежить на
+  // власному шарі (will-change нижче), тож зміна transform/opacity дешева.
+  const duration = 280;
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    desktopReaderBarProgress = from + (target - from) * cubicBezierAt(BAR_BEZIER, t);
+    applyDesktopReaderBarProgress(bar, desktopReaderBarProgress);
+    if (t < 1) {
+      desktopReaderBarRaf = requestAnimationFrame(step);
+    } else {
+      desktopReaderBarProgress = target;
+      applyDesktopReaderBarProgress(bar, target);
+    }
+  };
+  desktopReaderBarRaf = requestAnimationFrame(step);
+}
+
+/**
+ * Смуга з'являється не при прокручуванні вниз, а коли користувач прокручує вгору,
+ * і далі лишається зверху (статично), поки сторінка прокручена нижче шапки.
+ * На самому верху вона зникає, бо там уже видно шапку з логотипом.
+ */
+export function syncDesktopReaderBar() {
+  const bar = getDesktopReaderBar();
+  if (!bar) {
+    desktopReaderBarRevealed = false;
+    desktopReaderBarProgress = 0;
+    window.cancelAnimationFrame(desktopReaderBarRaf);
+    return;
+  }
+  const canShow = isDesktopViewport()
+    && state.screen !== 'catalog'
+    && state.screen !== 'home'
+    && (window.scrollY || 0) > STICKY_TOP_SHOW;
+  setDesktopReaderBarRevealed(desktopReaderBarRevealed && canShow);
+}
+
+(function bindDesktopReaderBarVisibility() {
+  let lastY = window.scrollY || 0;
+  let lastT = performance.now();
+  let up = 0;
+  let ticking = false;
+  window.addEventListener('resize', () => {
+    lastY = window.scrollY || 0;
+    up = 0;
+    syncDesktopReaderBar();
+  });
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (!isDesktopViewport()) return;
+      if (state.screen === 'catalog' || state.screen === 'home') return;
+      if (!getDesktopReaderBar()) return;
+      const y = window.scrollY || 0;
+      const now = performance.now();
+      if (document.body.classList.contains('sheet-open')) { lastY = y; lastT = now; up = 0; return; }
+      const dy = y - lastY;
+      const dt = now - lastT;
+      lastY = y;
+      lastT = now;
+      if (dt > 250) up = 0; // пауза перериває жест
+      if (y <= STICKY_TOP_SHOW) {
+        up = 0;
+        if (desktopReaderBarRevealed) setDesktopReaderBarRevealed(false);
+        return;
+      }
+      if (desktopReaderBarRevealed) return; // далі смуга статична
+      // Униз — не показуємо. Угору — лише при виразному жесті (флік або >=160px),
+      // як у мобільної панелі, щоб випадковий рух пальця не викликав смугу.
+      if (dy > 0) { up = 0; return; }
+      if (dy < 0) {
+        up += -dy;
+        const flick = (-dy / Math.max(dt, 1)) >= STICKY_FLICK_V && up >= STICKY_FLICK_MIN;
+        if (up >= STICKY_UP_REVEAL || flick) {
+          up = 0;
+          setDesktopReaderBarRevealed(true);
         }
       }
     });

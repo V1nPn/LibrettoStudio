@@ -56,6 +56,11 @@ export const state = {
   chamberView: savedUI.chamberView === 'selection' ? 'selection' : 'numbers',
   chamberSelectionEnabled: savedUI.chamberSelectionEnabled === true,
   operaPieceFilter: ['aria', 'recitative', 'ensemble'].includes(savedUI.operaPieceFilter) ? savedUI.operaPieceFilter : 'all',
+  // Робоча колонка на десктопі: список дій/сцен ліворуч від читалки.
+  // Ховається кнопкою в шапці читалки; стан запам'ятовується між сеансами.
+  panels: {
+    scenes: !savedUI.panels || savedUI.panels.scenes !== false
+  },
   showHidden: false,
   pendingHighlightLineId: null,
   activeWordFlatIndex: null,
@@ -99,7 +104,8 @@ export function persistUI() {
     chamberView: state.chamberView,
     chamberSelectionEnabled: state.chamberSelectionEnabled,
     operaPieceFilter: state.operaPieceFilter,
-    returnToLocal: state.returnToLocal
+    returnToLocal: state.returnToLocal,
+    panels: { scenes: state.panels.scenes }
   });
 }
 

@@ -16,9 +16,7 @@ import {
  */
 const RECENT_KEY = 'libretto_studio_recent_v1';
 const RECENT_LIMIT = 8;
-const RECENT_PREVIEW = 2;
 let settingsOpen = false;
-let recentExpanded = false;
 
 const ICONS = {
   curtain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M5 4c1 7 0 12-1 16M19 4c-1 7 0 12 1 16M9 4c1 6 1 10 0 14M15 4c-1 6-1 10 0 14"/></svg>',
@@ -43,11 +41,20 @@ export function getRecent() {
     const work = getWorkById(entry.workId);
     if (!work) continue;
     // Якщо каталог уже має перелік сцен, перевіряємо, що збережена сцена ще існує
-    // (локальний модуль могли переімпортувати або відредагувати).
+    // (локальний модуль могли переімпортувати або відредагувати). Застарілий
+    // номер сцени не прибирає твір з історії: беремо першу доступну сцену,
+    // інакше після переходів між операми «Останні» могли б спорожніти.
     const hasSceneIndex = (work.acts || []).some(act => (act.scenes || []).length > 0);
-    if (hasSceneIndex && !findScene(work, entry.sceneId).scene) continue;
+    let sceneId = entry.sceneId;
+    if (hasSceneIndex && !findScene(work, sceneId).scene) {
+      const firstScene = (work.acts || [])
+        .flatMap(act => act.scenes || [])
+        .find(scene => scene && scene.id);
+      if (firstScene) sceneId = firstScene.id;
+      else continue;
+    }
     seenWorks.add(entry.workId);
-    recent.push(entry);
+    recent.push(sceneId === entry.sceneId ? entry : { ...entry, sceneId });
   }
   return recent.slice(0, RECENT_LIMIT);
 }
@@ -106,7 +113,6 @@ export function continueTarget() {
 
 export function openHome() {
   settingsOpen = false;
-  recentExpanded = false;
   state.screen = 'home';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
@@ -153,9 +159,9 @@ function renderStage(target) {
 }
 
 /**
- * Історія для картки «Останні». Якщо головна картка вже показує останній
- * відкритий твір, прибираємо його дубль зі списку. Якщо резюме взято зі
- * збереженого стану (не з історії), відповідний рядок лишається.
+ * Історія для картки «Останні»: найновіший твір показує велика картка
+ * «Продовжити читання», тож у списку лишаються решта нещодавніх творів —
+ * усі, без згортання. Якщо інших творів немає, картка зайва.
  */
 function getRecentEntries() {
   const recents = getRecent();
@@ -171,15 +177,12 @@ function getRecentEntries() {
 
 function renderRecentCard() {
   const { entries, hasHistory } = getRecentEntries();
-  // Історія не порожня, але весь вміст уже показано в головній картці — картка зайва.
   if (hasHistory && !entries.length) return '';
-  const canCollapse = entries.length > RECENT_PREVIEW;
-  const collapsed = canCollapse && !recentExpanded;
   const rows = entries.map((entry, idx) => {
     const work = getWorkById(entry.workId);
     if (!work) return '';
     return `
-      <button type="button" class="home-opera-row home-recent-row" data-home-recent="${idx}"${collapsed && idx >= RECENT_PREVIEW ? ' hidden' : ''}>
+      <button type="button" class="home-opera-row home-recent-row" data-home-recent="${idx}">
         <span class="home-recent-body">
           <span class="home-row-title">${escapeHTML(getOperaTitle(work))}</span>
           <span class="home-recent-scene">${escapeHTML(sceneLabel(work, entry.sceneId))}</span>
@@ -188,14 +191,10 @@ function renderRecentCard() {
       </button>
     `;
   }).join('');
-  const toggle = canCollapse
-    ? `<button type="button" class="home-link" data-home-recent-toggle aria-expanded="${recentExpanded}" aria-controls="home-recent-list">${recentExpanded ? 'Згорнути' : `Показати всі (${entries.length})`}</button>`
-    : '';
   return `
     <section class="home-card home-recent-card" aria-labelledby="home-recent-title">
       <header class="home-sec-head">
         <h2 id="home-recent-title" class="home-h2">Останні</h2>
-        ${toggle}
       </header>
       <div id="home-recent-list" class="home-recent-list">
         ${rows || '<p class="home-empty">Тут з’являться твори, які ви відкривали.</p>'}
@@ -384,19 +383,6 @@ export function bindHomeEvents() {
     btn.addEventListener('click', () => {
       const entry = getRecentEntries().entries[Number(btn.dataset.homeRecent)];
       if (entry) openEntry(entry);
-    });
-  });
-  document.querySelectorAll('[data-home-recent-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      recentExpanded = !recentExpanded;
-      const list = document.getElementById('home-recent-list');
-      if (!list) return;
-      const rows = list.querySelectorAll('[data-home-recent]');
-      rows.forEach((row, idx) => {
-        row.hidden = !recentExpanded && idx >= RECENT_PREVIEW;
-      });
-      btn.setAttribute('aria-expanded', String(recentExpanded));
-      btn.textContent = recentExpanded ? 'Згорнути' : `Показати всі (${rows.length})`;
     });
   });
   document.querySelectorAll('[data-home-open]').forEach(btn => {
