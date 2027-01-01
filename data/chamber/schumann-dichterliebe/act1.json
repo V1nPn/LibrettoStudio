@@ -925,8 +925,8 @@
           "roles": [
             "voice"
           ],
-          "sourceText": "Ich lieb' sie nicht mehr, ich liebe alleine",
-          "meaning": "Я вже їх не люблю, люблю лише",
+          "sourceText": "Ich lieb' sie nicht mehr,",
+          "meaning": "Я вже їх не люблю,",
           "words": [
             {
               "text": "Ich",
@@ -967,7 +967,18 @@
               "base": "mehr",
               "pos": "прислівник",
               "note": ""
-            },
+            }
+          ]
+        },
+        {
+          "id": "dichterliebe-03-04",
+          "num": 4,
+          "roles": [
+            "voice"
+          ],
+          "sourceText": "ich liebe alleine die Kleine, die Feine, die Reine, die Eine;",
+          "meaning": "люблю лише маленьку, витончену, чисту, єдину;",
+          "words": [
             {
               "text": "ich",
               "ipa": "[ˈɪç]",
@@ -991,18 +1002,7 @@
               "base": "alleine",
               "pos": "прислівник",
               "note": ""
-            }
-          ]
-        },
-        {
-          "id": "dichterliebe-03-04",
-          "num": 4,
-          "roles": [
-            "voice"
-          ],
-          "sourceText": "die Kleine, die Feine, die Reine, die Eine;",
-          "meaning": "маленьку, витончену, чисту, єдину;",
-          "words": [
+            },
             {
               "text": "die",
               "ipa": "[dˈiː]",
