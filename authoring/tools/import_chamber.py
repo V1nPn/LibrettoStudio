@@ -78,6 +78,7 @@ def tokenize(text: str) -> list[dict[str, str]]:
             "base": "",
             "pos": "",
             "note": "",
+            "fact": "",
         })
     return words
 

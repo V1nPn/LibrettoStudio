@@ -3019,10 +3019,16 @@ export function sceneHasTranslation(scene) {
   });
 }
 
+function renderWordFactMark(word) {
+  return word && word.fact && String(word.fact).trim()
+    ? '<span class="word-fact-mark" aria-hidden="true">✦</span>'
+    : '';
+}
+
 function renderPlainLineWords(line) {
   return (line.words || []).map(word => {
     const hasNote = Boolean(word.note && word.note.trim().length > 0);
-    return `<span class="${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>`;
+    return `<span class="${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}${renderWordFactMark(word)}</span>`;
   }).join(' ');
 }
 
@@ -3132,13 +3138,13 @@ export function collectSearchResults(query) {
           const lineHaystack = normalizeSearch([
             line.sourceText, line.meaning, line.stageDirection, line.stageDirectionUk, line.tempo,
             line.section, line.sectionOriginal, line.form, line.formOriginal,
-            ...words.flatMap(w => [w.text, w.literal, w.base, w.ipa, w.note])
+            ...words.flatMap(w => [w.text, w.literal, w.base, w.ipa, w.note, w.fact])
           ].join(' '));
           if (!lineHaystack.includes(q)) continue;
 
           let snippetSource = line.sourceText || line.meaning || '';
           if (!normalizeSearch(snippetSource).includes(q)) {
-            const matchingWord = words.find(w => normalizeSearch([w.text, w.literal, w.base, w.ipa, w.note].join(' ')).includes(q));
+            const matchingWord = words.find(w => normalizeSearch([w.text, w.literal, w.base, w.ipa, w.note, w.fact].join(' ')).includes(q));
             if (matchingWord) {
               snippetSource = [matchingWord.text, matchingWord.ipa, matchingWord.literal].filter(Boolean).join(' — ');
             } else {
@@ -4967,7 +4973,7 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
           <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left ${desktop ? 'px-3 py-2.5' : 'px-2 py-1.5'} rounded-xl border ${
             isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
           }">
-            <span class="word-original font-serif ${desktop ? 'text-[23px]' : 'text-[19px]'} text-ink font-medium ${hasNote ? 'has-note-underline' : ''} leading-snug">${escapeHTML(word.text)}</span>
+            <span class="word-original font-serif ${desktop ? 'text-[23px]' : 'text-[19px]'} text-ink font-medium ${hasNote ? 'has-note-underline' : ''} leading-snug">${escapeHTML(word.text)}${renderWordFactMark(word)}</span>
             ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug ${desktop ? 'max-w-[220px]' : 'max-w-[170px]'}">${escapeHTML(word.literal)}</span>` : ''}
           </button>
         `;
@@ -5045,6 +5051,29 @@ export function getIpaHint(wordData) {
     return 'Транскрипція з перевіреного глосарію.';
   }
   return '';
+}
+
+export function renderWordFact(wordData, variant = 'desktop') {
+  const fact = wordData && wordData.fact ? String(wordData.fact).trim() : '';
+  if (!fact) return '';
+  const id = `word-fact-${variant}-${Math.random().toString(36).slice(2, 8)}`;
+  const isMobile = variant === 'mobile';
+  return `
+      <div class="word-fact-root">
+        <button type="button" data-word-fact-toggle="${id}" aria-expanded="false" aria-controls="${id}" aria-label="Показати контекст слова" title="Контекст слова"
+          class="inline-flex items-center gap-1.5 ${isMobile ? 'min-h-[40px] px-3' : 'min-h-[36px] px-2.5'} rounded-full border border-gold/35 bg-goldSoft text-gold text-[11px] font-bold uppercase tracking-wide hover:border-gold/60 active:opacity-70 transition">
+          <span aria-hidden="true">✦</span><span>Контекст</span>
+        </button>
+        <div id="${id}" class="word-fact-panel" aria-hidden="true" inert>
+          <div class="word-fact-panel-inner">
+            <div class="pt-2">
+              <div role="region" aria-label="Контекст слова" class="${isMobile ? 'p-3 text-xs' : 'p-3.5 text-sm'} rounded-xl bg-goldSoft border border-gold/30 text-ink leading-relaxed">
+                ${escapeHTML(fact)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
 }
 
 export function renderIpaBlock(wordData, variant = 'desktop') {
@@ -5458,7 +5487,7 @@ export function renderDesktopStudio() {
                     <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left px-3 py-2.5 rounded-xl border ${
                       isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
                     }">
-                      <span class="word-original font-serif text-[23px] text-ink font-medium ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                      <span class="word-original font-serif text-[23px] text-ink font-medium ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}${renderWordFactMark(word)}</span>
                       ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug max-w-[220px]">${escapeHTML(word.literal)}</span>` : ''}
                     </button>
                   `;
@@ -5631,6 +5660,7 @@ export function renderDesktopWordInspector(scene) {
         </div>
       </div>
 ${renderIpaBlock(wordData, 'desktop')}
+${renderWordFact(wordData, 'desktop')}
       <div class="p-3.5 rounded-xl bg-paper border border-borderline">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
@@ -6681,7 +6711,7 @@ function renderOperaLinesHtml(scene, opera, effectiveRoleId, isRoleMode, present
                   const hasNote = Boolean(word.note && word.note.trim());
                   const chipClass = `word-chip inline-flex flex-col items-start min-h-[44px] px-2 py-1.5 rounded-lg border border-transparent ${state.readerMode ? 'word-chip-static' : (state.activeWordFlatIndex === fIdx ? 'is-selected' : 'bg-elevated/50')}`;
                   const chipInner = `
-                      <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}</span>
+                      <span class="word-original font-serif text-lg leading-tight ${hasNote ? 'has-note-underline' : ''}">${escapeHTML(word.text)}${renderWordFactMark(word)}</span>
                       ${word.literal ? `<span class="word-translation text-[10px] text-muted mt-0.5 leading-snug">${escapeHTML(word.literal)}</span>` : ''}
                     `;
                   return state.readerMode
@@ -7673,6 +7703,7 @@ export function renderMobileWordSheet(flatWords, idx) {
         </button>
       </div>
 ${renderIpaBlock(wordData, 'mobile')}
+${renderWordFact(wordData, 'mobile')}
       <div class="grid grid-cols-1 gap-2.5">
         <div class="p-3 rounded-xl bg-paper border border-borderline">
           <div class="flex items-start justify-between gap-2">
@@ -8043,6 +8074,21 @@ document.addEventListener('focusout', (event) => {
 
 // Окремі кнопки «⧉» копіюють переклад рядка або слова.
 document.addEventListener('click', (event) => {
+  const factBtn = event.target.closest ? event.target.closest('[data-word-fact-toggle]') : null;
+  if (factBtn) {
+    event.preventDefault();
+    event.stopPropagation();
+    const id = factBtn.dataset.wordFactToggle;
+    const panel = id ? document.getElementById(id) : null;
+    if (!panel) return;
+    const willShow = !panel.classList.contains('is-open');
+    panel.classList.toggle('is-open', willShow);
+    panel.setAttribute('aria-hidden', String(!willShow));
+    if (willShow) panel.removeAttribute('inert');
+    else panel.setAttribute('inert', '');
+    factBtn.setAttribute('aria-expanded', String(willShow));
+    return;
+  }
   const ipaHintBtn = event.target.closest ? event.target.closest('[data-ipa-hint-toggle]') : null;
   if (ipaHintBtn) {
     event.preventDefault();
@@ -8072,6 +8118,16 @@ document.addEventListener('click', (event) => {
 // навігації в app.js, який поводиться як системний «назад».
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+  const openFact = document.querySelector('[id^="word-fact-"].is-open');
+  if (openFact) {
+    event.preventDefault();
+    openFact.classList.remove('is-open');
+    openFact.setAttribute('aria-hidden', 'true');
+    openFact.setAttribute('inert', '');
+    const factBtn = document.querySelector(`[data-word-fact-toggle="${openFact.id}"]`);
+    if (factBtn) factBtn.setAttribute('aria-expanded', 'false');
+    return;
+  }
   const openIpaHint = document.querySelector('[id^="ipa-hint-"]:not(.hidden)');
   if (openIpaHint) {
     event.preventDefault();

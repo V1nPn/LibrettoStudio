@@ -21,6 +21,7 @@ const GLOSSARY_COLUMNS = {
   'лема': 'base',
   'частина мови': 'pos',
   'примітка': 'note',
+  'факт': 'fact',
   'контекст': 'context'
 };
 
@@ -247,6 +248,7 @@ function parseGlossaryTable(table, errors) {
       base: index.has('base') ? stripInlineMarkdown(cells[index.get('base')] || '') : '',
       pos: index.has('pos') ? stripInlineMarkdown(cells[index.get('pos')] || '') : '',
       note: index.has('note') ? stripInlineMarkdown(cells[index.get('note')] || '') : '',
+      fact: index.has('fact') ? stripInlineMarkdown(cells[index.get('fact')] || '') : '',
       context: index.has('context') ? stripInlineMarkdown(cells[index.get('context')] || '') : ''
     });
   });
@@ -374,7 +376,8 @@ function buildWordsForLines(acts, glossary) {
             literal: found ? found.literal : '',
             base: found ? found.base : '',
             pos: found ? found.pos : '',
-            note: found ? found.note : ''
+            note: found ? found.note : '',
+            fact: found ? found.fact : ''
           };
         });
       });

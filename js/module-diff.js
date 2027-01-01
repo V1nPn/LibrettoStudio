@@ -136,6 +136,7 @@ const GLOSSARY_FIELD_LABELS = [
   ['base', 'лему'],
   ['pos', 'частину мови'],
   ['note', 'примітку'],
+  ['fact', 'факт'],
   ['context', 'контекст']
 ];
 

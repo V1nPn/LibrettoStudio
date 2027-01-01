@@ -59,7 +59,7 @@ Mozart, prima esecuzione 1 maggio 1786, Vienna*), для `gounod-faust` — `ope
 ### Що є нашим (не з джерела лібрето)
 
 - `lines[].meaning` — український переклад рядка;
-- `words[].literal`, `ipa`, `base`, `pos`, `note` — підстрочний переклад, IPA, лема, частина мови, примітки;
+- `words[].literal`, `ipa`, `base`, `pos`, `note`, `fact` — підстрочний переклад, IPA, лема, частина мови, примітки та цікавий факт про слово;
 - українські назви творів, партій, forms/розділів, переклад ремарок, підписи інтерфейсу.
 
 Ці поля заповнює пайплайн `authoring/tools/enrich_ipa.py` (`authoring/tools/libretto_enrich/`):

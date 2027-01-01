@@ -1075,8 +1075,8 @@
           "roles": [
             "voice"
           ],
-          "sourceText": "sie selber, aller Liebe Bronne,",
-          "meaning": "вона сама, джерело всієї любові,",
+          "sourceText": "sie selber, aller Liebe Wonne,",
+          "meaning": "вона сама, блаженство всієї любові,",
           "words": [
             {
               "text": "sie",
@@ -1111,12 +1111,13 @@
               "note": ""
             },
             {
-              "text": "Bronne,",
-              "ipa": "[bɾˈɔnə]",
-              "literal": "джерело",
-              "base": "Bronne",
+              "text": "Wonne,",
+              "ipa": "[vˈɔnə]",
+              "literal": "блаженство, втіха",
+              "base": "Wonne",
               "pos": "іменник",
-              "note": ""
+              "note": "",
+              "fact": "Генріх Гейне в «Книзі пісень» (Buch der Lieder, 1827) писав тут «Bronne» — «джерело». Роберт Шуман (а також Джакомо Меєрбер), поклавши вірш на музику, замінив це слово на «Wonne» — «блаженство, втіха». Саме завдяки музиці, зокрема циклу «Любов поета» (Dichterliebe, Op. 48, № 3), закріпився варіант «Wonne»."
             }
           ]
         },

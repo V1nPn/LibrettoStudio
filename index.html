@@ -332,6 +332,45 @@
       text-underline-offset: 5px;
     }
 
+    /* Непомітна мітка поруч зі словом, для якого є «Контекст». */
+    .word-fact-mark {
+      display: inline-block;
+      position: relative;
+      top: -0.75em;
+      margin-left: -0.06em;
+      font-family: 'Rubik', system-ui, sans-serif;
+      font-size: 0.55em;
+      line-height: 1;
+      vertical-align: super;
+      color: inherit;
+      opacity: 0.6;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Плавне розкриття блоку «Контекст» у картці слова. */
+    .word-fact-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+    }
+    .word-fact-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .word-fact-panel > .word-fact-panel-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word-fact-panel {
+        transition: none;
+      }
+    }
+
     .line-highlight {
       box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-soft);
     }
