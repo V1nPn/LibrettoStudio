@@ -8193,6 +8193,46 @@ document.addEventListener('keydown', (event) => {
   selectWordOptimized(next, { record: 'replace' });
 });
 
+let readerSceneNavBusy = false;
+
+/** Стрілки ←/→ без відкритої картки слова перемикають номери (сцени) читалки. */
+async function navigateReaderSceneByArrow(direction) {
+  if (readerSceneNavBusy) return;
+  const work = getSelectedOpera();
+  if (!work) return;
+  readerSceneNavBusy = true;
+  try {
+    if (state.catalogSection === 'chamber') {
+      await moveChamberScene(work, direction);
+      return;
+    }
+    const scene = getSelectedScene();
+    if (!scene) return;
+    const nav = getOperaSceneNav(work, scene.id);
+    const target = direction < 0 ? nav.prev : nav.next;
+    if (!target) return;
+    await openScene(state.selectedOperaId, target.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } finally {
+    readerSceneNavBusy = false;
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.defaultPrevented || event.isComposing) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (!isDesktopViewport()) return;
+  if (state.screen === 'catalog' || state.screen === 'home') return;
+  if (state.activeWordFlatIndex !== null) return; // там стрілки перемикають слова
+  const root = document.getElementById('desktop-word-inspector-root');
+  if (root && !root.classList.contains('hidden')) return;
+  const target = event.target;
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"]')) return;
+  event.preventDefault();
+  navigateReaderSceneByArrow(event.key === 'ArrowRight' ? 1 : -1);
+});
+
 // Робоча колонка: Ctrl/Cmd+\ ховає й показує список дій/сцен.
 document.addEventListener('keydown', (event) => {
   if (event.key !== '\\' || event.defaultPrevented || event.isComposing) return;
