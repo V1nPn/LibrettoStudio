@@ -541,6 +541,20 @@ function handlePopState(event) {
   // Закриття накладки: цільовий запис — та сама сторінка без накладки.
   if (hadOverlay && !entry.overlay && targetSig === currentSignature) {
     setCurrent(target, entry.depth, targetSig);
+    // Накладку, відтворену кроком «вперед» з історії, закриваємо зі знімка:
+    // живого обробника в неї немає, тож без відновлення екрана картка слова
+    // лишалася б відкритою, а наступний «назад» уже вів би на інший екран.
+    if (hadOverlay.restored) {
+      const seq = ++restoreSeq;
+      isRestoring = true;
+      Promise.resolve()
+        .then(() => restoreCallback && restoreCallback(target))
+        .catch(() => {})
+        .finally(() => {
+          if (seq !== restoreSeq) return;
+          isRestoring = false;
+        });
+    }
     return;
   }
 
@@ -549,7 +563,7 @@ function handlePopState(event) {
   const seq = ++restoreSeq;
   currentDepth = entry.depth;
   currentOverlay = entry.overlay && !hadOverlay
-    ? { id: entry.overlay, close: () => {}, isOpen: null }
+    ? { id: entry.overlay, close: () => {}, isOpen: null, restored: true }
     : null;
   setCurrent(target, entry.depth, targetSig);
   isRestoring = true;
