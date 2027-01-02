@@ -7,9 +7,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Libretto Studio" />
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="manifest" id="app-manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <!-- Тема з локального стану застосовується до першого кадру: без спалаху
+       іншої теми на загрузочному екрані й з правильним фоном PWA-сплешу. -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = JSON.parse(localStorage.getItem('libretto_studio_ui_state_v4') || '{}');
+        if (saved && saved.theme === 'light') theme = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F9FC' : '#101620');
+      var manifest = document.getElementById('app-manifest');
+      if (manifest) manifest.setAttribute('href', theme === 'light' ? './manifest-light.webmanifest' : './manifest.webmanifest');
+    })();
+  </script>
   <link rel="stylesheet" href="./css/home.css" />
   <title>Libretto Studio — Інтерактивний підстрочник оперних лібрето</title>
 
@@ -752,9 +768,11 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
+      width: 100%;
       min-height: 100dvh;
       padding: 24px;
       color: var(--text-muted);
+      background-color: var(--bg-paper);
       font: 500 14px/1.4 'Rubik', system-ui, sans-serif;
     }
     .app-boot-spinner {

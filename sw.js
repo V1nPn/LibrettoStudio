@@ -1,9 +1,10 @@
-const CACHE = 'libretto-studio-v83';
+const CACHE = 'libretto-studio-v84';
 const CORE = [
   './',
   './index.html',
   './css/home.css',
   './manifest.webmanifest',
+  './manifest-light.webmanifest',
   './icons/icon.svg',
   './js/app.js',
   './js/main.js',
