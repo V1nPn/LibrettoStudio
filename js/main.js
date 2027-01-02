@@ -6646,7 +6646,6 @@ export function renderChamberReaderScreen() {
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
           </button>
           <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
-          <span class="reader-sticky-sections">${renderSectionNavButtons('compact')}</span>
         </div>
         ${showRoleControls ? `
           <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
@@ -6991,7 +6990,6 @@ export function renderReaderScreen() {
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
           </button>
           <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
-          <span class="reader-sticky-sections">${renderSectionNavButtons('compact')}</span>
         </div>
         <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
           ${renderReadingModeSwitcher()}
@@ -8432,13 +8430,92 @@ function hideReaderBar() {
   bar.style.removeProperty('--reader-bar-pull');
 }
 
-function resetStickyPanel(panel) {
+const STICKY_EXPAND_MS = 240;
+let stickyExpandRaf = 0;
+let stickyExpandPanel = null;
+
+function clearStickyExpandStyles(panel) {
+  if (!panel) return;
+  panel.style.removeProperty('height');
+  panel.style.removeProperty('overflow');
+  panel.style.removeProperty('transform');
+  panel.style.removeProperty('transition');
+  panel.querySelectorAll('.reader-sticky-extra').forEach(el => el.style.removeProperty('opacity'));
+}
+
+function cancelStickyExpand() {
+  const hadExpand = Boolean(stickyExpandRaf || stickyExpandPanel);
+  if (stickyExpandRaf) cancelAnimationFrame(stickyExpandRaf);
+  stickyExpandRaf = 0;
+  const panel = stickyExpandPanel;
+  stickyExpandPanel = null;
+  if (hadExpand) document.documentElement.classList.remove('is-sticky-expanding');
+  clearStickyExpandStyles(panel);
+}
+
+/**
+ * Повертає компактній панелі повний вигляд біля верху сторінки: висота
+ * розкривається, а додаткові перемикачі проявляються плавно, без стрибка
+ * контенту. Ведемо покадрово через rAF, бо Safari зупиняє CSS-переходи під
+ * час інерційної прокрутки.
+ */
+function expandStickyPanel(panel) {
+  cancelStickyExpand();
+  const first = panel.getBoundingClientRect();
+  panel.classList.remove('is-hidden', 'is-compact');
+  panel.inert = false;
+  panel.removeAttribute('aria-hidden');
+  const last = panel.getBoundingClientRect();
+  const fromHeight = first.height;
+  const toHeight = last.height;
+  const deltaY = first.top - last.top;
+  const extras = Array.from(panel.querySelectorAll('.reader-sticky-extra'));
+  if (prefersReducedMotionNow() || (Math.abs(toHeight - fromHeight) < 0.5 && Math.abs(deltaY) < 0.5)) {
+    clearStickyExpandStyles(panel);
+    return;
+  }
+  stickyExpandPanel = panel;
+  document.documentElement.classList.add('is-sticky-expanding');
+  panel.style.transition = 'none';
+  panel.style.overflow = 'hidden';
+  panel.style.height = `${fromHeight}px`;
+  if (Math.abs(deltaY) >= 0.5) panel.style.transform = `translateY(${deltaY}px)`;
+  extras.forEach(el => { el.style.opacity = '0'; });
+  let startedAt = 0;
+  const step = (now) => {
+    if (!startedAt) startedAt = now;
+    const t = Math.min(1, (now - startedAt) / STICKY_EXPAND_MS);
+    const eased = cubicBezierAt(BAR_BEZIER, t);
+    panel.style.height = `${(fromHeight + (toHeight - fromHeight) * eased).toFixed(2)}px`;
+    if (Math.abs(deltaY) >= 0.5) panel.style.transform = `translateY(${(deltaY * (1 - eased)).toFixed(2)}px)`;
+    extras.forEach(el => { el.style.opacity = String(eased); });
+    if (t < 1) {
+      stickyExpandRaf = requestAnimationFrame(step);
+      return;
+    }
+    stickyExpandRaf = 0;
+    stickyExpandPanel = null;
+    document.documentElement.classList.remove('is-sticky-expanding');
+    clearStickyExpandStyles(panel);
+  };
+  stickyExpandRaf = requestAnimationFrame(step);
+}
+
+function resetStickyPanel(panel, { animate = false, keepActiveMorph = false } = {}) {
+  if (keepActiveMorph && stickyExpandPanel === panel && stickyExpandRaf) return;
+  const wasShownCompact = panel.classList.contains('is-compact') && !panel.classList.contains('is-hidden');
+  if (animate && wasShownCompact) {
+    expandStickyPanel(panel);
+    return;
+  }
+  cancelStickyExpand();
   panel.classList.remove('is-hidden', 'is-compact');
   panel.inert = false;
   panel.removeAttribute('aria-hidden');
 }
 
 function revealStickyPanel(panel) {
+  cancelStickyExpand();
   panel.classList.add('is-compact');
   panel.classList.remove('is-hidden');
   panel.inert = false;
@@ -8446,6 +8523,7 @@ function revealStickyPanel(panel) {
 }
 
 function hideStickyPanel(panel) {
+  cancelStickyExpand();
   panel.classList.add('is-compact', 'is-hidden');
   panel.inert = true;
   panel.setAttribute('aria-hidden', 'true');
@@ -8501,7 +8579,7 @@ document.addEventListener('focusin', (e) => {
       if (dt > 250) up = down = 0; // пауза перериває жест
       const shown = panels.some(isStickyPanelShown);
       if (y <= (shown ? STICKY_TOP_SHOW : STICKY_TOP_HIDE)) {
-        panels.forEach(resetStickyPanel);
+        panels.forEach(panel => resetStickyPanel(panel, { animate: shown, keepActiveMorph: true }));
         up = down = 0;
         return;
       }

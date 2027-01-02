@@ -710,8 +710,11 @@
       visibility: hidden;
       transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;
     }
-    .mobile-reader-sticky.is-compact .reader-sticky-extra,
-    .mobile-reader-sticky.is-compact .reader-sticky-sections { display: none; }
+    .mobile-reader-sticky.is-compact .reader-sticky-extra { display: none; }
+    /* Під час розкриття панелі біля верху вимикаємо scroll anchoring,
+       щоб браузер не смикав сторінку слідом за зміною висоти. */
+    html.is-sticky-expanding,
+    html.is-sticky-expanding body { overflow-anchor: none; }
     @media (prefers-reduced-motion: reduce) {
       .mobile-reader-sticky, .reader-mode-bar,
       .mobile-reader-sticky.is-compact.is-hidden,
