@@ -38,6 +38,8 @@ export const STORAGE_KEY = 'libretto_studio_progress_v3';
 export const UI_STATE_KEY = 'libretto_studio_ui_state_v4';
 export const CHAMBER_STATE_KEY = 'libretto_studio_chamber_state_v1';
 export const DESKTOP_BREAKPOINT = 960;
+// Коротша сторона екрана відрізняє телефон від планшета в обох орієнтаціях.
+export const PHONE_MAX_SHORT_EDGE = 600;
 
 // Камерний вокал: окремий розділ каталогу, не змішується з операми.
 export const CHAMBER_TYPES = [

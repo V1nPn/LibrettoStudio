@@ -560,9 +560,32 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       max-height: calc(100dvh - 16px);
+      overflow: hidden;
     }
     #word-sheet-panel.dragging {
       transition: none;
+    }
+    /* Картка слова всередині шторки. На телефоні сусідня картка стає поруч,
+       і обидві їдуть однією стрічкою за пальцем. */
+    .word-sheet-card {
+      position: relative;
+      padding: 12px 20px 24px;
+      background: var(--bg-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+      will-change: transform, opacity;
+    }
+    .word-sheet-card.dragging {
+      transition: none;
+    }
+    .word-sheet-card--neighbor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word-sheet-card { transition: none; }
     }
     #desktop-word-inspector {
       touch-action: pan-y;
@@ -759,7 +782,7 @@
 
   <div id="word-sheet-root" class="hidden min-[960px]:hidden fixed inset-0 z-50 flex justify-center items-end">
     <div id="word-sheet-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
-    <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl px-5 pt-3 pb-6 z-10" style="transform: translateY(100%);"></div>
+    <div id="word-sheet-panel" class="relative w-full max-w-[560px] bg-card rounded-t-3xl border-t border-borderline shadow-2xl z-10 overflow-hidden" style="transform: translateY(100%);"></div>
   </div>
 
   <input id="local-import-input" type="file" accept=".md,text/markdown,text/plain" multiple hidden />

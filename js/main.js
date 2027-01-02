@@ -1,5 +1,5 @@
 import {
-  FALLBACK_CATALOG, STORAGE_KEY, UI_STATE_KEY, DESKTOP_BREAKPOINT,
+  FALLBACK_CATALOG, STORAGE_KEY, UI_STATE_KEY, DESKTOP_BREAKPOINT, PHONE_MAX_SHORT_EDGE,
   CHAMBER_TYPES, THEMES, ARIA_CUES, AUDIO_MANIFEST_URL
 } from './config.js';
 import {
@@ -1776,6 +1776,12 @@ export function applyTheme(themeId) {
 
 export function isDesktopViewport() {
   return window.innerWidth >= DESKTOP_BREAKPOINT;
+}
+
+/** Телефон відрізняємо від планшета за коротшою стороною екрана: так і портрет,
+ *  і ландшафт телефона лишаються телефоном, а планшет — планшетом. */
+export function isPhoneViewport() {
+  return Math.min(window.innerWidth, window.innerHeight) < PHONE_MAX_SHORT_EDGE;
 }
 
 export function escapeHTML(str) {
@@ -6640,21 +6646,22 @@ export function renderChamberReaderScreen() {
   const showRoleControls = Boolean(scene && getChamberRoleChoiceIds(work, getPresentRoleIds(scene)).size > 1);
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
-    <div class="p-4 space-y-4 pb-24">
-      <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
-          <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
-          </button>
-          <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
-        </div>
-        ${showRoleControls ? `
-          <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
-            ${renderReadingModeSwitcher()}
-          </div>
-        ` : ''}
+    <div class="mobile-reader-sticky px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+      <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
+        <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+        </button>
+        <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
       </div>
+      ${showRoleControls ? `
+        <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
+          ${renderReadingModeSwitcher()}
+        </div>
+      ` : ''}
+    </div>
+    <div class="p-4 space-y-4 pb-24">
       ${renderChamberReader(work, scene, 'mobile')}
+      ${renderSceneNavButtons(work, scene, 'mobile')}
     </div>
   </div>`;
 }
@@ -6933,7 +6940,6 @@ function renderReaderModeBodyHtml(scene, opera, { pieceTitle = '' } = {}) {
         <div class="space-y-3">
           ${linesHtml}
         </div>
-        ${renderSceneNavButtons(opera, scene, 'mobile')}
         <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступна чи попередня сцена</p>`;
 }
 
@@ -6955,7 +6961,6 @@ function renderChamberReaderModeBodyHtml(work, scene) {
   else body = renderChamberLines(work, scene, 'mobile');
   return `${renderChamberReaderModeHeadHtml(work, scene)}
         ${body}
-        ${renderSceneNavButtons(work, scene, 'mobile')}
         <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступний чи попередній номер</p>`;
 }
 
@@ -6984,20 +6989,19 @@ export function renderReaderScreen() {
 
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
-    <div class="p-4 space-y-4 pb-24">
-      <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
-          <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
-          </button>
-          <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
-        </div>
-        <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
-          ${renderReadingModeSwitcher()}
-          ${renderOperaPieceFilterSwitcher()}
-        </div>
+    <div class="mobile-reader-sticky px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
+      <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
+        <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+        </button>
+        <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Сцени</button>
       </div>
-
+      <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
+        ${renderReadingModeSwitcher()}
+        ${renderOperaPieceFilterSwitcher()}
+      </div>
+    </div>
+    <div class="p-4 space-y-4 pb-24">
       <div class="bg-card border border-borderline rounded-2xl p-4 space-y-3">
         <div>
           <div class="text-[11px] font-semibold text-accent flex items-center gap-1.5 flex-wrap">
@@ -7838,7 +7842,7 @@ export function renderMobileWordSheet(flatWords, idx) {
         <div class="text-[11px] font-bold uppercase text-muted">Рядок ${wordData.lineNum} · слово ${idx + 1}/${flatWords.length}</div>
         ${speakerNames ? `<div class="text-[11px] font-semibold text-navy truncate">${escapeHTML(speakerNames)}</div>` : ''}
       </div>
-      <button id="mobile-close-word" class="w-9 h-9 rounded-full flex items-center justify-center text-muted bg-elevated" aria-label="Закрити">✕</button>
+      <button type="button" data-mobile-close-word class="w-9 h-9 rounded-full flex items-center justify-center text-muted bg-elevated" aria-label="Закрити">✕</button>
     </div>
     <div class="mobile-sheet-scroll py-4 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
@@ -7879,8 +7883,8 @@ ${renderWordFact(wordData, 'mobile')}
       </div>
     </div>
     <div class="grid grid-cols-[1fr_1.4fr] gap-2.5 pt-3 border-t border-borderline">
-      <button id="mobile-prev-word" ${!hasPrev ? 'disabled' : ''} class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Назад</button>
-      <button id="mobile-next-word" ${!hasNext ? 'disabled' : ''} class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Далі →</button>
+      <button type="button" data-mobile-prev-word ${!hasPrev ? 'disabled' : ''} class="min-h-[44px] rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'opacity-40'}">← Назад</button>
+      <button type="button" data-mobile-next-word ${!hasNext ? 'disabled' : ''} class="min-h-[44px] rounded-xl text-xs font-semibold ${hasNext ? 'bg-ink text-paper' : 'opacity-40'}">Далі →</button>
     </div>
   `;
 }
@@ -7973,43 +7977,112 @@ export function bindMobileSheetBackdrop() {
 export function bindMobileSheetDrag(panel) {
   if (!panel || panel.dataset.dragBound === '1') return;
   panel.dataset.dragBound = '1';
+
+  const DISMISS_DISTANCE = 90;
+  const CARD_FLICK_SPEED = 0.4; // px/ms
+  const CARD_FLICK_MIN_DISTANCE = 18;
+  const CARD_TRANSITION_MS = 220;
+
   let startY = 0;
   let startX = 0;
+  let lastX = 0;
+  let lastT = 0;
   let dragY = 0;
   let dragX = 0;
+  let velocityX = 0;
   let dragging = false;
   let mode = null;
   let locked = false;
   let startedInScroll = false;
+  let cardEl = null;
+  let neighborEl = null;
+  let cardTargetIdx = null;
+  let cardDir = 0;
+  let cardWidth = 0;
+  let cardStartIdx = null;
+  let cardSession = '';
+  let switching = false;
+  let lastCardSwipeAt = -Infinity;
+  let snapTimer = 0;
+  let commitTimer = 0;
 
   const scrollEl = () => panel.querySelector('.mobile-sheet-scroll');
+  const currentCard = () => panel.querySelector('[data-word-sheet-card]');
+  const prefersReducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const resetCard = (el) => {
+    if (!el) return;
+    el.classList.remove('dragging');
+    el.style.transform = '';
+    el.style.opacity = '';
+  };
 
   panel.addEventListener('touchstart', (e) => {
-    if (!e.touches || e.touches.length !== 1) return;
-    startY = e.touches[0].clientY;
-    startX = e.touches[0].clientX;
+    if (switching || !e.touches || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    startY = t.clientY;
+    startX = t.clientX;
+    lastX = t.clientX;
+    lastT = e.timeStamp || performance.now();
+    velocityX = 0;
     dragY = 0;
     dragX = 0;
     dragging = false;
     mode = null;
     locked = false;
+    cardEl = currentCard();
+    cardTargetIdx = null;
+    cardDir = 0;
+    cardWidth = 0;
+    cardStartIdx = state.activeWordFlatIndex;
+    cardSession = panel.dataset.cardSession || '0';
+    if (neighborEl && neighborEl.parentNode) neighborEl.parentNode.removeChild(neighborEl);
+    neighborEl = null;
     const sc = scrollEl();
     startedInScroll = !!(sc && sc.contains(e.target));
   }, { passive: true });
 
   panel.addEventListener('touchmove', (e) => {
-    if (!e.touches || e.touches.length !== 1) return;
-    const y = e.touches[0].clientY;
+    if (switching || !e.touches || e.touches.length !== 1) return;
+    const now = e.timeStamp || performance.now();
     const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
     const dy = y - startY;
     const dx = x - startX;
     if (!dragging && !locked) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dx) > Math.abs(dy)) {
-        if (dx <= 0) { locked = true; return; } // лівий свайп не закриває картку
-        mode = 'x';
-        dragging = true;
-        panel.classList.add('dragging');
+        if (isPhoneViewport()) {
+          // На телефоні горизонтальний свайп перемикає картки слова.
+          mode = 'card';
+          dragging = true;
+          cardEl = cardEl || currentCard();
+          cardStartIdx = state.activeWordFlatIndex;
+          cardDir = dx < 0 ? 1 : -1; // 1 — наступне слово, -1 — попереднє
+          const flatWords = getFlattenedSceneWords(getSelectedScene());
+          const target = cardStartIdx === null ? -1 : cardStartIdx + cardDir;
+          cardTargetIdx = target >= 0 && target < flatWords.length ? target : null;
+          cardWidth = panel.getBoundingClientRect().width || window.innerWidth || 390;
+          lastX = startX;
+          lastT = now;
+          velocityX = 0;
+          if (cardEl) cardEl.classList.add('dragging');
+          if (cardEl && cardTargetIdx !== null) {
+            neighborEl = document.createElement('div');
+            neighborEl.className = 'word-sheet-card word-sheet-card--neighbor dragging';
+            neighborEl.setAttribute('aria-hidden', 'true');
+            neighborEl.inert = true;
+            neighborEl.innerHTML = renderMobileWordSheet(flatWords, cardTargetIdx);
+            neighborEl.style.transform = `translateX(${cardDir * cardWidth}px)`;
+            cardEl.parentNode.appendChild(neighborEl);
+          }
+        } else if (dx <= 0) {
+          locked = true; return; // на планшеті лівий свайп не закриває картку
+        } else {
+          // На планшеті правий свайп, як і раніше, відкидає картку.
+          mode = 'x';
+          dragging = true;
+          panel.classList.add('dragging');
+        }
       } else {
         if (dy <= 0) { locked = true; return; } // свайп угору — звичайний скрол вмісту
         const sc = scrollEl();
@@ -8020,7 +8093,29 @@ export function bindMobileSheetDrag(panel) {
       }
     }
     if (!dragging) return;
-    if (mode === 'x') {
+    if (mode === 'card') {
+      const dt = now - lastT;
+      if (dt > 0) velocityX = 0.7 * ((x - lastX) / dt) + 0.3 * velocityX;
+      lastX = x;
+      lastT = now;
+      if (cardTargetIdx === null) {
+        // На краю списку картка пружно опирається, а не перемикається.
+        dragX = dx * 0.22;
+        if (cardEl) {
+          cardEl.style.transform = `translateX(${dragX}px)`;
+          cardEl.style.opacity = String(Math.max(0.72, 1 - Math.abs(dragX) / (cardWidth * 1.6)));
+        }
+      } else {
+        dragX = cardDir === 1 ? Math.min(0, dx) : Math.max(0, dx);
+        if (cardEl) {
+          cardEl.style.transform = `translateX(${dragX}px)`;
+          cardEl.style.opacity = String(Math.max(0.65, 1 - Math.abs(dragX) / (cardWidth * 1.35)));
+        }
+        if (neighborEl) {
+          neighborEl.style.transform = `translateX(${cardDir * cardWidth + dragX}px)`;
+        }
+      }
+    } else if (mode === 'x') {
       dragX = Math.max(0, dx);
       panel.style.transform = `translateX(${dragX}px)`;
       panel.style.opacity = String(Math.max(0.55, 1 - dragX / 480));
@@ -8031,11 +8126,89 @@ export function bindMobileSheetDrag(panel) {
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
 
-  panel.addEventListener('touchend', () => {
-    if (!dragging) return;
+  const finishCardGesture = (cancelled, endX) => {
+    const card = cardEl;
+    const neighbor = neighborEl;
+    const targetIdx = cardTargetIdx;
+    const dir = cardDir;
+    const width = cardWidth;
+    const startIdx = cardStartIdx;
+    const rawDx = endX - startX;
+    const dx = dir === 1 ? Math.min(0, rawDx) : Math.max(0, rawDx);
+    const fresh = (performance.now() - lastT) < 120;
+    const v = fresh ? velocityX : 0;
+    const towardTarget = dir === 1 ? v < -CARD_FLICK_SPEED : v > CARD_FLICK_SPEED;
+    const distanceThreshold = Math.min(64, width * 0.16);
+    const decided = !cancelled && targetIdx !== null
+      && (Math.abs(dx) > distanceThreshold || (towardTarget && Math.abs(dx) > CARD_FLICK_MIN_DISTANCE));
+    lastCardSwipeAt = performance.now();
+
+    if (card) card.classList.remove('dragging');
+    if (neighbor) neighbor.classList.remove('dragging');
+
+    if (decided && card && neighbor) {
+      switching = true;
+      const exitX = dir === 1 ? -width : width;
+      // Фіксуємо поточний кадр, щоб CSS-перехід почався саме з позиції пальця.
+      void card.offsetWidth;
+      card.style.transform = `translateX(${exitX}px)`;
+      card.style.opacity = '0';
+      neighbor.style.transform = 'translateX(0px)';
+      let committed = false;
+      const commit = () => {
+        if (committed) return;
+        committed = true;
+        window.clearTimeout(commitTimer);
+        neighbor.removeEventListener('transitionend', onTransitionEnd);
+        const stillOpen = isMobileWordSheetOpen()
+          && state.activeWordFlatIndex === startIdx
+          && (panel.dataset.cardSession || '0') === cardSession;
+        if (neighbor.parentNode) neighbor.parentNode.removeChild(neighbor);
+        if (neighborEl === neighbor) neighborEl = null;
+        if (cardEl === card) cardEl = null;
+        resetCard(card);
+        switching = false;
+        // Якщо картку закрили або перемкнули, поки тривала анімація, не відкриваємо її знову.
+        if (stillOpen) selectWordOptimized(targetIdx, { record: 'replace' });
+      };
+      const onTransitionEnd = (ev) => {
+        if (ev.target === neighbor && ev.propertyName === 'transform') commit();
+      };
+      neighbor.addEventListener('transitionend', onTransitionEnd);
+      commitTimer = window.setTimeout(commit, prefersReducedMotion() ? 0 : CARD_TRANSITION_MS + 60);
+      return;
+    }
+
+    // Скасування або недостатній свайп: картка повертається на місце.
+    if (cancelled || prefersReducedMotion()) {
+      if (neighbor && neighbor.parentNode) neighbor.parentNode.removeChild(neighbor);
+      if (neighborEl === neighbor) neighborEl = null;
+      if (card) resetCard(card);
+      if (cardEl === card) cardEl = null;
+      switching = false;
+      return;
+    }
+    switching = true;
+    if (card) {
+      void card.offsetWidth;
+      card.style.transform = 'translateX(0px)';
+      card.style.opacity = '1';
+    }
+    if (neighbor) neighbor.style.transform = `translateX(${dir * width}px)`;
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(() => {
+      if (neighbor && neighbor.parentNode) neighbor.parentNode.removeChild(neighbor);
+      if (neighborEl === neighbor) neighborEl = null;
+      if (card) resetCard(card);
+      if (cardEl === card) cardEl = null;
+      switching = false;
+    }, CARD_TRANSITION_MS);
+  };
+
+  const finishPanelGesture = (cancelled) => {
     panel.classList.remove('dragging');
     panel.style.opacity = '';
-    const shouldClose = mode === 'x' ? dragX > 90 : dragY > 90;
+    const shouldClose = !cancelled && (mode === 'x' ? dragX > DISMISS_DISTANCE : dragY > DISMISS_DISTANCE);
     if (shouldClose) {
       if (mode === 'x') panel.dataset.closeDir = 'right';
       else delete panel.dataset.closeDir;
@@ -8043,7 +8216,17 @@ export function bindMobileSheetDrag(panel) {
     } else {
       panel.style.transform = 'translate(0px, 0px)';
     }
+  };
+
+  panel.addEventListener('touchend', (e) => {
+    if (!dragging) return;
     dragging = false;
+    if (mode === 'card') {
+      const touch = e.changedTouches && e.changedTouches[0];
+      finishCardGesture(false, touch ? touch.clientX : lastX);
+    } else {
+      finishPanelGesture(false);
+    }
     mode = null;
     locked = false;
     dragY = 0;
@@ -8051,30 +8234,39 @@ export function bindMobileSheetDrag(panel) {
   }, { passive: true });
 
   panel.addEventListener('touchcancel', () => {
-    panel.classList.remove('dragging');
-    panel.style.transform = 'translate(0px, 0px)';
-    panel.style.opacity = '';
+    if (!dragging) return;
     dragging = false;
+    if (mode === 'card') finishCardGesture(true, lastX);
+    else finishPanelGesture(true);
     mode = null;
     locked = false;
     dragY = 0;
     dragX = 0;
   }, { passive: true });
+
+  // Горизонтальний свайп картки не має випадково натискати кнопку під пальцем.
+  panel.addEventListener('click', (e) => {
+    if (performance.now() - lastCardSwipeAt < 350) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
 }
 
 export function openMobileWordSheet(flatIdx) {
   const scene = getSelectedScene();
   const flatWords = getFlattenedSceneWords(scene);
   if (flatIdx < 0 || flatIdx >= flatWords.length) return;
-  state.activeWordFlatIndex = flatIdx;
 
   const root = document.getElementById('word-sheet-root');
   const panel = document.getElementById('word-sheet-panel');
   if (!root || !panel) return;
   const wasOpen = isMobileWordSheetOpen();
+  state.activeWordFlatIndex = flatIdx;
+  panel.dataset.cardSession = String(Number(panel.dataset.cardSession || '0') + 1);
   delete panel.dataset.closeDir;
   panel.style.opacity = '';
-  panel.innerHTML = renderMobileWordSheet(flatWords, flatIdx);
+  panel.innerHTML = `<div class="word-sheet-card" data-word-sheet-card>${renderMobileWordSheet(flatWords, flatIdx)}</div>`;
   root.classList.remove('hidden');
   root.classList.remove('sheet-closing');
   root.dataset.closing = '0';
@@ -8097,9 +8289,9 @@ export function openMobileWordSheet(flatIdx) {
     panel.style.transform = 'translateY(0px)';
   }
 
-  document.getElementById('mobile-close-word')?.addEventListener('click', clearSelectedWordOptimized);
-  document.getElementById('mobile-prev-word')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1, { record: 'replace' }); });
-  document.getElementById('mobile-next-word')?.addEventListener('click', () => {
+  panel.querySelector('[data-mobile-close-word]')?.addEventListener('click', clearSelectedWordOptimized);
+  panel.querySelector('[data-mobile-prev-word]')?.addEventListener('click', () => { if (state.activeWordFlatIndex > 0) selectWordOptimized(state.activeWordFlatIndex - 1, { record: 'replace' }); });
+  panel.querySelector('[data-mobile-next-word]')?.addEventListener('click', () => {
     if (state.activeWordFlatIndex !== null && state.activeWordFlatIndex < flatWords.length - 1) selectWordOptimized(state.activeWordFlatIndex + 1, { record: 'replace' });
   });
   const pronounceBtn = panel.querySelector('[data-pronounce-word]');
