@@ -4460,6 +4460,7 @@ export function render() {
   const app = document.getElementById('app');
   workMenuOpenId = '';
   chamberRowMenuKey = '';
+  readerModeExitPending = false;
   const preservedScrolls = capturePreservedScrolls();
   const opera = getSelectedOpera();
   const validRoles = ['all', ...((opera && opera.roles) || []).map(r => r.id)];
@@ -7069,6 +7070,7 @@ let horizontalSceneGestureAt = -Infinity;
 // Панель «← Звичайний вигляд» у режимі читання за замовчуванням схована над стартом
 // сторінки; стан переживає повторний render(), але скидається при вході/виході з режиму.
 let readerBarRevealed = false;
+let readerModeExitPending = false;
 
 function prefersReducedSceneMotion() {
   return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -7694,6 +7696,13 @@ function bindReaderSwipe(readerRoot) {
 }
 
 export function exitReaderMode() {
+  // «← Звичайний вигляд» — це той самий крок назад, що й системний жест:
+  // він має зняти запис режиму читання, а не додати ще один поверх нього.
+  // Інакше наступний «назад» знову відкривав режим читання.
+  if (readerModeExitPending) return;
+  readerModeExitPending = true;
+  if (requestBack()) return;
+  readerModeExitPending = false;
   state.readerMode = false;
   readerBarRevealed = false;
   state.activeWordFlatIndex = null;

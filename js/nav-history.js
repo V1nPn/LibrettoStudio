@@ -242,6 +242,33 @@ function catalogSnapshotFrom(current, section, extra = {}) {
   });
 }
 
+/** Проміжний рівень списку сцен/номерів під мобільною читалкою. */
+function scenesSnapshotFrom(current) {
+  return cloneSnapshot({
+    ...current,
+    screen: 'scenes',
+    readerMode: false,
+    pieceView: null,
+    activeWordFlatIndex: null,
+    returnToArias: false,
+    scrollY: 0,
+    readerScrollTop: 0
+  });
+}
+
+/** Звичайний вигляд читалки для поточної сцени — ціль виходу з режиму читання. */
+function readerSnapshotWithoutMode(current, previous) {
+  const prev = previous || {};
+  return cloneSnapshot({
+    ...current,
+    readerMode: false,
+    activeWordFlatIndex: null,
+    pieceView: current.pieceView ? { ...current.pieceView } : null,
+    scrollY: Number.isFinite(prev.scrollY) ? prev.scrollY : 0,
+    readerScrollTop: Number.isFinite(prev.readerScrollTop) ? prev.readerScrollTop : 0
+  });
+}
+
 /**
  * Після перезавантаження на глибокому екрані будує ланцюжок
  * головна → каталог → твір → читалка, щоб «назад» ішов по кроках.
@@ -344,11 +371,25 @@ export function noteNavigation() {
     return;
   }
 
-  const depth = currentDepth + 1;
+  let depth = currentDepth + 1;
   // Зберігаємо актуальні поля попереднього запису (наприклад, змінений фільтр
   // чи прокрутку), щоб повернення відтворило його точно.
   if (currentSnapshot) {
     replaceCurrentEntry(currentSnapshot, currentDepth, null);
+  }
+  // На телефоні читалка завжди лежить поверх списку сцен/номерів свого твору,
+  // навіть якщо її відкрили з головної («Продовжити читання») чи з пошуку.
+  // Тоді «назад» із читалки стабільно веде до списку, а не то на головну, то в каталог.
+  const previousScreen = currentSnapshot ? currentSnapshot.screen : '';
+  const opensMobileReader = snap.screen === 'reader'
+    && previousScreen !== 'scenes'
+    && previousScreen !== 'reader'
+    && !snap.returnToArias
+    && window.innerWidth < DESKTOP_BREAKPOINT;
+  if (opensMobileReader) {
+    const scenes = scenesSnapshotFrom(snap);
+    history.pushState(makeEntry(scenes, depth, null), '', location.href);
+    depth += 1;
   }
   const next = cloneSnapshot(snap);
   setCurrent(next, depth, sig);
@@ -528,13 +569,66 @@ function handlePopState(event) {
     onGuardBase = false;
   }
 
-  const target = cloneSnapshot(entry.snapshot || {});
-  const targetSig = signatureOf(target);
+  let target = cloneSnapshot(entry.snapshot || {});
+  let targetSig = signatureOf(target);
   const hadOverlay = currentOverlay;
 
   if (hadOverlay) {
     currentOverlay = null;
     try { hadOverlay.close(); } catch (e) {}
+  }
+
+  // «Назад» із режиму читання завжди повертає звичайний вигляд тієї самої сцени
+  // (з урахуванням свайпів у режимі), а не стрибає на головну чи список номерів.
+  if (currentSnapshot && currentSnapshot.readerMode && !target.readerMode) {
+    const normalized = readerSnapshotWithoutMode(currentSnapshot, target);
+    const normalizedSig = signatureOf(normalized);
+    if (target.screen === 'reader') {
+      target = normalized;
+      targetSig = normalizedSig;
+      // Запис під режимом міг відставати від сцени після свайпів — синхронізуємо його.
+      history.replaceState(makeEntry(target, entry.depth, entry.overlay), '', location.href);
+    } else {
+      // Якщо в стеку під режимом немає звичайного вигляду, ставимо його поверх
+      // поточного запису, щоб перший «назад» усе одно закрив лише режим читання.
+      const nextDepth = entry.depth + 1;
+      currentDepth = nextDepth;
+      currentOverlay = null;
+      setCurrent(normalized, nextDepth, normalizedSig);
+      history.pushState(makeEntry(normalized, nextDepth, null), '', location.href);
+      const seq = ++restoreSeq;
+      isRestoring = true;
+      Promise.resolve()
+        .then(() => restoreCallback && restoreCallback(normalized))
+        .catch(() => {})
+        .finally(() => {
+          if (seq !== restoreSeq) return;
+          isRestoring = false;
+        });
+      return;
+    }
+  }
+
+  // Повернення зі звичайної читалки до списку сцен/номерів: список має
+  // показувати поточний твір і номер, навіть якщо в читалці їх перемкнули.
+  if (currentSnapshot && currentSnapshot.screen === 'reader' && target.screen === 'scenes'
+      && !entry.overlay && target.catalogSection === currentSnapshot.catalogSection) {
+    const synced = cloneSnapshot({
+      ...target,
+      selectedOperaId: currentSnapshot.selectedOperaId,
+      selectedChamberId: currentSnapshot.selectedChamberId,
+      selectedSceneId: currentSnapshot.selectedSceneId,
+      selectedChamberSceneId: currentSnapshot.selectedChamberSceneId,
+      selectedRoleId: currentSnapshot.selectedRoleId,
+      readMode: currentSnapshot.readMode,
+      chamberView: currentSnapshot.chamberView,
+      chamberSelectionEnabled: currentSnapshot.chamberSelectionEnabled,
+      returnToArias: currentSnapshot.returnToArias,
+      returnToLocal: currentSnapshot.returnToLocal
+    });
+    target = synced;
+    targetSig = signatureOf(synced);
+    history.replaceState(makeEntry(target, entry.depth, entry.overlay), '', location.href);
   }
 
   // Закриття накладки: цільовий запис — та сама сторінка без накладки.
