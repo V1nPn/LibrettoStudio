@@ -3060,8 +3060,17 @@ export function getOperaSceneNav(opera, sceneId) {
   };
 }
 
-export function renderSceneNavButtons(opera, scene, variant = 'mobile') {
-  const nav = getOperaSceneNav(opera, scene?.id);
+function getReaderSequence(work, sceneId) {
+  if (!work) return [];
+  const flat = isChamberWork(work)
+    ? getChamberNavigation(work)
+    : (work.acts || []).flatMap(act => (act.scenes || []).map(sc => ({ ...sc, actMeta: act })));
+  const idx = flat.findIndex(sc => sc.id === sceneId);
+  return { flat, index: idx, prev: idx > 0 ? flat[idx - 1] : null, next: idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null };
+}
+
+export function renderSceneNavButtons(work, scene, variant = 'mobile') {
+  const nav = getReaderSequence(work, scene?.id);
   if (!nav.prev && !nav.next) return '';
   const isDesktop = variant === 'desktop';
   const btnBase = isDesktop
@@ -4263,9 +4272,9 @@ export function restorePreservedScrolls(map) {
 const BASE_VIEWPORT = 'width=device-width, initial-scale=1.0';
 const READER_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
 
-/** Режим читання — лише телефон і лише екран читалки. */
+/** Режим читання — лише телефон і лише екран читалки (опери й камерний вокал). */
 export function isReaderModeActive() {
-  return Boolean(state.readerMode) && state.screen === 'reader' && state.catalogSection !== 'chamber' && !isDesktopViewport();
+  return Boolean(state.readerMode) && state.screen === 'reader' && !isDesktopViewport();
 }
 
 /**
@@ -5090,18 +5099,21 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       runningWordIndex += (line.words || []).length;
       const highlightLine = !isRoleMode && effectiveRoleId !== 'all' && isMyLine;
       const section = options.isPieceFirst ? getLineSection(line) : '';
+      const staticWords = Boolean(state.readerMode);
       const wordsHtml = plainScene ? '' : (line.words || []).map((word, wIdx) => {
         const currentFlatIdx = lineStartFlatIdx + wIdx;
         const isSelected = state.activeWordFlatIndex === currentFlatIdx;
         const hasNote = Boolean(word.note && word.note.trim().length > 0);
-        return `
-          <button type="button" data-flat-idx="${currentFlatIdx}" class="word-chip inline-flex flex-col items-start text-left ${desktop ? 'px-3 py-2.5' : 'px-2 py-1.5'} rounded-xl border ${
-            isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70'
-          }">
+        const chipClass = `word-chip inline-flex flex-col items-start text-left ${desktop ? 'px-3 py-2.5' : 'px-2 py-1.5'} rounded-xl border ${
+          staticWords ? 'word-chip-static border-transparent' : (isSelected ? 'is-selected' : 'bg-transparent border-transparent hover:bg-elevated/70')
+        }`;
+        const chipInner = `
             <span class="word-original font-serif ${desktop ? 'text-[23px]' : 'text-[19px]'} text-ink font-medium ${hasNote ? 'has-note-underline' : ''} leading-snug">${escapeHTML(word.text)}${renderWordFactMark(word)}</span>
             ${word.literal ? `<span class="word-translation text-xs text-muted mt-1 leading-snug ${desktop ? 'max-w-[220px]' : 'max-w-[170px]'}">${escapeHTML(word.literal)}</span>` : ''}
-          </button>
-        `;
+          `;
+        return staticWords
+          ? `<span class="${chipClass}">${chipInner}</span>`
+          : `<button type="button" data-flat-idx="${currentFlatIdx}" class="${chipClass}">${chipInner}</button>`;
       }).join('');
 
       const showMeta = !options.inPhrase || options.phraseFirst;
@@ -5309,7 +5321,7 @@ export function renderChamberReader(work, scene, variant = 'desktop') {
           <div class="pt-3 border-t border-borderline space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                ${renderReadingModeSwitcher()}
+                ${desktop ? renderReadingModeSwitcher() : ''}
               </div>
               ${!isRoleMode && effectiveRoleId !== 'all' ? `
                 <button type="button" id="toggle-dim-roles" class="min-h-[44px] px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
@@ -5381,14 +5393,13 @@ export function renderDesktopChamberStudio() {
         </div>
 
         ${hasSelection ? `
-          <div class="relative grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим перегляду номерів">
-            <button type="button" data-chamber-view="numbers" aria-pressed="${chamberView !== 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
+          <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим перегляду номерів">
+            <button type="button" data-chamber-view="numbers" aria-pressed="${chamberView !== 'selection'}" title="Перемикання (Shift + ←/→)" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
               chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
             }">Номери</button>
-            <button type="button" data-chamber-view="selection" aria-pressed="${chamberView === 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
+            <button type="button" data-chamber-view="selection" aria-pressed="${chamberView === 'selection'}" title="Перемикання (Shift + ←/→)" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
               chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
             }">Вибрані номери (${selection.size})</button>
-            <span class="pointer-events-none select-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none text-muted opacity-30" title="Перемкнути між усіма й вибраними номерами">Shift + ←/→</span>
           </div>
         ` : ''}
 
@@ -6615,14 +6626,33 @@ export function renderChamberReaderScreen() {
   const work = getSelectedOpera();
   if (!work) return renderChamberCatalogScreen();
   const scene = getSelectedScene();
+  if (state.readerMode && isReaderModeActive()) {
+    return `<div class="reader-mode" data-reader-mode>
+      <div class="reader-mode-bar">
+        <div class="reader-mode-bar-inner">
+          <button type="button" data-exit-reader-mode class="reader-mode-exit" aria-label="Вийти з режиму читання"><span aria-hidden="true">←</span> Звичайний вигляд</button>
+        </div>
+      </div>
+      <main class="reader-mode-content">${renderChamberReaderModeBodyHtml(work, scene)}</main>
+    </div>`;
+  }
+  const showRoleControls = Boolean(scene && getChamberRoleChoiceIds(work, getPresentRoleIds(scene)).size > 1);
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="back-to-scenes" class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
-          ${renderSectionNavButtons('compact')}
+        <div class="reader-sticky-row flex flex-wrap items-center gap-1.5">
+          <button type="button" class="reader-menu-circle" data-toggle-reader-mode aria-label="Режим читання" title="Режим читання">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+          </button>
+          <button id="back-to-scenes" class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          <span class="reader-sticky-sections">${renderSectionNavButtons('compact')}</span>
         </div>
+        ${showRoleControls ? `
+          <div class="reader-sticky-extra flex flex-wrap items-center gap-2">
+            ${renderReadingModeSwitcher()}
+          </div>
+        ` : ''}
       </div>
       ${renderChamberReader(work, scene, 'mobile')}
     </div>
@@ -6907,6 +6937,28 @@ function renderReaderModeBodyHtml(scene, opera, { pieceTitle = '' } = {}) {
         <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступна чи попередня сцена</p>`;
 }
 
+function renderChamberReaderModeHeadHtml(work, scene) {
+  const number = scene ? getSceneNumber(scene) : '';
+  const key = scene ? getChamberKey(scene) : '';
+  return `<header class="reader-mode-head">
+          <div class="text-[11px] font-semibold text-accent">${escapeHTML(getOperaTitle(work))}${number ? ` · ${escapeHTML(number)}` : ''}${key ? ` · ${escapeHTML(key)}` : ''}</div>
+          <h1 class="font-serif text-2xl font-semibold mt-1">${escapeHTML(scene ? getSceneTitleDisplay(scene) : '')}</h1>
+        </header>`;
+}
+
+/** Вміст режиму читання камерного твору — той самий каркас, що й в опері. */
+function renderChamberReaderModeBodyHtml(work, scene) {
+  const dataState = getReaderActState(work);
+  let body;
+  if (dataState.kind === 'loading') body = `<div class="space-y-3">${renderReaderSkeleton('mobile')}</div>`;
+  else if (dataState.kind === 'error') body = renderActLoadErrorCard(work, dataState, 'mobile');
+  else body = renderChamberLines(work, scene, 'mobile');
+  return `${renderChamberReaderModeHeadHtml(work, scene)}
+        ${body}
+        ${renderSceneNavButtons(work, scene, 'mobile')}
+        <p class="reader-mode-hint">Свайп ліворуч або праворуч — наступний чи попередній номер</p>`;
+}
+
 export function renderReaderScreen() {
   const scene = getSelectedScene();
   const opera = getSelectedOpera();
@@ -7024,23 +7076,24 @@ function prefersReducedSceneMotion() {
   return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-function getSceneDirection(opera, fromId, toId) {
-  const flat = [];
-  (opera && opera.acts || []).forEach(act => (act.scenes || []).forEach(sc => flat.push(sc.id)));
-  const from = flat.indexOf(fromId);
-  const to = flat.indexOf(toId);
+function getSceneDirection(work, fromId, toId) {
+  const { flat } = getReaderSequence(work, fromId);
+  const from = flat.findIndex(sc => sc.id === fromId);
+  const to = flat.findIndex(sc => sc.id === toId);
   return to >= 0 && to < from ? 'prev' : 'next';
 }
 
-function isSceneActCached(opera, sceneId) {
-  const actMeta = findActMetaBySceneId(opera, sceneId);
+function isSceneActCached(work, sceneId) {
+  const actMeta = findActMetaBySceneId(work, sceneId);
   return Boolean(actMeta && actMeta.file && loadedActsCache.has(actMeta.file));
 }
 
-function getScenePreviewKey(opera, sceneId) {
+function getScenePreviewKey(work, sceneId) {
   return [
-    opera && opera.id,
+    work && work.id,
     sceneId,
+    state.catalogSection,
+    isChamberWork(work) ? getEffectiveChamberView() : '',
     state.readMode,
     state.selectedRoleId,
     state.labelMode,
@@ -7049,24 +7102,25 @@ function getScenePreviewKey(opera, sceneId) {
   ].join('|');
 }
 
-function renderScenePreviewHtml(opera, sceneId) {
-  const scene = getSceneDataById(opera, sceneId);
+function renderScenePreviewHtml(work, sceneId) {
+  const chamber = isChamberWork(work);
+  const scene = getSceneDataById(work, sceneId);
   if (!scene) {
     // Дія ще не завантажена: показуємо заголовок сцени й скелет, поки вантажиться текст.
-    const actMeta = findActMetaBySceneId(opera, sceneId);
+    const actMeta = findActMetaBySceneId(work, sceneId);
     const meta = actMeta && (actMeta.scenes || []).find(sc => sc.id === sceneId);
     const sceneMeta = meta ? { ...meta, actMeta } : { id: sceneId, actMeta };
-    return `${renderReaderModeHeadHtml(sceneMeta, opera)}
+    return `${chamber ? renderChamberReaderModeHeadHtml(work, sceneMeta) : renderReaderModeHeadHtml(sceneMeta, work)}
       <div class="space-y-3">${renderReaderSkeleton('mobile')}</div>`;
   }
-  const key = getScenePreviewKey(opera, sceneId);
+  const key = getScenePreviewKey(work, sceneId);
   if (scenePreviewCache.has(key)) return scenePreviewCache.get(key);
   // openScene скидає розгорнуті приховані блоки — прев'ю має збігатися з фінальною сценою.
   const expanded = Array.from(expandedHiddenBlocks);
   expandedHiddenBlocks.clear();
   let html;
   try {
-    html = renderReaderModeBodyHtml(scene, opera);
+    html = chamber ? renderChamberReaderModeBodyHtml(work, scene) : renderReaderModeBodyHtml(scene, work);
   } finally {
     expanded.forEach(item => expandedHiddenBlocks.add(item));
   }
@@ -7127,19 +7181,19 @@ function warmSceneNeighbor(dir, expectedRoot = null) {
   if (activeSceneTurn || !isReaderModeActive()) return null;
   const readerRoot = document.querySelector('.reader-mode');
   const content = readerRoot ? readerRoot.querySelector(':scope > .reader-mode-content') : null;
-  const opera = getSelectedOpera();
+  const work = getSelectedOpera();
   const scene = getSelectedScene();
-  if (!readerRoot || !content || !opera || !scene) return null;
+  if (!readerRoot || !content || !work || !scene) return null;
   if (expectedRoot && expectedRoot !== readerRoot) return null;
   if (!expectedRoot) dropWarmScenePanels(readerRoot);
-  const nav = getOperaSceneNav(opera, scene.id);
+  const nav = getReaderSequence(work, scene.id);
   const target = dir === 'next' ? nav.next : nav.prev;
   if (!target || !target.id) return readerRoot;
-  if (!isSceneActCached(opera, target.id)) {
+  if (!isSceneActCached(work, target.id)) {
     // Сусідня дія ще не в кеші: вантажимо її заздалегідь, щоб свайп через межу дій
     // отримав справжній текст сцени, а не скелет. Після завантаження перемонтуємо теплі шари.
-    ensureActLoaded(opera, target.id).then(() => {
-      if (!isSceneActCached(opera, target.id)) return;
+    ensureActLoaded(work, target.id).then(() => {
+      if (!isSceneActCached(work, target.id)) return;
       if (activeSceneTurn || !isReaderModeActive() || !readerRoot.isConnected) return;
       scheduleReaderNeighborWarmup();
     });
@@ -7147,7 +7201,7 @@ function warmSceneNeighbor(dir, expectedRoot = null) {
   }
   const contentTop = content.getBoundingClientRect().top + (window.scrollY || 0);
   const width = window.innerWidth || 390;
-  const html = renderScenePreviewHtml(opera, target.id);
+  const html = renderScenePreviewHtml(work, target.id);
   const panel = createScenePanel(readerRoot, html, contentTop, { sceneId: target.id, dir, warm: true });
   setSceneLayerX(panel, dir === 'next' ? width : -width);
   return readerRoot;
@@ -7529,7 +7583,7 @@ function bindReaderSwipe(readerRoot) {
       const dir = dx < 0 ? 'next' : 'prev';
       const opera = getSelectedOpera();
       const scene = getSelectedScene();
-      const nav = getOperaSceneNav(opera, scene && scene.id);
+      const nav = getReaderSequence(opera, scene && scene.id);
       const target = (opera && scene && (dir === 'next' ? nav.next : nav.prev)) || null;
       gesture.dir = dir;
       gesture.width = window.innerWidth || 390;
@@ -7752,7 +7806,9 @@ function bindReaderContentEvents(scope) {
         startSceneTurn(targetId);
         return;
       }
-      openScene(state.selectedOperaId, targetId).then(() => {
+      const work = getSelectedOpera();
+      if (!work) return;
+      openScene(work.id, targetId).then(() => {
         const reader = document.getElementById('desktop-reader');
         if (reader) reader.scrollTo?.({ top: 0, behavior: 'smooth' });
         window.scrollTo({ top: 0, behavior: 'smooth' });
