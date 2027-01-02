@@ -61,7 +61,6 @@ export const state = {
   panels: {
     scenes: !savedUI.panels || savedUI.panels.scenes !== false
   },
-  showHidden: false,
   pendingHighlightLineId: null,
   activeWordFlatIndex: null,
   returnToArias: false, // тимчасово: reader відкрито з розділу «Арії»
@@ -74,10 +73,9 @@ export const state = {
 export const expandedHiddenBlocks = new Set();
 export const actExpandState = new Map();
 
-// Приховування номерів і добірка — це UI-стан, а не дані твору.
+// Вибрані номери — це UI-стан, а не дані твору.
 export const savedChamber = loadJSON(CHAMBER_STATE_KEY, {});
 export const chamberState = {
-  hidden: savedChamber && typeof savedChamber.hidden === 'object' && savedChamber.hidden ? savedChamber.hidden : {},
   selections: savedChamber && typeof savedChamber.selections === 'object' && savedChamber.selections ? savedChamber.selections : {}
 };
 
@@ -110,15 +108,17 @@ export function persistUI() {
 }
 
 export function isChamberSelectionMode() {
-  return state.catalogSection === 'chamber' && state.chamberView === 'selection';
+  return getEffectiveChamberView() === 'selection';
 }
 
 export function getEffectiveChamberView() {
-  return state.catalogSection === 'chamber' && state.chamberView === 'selection' ? 'selection' : 'numbers';
+  if (state.catalogSection !== 'chamber' || state.chamberView !== 'selection') return 'numbers';
+  const selected = chamberState.selections[state.selectedChamberId];
+  return Array.isArray(selected) && selected.length > 0 ? 'selection' : 'numbers';
 }
 
 export function persistChamberState() {
-  saveJSON(CHAMBER_STATE_KEY, { hidden: chamberState.hidden, selections: chamberState.selections });
+  saveJSON(CHAMBER_STATE_KEY, { selections: chamberState.selections });
 }
 
 // initTheme(state.theme) is called from app.js after all modules are loaded.

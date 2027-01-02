@@ -29,7 +29,6 @@ async function restoreSnapshot(snap) {
   if (snap.chamberTypeFilter) state.chamberTypeFilter = snap.chamberTypeFilter;
   state.chamberView = snap.chamberView === 'selection' ? 'selection' : 'numbers';
   state.chamberSelectionEnabled = !!snap.chamberSelectionEnabled;
-  state.showHidden = !!snap.showHidden;
   state.returnToArias = !!snap.returnToArias;
   state.returnToLocal = !!snap.returnToLocal;
   state.readerMode = !!snap.readerMode;
@@ -41,6 +40,11 @@ async function restoreSnapshot(snap) {
   state.expandedSceneNumberGroups = new Set(Array.isArray(snap.expandedSceneNumberGroups) ? snap.expandedSceneNumberGroups : []);
   state.pendingPieceScroll = null;
   state.pendingHighlightLineId = null;
+
+  if (state.catalogSection === 'chamber' && state.chamberView === 'selection') {
+    const chamberWork = M.getSelectedChamberWork();
+    if (!chamberWork || M.getChamberSelectionIds(chamberWork.id).size === 0) state.chamberView = 'numbers';
+  }
 
   state.currentLoadedAct = null;
   if (state.screen === 'scenes' || state.screen === 'reader') {
@@ -129,9 +133,11 @@ async function boot() {
     if (work) {
       state.selectedChamberId = work.id;
       const allSceneIds = M.getWorkSceneIds(work);
-      const visible = M.getChamberVisibleNumbers(work);
-      if (!allSceneIds.includes(state.selectedChamberSceneId) || (!state.showHidden && !visible.some(scene => scene.id === state.selectedChamberSceneId))) {
-        state.selectedChamberSceneId = visible[0] ? visible[0].id : (allSceneIds[0] || '');
+      const selection = M.getChamberSelectionIds(work.id);
+      if (!selection.size) state.chamberView = 'numbers';
+      const pool = state.chamberView === 'selection' ? M.getChamberSelectionNumbers(work) : M.getChamberNumbers(work);
+      if (!allSceneIds.includes(state.selectedChamberSceneId) || (state.chamberView === 'selection' && !selection.has(state.selectedChamberSceneId))) {
+        state.selectedChamberSceneId = pool[0] ? pool[0].id : (allSceneIds[0] || '');
       }
       state.currentLoadedAct = null;
       let loadPromise = null;

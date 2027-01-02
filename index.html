@@ -763,7 +763,8 @@
 
   <div id="local-dialog-root" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4"></div>
 
-  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] bg-ink text-paper text-xs font-semibold px-4 py-2 rounded-2xl shadow-lg pointer-events-none flex items-center gap-3"></div>
+  <div id="chamber-reader-status" class="sr-only" role="status" aria-live="polite"></div>
 
   <script>
     // Реєстрація та оновлення service worker живуть окремо від модулів:

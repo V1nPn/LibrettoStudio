@@ -76,7 +76,6 @@ export function takeSnapshot() {
     chamberTypeFilter: state.chamberTypeFilter,
     chamberView: state.chamberView,
     chamberSelectionEnabled: state.chamberSelectionEnabled,
-    showHidden: !!state.showHidden,
     returnToArias: !!state.returnToArias,
     returnToLocal: !!state.returnToLocal,
     readerMode: !!state.readerMode,

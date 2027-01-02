@@ -1,10 +1,10 @@
 import {
-  FALLBACK_CATALOG, STORAGE_KEY, UI_STATE_KEY, CHAMBER_STATE_KEY, DESKTOP_BREAKPOINT,
+  FALLBACK_CATALOG, STORAGE_KEY, UI_STATE_KEY, DESKTOP_BREAKPOINT,
   CHAMBER_TYPES, THEMES, ARIA_CUES, AUDIO_MANIFEST_URL
 } from './config.js';
 import {
   DB, catalogLoadedFromServer, loadedActsCache, actLoadStates, audioManifestCache, themeTransitionTimer, mobileSheetScrollY,
-  savedUI, state, expandedHiddenBlocks, actExpandState, savedChamber, chamberState, activeAudio,
+  savedUI, state, expandedHiddenBlocks, actExpandState, chamberState, activeAudio,
   loadJSON, saveJSON, persistUI, isChamberSelectionMode, getEffectiveChamberView, persistChamberState,
   setDB, setCatalogLoadedFromServer, setActiveAudio, setThemeTransitionTimer, setMobileSheetScrollY
 } from './state.js';
@@ -34,6 +34,9 @@ let localCardMenuOpenId = '';
 let localLibraryGlobalEventsBound = false;
 let workMenuOpenId = '';
 let workMenuGlobalEventsBound = false;
+let chamberRowMenuKey = '';
+let chamberRowMenuGlobalEventsBound = false;
+let chamberRowQuickAdd = false;
 
 // Завантажені публічні твори: у пам'яті тримаємо лише короткі знімки,
 // файли дій читаємо з IndexedDB тоді, коли твір реально відкривають.
@@ -532,6 +535,105 @@ function bindWorkMenuControls() {
   });
 }
 
+function setChamberRowMenuOpen(key) {
+  chamberRowMenuKey = key || '';
+  document.querySelectorAll('[data-chamber-row-menu-toggle]').forEach(toggle => {
+    const isOpen = toggle.dataset.chamberRowMenuToggle === chamberRowMenuKey;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const menuId = toggle.getAttribute('aria-controls');
+    const menu = menuId ? document.getElementById(menuId) : null;
+    if (menu) menu.hidden = !isOpen;
+  });
+  document.querySelectorAll('.chamber-row-card').forEach(card => {
+    const toggle = card.querySelector('[data-chamber-row-menu-toggle]');
+    const isOpen = Boolean(toggle && toggle.dataset.chamberRowMenuToggle === chamberRowMenuKey);
+    card.classList.toggle('row-menu-open', isOpen);
+  });
+}
+
+function closeChamberRowMenu({ restoreFocus = false } = {}) {
+  if (!chamberRowMenuKey) return;
+  const key = chamberRowMenuKey;
+  setChamberRowMenuOpen('');
+  if (restoreFocus) {
+    const toggle = Array.from(document.querySelectorAll('[data-chamber-row-menu-toggle]'))
+      .find(btn => btn.dataset.chamberRowMenuToggle === key);
+    if (toggle) toggle.focus({ preventScroll: true });
+  }
+}
+
+function bindChamberRowMenus() {
+  if (!chamberRowMenuGlobalEventsBound) {
+    chamberRowMenuGlobalEventsBound = true;
+    document.addEventListener('click', event => {
+      if (!chamberRowMenuKey) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest('[data-chamber-row-menu-panel], [data-chamber-row-menu-toggle]')) return;
+      closeChamberRowMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !chamberRowMenuKey || event.defaultPrevented) return;
+      event.preventDefault();
+      closeChamberRowMenu({ restoreFocus: true });
+    }, true);
+  }
+  document.querySelectorAll('[data-chamber-row-menu-toggle]').forEach(btn => {
+    if (btn.dataset.chamberRowMenuBound === '1') return;
+    btn.dataset.chamberRowMenuBound = '1';
+    btn.addEventListener('click', event => {
+      event.stopPropagation();
+      const key = btn.dataset.chamberRowMenuToggle || '';
+      if (chamberRowMenuKey === key) {
+        chamberRowQuickAdd = false;
+        closeChamberRowMenu();
+        return;
+      }
+      setChamberRowMenuOpen(key);
+    });
+    btn.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const key = btn.dataset.chamberRowMenuToggle || '';
+      if (chamberRowMenuKey !== key) setChamberRowMenuOpen(key);
+      const menuId = btn.getAttribute('aria-controls');
+      const menu = menuId ? document.getElementById(menuId) : null;
+      const items = menu ? Array.from(menu.querySelectorAll('[role="menuitem"]:not(:disabled)')) : [];
+      const target = event.key === 'ArrowUp' ? items[items.length - 1] : items[0];
+      if (target) {
+        event.preventDefault();
+        target.focus();
+      }
+    });
+  });
+  document.querySelectorAll('[data-chamber-row-menu-panel]').forEach(menu => {
+    if (menu.dataset.chamberRowMenuBound === '1') return;
+    menu.dataset.chamberRowMenuBound = '1';
+    menu.addEventListener('keydown', event => {
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]:not(:disabled)'));
+      if (!items.length) return;
+      const currentIndex = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(currentIndex + 1 + items.length) % items.length].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(currentIndex - 1 + items.length) % items.length].focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeChamberRowMenu({ restoreFocus: true });
+      } else if (event.key === 'Tab') {
+        closeChamberRowMenu();
+      }
+    });
+  });
+}
+
 function formatLocalDate(value) {
   const date = new Date(Number(value) || Date.now());
   try {
@@ -948,6 +1050,8 @@ function renderLocalIcon(name, className = 'w-4 h-4') {
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     file: '<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>',
     chevronDown: '<path d="M6 9l6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     more: '<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>'
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="${className}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ''}</svg>`;
@@ -1229,7 +1333,7 @@ export function renderLocalCatalogScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4 pb-24">
-      <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+      <button type="button" data-back-to-opera-catalog class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
       <div class="local-catalog-head">
         ${intro}
         ${searchHtml}
@@ -1281,7 +1385,6 @@ export function openLocalCatalog(tab = '') {
   state.searchQuery = '';
   state.libraryTab = ['downloads', 'local'].includes(tab) ? tab : (downloadedWorks.size ? 'downloads' : (localModuleEntries.size ? 'local' : 'downloads'));
   state.activeWordFlatIndex = null;
-  state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
   state.returnToLocal = false;
@@ -1684,13 +1787,31 @@ export function escapeHTML(str) {
     .replace(/"/g, '&quot;');
 }
 
-export function showToast(message) {
+export function showToast(message, options = {}) {
   const toast = document.getElementById('toast');
   if (!toast) return;
-  toast.textContent = message;
+  const action = options && options.action;
+  const duration = Number(options && options.duration) || (action ? 6000 : 2200);
+  toast.textContent = '';
   toast.classList.remove('hidden');
+  const text = document.createElement('span');
+  text.className = 'leading-snug';
+  text.textContent = message;
+  toast.appendChild(text);
+  if (action && action.label && typeof action.onClick === 'function') {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pointer-events-auto shrink-0 min-h-[44px] px-3 -my-2 rounded-xl border border-paper/20 bg-paper/10 hover:bg-paper/20 text-xs font-bold transition';
+    button.textContent = action.label;
+    button.addEventListener('click', () => {
+      clearTimeout(window.__toastTimer);
+      toast.classList.add('hidden');
+      action.onClick();
+    }, { once: true });
+    toast.appendChild(button);
+  }
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+  window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), duration);
 }
 
 export async function copyPlainText(text) {
@@ -2523,7 +2644,7 @@ export function renderReadingModeSwitcher() {
   return `
     <div class="inline-flex items-center p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим читання">
       ${options.map(option => `
-        <button type="button" data-read-mode="${option.id}" aria-pressed="${state.readMode === option.id}" title="${option.hint}" class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition ${
+        <button type="button" data-read-mode="${option.id}" aria-pressed="${state.readMode === option.id}" title="${option.hint}" class="min-h-[44px] px-3 py-1.5 rounded-md text-[11px] font-semibold transition ${
           state.readMode === option.id ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
         }">${option.label}</button>
       `).join('')}
@@ -2799,31 +2920,6 @@ export function getChamberNumbers(work) {
   return (work && work.acts || []).flatMap(act => act.scenes || []);
 }
 
-export function getChamberDefaultHiddenIds(work) {
-  if (!work) return [];
-  return getChamberNumbers(work).filter(scene => scene && (scene.defaultHidden || scene.isInstrumental)).map(scene => scene.id);
-}
-
-export function ensureChamberDefaultHiddenSeed(workId) {
-  const work = getWorkById(workId);
-  if (!work || !isChamberWork(work)) return false;
-  if (Object.prototype.hasOwnProperty.call(chamberState.hidden, workId)) return false;
-  const defaults = getChamberDefaultHiddenIds(work);
-  if (!defaults.length) return false;
-  chamberState.hidden[workId] = defaults;
-  persistChamberState();
-  return true;
-}
-
-export function getChamberHiddenIds(workId) {
-  const work = getWorkById(workId);
-  if (work && isChamberWork(work) && !Object.prototype.hasOwnProperty.call(chamberState.hidden, workId)) {
-    const defaults = getChamberDefaultHiddenIds(work);
-    if (defaults.length) return new Set(defaults);
-  }
-  return new Set(chamberState.hidden[workId] || []);
-}
-
 export function getChamberSelectionIds(workId) {
   return new Set(chamberState.selections[workId] || []);
 }
@@ -2841,25 +2937,19 @@ export function setChamberBucket(bucket, workId, ids) {
   persistChamberState();
 }
 
-export function getChamberVisibleNumbers(work) {
-  const hidden = getChamberHiddenIds(work.id);
-  return getChamberNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
-}
-
 export function getChamberSelectionNumbers(work) {
   const selection = getChamberSelectionIds(work.id);
-  // У режимі "Окремі" показуємо/навігуємо лише відібрані; приховані враховуємо лише якщо показані.
-  return getChamberVisibleNumbers(work).filter(scene => selection.has(scene.id));
+  return getChamberNumbers(work).filter(scene => selection.has(scene.id));
 }
 
 export function getChamberNavigation(work) {
   if (getEffectiveChamberView() === 'selection') return getChamberSelectionNumbers(work);
-  return getChamberVisibleNumbers(work);
+  return getChamberNumbers(work);
 }
 
 export function getChamberDisplayNumbers(work) {
   if (getEffectiveChamberView() === 'selection') return getChamberSelectionNumbers(work);
-  return getChamberVisibleNumbers(work);
+  return getChamberNumbers(work);
 }
 
 export function pruneChamberState() {
@@ -2868,16 +2958,14 @@ export function pruneChamberState() {
   (DB.operas || []).filter(work => work && isChamberWork(work)).forEach(work => validByWork.set(work.id, new Set(getWorkSceneIds(work))));
   let changed = false;
 
-  for (const bucket of ['hidden', 'selections']) {
-    const source = chamberState[bucket];
-    for (const workId of Object.keys(source)) {
-      const valid = validByWork.get(workId);
-      const filtered = (source[workId] || []).filter(sceneId => valid && valid.has(sceneId));
-      if (!valid || filtered.length !== (source[workId] || []).length) {
-        if (filtered.length) source[workId] = filtered;
-        else delete source[workId];
-        changed = true;
-      }
+  const source = chamberState.selections;
+  for (const workId of Object.keys(source)) {
+    const valid = validByWork.get(workId);
+    const filtered = (source[workId] || []).filter(sceneId => valid && valid.has(sceneId));
+    if (!valid || filtered.length !== (source[workId] || []).length) {
+      if (filtered.length) source[workId] = filtered;
+      else delete source[workId];
+      changed = true;
     }
   }
 
@@ -2937,6 +3025,17 @@ export function getPresentRoleIds(scene) {
     });
   });
   return present;
+}
+
+export function getChamberRoleChoiceIds(work, presentRoleIds = []) {
+  const ids = new Set();
+  ((work && work.roles) || []).forEach(role => {
+    if (role && role.id) ids.add(role.id);
+  });
+  (presentRoleIds || []).forEach(roleId => {
+    if (roleId) ids.add(roleId);
+  });
+  return ids;
 }
 
 export function getEffectiveRoleId(scene) {
@@ -3197,11 +3296,8 @@ export async function openSearchResult(operaId, sceneId, lineId) {
   state.catalogSection = chamber ? 'chamber' : 'opera';
   if (chamber) {
     state.selectedChamberId = work.id;
-    // Пошук може вести до прихованого номера чи номера поза добіркою:
-    // перемикаємось на повний список і тимчасово показуємо приховані,
-    // не змінюючи збережений стан.
+    // Пошук може вести до номера поза вибраними: показуємо повний список.
     state.chamberView = 'numbers';
-    if (getChamberHiddenIds(work.id).has(sceneId)) state.showHidden = true;
   } else {
     state.selectedOperaId = work.id;
   }
@@ -3627,12 +3723,12 @@ export async function openOpera(operaId, options = {}) {
 }
 
 export function openChamberCatalog(options = {}) {
+  chamberRowQuickAdd = false;
   stopPronunciation();
   state.catalogSection = 'chamber';
   state.screen = 'catalog';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
-  state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
   state.returnToLocal = false;
@@ -3646,7 +3742,6 @@ export function openOperaCatalog(options = {}) {
   state.screen = 'catalog';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
-  state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
   state.returnToLocal = false;
@@ -3753,7 +3848,6 @@ export async function openAriasCatalog() {
   state.screen = 'catalog';
   state.searchQuery = '';
   state.activeWordFlatIndex = null;
-  state.showHidden = false;
   state.currentLoadedAct = null;
   state.returnToArias = false;
   state.returnToLocal = false;
@@ -3786,22 +3880,26 @@ export async function openOperaAria(index) {
 export async function openChamberWork(workId, options = {}) {
   const work = getWorkById(workId);
   if (!work || !isChamberWork(work)) return;
+  chamberRowQuickAdd = false;
 
   stopPronunciation();
   loadAudioManifest();
   state.catalogSection = 'chamber';
   state.selectedChamberId = work.id;
+  state.chamberView = state.chamberView === 'selection' ? 'selection' : 'numbers';
   state.screen = 'scenes';
   state.activeWordFlatIndex = null;
   state.returnToArias = false;
   state.returnToLocal = !!(options && options.fromLocal);
 
-  const hidden = getChamberHiddenIds(work.id);
+  const selection = getChamberSelectionIds(work.id);
+  if (!selection.size) state.chamberView = 'numbers';
+  const effectiveView = getEffectiveChamberView();
+  const pool = effectiveView === 'selection' ? getChamberSelectionNumbers(work) : getChamberNumbers(work);
   const allScenes = getWorkSceneIds(work);
-  const visible = getChamberVisibleNumbers(work);
   let sceneId = state.selectedChamberSceneId;
-  if (!allScenes.includes(sceneId) || (hidden.has(sceneId) && !state.showHidden)) {
-    sceneId = visible[0] ? visible[0].id : (allScenes[0] || '');
+  if (!allScenes.includes(sceneId) || (effectiveView === 'selection' && !selection.has(sceneId))) {
+    sceneId = pool[0] ? pool[0].id : (allScenes[0] || '');
   }
   state.selectedChamberSceneId = sceneId;
   if (sceneId) recordRecent(work.id, sceneId);
@@ -3874,55 +3972,24 @@ export async function goChamberScene(workId, sceneId) {
   await openScene(workId, sceneId);
 }
 
+function announceChamberReaderPosition() {
+  const status = document.getElementById('chamber-reader-status');
+  const activeScene = getSelectedScene();
+  if (!status || !activeScene) return;
+  const mode = getEffectiveChamberView() === 'selection' ? ', Вибрані номери' : '';
+  status.textContent = `${getSceneNumber(activeScene)} ${getSceneTitleDisplay(activeScene)}${mode}`;
+}
+
 export async function moveChamberScene(work, direction) {
   const { list, index } = chamberNavigationIndex(work);
   if (!list.length) return;
   const start = index < 0 ? (direction > 0 ? -1 : list.length) : index;
   const next = list[start + direction];
-  if (next) await goChamberScene(work.id, next.id);
-}
-
-export async function toggleChamberHidden(workId, sceneId) {
-  const work = getWorkById(workId);
-  if (!work) return;
-  const hidden = getChamberHiddenIds(workId);
-  const wasHidden = hidden.has(sceneId);
-  if (wasHidden) hidden.delete(sceneId);
-  else hidden.add(sceneId);
-  setChamberBucket('hidden', workId, Array.from(hidden));
-
-  if (!wasHidden && getActiveSceneId() === sceneId && !state.showHidden) {
-    const pool = getEffectiveChamberView() === 'selection'
-      ? getChamberSelectionNumbers(work)
-      : getChamberVisibleNumbers(work, { includeHidden: state.showHidden });
-    const original = getChamberNumbers(work);
-    const oldIndex = original.findIndex(scene => scene.id === sceneId);
-    const rank = scene => original.findIndex(item => item.id === scene.id);
-    const after = pool.find(scene => rank(scene) > oldIndex);
-    const before = [...pool].reverse().find(scene => rank(scene) < oldIndex);
-    const next = after || before || null;
-    if (next) {
-      await goChamberScene(work.id, next.id);
-      return;
-    }
-    state.selectedChamberSceneId = '';
-    state.currentLoadedAct = null;
-  }
-  persistUI();
-  render();
-}
-
-export function resetChamberHidden(workId) {
-  setChamberBucket('hidden', workId, []);
-  const work = getWorkById(workId);
-  if (work && state.catalogSection === 'chamber' && state.chamberView === 'selection') {
-    const selected = getChamberSelectionNumbers(work);
-    if (!selected.some(scene => scene.id === getActiveSceneId()) && selected[0]) {
-      goChamberScene(work.id, selected[0].id);
-      return;
-    }
-  }
-  render();
+  if (!next) return;
+  await goChamberScene(work.id, next.id);
+  const heading = document.getElementById('chamber-scene-title');
+  if (heading) heading.focus({ preventScroll: true });
+  announceChamberReaderPosition();
 }
 
 export function toggleChamberSelection(workId, sceneId) {
@@ -3930,34 +3997,59 @@ export function toggleChamberSelection(workId, sceneId) {
   const adding = !selection.has(sceneId);
   if (adding) selection.add(sceneId);
   else selection.delete(sceneId);
+  if (!adding && selection.size === 0) chamberRowQuickAdd = false;
   setChamberBucket('selections', workId, Array.from(selection));
 
   if (!adding && isChamberSelectionMode() && getActiveSceneId() === sceneId) {
     const work = getWorkById(workId);
     const remaining = work ? getChamberSelectionNumbers(work) : [];
     if (remaining[0]) {
+      showToast('Прибрано з вибраних номерів.');
       goChamberScene(workId, remaining[0].id);
       return;
     }
-    state.selectedChamberSceneId = '';
-    state.currentLoadedAct = null;
+    state.chamberView = 'numbers';
     persistUI();
+    showToast('Прибрано з вибраних номерів.');
     render();
     return;
   }
 
-  showToast(adding ? 'Додано до «Окремих».' : 'Прибрано з «Окремих».');
+  showToast(adding ? 'Додано до вибраних номерів.' : 'Прибрано з вибраних номерів.');
   render();
 }
 
 export function resetChamberSelection(workId) {
+  const affectsCurrentView = state.catalogSection === 'chamber'
+    && state.selectedChamberId === workId
+    && state.chamberView === 'selection';
+  chamberRowQuickAdd = false;
   setChamberBucket('selections', workId, []);
-  if (isChamberSelectionMode()) {
-    state.selectedChamberSceneId = '';
-    state.currentLoadedAct = null;
-  }
+  if (affectsCurrentView) state.chamberView = 'numbers';
   persistUI();
   render();
+}
+
+export function resetChamberSelectionWithUndo(workId) {
+  const work = getWorkById(workId);
+  if (!work) return;
+  const previousIds = Array.from(getChamberSelectionIds(workId));
+  if (!previousIds.length) return;
+  const wasCurrent = state.catalogSection === 'chamber' && state.selectedChamberId === workId;
+  const previousView = state.chamberView;
+  resetChamberSelection(workId);
+  showToast('Вибрані номери очищено.', {
+    duration: 6000,
+    action: {
+      label: 'Скасувати',
+      onClick: () => {
+        setChamberBucket('selections', workId, previousIds);
+        if (wasCurrent) state.chamberView = previousView;
+        persistUI();
+        render();
+      }
+    }
+  });
 }
 
 export function fillChamberSelection(workId) {
@@ -3965,17 +4057,15 @@ export function fillChamberSelection(workId) {
   if (!work) return;
   const ids = getChamberNumbers(work).map(s => s.id);
   setChamberBucket('selections', workId, ids);
-  showToast('Усі номери додано до «Окремих».');
+  showToast('Усі номери додано до вибраних.');
   render();
 }
 
 export async function setChamberView(view, options = {}) {
   const work = getSelectedOpera();
   if (!work) return;
-  const nextView = view === 'selection' ? 'selection' : 'numbers';
+  const nextView = view === 'selection' && getChamberSelectionIds(work.id).size > 0 ? 'selection' : 'numbers';
   state.chamberView = nextView;
-  // "Окремі" не показуємо, поки режим не увімкнено.
-  state.showHidden = false;
   const list = getChamberNavigation(work);
   if (!list.some(scene => scene.id === getActiveSceneId())) {
     const next = list[0] || null;
@@ -3995,6 +4085,28 @@ export async function setChamberView(view, options = {}) {
   }
   persistUI();
   render();
+  announceChamberReaderPosition();
+}
+
+let chamberScopeBusy = false;
+
+async function toggleChamberScope() {
+  if (chamberScopeBusy) return;
+  const work = getSelectedOpera();
+  if (!work || state.catalogSection !== 'chamber') return;
+  if (getChamberSelectionIds(work.id).size === 0) {
+    showToast('Немає вибраних номерів.');
+    return;
+  }
+  chamberScopeBusy = true;
+  try {
+    const nextView = getEffectiveChamberView() === 'selection' ? 'numbers' : 'selection';
+    await setChamberView(nextView);
+    const heading = document.getElementById('chamber-scene-title');
+    if (heading) heading.focus({ preventScroll: true });
+  } finally {
+    chamberScopeBusy = false;
+  }
 }
 
 
@@ -4338,6 +4450,7 @@ function syncReaderViewport() {
 export function render() {
   const app = document.getElementById('app');
   workMenuOpenId = '';
+  chamberRowMenuKey = '';
   const preservedScrolls = capturePreservedScrolls();
   const opera = getSelectedOpera();
   const validRoles = ['all', ...((opera && opera.roles) || []).map(r => r.id)];
@@ -4384,6 +4497,7 @@ export function render() {
   bindChamberControls();
   bindLocalLibraryControls();
   bindWorkMenuControls();
+  bindChamberRowMenus();
   bindThemeButtons();
   bindSettingsMenu();
   bindActLoadControls();
@@ -4655,9 +4769,9 @@ export function renderChamberTypeFilter(variant = 'desktop') {
     ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition'
     : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition whitespace-nowrap';
   return `
-    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Тип камерного твору">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Тип камерного твору">
       ${options.map(option => `
-        <button type="button" data-chamber-type-filter="${option.id}" aria-pressed="${state.chamberTypeFilter === option.id}" class="${base} ${
+        <button type="button" data-chamber-type-filter="${option.id}" aria-pressed="${state.chamberTypeFilter === option.id}" class="${base} min-h-[44px] ${
           state.chamberTypeFilter === option.id ? 'bg-ink text-paper border-ink' : 'bg-card text-muted border-borderline hover:text-ink'
         }">${option.label}</button>
       `).join('')}
@@ -4830,7 +4944,7 @@ export function renderDesktopChamberCatalog() {
         <div class="text-center max-w-2xl mx-auto space-y-3">
           <span class="inline-flex px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-[11px] font-bold uppercase tracking-wide">Камерний вокал</span>
           <h2 class="font-serif text-4xl font-semibold text-ink">Оберіть твір</h2>
-          <p class="text-sm text-muted leading-relaxed">Романси та вокальні цикли. У циклі можна приховати зайві номери й зібрати власну добірку для роботи.</p>
+          <p class="text-sm text-muted leading-relaxed">Романси та вокальні цикли. Додайте потрібні номери до вибраних, щоб працювати лише з ними.</p>
           ${renderDesktopSearchBox()}
           <div class="flex justify-center">${renderChamberTypeFilter('desktop')}</div>
         </div>
@@ -4880,41 +4994,38 @@ export function renderDesktopChamberCatalog() {
 }
 
 export function renderChamberNumberRow(work, scene, options = {}) {
-  const hidden = options.hidden ? options.hidden.has(scene.id) : false;
   const selected = options.selection ? options.selection.has(scene.id) : false;
   const active = scene.id === getActiveSceneId();
   const compact = options.variant === 'mobile';
-  const selectionMode = options.mode === 'selection';
+  const selectionView = getEffectiveChamberView() === 'selection';
+  const showSelectedMark = selected && !selectionView;
   const number = getSceneNumber(scene);
   const key = getChamberKey(scene);
+  const menuId = `chamber-row-menu-${escapeHTML(work.id)}-${escapeHTML(scene.id)}`;
+  const menuKey = `${work.id}:${scene.id}`;
 
   return `
-    <div class="rounded-xl border transition ${active ? 'bg-card border-accent shadow-xs' : 'border-transparent hover:bg-card/80'} ${hidden ? 'opacity-60' : ''}">
-      <div class="flex items-stretch gap-1 p-1">
+    <div class="chamber-row-card ${active ? 'chamber-row-card--active ' : ''}rounded-xl border transition ${active ? 'bg-card border-accent shadow-xs' : 'border-transparent hover:bg-card/80'}">
+      <div class="flex items-start gap-1 p-1">
         <button type="button" data-chamber-open-scene="${escapeHTML(scene.id)}" class="flex-1 min-w-0 text-left px-2.5 py-2 rounded-lg">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-semibold ${active ? 'text-accent' : 'text-muted'}">${escapeHTML(number)}</span>
-            <span class="flex items-center gap-1 flex-wrap justify-end">
-              ${hidden ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
-              ${selected ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
-            </span>
           </div>
-          <div class="font-serif ${compact ? 'text-base' : 'text-sm'} font-semibold text-ink mt-1 leading-snug">${escapeHTML(getSceneTitleDisplay(scene))}</div>
+          <div class="font-serif ${compact ? 'text-base' : 'text-sm'} font-semibold text-ink mt-1 leading-snug">${escapeHTML(getSceneTitleDisplay(scene))}${showSelectedMark ? '<span class="ml-0.5 align-super relative -top-0.5 text-[9px] leading-none text-accent opacity-50" role="img" aria-label="У вибраних" title="У вибраних">★</span>' : ''}</div>
           ${key ? `<div class="text-[10px] font-mono text-navy mt-1">${escapeHTML(key)}</div>` : ''}
         </button>
-        <div class="flex flex-col justify-center gap-1 pr-0.5">
-          ${selectionMode ? `
-            <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" title="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}" aria-label="${selected ? 'Прибрати з «Окремих»' : 'Додати до «Окремих»'}"
-              class="w-8 h-8 rounded-lg border text-xs font-bold transition ${selected ? 'bg-accentSolid text-accentInk border-accent' : 'bg-card text-muted border-borderline hover:text-ink'}">${selected ? '✓' : '＋'}</button>
-          ` : (!selected ? `
-            <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="false" title="Додати до «Окремих»" aria-label="Додати до «Окремих»"
-              class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">＋</button>
-          ` : `
-            <span class="w-8 h-8 rounded-lg border bg-accentSoft text-accent border-accent/20 text-xs font-bold flex items-center justify-center" title="У «Окремих»">✓</span>
-          `)}
-          <button type="button" data-chamber-toggle-hidden="${escapeHTML(scene.id)}" title="${hidden ? 'Показати номер' : 'Приховати номер'}" aria-label="${hidden ? 'Показати номер' : 'Приховати номер'}"
-            class="w-8 h-8 rounded-lg border bg-card text-xs font-bold text-muted border-borderline hover:text-ink transition">${hidden ? '↺' : '−'}</button>
+        <div class="work-menu">
+          <button type="button" class="work-menu-toggle" data-chamber-row-menu-toggle="${escapeHTML(menuKey)}"
+            id="${menuId}-toggle" aria-label="Більше дій для номера ${escapeHTML(number)}" title="Більше дій"
+            aria-haspopup="menu" aria-expanded="false" aria-controls="${menuId}">${renderLocalIcon('more', 'w-5 h-5')}</button>
         </div>
+      </div>
+      <div id="${menuId}" class="work-menu-panel work-menu-panel--row" data-chamber-row-menu-panel role="menu"
+        aria-labelledby="${menuId}-toggle" hidden>
+        <button type="button" role="menuitem" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${selected}" class="work-menu-item">
+          ${renderLocalIcon(selected ? 'check' : 'plus', 'w-4 h-4')}
+          <span>${selected ? 'У вибраних' : 'До вибраних'}</span>
+        </button>
       </div>
     </div>
   `;
@@ -4935,8 +5046,10 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
   const desktop = variant === 'desktop';
   let runningWordIndex = 0;
   const presentRoleIds = getPresentRoleIds(scene);
-  const effectiveRoleId = getEffectiveRoleId(scene);
-  const isRoleMode = state.readMode === 'role';
+  const roleChoiceIds = getChamberRoleChoiceIds(work, presentRoleIds);
+  const showRoleLabels = roleChoiceIds.size > 1;
+  const effectiveRoleId = showRoleLabels ? getEffectiveRoleId(scene) : 'all';
+  const isRoleMode = showRoleLabels && state.readMode === 'role';
 
   if (scene && scene.isInstrumental) {
     return `
@@ -4992,11 +5105,11 @@ export function renderChamberLines(work, scene, variant = 'desktop') {
       }).join('');
 
       const showMeta = !options.inPhrase || options.phraseFirst;
-      const roleBadges = lineRoles.map(rId => {
+      const roleBadges = showRoleLabels ? lineRoles.map(rId => {
         const role = getRoleMeta(work, rId);
         const isRoleActive = effectiveRoleId === rId;
         return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isRoleActive ? 'bg-accentSolid text-accentInk' : 'bg-elevated text-ink border border-borderline'}">${escapeHTML(getRoleName(role))}</span>`;
-      }).join('');
+      }).join('') : '';
 
       const cardClass = options.inPhrase
         ? `bg-transparent border-b border-borderline/60 last:border-b-0 ${desktop ? 'p-5' : 'p-4'}`
@@ -5120,99 +5233,105 @@ export function renderIpaBlock(wordData, variant = 'desktop') {
 export function renderChamberReader(work, scene, variant = 'desktop') {
   const desktop = variant === 'desktop';
   const numbers = getChamberNumbers(work);
-  const hidden = getChamberHiddenIds(work.id);
   const selection = getChamberSelectionIds(work.id);
   const nav = getChamberNavigation(work);
   const activeId = getActiveSceneId();
   const navIndex = nav.findIndex(item => item.id === activeId);
-  const isHidden = scene && hidden.has(scene.id);
   const isSelected = scene && selection.has(scene.id);
   const number = scene ? getSceneNumber(scene) : '';
   const key = scene ? getChamberKey(scene) : '';
   const selectionMode = getEffectiveChamberView() === 'selection';
   const presentRoleIds = getPresentRoleIds(scene);
-  const effectiveRoleId = getEffectiveRoleId(scene);
-  const isRoleMode = state.readMode === 'role';
+  const roleChoiceIds = getChamberRoleChoiceIds(work, presentRoleIds);
+  const showRoleControls = roleChoiceIds.size > 1;
+  const effectiveRoleId = showRoleControls ? getEffectiveRoleId(scene) : 'all';
+  const isRoleMode = showRoleControls && state.readMode === 'role';
   const visibleLineCount = getChamberRenderItems(scene, work, effectiveRoleId, isRoleMode).length;
 
   if (!numbers.length) {
     return renderChamberEmptyReader(work, 'У творі ще немає номерів');
   }
 
-  const showHiddenAction = hidden.size > 0;
   const emptyActions = `
     ${selectionMode
-      ? '<button type="button" data-chamber-view="numbers" class="min-h-[40px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>'
+      ? '<button type="button" data-chamber-view="numbers" class="min-h-[44px] px-4 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>'
       : ''}
-    ${showHiddenAction ? `<button type="button" data-chamber-toggle-show-hidden class="min-h-[40px] px-4 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
-    ${hidden.size ? '<button type="button" data-chamber-reset-hidden class="min-h-[40px] px-4 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>' : ''}
   `;
 
   const inNav = scene && nav.some(item => item.id === scene.id);
   if (!scene || !scene.id || !inNav) {
-    const message = selectionMode
-      ? (selection.size ? 'У «Окремих» немає видимих номерів' : 'Окремі порожні')
-      : (numbers.length && hidden.size >= numbers.length ? 'Усі номери приховані' : 'Оберіть номер');
-    return renderChamberEmptyReader(work, message, emptyActions);
+    return renderChamberEmptyReader(work, selectionMode ? 'Немає вибраних номерів' : 'Оберіть номер', emptyActions);
   }
 
   const hasPrev = navIndex > 0;
   const hasNext = navIndex >= 0 && navIndex < nav.length - 1;
+  const positionLabel = navIndex >= 0
+    ? `<span class="inline-flex items-baseline justify-center gap-1 min-w-[3.25rem] px-1 select-none tabular-nums">
+        <span aria-hidden="true" class="text-[15px] font-semibold leading-none text-ink">${navIndex + 1}</span>
+        <span aria-hidden="true" class="text-xs font-medium leading-none text-muted">/ ${nav.length}</span>
+        <span class="sr-only">Номер ${navIndex + 1} з ${nav.length}</span>
+      </span>`
+    : '';
 
   return `
     <div class="${desktop ? 'w-full max-w-[900px] space-y-5' : 'space-y-4'}">
       <div class="bg-card border border-borderline rounded-2xl ${desktop ? 'p-6' : 'p-4'} space-y-4">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-            ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
-            ${isHidden ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-elevated text-muted border border-borderline">Приховано</span>' : ''}
-            ${selectionMode && isSelected ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accentSoft text-accent">В окремих</span>' : ''}
+          <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-muted">
+            <span class="font-bold uppercase tracking-wide">${escapeHTML(getOperaComposer(work))}</span>
+            <span aria-hidden="true">·</span>
+            <span class="font-medium">${escapeHTML(getChamberTypeLabel(work))}</span>
+            ${work.catalogNumber ? `<span aria-hidden="true">·</span><span class="font-medium">${escapeHTML(work.catalogNumber)}</span>` : ''}
           </div>
           <h2 class="font-serif ${desktop ? 'text-2xl' : 'text-xl'} font-semibold text-ink mt-1.5">${escapeHTML(getOperaTitle(work))}</h2>
           ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-0.5">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
           <div class="pt-3 mt-3 border-t border-borderline">
-            <div class="text-[11px] font-semibold text-muted">${escapeHTML(number)}${key ? ` · ${escapeHTML(key)}` : ''}${scene.tempoNote ? ` · ${escapeHTML(scene.tempoNote)}` : ''}</div>
-            <div class="font-serif text-xl font-semibold text-ink mt-1">${escapeHTML(getSceneTitleDisplay(scene))}</div>
+            <div class="text-[13px] font-semibold text-ink/80 tabular-nums">${escapeHTML(number)}${key ? ` · ${escapeHTML(key)}` : ''}${scene.tempoNote ? ` · ${escapeHTML(scene.tempoNote)}` : ''}<span class="ml-1 text-[11px] font-normal text-muted">· ${visibleLineCount} ${pluralUk(visibleLineCount, 'рядок', 'рядки', 'рядків')}</span></div>
+            <div id="chamber-scene-title" tabindex="-1" class="font-serif text-xl font-semibold text-ink mt-1 outline-none">${escapeHTML(getSceneTitleDisplay(scene))}</div>
             ${scene.duration ? `<div class="text-[11px] text-muted mt-1">${escapeHTML(scene.duration)}</div>` : ''}
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-chamber-nav="-1" ${hasPrev ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">← Попередній</button>
-          <button type="button" data-chamber-nav="1" ${hasNext ? '' : 'disabled'} class="min-h-[36px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasNext ? 'bg-card text-ink' : 'bg-elevated text-muted opacity-50'}">Наступний →</button>
-          <span class="text-[11px] text-muted">${navIndex >= 0 ? `${navIndex + 1} з ${nav.length}` : ''}</span>
+          <button type="button" data-chamber-nav="-1" ${hasPrev ? '' : 'disabled'} class="min-h-[44px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasPrev ? 'bg-card text-ink hover:border-accent/40' : 'bg-elevated text-muted cursor-not-allowed'}">← Попередній</button>
+          ${positionLabel}
+          <button type="button" data-chamber-nav="1" ${hasNext ? '' : 'disabled'} class="min-h-[44px] px-3 rounded-xl border border-borderline text-xs font-semibold ${hasNext ? 'bg-card text-ink hover:border-accent/40' : 'bg-elevated text-muted cursor-not-allowed'}">Наступний →</button>
           <span class="flex-1"></span>
-          ${selectionMode ? `<button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="${isSelected}" class="min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-accentSolid text-accentInk border-accent' : 'bg-card text-ink border-borderline hover:border-accent/50'}">${isSelected ? '✓ В окремих' : '＋ До окремих'}</button>` : ''}
+          ${!isSelected ? `
+            <button type="button" data-chamber-toggle-select="${escapeHTML(scene.id)}" aria-pressed="false"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl text-xs font-semibold border transition bg-card text-ink border-borderline hover:border-accent/50">
+              ${renderLocalIcon('plus', 'w-4 h-4')}<span>До вибраних</span>
+            </button>
+          ` : ''}
         </div>
 
-        <div class="pt-3 border-t border-borderline space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              ${renderReadingModeSwitcher()}
-              <span class="text-[11px] text-muted">${isRoleMode && effectiveRoleId !== 'all' ? `Партія «${escapeHTML(getRoleName(getRoleMeta(work, effectiveRoleId)))}»: ${visibleLineCount}` : `Рядків: ${visibleLineCount}`}</span>
+        ${showRoleControls ? `
+          <div class="pt-3 border-t border-borderline space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderReadingModeSwitcher()}
+              </div>
+              ${!isRoleMode && effectiveRoleId !== 'all' ? `
+                <button type="button" id="toggle-dim-roles" class="min-h-[44px] px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
+                  ${state.dimOtherRoles ? 'Інші партії: приглушені' : 'Інші партії: приховані'}
+                </button>
+              ` : ''}
             </div>
-            ${!isRoleMode && effectiveRoleId !== 'all' ? `
-              <button type="button" id="toggle-dim-roles" class="px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
-                ${state.dimOtherRoles ? 'Інші партії: приглушені' : 'Інші партії: приховані'}
-              </button>
-            ` : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-muted mr-1">${isRoleMode ? 'Партія:' : 'Фільтр партії:'}</span>
+              ${presentRoleIds.map(roleId => {
+                const role = getRoleMeta(work, roleId);
+                const isActive = effectiveRoleId === role.id;
+                return `
+                  <button type="button" data-select-role="${escapeHTML(role.id)}" title="${escapeHTML(getRoleVoice(role) || '')}" class="min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    isActive ? 'bg-accentSolid text-accentInk border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
+                  }">${escapeHTML(getRoleName(role))}</button>
+                `;
+              }).join('')}
+              ${effectiveRoleId !== 'all' ? `<button type="button" data-chamber-select-role-to-picks="${escapeHTML(effectiveRoleId)}" class="ml-auto min-h-[44px] px-3 rounded-lg bg-navySoft border border-navy/20 text-navy text-[11px] font-semibold hover:opacity-90 transition">До вибраних: ${escapeHTML(getRoleName(getRoleMeta(work, effectiveRoleId)))}</button>` : ''}
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-muted mr-1">${isRoleMode ? 'Партія:' : 'Фільтр партії:'}</span>
-            ${presentRoleIds.map(roleId => {
-              const role = getRoleMeta(work, roleId);
-              const isActive = effectiveRoleId === role.id;
-              return `
-                <button type="button" data-select-role="${escapeHTML(role.id)}" title="${escapeHTML(getRoleVoice(role) || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                  isActive ? 'bg-accentSolid text-accentInk border-accent shadow-2xs' : 'bg-card text-ink border-borderline hover:border-accent/50'
-                }">${escapeHTML(getRoleName(role))}</button>
-              `;
-            }).join('')}
-            ${effectiveRoleId !== 'all' ? `<button type="button" data-chamber-select-role-to-picks="${escapeHTML(effectiveRoleId)}" class="ml-auto min-h-[32px] px-3 rounded-lg bg-navySoft border border-navy/20 text-navy text-[11px] font-semibold hover:opacity-90 transition">В окремі: ${escapeHTML(getRoleName(getRoleMeta(work, effectiveRoleId)))}</button>` : ''}
-          </div>
-        </div>
+        ` : ''}
       </div>
 
       ${(() => {
@@ -5235,12 +5354,10 @@ export function renderDesktopChamberStudio() {
   // Зі звичайного каталогу локальний твір відкривається серед усіх інших.
   const localMode = state.returnToLocal;
   const numbers = getChamberNumbers(work);
-  const hidden = getChamberHiddenIds(work.id);
   const selection = getChamberSelectionIds(work.id);
-  const visibleNumbers = getChamberVisibleNumbers(work);
-  const list = getChamberDisplayNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
-  const hiddenCount = hidden.size;
-  const allHidden = numbers.length > 0 && hiddenCount >= numbers.length;
+  const hasSelection = selection.size > 0;
+  const chamberView = getEffectiveChamberView();
+  const list = getChamberDisplayNumbers(work);
 
   return `<div class="min-h-screen">
     ${renderDesktopHeader({ reading: true })}
@@ -5251,10 +5368,11 @@ export function renderDesktopChamberStudio() {
         <button type="button" data-chamber-back-catalog class="w-full min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink text-left hover:bg-elevated transition">${localMode ? '← Моя бібліотека' : '← Камерний вокал'}</button>
         <div class="relative bg-card border border-borderline rounded-2xl p-4">
           <div class="${work.local ? '' : 'pr-12'}">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-bold uppercase text-accent">${escapeHTML(getOperaComposer(work))}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-navySoft text-navy font-semibold">${escapeHTML(getChamberTypeLabel(work))}</span>
-              ${work.catalogNumber ? `<span class="text-[11px] px-2 py-0.5 rounded bg-goldSoft text-gold border border-gold/25 font-semibold">${escapeHTML(work.catalogNumber)}</span>` : ''}
+            <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-muted">
+              <span class="font-bold uppercase tracking-wide">${escapeHTML(getOperaComposer(work))}</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-medium">${escapeHTML(getChamberTypeLabel(work))}</span>
+              ${work.catalogNumber ? `<span aria-hidden="true">·</span><span class="font-medium">${escapeHTML(work.catalogNumber)}</span>` : ''}
             </div>
             <div class="font-serif text-xl font-semibold text-ink mt-1.5 leading-tight">${escapeHTML(getOperaTitle(work))}</div>
             ${getOperaSubtitle(work) ? `<div class="font-serif italic text-xs text-muted mt-1">${escapeHTML(getOperaSubtitle(work))}</div>` : ''}
@@ -5262,51 +5380,39 @@ export function renderDesktopChamberStudio() {
           ${renderWorkMenu(work, 'card')}
         </div>
 
-        <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
-          <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView !== 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
-            state.chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-          }">Номери</button>
-          <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold transition ${
-            state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
-          }">Окремі (${selection.size})</button>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
-          <span class="text-[10px] text-muted">
-            ${state.chamberView === 'selection'
-              ? `Відібрано ${selection.size} з ${numbers.length}${hiddenCount ? ` · приховано ${hiddenCount}` : ''}`
-              : (hiddenCount ? `Видно ${visibleNumbers.length} з ${numbers.length}` : `${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}`)}
-          </span>
-          <div class="flex flex-wrap gap-1">
-            ${(state.chamberView === 'selection' || hiddenCount) ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
-            ${hiddenCount ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted hover:text-ink">Скинути приховування</button>' : ''}
+        ${hasSelection ? `
+          <div class="relative grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим перегляду номерів">
+            <button type="button" data-chamber-view="numbers" aria-pressed="${chamberView !== 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
+              chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+            }">Номери</button>
+            <button type="button" data-chamber-view="selection" aria-pressed="${chamberView === 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold transition ${
+              chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted hover:text-ink'
+            }">Вибрані номери (${selection.size})</button>
+            <span class="pointer-events-none select-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none text-muted opacity-30" title="Перемкнути між усіма й вибраними номерами">Shift + ←/→</span>
           </div>
+        ` : ''}
+
+        <div class="px-1">
+          <span class="text-[11px] text-muted">
+            ${chamberView === 'selection'
+              ? `Вибрано ${selection.size} з ${numbers.length}`
+              : `${numbers.length} ${pluralUk(numbers.length, 'номер', 'номери', 'номерів')}`}
+          </span>
         </div>
 
         <div class="space-y-1.5">
-          ${allHidden && !state.showHidden ? `
-            <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-3">
-              <div class="text-sm font-semibold text-ink">Усі номери приховані</div>
-              <div class="flex flex-col gap-1.5">
-                <button type="button" data-chamber-toggle-show-hidden class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">Показати приховані</button>
-                <button type="button" data-chamber-reset-hidden class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>
-              </div>
-            </div>
-          ` : list.length === 0 ? `
+          ${list.length === 0 ? `
             <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-              <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Окремі порожні' : 'Немає номерів'}</div>
-              ${state.chamberView === 'selection' ? `
-                <div class="text-xs text-muted">Додайте номери кнопкою «＋» у списку «Номери» або через «В окремі: {роль}».</div>
-                <button type="button" data-chamber-view="numbers" class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>
-              ` : ''}
+              <div class="text-sm font-semibold text-ink">${chamberView === 'selection' ? 'Немає вибраних номерів' : 'Немає номерів'}</div>
+              ${chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[44px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>' : ''}
             </div>
-          ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'desktop', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
+          ` : list.map(item => renderChamberNumberRow(work, item, { selection, variant: 'desktop' })).join('')}
         </div>
 
-        ${state.chamberView === 'selection' ? `
-          <div class="flex gap-1.5">
-            <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">До номерів</button>
-            <button type="button" data-chamber-reset-selection class="flex-1 min-h-[34px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Скинути всі</button>
+        ${chamberView === 'selection' && hasSelection ? `
+          <div class="flex gap-2">
+            <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">До номерів</button>
+            <button type="button" data-chamber-reset-selection class="flex-1 min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted hover:text-ink">Очистити вибрані</button>
           </div>
         ` : ''}
         </div>
@@ -5462,7 +5568,7 @@ export function renderDesktopStudio() {
                 }).join('')}
               </div>
               ${!isRoleMode && effectiveRoleId !== 'all' ? `
-                <button type="button" id="toggle-dim-roles" class="px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
+                <button type="button" id="toggle-dim-roles" class="min-h-[44px] px-3 py-1.5 rounded-lg border border-borderline bg-elevated text-xs font-medium text-ink">
                   ${state.dimOtherRoles ? 'Інші партії: приглушені' : 'Інші партії: приховані'}
                 </button>
               ` : ''}
@@ -5954,33 +6060,6 @@ export function bindDesktopEvents() {
   bindWordChipEvents();
 }
 
-export async function toggleChamberShowHidden() {
-  const work = getSelectedOpera();
-  if (!work) return;
-  state.showHidden = !state.showHidden;
-  if (!state.showHidden) {
-    const nav = getChamberNavigation(work);
-    if (!nav.some(scene => scene.id === getActiveSceneId())) {
-      const next = nav[0] || null;
-      state.selectedChamberSceneId = next ? next.id : '';
-      state.currentLoadedAct = null;
-      const loadPromise = next ? ensureActLoaded(work, next.id) : null;
-      const actInfo = next ? getSelectedActLoadInfo(work) : null;
-      if (loadPromise && actInfo && actInfo.status === 'loading') {
-        persistUI();
-        render();
-      }
-      state.currentLoadedAct = loadPromise ? await loadPromise : null;
-      if (next && !state.progress[next.id]) {
-        state.progress[next.id] = 'in_progress';
-        saveJSON(STORAGE_KEY, state.progress);
-      }
-    }
-  }
-  persistUI();
-  render();
-}
-
 export function bindChamberControls() {
   document.querySelectorAll('[data-chamber-select-role-to-picks]').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -5988,17 +6067,38 @@ export function bindChamberControls() {
       const work = getSelectedOpera();
       if (!work || !roleId) return;
       const numbers = getChamberNumbers(work);
-      const matching = numbers.filter(scene => Array.isArray(scene.roles) ? scene.roles.includes(roleId) : false);
+      const sceneHasRole = (scene) => {
+        const act = findActMetaBySceneId(work, scene.id);
+        const cached = act && act.file ? loadedActsCache.get(act.file) : null;
+        const fullScene = cached && Array.isArray(cached.scenes)
+          ? cached.scenes.find(item => item.id === scene.id)
+          : null;
+        const source = fullScene || scene;
+        const roles = new Set(Array.isArray(source.roles) ? source.roles : []);
+        getPresentRoleIds(source).forEach(id => roles.add(id));
+        return roles.has(roleId);
+      };
+      const matching = numbers.filter(sceneHasRole);
       if (!matching.length) {
         showToast('Для цієї партії номерів не знайдено.');
         return;
       }
       const selection = getChamberSelectionIds(work.id);
-      matching.forEach(scene => selection.add(scene.id));
+      const newlyAdded = matching.filter(scene => !selection.has(scene.id));
+      if (!newlyAdded.length) {
+        showToast('Ці номери вже у вибраних.');
+        return;
+      }
+      newlyAdded.forEach(scene => selection.add(scene.id));
       setChamberBucket('selections', work.id, Array.from(selection));
-      state.chamberView = 'selection';
       persistUI();
-      showToast(`Додано до «Окремих»: ${matching.length} ${pluralUk(matching.length, 'номер', 'номери', 'номерів')}.`);
+      showToast(`Додано до вибраних номерів: ${newlyAdded.length} ${pluralUk(newlyAdded.length, 'номер', 'номери', 'номерів')}.`, {
+        duration: 6000,
+        action: {
+          label: 'Показати',
+          onClick: () => { setChamberView('selection'); }
+        }
+      });
       render();
     });
   });
@@ -6060,9 +6160,7 @@ export function bindChamberControls() {
     btn.addEventListener('click', () => {
       const workId = btn.dataset.chamberResetSelectionWork;
       if (!workId) return;
-      setChamberBucket('selections', workId, []);
-      showToast('Добірку «Окремі» скинуто.');
-      render();
+      resetChamberSelectionWithUndo(workId);
     });
   });
   document.querySelectorAll('[data-open-chamber-work]').forEach(btn => {
@@ -6075,37 +6173,39 @@ export function bindChamberControls() {
   });
   document.querySelectorAll('[data-chamber-view]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (state.chamberView === btn.dataset.chamberView) return;
+      if (getEffectiveChamberView() === btn.dataset.chamberView) return;
       setChamberView(btn.dataset.chamberView);
-    });
-  });
-  document.querySelectorAll('[data-chamber-toggle-show-hidden]').forEach(btn => {
-    btn.addEventListener('click', toggleChamberShowHidden);
-  });
-  document.querySelectorAll('[data-chamber-reset-hidden]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const work = getSelectedOpera();
-      if (work) resetChamberHidden(work.id);
     });
   });
   document.querySelectorAll('[data-chamber-reset-selection]').forEach(btn => {
     btn.addEventListener('click', () => {
       const work = getSelectedOpera();
-      if (work) resetChamberSelection(work.id);
+      if (work) resetChamberSelectionWithUndo(work.id);
     });
   });
   document.querySelectorAll('[data-chamber-open-scene]').forEach(btn => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', async event => {
       const work = getSelectedOpera();
       if (!work) return;
+      const sceneId = btn.dataset.chamberOpenScene;
+      if (chamberRowQuickAdd && getEffectiveChamberView() !== 'selection') {
+        event.stopPropagation();
+        setChamberRowMenuOpen(`${work.id}:${sceneId}`);
+        return;
+      }
       if (!isDesktopViewport()) state.screen = 'reader';
-      await goChamberScene(work.id, btn.dataset.chamberOpenScene);
+      await goChamberScene(work.id, sceneId);
     });
   });
   document.querySelectorAll('[data-chamber-toggle-select]').forEach(btn => {
     btn.addEventListener('click', () => {
       const work = getSelectedOpera();
-      if (work) toggleChamberSelection(work.id, btn.dataset.chamberToggleSelect);
+      if (!work) return;
+      const sceneId = btn.dataset.chamberToggleSelect;
+      const isRowMenuAction = Boolean(btn.closest('[data-chamber-row-menu-panel]'));
+      const wasSelected = getChamberSelectionIds(work.id).has(sceneId);
+      if (isRowMenuAction && !wasSelected) chamberRowQuickAdd = true;
+      toggleChamberSelection(work.id, sceneId);
     });
   });
 
@@ -6113,12 +6213,6 @@ export function bindChamberControls() {
     btn.addEventListener('click', () => {
       const work = getSelectedOpera();
       if (work) fillChamberSelection(work.id);
-    });
-  });
-  document.querySelectorAll('[data-chamber-toggle-hidden]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const work = getSelectedOpera();
-      if (work) toggleChamberHidden(work.id, btn.dataset.chamberToggleHidden);
     });
   });
   document.querySelectorAll('[data-chamber-nav]').forEach(btn => {
@@ -6242,11 +6336,11 @@ export function renderChamberCatalogScreen() {
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-3">
-      <button type="button" data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
+      <button type="button" data-back-to-opera-catalog class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог опер</button>
       <div class="px-1">
         <div class="text-[11px] font-bold uppercase text-accent">Окремий розділ</div>
         <h1 class="font-serif text-2xl font-semibold text-ink mt-0.5">Камерний вокал</h1>
-        <p class="text-xs text-muted mt-1 leading-relaxed">Романси та вокальні цикли. Приховуйте номери й збирайте власну добірку.</p>
+        <p class="text-xs text-muted mt-1 leading-relaxed">Романси та вокальні цикли. Додавайте потрібні номери до вибраних, щоб працювати лише з ними.</p>
       </div>
       <div class="relative">
         <input id="mobile-search" type="text" value="${escapeHTML(state.searchQuery)}" placeholder="Пошук твору, номера, рядка, слова..."
@@ -6279,14 +6373,14 @@ export function renderChamberCatalogScreen() {
         if (!picked.length) return '';
         return `
           <div class="p-3 rounded-2xl bg-accentSoft/40 border border-accent/15 space-y-2">
-            <div class="text-[10px] font-bold uppercase text-accent px-1">Мають окремі</div>
+            <div class="text-[10px] font-bold uppercase text-accent px-1">Мають вибрані номери</div>
             ${picked.map(({ work: pickedWork, count }) => `
               <div class="flex items-center gap-2">
-                <button type="button" data-open-chamber-work="${escapeHTML(pickedWork.id)}" data-open-chamber-view="selection" class="flex-1 min-w-0 text-left px-3 py-2 rounded-xl bg-card border border-borderline">
+                <button type="button" data-open-chamber-work="${escapeHTML(pickedWork.id)}" data-open-chamber-view="selection" class="flex-1 min-w-0 min-h-[44px] text-left px-3 py-2 rounded-xl bg-card border border-borderline">
                   <div class="text-xs font-semibold text-ink truncate">${escapeHTML(getOperaTitle(pickedWork))}</div>
                   <div class="text-[10px] text-muted">${count} ${pluralUk(count, 'номер', 'номери', 'номерів')}</div>
                 </button>
-                <button type="button" data-chamber-reset-selection-work="${escapeHTML(pickedWork.id)}" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Скинути</button>
+                <button type="button" data-chamber-reset-selection-work="${escapeHTML(pickedWork.id)}" class="shrink-0 min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Очистити</button>
               </div>
             `).join('')}
           </div>
@@ -6457,16 +6551,15 @@ export function renderChamberScenesScreen() {
     return `<div class="min-h-screen">${renderMobileTopBar()}<div class="p-4"><button data-back-to-opera-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Каталог</button><div class="p-8 text-center text-sm text-muted">Камерних творів ще немає.</div></div></div>`;
   }
   const numbers = getChamberNumbers(work);
-  const hidden = getChamberHiddenIds(work.id);
   const selection = getChamberSelectionIds(work.id);
-  const visibleNumbers = getChamberVisibleNumbers(work);
-  const list = getChamberDisplayNumbers(work).filter(scene => state.showHidden || !hidden.has(scene.id));
-  const allHidden = numbers.length > 0 && hidden.size >= numbers.length;
+  const hasSelection = selection.size > 0;
+  const chamberView = getEffectiveChamberView();
+  const list = getChamberDisplayNumbers(work);
 
   return `<div class="min-h-screen">
     ${renderMobileTopBar()}
     <div class="p-4 space-y-4">
-      <button type="button" data-chamber-back-catalog class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Камерний вокал'}</button>
+      <button type="button" data-chamber-back-catalog class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">${state.returnToLocal ? '← Моя бібліотека' : '← Камерний вокал'}</button>
       ${renderSectionNavButtons('compact')}
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
@@ -6482,51 +6575,36 @@ export function renderChamberScenesScreen() {
         ${renderWorkMenu(work)}
       </div>
 
-      <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Вигляд">
-        <button type="button" data-chamber-view="numbers" aria-pressed="${state.chamberView !== 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold ${
-          state.chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
-        }">Номери</button>
-        <button type="button" data-chamber-view="selection" aria-pressed="${state.chamberView === 'selection'}" class="min-w-0 px-2 py-1.5 rounded-md text-[11px] font-semibold ${
-          state.chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
-        }">Окремі (${selection.size})</button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
-        <span class="text-[10px] text-muted">
-          ${state.chamberView === 'selection'
-            ? `Відібрано ${selection.size} з ${numbers.length}`
-            : (hidden.size ? `Видно ${visibleNumbers.length} з ${numbers.length}` : 'Усі номери')}
-        </span>
-        <div class="flex flex-wrap gap-1">
-          ${(state.chamberView === 'selection' || hidden.size) ? `<button type="button" data-chamber-toggle-show-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">${state.showHidden ? 'Сховати приховані' : 'Показати приховані'}</button>` : ''}
-          ${hidden.size ? '<button type="button" data-chamber-reset-hidden class="px-2 py-1 rounded-md bg-card border border-borderline text-[10px] font-semibold text-muted">Скинути</button>' : ''}
+      ${hasSelection ? `
+        <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-elevated border border-borderline" role="group" aria-label="Режим перегляду номерів">
+          <button type="button" data-chamber-view="numbers" aria-pressed="${chamberView !== 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold ${
+            chamberView !== 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
+          }">Номери</button>
+          <button type="button" data-chamber-view="selection" aria-pressed="${chamberView === 'selection'}" class="min-w-0 min-h-[44px] px-2 py-1.5 rounded-md text-[11px] leading-tight font-semibold ${
+            chamberView === 'selection' ? 'bg-card text-ink shadow-xs' : 'text-muted'
+          }">Вибрані номери (${selection.size})</button>
         </div>
-      </div>
+
+        <div class="px-1">
+          <span class="text-[11px] text-muted">
+            ${chamberView === 'selection' ? `Вибрано ${selection.size} з ${numbers.length}` : 'Усі номери'}
+          </span>
+        </div>
+      ` : ''}
 
       <div class="space-y-1.5">
-        ${allHidden && !state.showHidden ? `
-          <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-3">
-            <div class="text-sm font-semibold text-ink">Усі номери приховані</div>
-            <div class="flex flex-col gap-1.5">
-              <button type="button" data-chamber-toggle-show-hidden class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">Показати приховані</button>
-              <button type="button" data-chamber-reset-hidden class="min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-xs font-semibold text-ink">Скинути приховування</button>
-            </div>
-          </div>
-        ` : list.length === 0 ? `
+        ${list.length === 0 ? `
           <div class="bg-card border border-borderline rounded-2xl p-5 text-center space-y-2">
-            <div class="text-sm font-semibold text-ink">${state.chamberView === 'selection' ? 'Окремі порожні' : 'Немає номерів'}</div>
-            ${state.chamberView === 'selection' ? `
-              <div class="text-xs text-muted">Додайте номери кнопкою «＋» у «Номери» або через «В окремі: {роль}».</div>
-              <button type="button" data-chamber-view="numbers" class="min-h-[36px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>
-            ` : ''}
+            <div class="text-sm font-semibold text-ink">${chamberView === 'selection' ? 'Немає вибраних номерів' : 'Немає номерів'}</div>
+            ${chamberView === 'selection' ? '<button type="button" data-chamber-view="numbers" class="min-h-[44px] px-3 rounded-xl bg-ink text-paper text-xs font-semibold">До номерів</button>' : ''}
           </div>
-        ` : list.map(item => renderChamberNumberRow(work, item, { hidden, selection, variant: 'mobile', mode: state.chamberView === 'selection' ? 'selection' : 'numbers' })).join('')}
+        ` : list.map(item => renderChamberNumberRow(work, item, { selection, variant: 'mobile' })).join('')}
       </div>
 
-      ${state.chamberView === 'selection' ? `
-        <div class="flex gap-1.5">
-          <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">До номерів</button>
-          <button type="button" data-chamber-reset-selection class="flex-1 min-h-[36px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Скинути всі</button>
+      ${chamberView === 'selection' && hasSelection ? `
+        <div class="flex gap-2">
+          <button type="button" data-chamber-view="numbers" class="flex-1 min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">До номерів</button>
+          <button type="button" data-chamber-reset-selection class="flex-1 min-h-[44px] px-3 rounded-xl bg-card border border-borderline text-[11px] font-semibold text-muted">Очистити вибрані</button>
         </div>
       ` : ''}
     </div>
@@ -6542,7 +6620,7 @@ export function renderChamberReaderScreen() {
     <div class="p-4 space-y-4 pb-24">
       <div class="mobile-reader-sticky -mx-4 px-4 py-2 bg-paper/95 backdrop-blur border-b border-borderline/60 space-y-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button id="back-to-scenes" class="px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
+          <button id="back-to-scenes" class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-borderline text-xs">← Номери</button>
           ${renderSectionNavButtons('compact')}
         </div>
       </div>
@@ -8221,14 +8299,25 @@ async function navigateReaderSceneByArrow(direction) {
 document.addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.isComposing) return;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const target = event.target;
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"]')) return;
+  // Shift + ←/→ перемикає обсяг навігації камерної читалки: усі ↔ вибрані.
+  // Cmd/Ctrl + ←/→ не чіпаємо: у браузерах це «назад/вперед».
+  if (event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    if (event.repeat || !isDesktopViewport()) return;
+    if (state.screen === 'catalog' || state.screen === 'home') return;
+    if (state.catalogSection !== 'chamber' || state.activeWordFlatIndex !== null) return;
+    if (window.getSelection && String(window.getSelection()).length > 0) return;
+    event.preventDefault();
+    toggleChamberScope();
+    return;
+  }
   if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   if (!isDesktopViewport()) return;
   if (state.screen === 'catalog' || state.screen === 'home') return;
   if (state.activeWordFlatIndex !== null) return; // там стрілки перемикають слова
   const root = document.getElementById('desktop-word-inspector-root');
   if (root && !root.classList.contains('hidden')) return;
-  const target = event.target;
-  if (target && target.closest && target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"]')) return;
   event.preventDefault();
   navigateReaderSceneByArrow(event.key === 'ArrowRight' ? 1 : -1);
 });

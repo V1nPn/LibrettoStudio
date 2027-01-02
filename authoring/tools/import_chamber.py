@@ -225,6 +225,14 @@ def build_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any],
         "scenes": scenes,
     }
 
+    def scene_role_ids(scene: dict[str, Any]) -> list[str]:
+        roles: list[str] = []
+        for line in scene.get("lines", []) or []:
+            for role_id in line.get("roles", []) or []:
+                if role_id and role_id not in roles:
+                    roles.append(role_id)
+        return roles
+
     catalog_entry: dict[str, Any] = dict(work)
     catalog_entry.setdefault("kind", "chamber")
     if catalog_entry.get("kind") != "chamber":
@@ -249,6 +257,7 @@ def build_payload(spec: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any],
                 "tempoNote": scene["tempoNote"],
                 "duration": scene["duration"],
                 "lineCount": len(scene["lines"]),
+                "roles": scene_role_ids(scene),
             }
             for scene in scenes
         ],

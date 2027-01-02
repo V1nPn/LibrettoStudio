@@ -23,5 +23,5 @@ python3 authoring/tools/enrich_ipa.py --opera <work-id> --dry-run
 python3 authoring/tools/enrich_ipa.py --opera <work-id>
 ```
 
-Приховування номерів і добірка — це стан інтерфейсу (`localStorage`), а не дані.
+Вибрані номери — це стан інтерфейсу (`localStorage`), а не дані.
 Файли в `data/chamber/` ніколи не змінюються через дії в каталозі.

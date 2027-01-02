@@ -400,8 +400,42 @@
   right: 12px;
   width: min(236px, calc(100% - 24px));
 }
+/* Дія номера в списку: рядок розкривається на місці, як акордеон, замість
+   плаваючої панелі, що накриває сусідні номери. */
+.work-menu-panel--row {
+  position: static;
+  width: auto;
+  margin: 0 4px 4px;
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-line);
+  border-radius: 0;
+  box-shadow: none;
+  transform-origin: top center;
+  animation: chamber-row-menu-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.work-menu-panel--row .work-menu-item {
+  gap: 8px;
+  padding: 0 10px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.work-menu-panel--row .work-menu-item svg { color: var(--accent); }
+.work-menu-panel--row .work-menu-item:hover:not(:disabled) svg { color: var(--accent); }
+.chamber-row-card.row-menu-open {
+  background: var(--bg-card);
+  border-color: var(--border-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--bg-outer) 20%, transparent);
+}
+.chamber-row-card--active.row-menu-open { border-color: var(--accent); }
+@keyframes chamber-row-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
 [data-local-menu][hidden],
-[data-work-menu][hidden] { display: none; }
+[data-work-menu][hidden],
+[data-chamber-row-menu-panel][hidden] { display: none; }
 @keyframes local-menu-in {
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
   to { opacity: 1; transform: none; }

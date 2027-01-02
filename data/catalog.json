@@ -509,7 +509,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-02",
@@ -521,7 +524,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-03",
@@ -533,7 +539,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 6
+              "lineCount": 6,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-04",
@@ -545,7 +554,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-05",
@@ -557,7 +569,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-06",
@@ -569,7 +584,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 12
+              "lineCount": 12,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-07",
@@ -581,7 +599,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 11
+              "lineCount": 11,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-08",
@@ -593,7 +614,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 16
+              "lineCount": 16,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-09",
@@ -605,7 +629,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-10",
@@ -617,7 +644,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-11",
@@ -629,7 +659,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 12
+              "lineCount": 12,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-12",
@@ -641,7 +674,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 8
+              "lineCount": 8,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-13",
@@ -653,7 +689,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 12
+              "lineCount": 12,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-14",
@@ -665,7 +704,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 12
+              "lineCount": 12,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-15",
@@ -677,7 +719,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 32
+              "lineCount": 32,
+              "roles": [
+                "voice"
+              ]
             },
             {
               "id": "dichterliebe-16",
@@ -689,7 +734,10 @@
               "keyUk": "",
               "tempoNote": "",
               "duration": "",
-              "lineCount": 24
+              "lineCount": 24,
+              "roles": [
+                "voice"
+              ]
             }
           ]
         }
