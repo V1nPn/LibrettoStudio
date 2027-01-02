@@ -1772,10 +1772,6 @@ export function applyTheme(themeId) {
   document.documentElement.setAttribute('data-theme', valid.id);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', valid.metaColor);
-  // Манифест визначає фон системного загрузочного екрана PWA: тримаємо його
-  // у парі з темою, щоб наступний запуск стартував у тому ж кольорі.
-  const manifest = document.getElementById('app-manifest');
-  if (manifest) manifest.setAttribute('href', valid.id === 'light' ? './manifest-light.webmanifest' : './manifest.webmanifest');
 }
 
 export function isDesktopViewport() {
@@ -4660,18 +4656,11 @@ export function bindSettingsMenu() {
   });
   if (!document.body.dataset.settingsOutsideBound) {
     document.body.dataset.settingsOutsideBound = 'true';
-    // Фаза перехоплення: тап поза меню лише закриває меню й не дістається
-    // елементу під ним (картці слова, кнопці навігації тощо). Інакше клік
-    // встигав відкрити іншу накладку чи екран, а requestBack() одразу
-    // відкочував цей крок - виходило «відкрилось і моментально закрилось».
     document.addEventListener('click', (event) => {
       if (!settingsMenuOpen) return;
       if (event.target instanceof Element && event.target.closest('[data-settings-root]')) return;
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
       if (!requestBack()) setSettingsMenuOpen(false);
-    }, true);
+    });
   }
 }
 

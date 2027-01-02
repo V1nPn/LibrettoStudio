@@ -337,17 +337,13 @@ function openHomeSettings() {
 function bindSettingsGlobalEvents() {
   if (settingsGlobalEventsBound) return;
   settingsGlobalEventsBound = true;
-  // Фаза перехоплення: тап поза панеллю лише закриває налаштування й не
-  // спрацьовує для елемента під нею (плитки, кнопки, переходи). Наступний
-  // тап уже взаємодіє зі сторінкою як звичайно.
+  // Саме click (а не pointerdown): якщо клік припав на навігаційну кнопку,
+  // вона спершу відкриє новий екран, а накладка закриється без гонки з history.back().
   document.addEventListener('click', (e) => {
     if (!settingsOpen || !document.querySelector('[data-home-settings]')) return;
     if (e.target instanceof Element && e.target.closest('[data-home-settings], [data-home-settings-toggle]')) return;
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
     if (!requestBack()) closeHomeSettings();
-  }, true);
+  });
 }
 
 export function bindHomeEvents() {
